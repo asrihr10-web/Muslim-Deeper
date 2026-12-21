@@ -2501,7 +2501,7 @@ window.mdDebug={dayEvents:u=>dayEvents(u)};
 
 
 /* --- Lokasi via GPS --- */
-{const ol=loc;loc=function(){const r=ol();if(st.city==='c'){if(st.locName)r.n=st.locName;if(st.elv!=null&&isFinite(+st.elv))r.elv=+st.elv}return r}}
+{const ol=loc;loc=function(){const r=ol();if(st.city==='c'&&st.locName)r.n=st.locName;r.elv=0;return r}}
 L=loc();
 const kmTo=(a,b,c,d)=>{const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function gpsLocate(silent){const m=$('gpsMsg'),btn=$('gpsBtn');if(!navigator.geolocation){if(!silent&&m)m.textContent='Perangkat/browser ini tidak mendukung GPS.';return}
@@ -2513,7 +2513,7 @@ async function gpsLocate(silent){const m=$('gpsMsg'),btn=$('gpsBtn');if(!navigat
   st.locName=bd<8?near[0]:`Sekitar ${near[0]}`;st.elv=bd<60?(near[5]||0):(pos.coords.altitude>0?Math.round(pos.coords.altitude):0);
   try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${ln}&localityLanguage=id`,{signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});if(r.ok){const j=await r.json();const n=j.city||j.locality||j.principalSubdivision;if(n)st.locName=n+(j.principalSubdivision&&j.principalSubdivision!==n&&!(j.city||'').includes(j.principalSubdivision)?', '+j.principalSubdivision.replace(/^(Provinsi|Province of) /,''):'')}}catch(_){}
   apply();if(btn){btn.disabled=false;btn.textContent='📍 Gunakan lokasi saat ini (GPS)'}
-  if(m)m.textContent=`✓ ${st.locName} · ${(+st.lat).toFixed(3)}, ${(+st.lng).toFixed(3)} · ${tz} · metode ${st.method} · ketinggian ${st.elv} m${pos.coords.accuracy?` · akurasi ±${Math.round(pos.coords.accuracy)} m`:''}`;
+  if(m)m.textContent=`✓ ${st.locName} · ${(+st.lat).toFixed(3)}, ${(+st.lng).toFixed(3)} · ${tz} · metode ${st.method}${pos.coords.accuracy?` · akurasi ±${Math.round(pos.coords.accuracy)} m`:''}`;
   if(!silent){const T=$('toast');T.innerHTML=`<b>Lokasi diperbarui</b>${st.locName} — jadwal sholat & arah kiblat menyesuaikan.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000)}},
  err=>{if(btn){btn.disabled=false;btn.textContent='📍 Gunakan lokasi saat ini (GPS)'}if(!silent&&m)m.textContent=err.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi untuk browser/aplikasi ini di pengaturan HP, lalu coba lagi.':'Lokasi belum didapat. Pastikan GPS aktif dan coba di tempat terbuka.'},{enableHighAccuracy:true,timeout:20000,maximumAge:300000})}
 $('gpsBtn').onclick=()=>gpsLocate(false);
