@@ -36,6 +36,8 @@ body{font-feature-settings:"cv62" 1}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0b1026">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1812,7 +1814,7 @@ const THEMES=[
  {k:"topaz",n:"Topaz",d:"Terang · jingga hangat",sw:"linear-gradient(135deg,#fff6ec,#ffcf9e)",l:1},
  {k:"gading",n:"Gading",d:"Terang · krem seperti kertas mushaf",sw:"linear-gradient(135deg,#faf6ee,#e2d3b5)",l:1},
  {k:"aquamarine",n:"Aquamarine",d:"Terang · hijau laut",sw:"linear-gradient(135deg,#f0fcfc,#b6e7ea)",l:1}];
-const LIGHT=`--fg:24,28,52;--ink:#151a30;--soft:rgba(24,28,52,.7);--faint:rgba(24,28,52,.5);--line:rgba(24,28,52,.13);--card:rgba(255,255,255,.72);--card2:rgba(24,28,52,.06);--dark:#fff;--pop:#ffffff;--pop2:#ffffff;--bar:rgba(255,255,255,.88);color-scheme:light`;
+const LIGHT=`--fg:24,28,52;--ink:#151a30;--soft:rgba(24,28,52,.7);--faint:rgba(24,28,52,.5);--line:rgba(24,28,52,.13);--card:rgba(255,255,255,.72);--card2:rgba(24,28,52,.06);--dark:#fff;--pop:#ffffff;--pop2:#ffffff;--bar:rgba(255,255,255,.88);color-scheme:light dark`;
 document.head.insertAdjacentHTML('beforeend',`<style>
 html[data-theme=safir]{--sheet:linear-gradient(180deg,#13285e,#0a1635);--pop:#1a3474;--pop2:#13285e;--bar:rgba(8,20,60,.78);--mint:#6fd3ff}html[data-theme=safir] body{--g1:#061238;--g2:#0d2a78;--g3:#1f4fb8}
 html[data-theme=zamrud]{--sheet:linear-gradient(180deg,#0f3b30,#082219);--pop:#135243;--pop2:#0f3b30;--bar:rgba(4,32,26,.8);--mint:#5ee6a8}html[data-theme=zamrud] body{--g1:#04201a;--g2:#0b4a3a;--g3:#127a5c}
@@ -2523,6 +2525,10 @@ $('gpsAuto').checked=!!st.gpsAuto;$('gpsAuto').onchange=e=>{st.gpsAuto=e.target.
 {const sc=$('sCity');sc&&sc.addEventListener('change',()=>{if(sc.value!=='c'){delete st.locName;save()}})}
 if(st.gpsAuto)setTimeout(()=>gpsLocate(true),1500);
 document.head.insertAdjacentHTML('beforeend',`<style>.gpsb{display:flex;flex-direction:column;gap:6px;padding:4px 0 10px}.gpsb .fb{margin:0}.gpsb small{color:var(--soft);font-size:12.5px;line-height:1.45}.gpsa{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}.gpsa input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}</style>`);
+
+
+/* --- Cegah "mode gelap paksa" browser HP menggelapkan tema terang --- */
+document.head.insertAdjacentHTML('beforeend',`<style>html.lt select,html.lt input,html.lt textarea{color-scheme:light;background-color:#fff;color:#1d1b2e}</style>`);
 
 renderBelajar();
 renderBacaan();
