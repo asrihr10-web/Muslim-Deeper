@@ -893,7 +893,7 @@ function diffTz(now,a,b){const x=parts(now,a),y=parts(now,b),d=Math.round(((Date
 
 /* ================= SHEET ================= */
 const rc=ids=>`<div class="refs">${(ids||[]).filter(i=>REF[i]).map(i=>`<button class="rc${REF[i][0]===NU?' nu':''}" data-ref="${i}">${REF[i][0]===NU?'NU · '+REF[i][1].split('— ')[1]:REF[i][1]}</button>`).join('')}</div>`;
-function txHTML(x,k){const n=typeof x.n==='function'?x.n(k):x.n;return `<div class="tx">${n?`<span class="cnt">${n}×</span>`:''}<div class="h">${x.h}</div>${x.ar?`<div class="ar" lang="ar">${x.ar}</div>`:''}${x.la?`<div class="la">${x.la}</div>`:''}${x.id?`<div class="id">${x.id}</div>`:''}</div>`}
+function txHTML(x,k){const n=typeof x.n==='function'?x.n(k):x.n;return `<div class="tx">${n?`<span class="cnt">${n}×</span>`:''}<div class="h">${x.h}</div>${x.ar?`<div class="ar" lang="ar">${x.ar}</div>`:''}${x.la?`<div class="la">${x.la}</div>`:''}${x.id?`<div class="${x.ar||x.la?'id':'ket'}">${x.id}</div>`:''}${x.c?`<ol class="cara">${x.c.map(c=>`<li>${c}</li>`).join('')}</ol>`:''}</div>`}
 function stepsHTML(S){let g='',h='';S.forEach((s,i)=>{if(s.g!==g){g=s.g;h+=`<div class="rk">${g}</div>`}
  h+=`<div class="st" data-i="${i}"><button aria-expanded="false"><span class="no">${i+1}</span><span><span class="tt">${s.t}</span><span class="pv">${esc(s.x.find(x=>x.la)?.la||'')}</span></span><span class="kk ${s.k}">${s.k==='R'?'Rukun':s.k==='W'?'Wajib':s.k==='I'?'Info':'Sunnah'}</span></button><div class="bd">${s.x.map(x=>txHTML(x)).join('')}${s.nt?`<div class="nt">${s.nt}</div>`:''}${rc(s.r)}</div></div>`});return h}
 const intro=(html,refs)=>`<div class="intro">${html}${rc(refs)}</div>`;
@@ -2456,6 +2456,30 @@ html.lt .bzc{background:rgba(196,138,22,.10);border-color:rgba(196,138,22,.45)}
 html.lt .bzq{background:rgba(18,150,120,.10);border-color:rgba(18,150,120,.4)}
 html.lt .fb.ghost{color:#1d1b2e}
 html.lt .kid,html.lt body.kid{background:linear-gradient(165deg,#e3edff 0%,#efe6ff 55%,#ffe9f4 100%) fixed}
+</style>`);
+
+
+/* --- Langkah umrah/haji: niat & tata cara mandi, shalat ihram, dll --- */
+Object.assign(REF,{adzIhram:["Kitab","an-Nawawi, al-Idhah fi Manasik al-Hajj wa al-‘Umrah; al-Adzkar","Sunnah mandi ihram, shalat dua rakaat ihram (al-Kafirun & al-Ikhlas), lalu doa «Allâhumma innî urîdul…»."],t830:["Hadits","HR. at-Tirmidzi no. 830","Nabi ﷺ melepas pakaian berjahit untuk ihram lalu mandi."]});
+const IHR=(ib)=>{const u=ib==='u';return {
+ mandiNiat:{h:"Niat mandi ihram",ar:"نَوَيْتُ الْغُسْلَ لِلْإِحْرَامِ سُنَّةً لِلّٰهِ تَعَالَى",la:"Nawaitul ghusla lil ihrâmi sunnatan lillâhi ta‘âlâ.",id:"Aku niat mandi untuk ihram, sunnah karena Allah Ta‘ala."},
+ mandiCara:{h:"Tata cara mandi ihram",c:["Sebelum mandi: potong kuku, rapikan kumis, cabut bulu ketiak, dan cukur bulu kemaluan.","Ucapkan basmalah dan niatkan mandi ihram di dalam hati (lafal niat di atas).","Basuh kedua telapak tangan, bersihkan kemaluan, lalu berwudhu seperti wudhu shalat.","Siram kepala tiga kali sambil menyela pangkal rambut.","Siram seluruh tubuh, dimulai bagian kanan lalu kiri, hingga air merata ke seluruh kulit.","Pakai wewangian di badan, bukan di kain ihram.","Laki-laki memakai dua helai kain ihram putih tak berjahit (izar untuk bawah, rida’ untuk atas) dan sandal yang tidak menutup tumit dan punggung kaki. Perempuan memakai pakaian longgar yang menutup aurat; wajah dan telapak tangan terbuka."]},
+ shalatNiat:{h:"Niat shalat sunnah ihram",ar:"أُصَلِّيْ سُنَّةَ الْإِحْرَامِ رَكْعَتَيْنِ لِلّٰهِ تَعَالَى",la:"Ushallî sunnatal ihrâmi rak‘ataini lillâhi ta‘âlâ.",id:"Aku niat shalat sunnah ihram dua rakaat karena Allah Ta‘ala."},
+ shalatCara:{h:"Tata cara shalat sunnah ihram",c:["Dikerjakan setelah mandi dan memakai pakaian ihram, sebelum niat ihram.","Takbiratul ihram disertai niat di atas, lalu doa iftitah.","Rakaat pertama: al-Fatihah lalu Surat al-Kafirun.","Rakaat kedua: al-Fatihah lalu Surat al-Ikhlas.","Selesaikan seperti shalat sunnah biasa hingga salam.",`Setelah salam berdoa (doa di bawah), lalu niat ihram ${u?'umrah':'haji'} dan mulai bertalbiyah — lebih utama ketika kendaraan mulai berjalan.`]},
+ kafirun:Object.assign({},X.kafirun,{h:"Rakaat 1 · Surat al-Kafirun"}),
+ ikhlas:Object.assign({},X.ikhlas,{h:"Rakaat 2 · Surat al-Ikhlas"}),
+ doa:{h:"Doa setelah shalat ihram",ar:u?"اَللّٰهُمَّ إِنِّيْ أُرِيْدُ الْعُمْرَةَ فَيَسِّرْهَا لِيْ وَتَقَبَّلْهَا مِنِّيْ":"اَللّٰهُمَّ إِنِّيْ أُرِيْدُ الْحَجَّ فَيَسِّرْهُ لِيْ وَتَقَبَّلْهُ مِنِّيْ",la:u?"Allâhumma innî urîdul ‘umrata fa yassirhâ lî wa taqabbalhâ minnî.":"Allâhumma innî urîdul hajja fa yassirhu lî wa taqabbalhu minnî.",id:u?"Ya Allah, aku hendak berumrah, maka mudahkanlah untukku dan terimalah dariku.":"Ya Allah, aku hendak berhaji, maka mudahkanlah untukku dan terimalah dariku."}}};
+{const I=IHR('u'),f=t=>UMROH.find(s=>s.t===t);let st_;
+ if(st_=f("Mandi sunnah ihram")){st_.x=[I.mandiNiat,I.mandiCara];st_.nt="Perempuan haid atau nifas tetap disunnahkan mandi ihram dan sah berihram, tetapi tidak shalat ihram dan tidak thawaf sampai suci. Bila tidak ada air, bertayamum (mazhab Syafi‘i).";st_.r=["adzIhram","t830"]}
+ if(st_=f("Shalat sunnah ihram 2 rakaat")){st_.x=[I.shalatNiat,I.shalatCara,I.kafirun,I.ikhlas,I.doa];st_.nt="Jika bertepatan dengan waktu shalat fardhu, cukup shalat fardhu itu. Jamaah yang miqatnya di pesawat (Yalamlam/Qarnul Manazil) mengerjakan mandi dan shalat ihram di embarkasi/hotel sebelum berangkat, lalu niat ihram di pesawat saat mendekati miqat.";st_.r=["adzIhram"]}
+ if(st_=f("Thawaf 7 putaran"))st_.nt+=' Doa setiap putaran ada di tab «Tawaf».';
+ if(st_=f("Sa'i 7 kali Shafa–Marwah"))st_.nt+=' Doa setiap perjalanan ada di tab «Sa‘i».';
+ if(st_=f("Shalat 2 rakaat di belakang Maqam Ibrahim")){st_.x=[st_.x[0],{h:"Niat shalat sunnah thawaf",ar:"أُصَلِّيْ سُنَّةَ الطَّوَافِ رَكْعَتَيْنِ لِلّٰهِ تَعَالَى",la:"Ushallî sunnatath thawâfi rak‘ataini lillâhi ta‘âlâ.",id:"Aku niat shalat sunnah thawaf dua rakaat karena Allah Ta‘ala."},{h:"Tata cara",c:["Setelah thawaf, laki-laki menutup kembali bahu kanan (selesai idhthiba’).","Menuju belakang Maqam Ibrahim sambil membaca ayat «Wattakhidzû min maqâmi Ibrâhîma mushallâ».","Shalat dua rakaat: rakaat pertama al-Kafirun, kedua al-Ikhlas.","Jika penuh, boleh di bagian mana pun dari Masjidil Haram.","Setelah salam berdoa (doa ada di tab Tawaf › Shalat tawaf), lalu minum zamzam."]},I.kafirun,I.ikhlas]}
+ if(st_=f("Mencukur atau memendekkan rambut"))st_.x.push({h:"Tata cara tahallul",c:["Dilakukan setelah sa‘i selesai di Marwah.","Laki-laki: lebih utama mencukur habis (gundul); boleh memendekkan.","Perempuan: cukup memotong ujung rambut kira-kira satu ruas jari.","Minimal memotong tiga helai rambut.","Menghadap kiblat dan bertakbir; setelah itu semua larangan ihram umrah gugur."]});}
+{const I=IHR('h'),s0=HAJI.find(s=>s.t==="Ihram haji dari Makkah");if(s0){s0.x=[I.mandiNiat,I.mandiCara,I.shalatNiat,I.shalatCara,I.doa,...s0.x];s0.r=[...(s0.r||[]),"adzIhram"]}}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.tx .ket{font-size:14.5px;line-height:1.6;margin-top:6px;color:var(--ink)}
+.tx .cara{margin:8px 0 2px;padding-left:22px;font-size:14.5px;line-height:1.6;color:var(--ink)}.tx .cara li{margin-bottom:6px}.tx .cara li::marker{color:var(--gold);font-weight:800}
 </style>`);
 
 renderBelajar();
