@@ -1600,6 +1600,56 @@ applyArF();
  const q=await og();try{if(window.caches){const c=await caches.open('md-data');await c.put('quran-v1',new Response(JSON.stringify(q),{headers:{'Content-Type':'application/json'}}))}}catch(e){}return q})()}}
 try{if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
+/* ===== Pembatas bacaan Al-Qur'an ===== */
+let qCur=0,qScrollT=0;
+const BMC=[["#ff6b6b","Tilawah harian"],["#5ee6c4","Hafalan"],["#6aa8ff","Murajaah"],["#ffd166","Khataman"],["#c39bff","Keluarga"]];
+const bmGet=()=>{const b=st.qBm||{};return BMC.map((c,i)=>Object.assign({i,col:c[0],nm:(st.qBmN||{})[i]||c[1]},b[i]?{s:b[i][0],a:b[i][1],t:b[i][2]}:{}))};
+function bmSet(i,s,a){st.qBm=st.qBm||{};st.qBm[i]=[s,a,Date.now()];save()}
+const ago=t=>{const d=Math.round((Date.now()-t)/6e4);return d<1?'baru saja':d<60?d+' menit lalu':d<1440?Math.round(d/60)+' jam lalu':Math.round(d/1440)+' hari lalu'};
+function bmPanel(){const B=bmGet().filter(b=>b.s);const L=st.qLast;
+ return `<div class="bmp">${L?`<button class="bmr" data-surah="${L[0]}" data-ayah="${L[1]}" style="--bc:var(--soft)"><span class="rib">📖</span><span><b>Terakhir dibuka</b><small>${Q[L[0]-1][1]} · ayat ${L[1]}</small></span><i>›</i></button>`:''}
+ ${B.map(b=>`<button class="bmr" data-surah="${b.s}" data-ayah="${b.a}" style="--bc:${b.col}"><span class="rib"></span><span><b>${esc(b.nm)}</b><small>${Q[b.s-1][1]} · ayat ${b.a} · ${ago(b.t)}</small></span><i>›</i></button>`).join('')}
+ ${B.length?'':`<p class="note" style="margin:4px 4px 0">Ketuk ayat mana pun saat membaca untuk menandai akhir bacaan. Ada ${BMC.length} pembatas berwarna yang bisa dipakai bersamaan.</p>`}</div>`}
+{const ql=quranList;quranList=function(q){qCur=0;ql(q);const first=$('shB').firstElementChild;if(first&&first.matches('button.tc.hot'))first.remove();if(!q)$('shB').insertAdjacentHTML('afterbegin',bmPanel())}}
+function bmRibbons(n){document.querySelectorAll('#shB .ay .bmt').forEach(x=>x.remove());document.querySelectorAll('#shB .bm').forEach(x=>x.remove());
+ for(const b of bmGet())if(b.s===n){const h=document.querySelector(`#ay${b.a} .ayh`);if(h)h.insertAdjacentHTML('beforeend',`<span class="bmt" style="--bc:${b.col}">${esc(b.nm)}</span>`)}}
+{const os=openSurah;openSurah=function(n,ayah){os(n,ayah);qCur=n;st.qLast=[n,ayah||1];save();bmRibbons(n);
+ document.querySelectorAll('#shB .ay').forEach(el=>{el.setAttribute('role','button');el.tabIndex=0});}}
+$('shB').addEventListener('scroll',()=>{if(!qCur||!document.querySelector('#shB .ay'))return;clearTimeout(qScrollT);qScrollT=setTimeout(()=>{const top=$('shB').scrollTop+90;let a=1;for(const el of document.querySelectorAll('#shB .ay')){if(el.offsetTop<=top)a=+el.id.slice(2);else break}st.qLast=[qCur,a];save()},400)},{passive:true});
+function ayMenu(n,a){const v=Q[n-1][4][a-1];closeAyMenu();
+ const B=bmGet();
+ document.body.insertAdjacentHTML('beforeend',`<div class="aym" id="aym" role="dialog" aria-label="Pilihan ayat"><div class="aymb"><div class="aymh"><b>${Q[n-1][1]} · ayat ${a}</b><button data-aym="x" aria-label="Tutup">✕</button></div>
+ <div class="sgl" style="margin:6px 2px 8px">Tandai akhir baca</div><div class="bmg">${B.map(b=>`<button data-bmset="${b.i}" style="--bc:${b.col}" class="${b.s===n&&b.a===a?'on':''}"><span class="rib"></span><b>${esc(b.nm)}</b><small>${b.s?`${Q[b.s-1][1]} ${b.a}`:'kosong'}</small></button>`).join('')}</div>
+ <div class="aymx"><button data-aym="copy">📋 Salin ayat</button>${navigator.share?'<button data-aym="share">📤 Bagikan</button>':''}<button data-aym="names">✏️ Ganti nama pembatas</button></div></div></div>`);
+ const m=$('aym');m.dataset.n=n;m.dataset.a=a;requestAnimationFrame(()=>m.classList.add('on'))}
+function closeAyMenu(){const m=$('aym');if(m)m.remove()}
+function ayText(n,a){const v=Q[n-1][4][a-1];return `${v[0]}\n\n${v[1]}\n(QS. ${Q[n-1][1]} [${n}]: ${a})`}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-bmset]')){const m=$('aym'),n=+m.dataset.n,a=+m.dataset.a,i=+b.dataset.bmset;bmSet(i,n,a);closeAyMenu();bmRibbons(n);const T=$('toast');if(T){T.innerHTML=`<b>Pembatas disimpan</b>${esc(bmGet()[i].nm)} · ${Q[n-1][1]} ayat ${a}`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2500)}e.stopPropagation();return}
+ if(b=t.closest('[data-aym]')){e.stopPropagation();const m=$('aym'),k=b.dataset.aym;if(k==='x'){closeAyMenu();return}const n=+m.dataset.n,a=+m.dataset.a;
+  if(k==='copy'){try{navigator.clipboard.writeText(ayText(n,a));b.textContent='✓ Tersalin'}catch(_){b.textContent='Gagal menyalin'}return}
+  if(k==='share'){navigator.share({text:ayText(n,a)}).catch(()=>{});return}
+  if(k==='names'){const N=st.qBmN||{};$('aym').querySelector('.aymb').innerHTML=`<div class="aymh"><b>Nama pembatas</b><button data-aym="x">✕</button></div>${BMC.map((c,i)=>`<label class="bmn" style="--bc:${c[0]}"><span class="rib"></span><input data-bmn="${i}" value="${esc(N[i]||c[1])}" maxlength="24"></label>`).join('')}<div class="aymx"><button data-aym="savenm" class="pri">Simpan</button></div>`;return}
+  if(k==='savenm'){const N={};document.querySelectorAll('[data-bmn]').forEach(x=>{const v=x.value.trim();if(v&&v!==BMC[+x.dataset.bmn][1])N[x.dataset.bmn]=v});st.qBmN=N;save();ayMenu(n,a);if(qCur)bmRibbons(qCur);return}
+  return}
+ if(t.id==='aym'){closeAyMenu();return}
+ if(t.closest('#shB .ay')&&qCur&&!t.closest('a,.rc')){const el=t.closest('.ay');e.stopPropagation();e.preventDefault();ayMenu(qCur,+el.id.slice(2));return}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAyMenu();if(e.key==='Enter'&&e.target.matches&&e.target.matches('#shB .ay')&&qCur)ayMenu(qCur,+e.target.id.slice(2))});
+document.head.insertAdjacentHTML('beforeend',`<style>
+.bmp{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.bmr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left}.bmr>span:nth-child(2){flex:1;display:flex;flex-direction:column}.bmr small{color:var(--soft);font-size:12px}.bmr i{font-style:normal;color:var(--soft)}
+.rib{display:inline-block;width:14px;height:22px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);flex:none}.bmr .rib:not(:empty){width:auto;height:auto;background:none;clip-path:none;font-size:18px}
+.bmt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 10px 3px 8px;border-radius:999px;background:color-mix(in srgb,var(--bc) 22%,transparent);color:var(--bc);border:1px solid color-mix(in srgb,var(--bc) 60%,transparent)}.bmt::before{content:"";width:8px;height:12px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+#shB .ay{cursor:pointer;border-radius:12px;transition:background .15s}#shB .ay:active{background:rgba(255,255,255,.05)}
+.aym{position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}.aym.on{opacity:1}
+.aymb{width:min(560px,100%);max-height:80vh;overflow:auto;background:#1c1d45;border-radius:26px 26px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line);transform:translateY(20px);transition:transform .2s}.aym.on .aymb{transform:none}
+.aymh{display:flex;align-items:center;justify-content:space-between}.aymh button{width:40px;height:40px;border-radius:50%;background:var(--card2)}
+.bmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.bmg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.bmg .rib{grid-row:1/3}.bmg small{color:var(--soft);font-size:11px}.bmg button.on{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 18%,transparent)}
+.aymx{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.aymx button{flex:1;min-height:44px;padding:0 12px;border-radius:14px;background:var(--card2);font-weight:700;font-size:14px}.aymx .pri{background:var(--gold);color:var(--dark)}
+.bmn{display:flex;align-items:center;gap:10px;margin:10px 0}.bmn input{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit}
+</style>`);
+
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
