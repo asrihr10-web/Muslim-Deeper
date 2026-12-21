@@ -2500,7 +2500,7 @@ window.mdDebug={dayEvents:u=>dayEvents(u)};
 
 
 /* --- Lokasi via GPS --- */
-{const ol=loc;loc=function(){const r=ol();if(st.city==='c'&&st.locName)r.n=st.locName;return r}}
+{const ol=loc;loc=function(){const r=ol();if(st.city==='c'){if(st.locName)r.n=st.locName;if(st.elv!=null&&isFinite(+st.elv))r.elv=+st.elv}return r}}
 L=loc();
 const kmTo=(a,b,c,d)=>{const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.sqrt(x))};
 async function gpsLocate(silent){const m=$('gpsMsg'),btn=$('gpsBtn');if(!navigator.geolocation){if(!silent&&m)m.textContent='Perangkat/browser ini tidak mendukung GPS.';return}
@@ -2509,15 +2509,16 @@ async function gpsLocate(silent){const m=$('gpsMsg'),btn=$('gpsBtn');if(!navigat
   let best=null,bd=1e9;CITIES.forEach((c,i)=>{const d=kmTo(la,ln,c[1],c[2]);if(d<bd){bd=d;best=i}});
   const near=CITIES[best];let tz=Intl.DateTimeFormat().resolvedOptions().timeZone||near[3];
   st.city='c';st.lat=la.toFixed(4);st.lng=ln.toFixed(4);st.tz=tz;st.locSet=true;st.method=near[4];st.iht=st.method==='kemenag'?2:0;
-  st.locName=bd<8?near[0]:`Sekitar ${near[0]}`;
+  st.locName=bd<8?near[0]:`Sekitar ${near[0]}`;st.elv=bd<60?(near[5]||0):(pos.coords.altitude>0?Math.round(pos.coords.altitude):0);
   try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${ln}&localityLanguage=id`,{signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});if(r.ok){const j=await r.json();const n=j.city||j.locality||j.principalSubdivision;if(n)st.locName=n+(j.principalSubdivision&&j.principalSubdivision!==n&&!(j.city||'').includes(j.principalSubdivision)?', '+j.principalSubdivision.replace(/^(Provinsi|Province of) /,''):'')}}catch(_){}
   apply();if(btn){btn.disabled=false;btn.textContent='📍 Gunakan lokasi saat ini (GPS)'}
-  if(m)m.textContent=`✓ ${st.locName} · ${(+st.lat).toFixed(3)}, ${(+st.lng).toFixed(3)} · ${tz} · metode ${st.method}${pos.coords.accuracy?` · akurasi ±${Math.round(pos.coords.accuracy)} m`:''}`;
+  if(m)m.textContent=`✓ ${st.locName} · ${(+st.lat).toFixed(3)}, ${(+st.lng).toFixed(3)} · ${tz} · metode ${st.method} · ketinggian ${st.elv} m${pos.coords.accuracy?` · akurasi ±${Math.round(pos.coords.accuracy)} m`:''}`;
   if(!silent){const T=$('toast');T.innerHTML=`<b>Lokasi diperbarui</b>${st.locName} — jadwal sholat & arah kiblat menyesuaikan.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000)}},
  err=>{if(btn){btn.disabled=false;btn.textContent='📍 Gunakan lokasi saat ini (GPS)'}if(!silent&&m)m.textContent=err.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi untuk browser/aplikasi ini di pengaturan HP, lalu coba lagi.':'Lokasi belum didapat. Pastikan GPS aktif dan coba di tempat terbuka.'},{enableHighAccuracy:true,timeout:20000,maximumAge:300000})}
 $('gpsBtn').onclick=()=>gpsLocate(false);
+if(st.city==='c'&&st.elv==null&&isFinite(parseFloat(st.lat))){let bd=1e9,bi=0;CITIES.forEach((c,i)=>{const d=kmTo(+st.lat,+st.lng,c[1],c[2]);if(d<bd){bd=d;bi=i}});st.elv=bd<60?(CITIES[bi][5]||0):0;save();L=loc()}
 $('gpsAuto').checked=!!st.gpsAuto;$('gpsAuto').onchange=e=>{st.gpsAuto=e.target.checked;save();if(st.gpsAuto)gpsLocate(false)};
-['cLat','cLng','cTz'].forEach(id=>$(id)&&$(id).addEventListener('input',()=>{delete st.locName;save()}));
+['cLat','cLng','cTz'].forEach(id=>$(id)&&$(id).addEventListener('input',()=>{delete st.locName;delete st.elv;save()}));
 {const sc=$('sCity');sc&&sc.addEventListener('change',()=>{if(sc.value!=='c'){delete st.locName;save()}})}
 if(st.gpsAuto)setTimeout(()=>gpsLocate(true),1500);
 document.head.insertAdjacentHTML('beforeend',`<style>.gpsb{display:flex;flex-direction:column;gap:6px;padding:4px 0 10px}.gpsb .fb{margin:0}.gpsb small{color:var(--soft);font-size:12.5px;line-height:1.45}.gpsa{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}.gpsa input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}</style>`);
