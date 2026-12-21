@@ -1769,7 +1769,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-vqtj]')){e.stopPropagation();st.qTj=!st.qTj;save();renderQuranView();return}
 },true);
 /* refresh daftar di menu Qur'an saat lembar baca ditutup */
-new MutationObserver(()=>{if(!$('sheet').classList.contains('on')&&document.body.dataset.v==='quran')renderQuranView()}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
+{let wasOn=false;new MutationObserver(()=>{const on=$('sheet').classList.contains('on');if(wasOn&&!on&&document.body.dataset.v==='quran')renderQuranView();wasOn=on}).observe($('sheet'),{attributes:true,attributeFilter:['class']})}
 document.head.insertAdjacentHTML('beforeend','<style>.tabs{width:min(520px,calc(100% - 16px))}.tabs button{font-size:10.5px;padding:6px 1px}</style>');
 
 /* ===== Ziarah kubur ===== */
@@ -1911,10 +1911,10 @@ html.lt .mpg{--paper:#fffdf5;--frame:#b8892c}
 /* ===== Mushaf layar penuh ===== */
 {const sh=$('sheet');sh.insertAdjacentHTML('beforeend',`<div class="mtop" id="mtop"><button data-mf="x" aria-label="Tutup mushaf">✕</button><div class="mtt"><b id="mtT"></b><small id="mtS"></small></div><button data-mf="tj" id="mfTj" aria-label="Warna tajwid">🎨</button><button data-mf="mode" aria-label="Ganti tampilan">☰</button><button data-mf="fs" aria-label="Layar penuh">⛶</button></div><div class="mbot" id="mbot"><button data-mf="next">‹ Berikutnya</button><label>Hal. <input type="number" min="1" max="604" id="mfIn" inputmode="numeric"></label><button data-mf="prev">Sebelumnya ›</button></div><div class="mmode" id="mmode" hidden></div>`)}
 let mUiT=0;
-function mUi(show){const s=$('sheet');s.classList.toggle('mui',show);clearTimeout(mUiT);if(show)mUiT=setTimeout(()=>{if(!$('mmode').hidden)return;s.classList.remove('mui')},3500)}
+function mUi(show){const s=$('sheet');if(s.classList.contains('mui')!==!!show)s.classList.toggle('mui',show);clearTimeout(mUiT);if(show)mUiT=setTimeout(()=>{if(!$('mmode').hidden)return;s.classList.remove('mui')},3500)}
 function mFullOn(){const s=$('sheet');s.classList.add('mfull');const f=QMETA.p[mPage-1],sur=[...new Set(MV[mPage-1].filter(l=>l[0]==='a').map(l=>l[2]))];
  $('mtT').textContent=sur.map(x=>Q[x-1][1]).join(' · ');$('mtS').textContent=`Halaman ${mPage} · Juz ${juzOf(...f)} · ${hzTxt(hizbQ(...f))}`;$('mfIn').value=mPage;$('mfTj').classList.toggle('on',!!st.qTj);mFitFull()}
-function mFullOff(){const s=$('sheet');s.classList.remove('mfull','mui');$('mmode').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function mFullOff(){const s=$('sheet');if(s.classList.contains('mfull')||s.classList.contains('mui'))s.classList.remove('mfull','mui');$('mmode').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 function mFitFull(){const t=$('mtx'),pg=$('mpg'),sb=$('shB');if(!t||!pg||!$('sheet').classList.contains('mfull'))return;pg.style.maxWidth='';t.style.padding='';
  const cs=getComputedStyle(sb),SH=sb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),SW=sb.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
  const hh=(pg.querySelector('.mph')?.offsetHeight||0)+(pg.querySelector('.mpf')?.offsetHeight||0)+34,lines=MV[mPage-1].length,k=mPage<=2?2.3:2.08;
@@ -1927,7 +1927,7 @@ addEventListener('resize',()=>{if(mPage)mFitFull()});document.addEventListener('
 {const op=openPage;openPage=function(p,hl){mFullOff();op(p,hl)}}
 {const os=openSurah;openSurah=function(n,a){if(st.qMode!=='m')mFullOff();os(n,a)}}
 {const ql=quranList;quranList=function(q){mFullOff();ql(q)}}
-new MutationObserver(()=>{if(!$('sheet').classList.contains('on'))mFullOff()}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{const c=$('sheet').classList;if(!c.contains('on')&&(c.contains('mfull')||c.contains('mui')))mFullOff()}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
 $('mfIn').onchange=()=>openMushaf(+$('mfIn').value||1);
 document.addEventListener('click',e=>{const t=e.target;let b;const s=$('sheet');if(!s.classList.contains('mfull'))return;
  if(b=t.closest('[data-mf]')){e.stopPropagation();const k=b.dataset.mf;mUi(true);
