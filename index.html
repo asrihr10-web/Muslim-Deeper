@@ -1903,9 +1903,60 @@ html.lt .mpg{--paper:#fffdf5;--frame:#b8892c}
 .ml-s{display:flex;align-items:center;justify-content:center;height:2.08em}.ml-b{font-family:"Amiri Quran",var(--ar);font-size:.92em;color:var(--ink)}
 .mss{display:flex;align-items:center;justify-content:space-between;width:100%;height:1.6em;padding:0 .6em;border:2px solid var(--frame);border-radius:.5em;background:linear-gradient(90deg,rgba(201,162,79,.18),rgba(201,162,79,.05),rgba(201,162,79,.18));font-family:"Amiri Quran",var(--ar);line-height:1}
 .mss-n{font-size:.8em;color:var(--ink)}.mss-a{font-size:.42em;color:var(--ink2)}
-.mw{cursor:pointer;border-radius:4px}.mw.hl{background:rgba(255,209,102,.28)}.mw[data-bm]{box-shadow:inset 0 -3px 0 var(--bc)}.mw:active{background:rgba(255,209,102,.2)}
+.mw{cursor:pointer;border-radius:4px;transition:background .6s}.mw.hl{background:rgba(255,209,102,.28)}.mw[data-bm]{box-shadow:inset 0 -3px 0 var(--bc)}.mw:active{background:rgba(255,209,102,.2)}
 .mpf{text-align:center;font-size:11px;color:var(--ink2);padding-top:6px}
 .mdl{margin:10px 0}
+</style>`);
+
+/* ===== Mushaf layar penuh ===== */
+{const sh=$('sheet');sh.insertAdjacentHTML('beforeend',`<div class="mtop" id="mtop"><button data-mf="x" aria-label="Tutup mushaf">✕</button><div class="mtt"><b id="mtT"></b><small id="mtS"></small></div><button data-mf="tj" id="mfTj" aria-label="Warna tajwid">🎨</button><button data-mf="mode" aria-label="Ganti tampilan">☰</button><button data-mf="fs" aria-label="Layar penuh">⛶</button></div><div class="mbot" id="mbot"><button data-mf="next">‹ Berikutnya</button><label>Hal. <input type="number" min="1" max="604" id="mfIn" inputmode="numeric"></label><button data-mf="prev">Sebelumnya ›</button></div><div class="mmode" id="mmode" hidden></div>`)}
+let mUiT=0;
+function mUi(show){const s=$('sheet');s.classList.toggle('mui',show);clearTimeout(mUiT);if(show)mUiT=setTimeout(()=>{if(!$('mmode').hidden)return;s.classList.remove('mui')},3500)}
+function mFullOn(){const s=$('sheet');s.classList.add('mfull');const f=QMETA.p[mPage-1],sur=[...new Set(MV[mPage-1].filter(l=>l[0]==='a').map(l=>l[2]))];
+ $('mtT').textContent=sur.map(x=>Q[x-1][1]).join(' · ');$('mtS').textContent=`Halaman ${mPage} · Juz ${juzOf(...f)} · ${hzTxt(hizbQ(...f))}`;$('mfIn').value=mPage;$('mfTj').classList.toggle('on',!!st.qTj);mFitFull()}
+function mFullOff(){const s=$('sheet');s.classList.remove('mfull','mui');$('mmode').hidden=true;try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function mFitFull(){const t=$('mtx'),pg=$('mpg');if(!t||!$('sheet').classList.contains('mfull'))return;const W=t.clientWidth,H=$('shB').clientHeight-(pg.offsetHeight-t.offsetHeight)-8;
+ const lines=MV[mPage-1].length,k=mPage<=2?2.3:2.08;let fs=Math.min(W/17.2,H/(lines*k+(mPage<=2?3.5:.2)));t.style.fontSize=fs+'px';
+ if(mPage<=2)t.style.padding=`${Math.max(0,(H-lines*k*fs)/2-4)}px 6%`;}
+addEventListener('resize',()=>{if(mPage)mFitFull()});document.addEventListener('fullscreenchange',()=>setTimeout(mFitFull,120));
+{const om=openMushaf;openMushaf=async function(p,hl){await om(p,hl);if(mPage&&$('mtx')){mFullOn();setTimeout(()=>document.querySelectorAll('#mtx .hl').forEach(x=>x.classList.remove('hl')),2500);if(!openMushaf._seen){openMushaf._seen=1;mUi(true)}}}}
+{const op=openPage;openPage=function(p,hl){mFullOff();op(p,hl)}}
+{const os=openSurah;openSurah=function(n,a){if(st.qMode!=='m')mFullOff();os(n,a)}}
+{const ql=quranList;quranList=function(q){mFullOff();ql(q)}}
+new MutationObserver(()=>{if(!$('sheet').classList.contains('on'))mFullOff()}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
+$('mfIn').onchange=()=>openMushaf(+$('mfIn').value||1);
+document.addEventListener('click',e=>{const t=e.target;let b;const s=$('sheet');if(!s.classList.contains('mfull'))return;
+ if(b=t.closest('[data-mf]')){e.stopPropagation();const k=b.dataset.mf;mUi(true);
+  if(k==='x'){$('shX').click();return}
+  if(k==='next'){openMushaf(mPage+1);return}if(k==='prev'){openMushaf(mPage-1);return}
+  if(k==='tj'){st.qTj=!st.qTj;save();openMushaf(mPage);return}
+  if(k==='fs'){try{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(_){}return}
+  if(k==='mode'){const m=$('mmode');m.hidden=!m.hidden;m.innerHTML=`<button data-mm="s">📜 Per surat</button><button data-mm="p">📄 Per halaman (teks)</button><button data-mm="list">📚 Daftar surat & juz</button><button data-mm="dl">⬇ Unduh semua halaman (offline)</button>`;return}
+  return}
+ if(b=t.closest('[data-mm]')){e.stopPropagation();const k=b.dataset.mm;$('mmode').hidden=true;const L=st.qLast;
+  if(k==='list'){quranList();return}if(k==='dl'){const btn=document.querySelector('[data-mdl]');if(btn){mDownloadAll(btn);const T=$('toast');T.innerHTML='<b>Mengunduh halaman mushaf</b>Proses berjalan di latar; buka Daftar surat untuk melihat kemajuan.';T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3500)}return}
+  st.qMode=k;save();if(L)openSurah(L[0],L[1]);else quranList();return}
+ if(t.closest('#shB')&&!t.closest('#mtx [data-sa]')&&!t.closest('button,input,a')){mUi(!s.classList.contains('mui'))}
+},true);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.mtop,.mbot,.mmode{display:none}
+#sheet.mfull{width:100%;height:100vh;height:100dvh;border-radius:0;border:0;z-index:40;background:var(--g1)}
+html.lt #sheet.mfull{background:#f6efe0}
+#sheet.mfull .grab,#sheet.mfull .sh-h,#sheet.mfull #seg,#sheet.mfull #vt{display:none!important}
+#sheet.mfull #shB{padding:calc(env(safe-area-inset-top) + 6px) 6px calc(env(safe-area-inset-bottom) + 6px);overflow:hidden}
+#sheet.mfull #shB>:not(#mpg){display:none!important}
+#sheet.mfull .mpg{height:100%;display:flex;flex-direction:column;border-radius:10px;padding:6px 6px 4px;box-shadow:none}
+#sheet.mfull .mfr{flex:1;display:flex;flex-direction:column;justify-content:center}
+#sheet.mfull .mtop,#sheet.mfull .mbot{display:flex;position:absolute;left:8px;right:8px;align-items:center;gap:6px;padding:8px;border-radius:18px;background:var(--bar);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:opacity .25s,transform .25s;opacity:0;pointer-events:none;z-index:3}
+#sheet.mfull .mtop{top:calc(env(safe-area-inset-top) + 8px);transform:translateY(-10px)}#sheet.mfull .mbot{bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateY(10px);justify-content:space-between}
+#sheet.mfull.mui .mtop,#sheet.mfull.mui .mbot{opacity:1;pointer-events:auto;transform:none}
+.mtop button{width:40px;height:40px;border-radius:12px;background:var(--card2);flex:none;font-size:16px}.mtop button.on{background:var(--gold);color:var(--dark)}
+.mtt{flex:1;display:flex;flex-direction:column;line-height:1.2;overflow:hidden}.mtt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtt small{font-size:11px;color:var(--soft)}
+.mbot button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--card2);font-weight:700;font-size:13px}.mbot button:first-child{background:var(--gold);color:var(--dark)}
+.mbot label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--soft)}.mbot input{width:58px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;font:inherit}
+#sheet.mfull .mmode:not([hidden]){display:flex;flex-direction:column;gap:6px;position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 66px);z-index:4;padding:8px;border-radius:16px;background:var(--pop);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.mmode button{min-height:42px;padding:0 14px;border-radius:12px;background:var(--card2);text-align:left;font-weight:700;font-size:13px}
+#sheet.mfull .mph{padding:0 4px 4px}
 </style>`);
 
 renderBelajar();
