@@ -2437,6 +2437,16 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 
 renderIbadah();
+
+/* --- Sub-menu & tab membungkus mengikuti lebar layar --- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.gch{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
+.gch button{flex:1 1 auto;min-height:36px;padding:0 12px;font-size:12.5px}
+.seg{flex-wrap:wrap;overflow-x:visible}
+.seg button{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:13px}
+.tsc button{flex:1 1 calc(25% - 6px)}
+</style>`);
+
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
