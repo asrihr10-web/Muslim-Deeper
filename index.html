@@ -2115,7 +2115,7 @@ renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d)
  const rest=BAC.filter(b=>!['Yasin','Asmaul Husna','Doa harian','Tahlil','Ziarah Kubur','Wirid Harian NU','Wirdul Lathif'].includes(b[1]));
  $('ibadahBody').innerHTML=`<div class="sgl">Dzikir & wirid</div><div class="grid">${card('dz-p','🌤️','Dzikir Pagi','Setelah Subuh · al-Adzkar & Wirdul Lathif')}${card('dz-m','🌇','Dzikir Petang','Setelah Ashar')}${card('wirid','📿','Wirid Bakda Sholat','Ringkas / lengkap NU')}${card('wh','🌙','Wirid Harian NU','Sebelum Subuh · tidur · Jumat')}${CARD('data-tsopen="1"','📿','Tasbih','Digital & butiran · atur target')}</div>
  <div class="sgl">Yasin, tahlil & ziarah</div><div class="grid">${bac('Yasin')}${bac('Tahlil')}${bac('Ziarah Kubur')}</div>
- <div class="sgl">Doa & asma</div><div class="grid">${card('doaq','📖','Doa dalam Al-Qur\'an','54 doa · 10 kategori')}${bac('Doa harian')}${bac('Asmaul Husna')}</div>
+ <div class="sgl">Doa & asma</div><div class="grid">${card('doak','🤲','Kumpulan Doa','Al-Qur\'an & hadits · per kategori')}${bac('Asmaul Husna')}</div>
  <div class="sgl">Ratib, maulid & istighotsah</div><div class="grid">${rest.map(b=>bac(b[1])).join('')}</div>
  <div class="sgl">Amaliah tahunan NU</div><div class="grid">${card('amaliah','🗓️','Amaliah NU','Akhir & awal tahun, Nisfu Sya‘ban, Ramadhan, Id, Dzulhijjah')}${card('amaliah:Daftar','📋','Inventaris','Amaliah yang sudah ada & menyusul')}</div>
  <div class="sgl">Haji & umroh</div><div class="grid">${card('umroh','🕋','Umroh','Rukun, langkah, doa, miqat')}${card('haji','🕋','Haji','Hari demi hari 8–13 Dzulhijjah')}${card('tawaf','🕋','Doa Tawaf','Per putaran · Multazam · zamzam')}${card('sai','⛰️','Doa Sa‘i','Safa–Marwah per perjalanan')}${card('kamus','💬','Kamus Jamaah','Percakapan di hotel, Haram, taksi, toko')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>`;
@@ -2544,6 +2544,43 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dqn]');if(
 document.head.insertAdjacentHTML('beforeend',`<style>.qref{flex:1;min-height:40px;border-radius:12px;background:var(--card2);font-weight:700;font-size:13px;color:var(--gold);text-align:left;padding:0 12px}</style>`);
 
 renderIbadah();
+
+/* ================= KUMPULAN DOA (Al-Qur'an + Hadits, per kategori) ================= */
+const dqFind=(cat,t)=>{const c=DQ.find(x=>x[0]===cat);const it=c&&c[1].find(y=>y.h===t);return it?Object.assign({src:'q'},it):null};
+const dqCat=cat=>(DQ.find(x=>x[0]===cat)||[0,[]])[1].map(it=>Object.assign({src:'q'},it));
+const dH=h=>{const d=DOA.find(x=>x.h===h);return d?Object.assign({src:'h'},d):null};
+const DK=[
+ ["☀️","Sehari-hari",()=>["Bangun tidur","Sebelum tidur","Masuk kamar mandi","Keluar kamar mandi","Sebelum makan","Setelah makan","Memakai pakaian","Keluar rumah","Masuk rumah"].map(dH)],
+ ["🕌","Masjid & ibadah",()=>[dH("Setelah wudhu"),dH("Masuk masjid"),dH("Keluar masjid"),dqFind("Keluarga & keturunan","Mendirikan shalat & ampunan orang tua"),...dqCat("Ibadah diterima & husnul khatimah").filter(x=>/Ibrahim/.test(x.h))]],
+ ["🌍","Kebaikan dunia & akhirat",()=>dqCat("Kebaikan dunia & akhirat")],
+ ["🤲","Ampunan & taubat",()=>dqCat("Ampunan & taubat")],
+ ["💚","Iman & keteguhan hati",()=>dqCat("Iman & keteguhan hati")],
+ ["📚","Ilmu & kemudahan urusan",()=>dqCat("Ilmu & kemudahan urusan")],
+ ["👨‍👩‍👧","Keluarga & orang tua",()=>dqCat("Keluarga & keturunan").filter(x=>!/Mendirikan shalat/.test(x.h))],
+ ["🛡️","Perlindungan & pertolongan",()=>dqCat("Perlindungan & pertolongan")],
+ ["🌾","Rezeki & keberkahan",()=>dqCat("Rezeki & keberkahan")],
+ ["💊","Sakit, kesulitan & emosi",()=>[dH("Menjenguk orang sakit"),dH("Ketika marah"),...dqCat("Kesembuhan & kesulitan")]],
+ ["🧳","Perjalanan & cuaca",()=>[dH("Naik kendaraan"),...dqCat("Perjalanan & kendaraan"),dH("Ketika turun hujan")]],
+ ["🤝","Pergaulan",()=>[dH("Ketika bersin")]],
+ ["🌙","Husnul khatimah",()=>dqCat("Ibadah diterima & husnul khatimah").filter(x=>!/Ibrahim/.test(x.h))]];
+const dkSrc=x=>x.src==='q'?`<div class="dksrc q"><span>📖 Al-Qur'an</span><button class="qref" data-qgo="${x.go}">${x.ref} ›</button></div>`:`<div class="dksrc h"><span>📜 Hadits</span>${(x.r||[]).map(k=>REF[k]?`<button class="qref" data-ref="${k}">${esc(REF[k][1])}</button>`:'').join('')}</div>`;
+function dkItem(x){return `<div class="st op" data-src="${x.src}"><div class="bd" style="display:block;padding-top:4px">${txHTML(x)}${dkSrc(x)}</div></div>`}
+function dkFilter(){const f=st.dkF||'a';return `<div class="wt dkf"><button data-dkf="a" class="${f==='a'?'on':''}">Semua</button><button data-dkf="q" class="${f==='q'?'on':''}">📖 Al-Qur'an</button><button data-dkf="h" class="${f==='h'?'on':''}">📜 Hadits</button></div>`}
+function dkParts(){const f=st.dkF||'a',home=`<button class="fb ghost dkhome" data-dkn="0">☰ Semua kategori</button>`;
+ const H={l:'Kategori',html:intro(`<p><b>Kumpulan doa</b> dari Al-Qur'an dan hadits, dikelompokkan per kebutuhan. Setiap doa diberi keterangan sumber: <b>📖 Al-Qur'an</b> (surat & ayat, ketuk untuk membuka mushaf) atau <b>📜 Hadits</b> (perawi & nomor, ketuk untuk detail).</p>`,[])+
+  `<div class="dkg">${DK.map(([ic,c,fn],ci)=>{const L=fn().filter(Boolean),q=L.filter(x=>x.src==='q').length,h=L.length-q;return `<button class="card" data-dkn="${ci+1}"><span class="ic">${ic}</span><b>${c}</b><span>${L.length} doa${q&&h?` · ${q} Qur'an · ${h} hadits`:q?" · Al-Qur'an":' · hadits'}</span></button>`}).join('')}</div>`};
+ return [H,...DK.map(([ic,c,fn],ci)=>{const L=fn().filter(Boolean),vis=L.filter(x=>f==='a'||x.src===f);
+ return {l:`${ic} ${c}`,html:`<div class="dkhd">${home}<b>${ic} ${c}</b></div>`+dkFilter()+
+ (vis.length?vis.map(dkItem).join(''):`<p class="note">Tidak ada doa ${f==='q'?"dari Al-Qur'an":'dari hadits'} di kategori ini.</p>`)+(ci<DK.length-1?`<button class="fb" data-dkn="${ci+2}">${DK[ci+1][0]} ${DK[ci+1][1]} ›</button>`:'')+home}})]}
+{const og=openGuide;openGuide=function(k,part){if(k!=='doak'&&k!=='doaq'){$('sheet').classList.remove('dkmode');return og(k,part)}$('sheet').classList.add('dkmode');SH={nm:'Kumpulan Doa',wk:'isya',build:dkParts};PARTS=SH.build();curPart=0;
+ if(part){const i=PARTS.findIndex(p=>p.l.includes(part));if(i>=0)curPart=i}
+ const n=DK.reduce((a,c)=>a+c[2]().filter(Boolean).length,0);$('shT').textContent='Kumpulan Doa';$('shS').textContent=`${n} doa · ${DK.length} kategori · sumber Al-Qur'an & hadits`;renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
+{const so=sheetOpen;sheetOpen=function(...a){$('sheet').classList.remove('dkmode');return so(...a)}}
+openDoa=function(){openGuide('doak')};BAC2["Doa harian"]=()=>openGuide('doak');renderIbadah();
+document.addEventListener('click',e=>{let b=e.target.closest('[data-dkn]');if(b){e.stopPropagation();curPart=+b.dataset.dkn;renderPart();$('shB').scrollTop=0;return}
+ b=e.target.closest('[data-dkf]');if(b){e.stopPropagation();st.dkF=b.dataset.dkf;save();const y=$('shB').scrollTop;PARTS=SH.build();renderPart();$('shB').scrollTop=y}},true);
+document.head.insertAdjacentHTML('beforeend',`<style>.dksrc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.dksrc>span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.dksrc.q>span{background:rgba(94,230,196,.16);color:var(--mint)}.dksrc.h>span{background:rgba(255,209,102,.16);color:var(--gold)}.dksrc .qref{flex:1 1 auto;min-height:34px;font-size:12.5px}.dkf{margin:6px 0 10px}#sheet.dkmode #seg{display:none!important}.dkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dkg .card{min-height:0}.dkhd{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}.dkhd b{font-size:18px}.dkhome{margin:8px 0 0}</style>`);
+
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
