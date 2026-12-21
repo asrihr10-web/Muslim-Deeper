@@ -195,7 +195,7 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 #v-ibadah .sgl,#v-belajar .sgl{margin:20px 4px 10px;font-size:13px}
 </style>
 <section class="view" id="v-ibadah"><h2>Ibadah</h2><p class="sub">Tata cara sholat wajib, semua sholat sunnah, wirid, dan dzikir — bacaan mengikuti NU Online dengan rujukan hadits dan kitab.</p><div id="ibadahBody"></div></section>
-<section class="view" id="v-bacaan"><h2>Bacaan</h2><p class="sub">Al-Qur'an, tahlil, ratib, maulid, dan doa. Al-Qur'an, Yasin, Asmaul Husna, dan doa harian sudah bisa dibaca; maulid, ratib, dan tahlil menyusul dari kitab Majmu' Mawalid wa Ad'iyah.</p><div id="bacaanBody"></div></section>
+<section class="view" id="v-bacaan"><h2>Bacaan</h2><p class="sub">Yasin, tahlil, ziarah kubur, wirid, ratib, maulid, Asmaul Husna, dan doa harian. Al-Qur'an lengkap ada di menu <b>Qur'an</b>.</p><div id="bacaanBody"></div></section>
 <section class="view" id="v-belajar"><h2>Belajar</h2><p class="sub">Belajar bersuci, sholat, dan ngaji dari dasar.</p><div id="belajarBody"></div></section>
 <style>
 .calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.calh div{flex:1}.calh b{display:block;font-size:20px;font-weight:800}.calh span{font-size:13px;color:var(--soft)}
@@ -1744,6 +1744,58 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .pgno{margin-left:auto;font-size:11px;color:var(--faint)}
 .aytr{margin:8px 2px 4px;font-size:14px;color:var(--soft);line-height:1.5;max-height:9em;overflow:auto}
 </style>`);
+
+/* ===== Menu Al-Qur'an tersendiri ===== */
+{const sec=document.createElement('section');sec.className='view';sec.id='v-quran';$('v-bacaan').before(sec);
+ const tb=document.createElement('button');tb.dataset.v='quran';tb.innerHTML='<i>📖</i>Qur\'an';document.querySelector('.tabs [data-v="ibadah"]').after(tb);
+ const bb=document.querySelector('.tabs [data-v="bacaan"] i');if(bb)bb.textContent='📿';
+ for(let i=BAC.length-1;i>=0;i--)if(BAC[i][1]==="Al-Qur'an")BAC.splice(i,1)}
+const qGo=(s,a)=>openQuran([s,a||1]);
+function renderQuranView(q){const V=$('v-quran');if(!Q){V.innerHTML=`<h2>Al-Qur'an</h2><p class="sub">114 surat · teks Utsmani · terjemah Kemenag</p><p class="note">Memuat Al-Qur'an…</p>`;loadQ().then(()=>renderQuranView(q)).catch(()=>{V.innerHTML+=`<div class="intro"><p>Data belum bisa dimuat. Buka sekali saat ada internet.</p></div>`});return}
+ q=(q||'').toLowerCase().trim();
+ const rows=Q.map((s,i)=>[s,i]).filter(([s,i])=>!q||String(i+1)===q||(s[1]+' '+s[2]).toLowerCase().replace(/[-’']/g,'').includes(q.replace(/[-’' ]/g,'')));
+ const fix=h=>h.replace(/data-surah="(\d+)" data-ayah="(\d+)"/g,'data-qgo="$1:$2"').replace(/data-qmode=/g,'data-vqmode=').replace(/data-qtj/g,'data-vqtj');
+ V.innerHTML=`<h2>Al-Qur'an</h2><p class="sub">114 surat · 604 halaman · teks Utsmani · terjemah Kemenag</p>`+fix(bmPanel())+fix(qCtl().replace(/<div class="tjl">[\s\S]*$/,''))+
+ `<input class="search" id="vqSearch" type="search" placeholder="Cari surat, nomor, atau 2:255" value="${esc(q)}" aria-label="Cari surat">`+
+ (st.qMode==='p'&&!q?`<div class="sgl" style="margin:14px 4px 8px">Buka per juz</div><div class="jzg">${QMETA.j.map((x,i)=>`<button data-qgo="${x[0]}:${x[1]}"><b>${i+1}</b><small>hal. ${pageOf(...x)}</small></button>`).join('')}</div>`:'')+
+ `<div class="sgl" style="margin:14px 4px 8px">Daftar surat</div><div class="rl">${rows.map(([s,i])=>`<button class="sr" data-qgo="${i+1}:1"><i>${i+1}</i><span><b>${s[1]}</b><small>${s[2]} · ${s[3]} · ${s[4].length} ayat · hal. ${pageOf(i+1,1)}</small></span><span class="sa" lang="ar">${s[0]}</span></button>`).join('')||'<p class="note" style="padding:12px 16px">Tidak ditemukan.</p>'}</div>`+rc(["quranenc","mushaf"]);
+ const inp=$('vqSearch');inp.oninput=()=>{const v=inp.value;if(/^\s*\d{1,3}\s*[:.]\s*\d*\s*$/.test(v)&&/[:.]/.test(v))return;renderQuranView(v);const n=$('vqSearch');n.focus();n.setSelectionRange(v.length,v.length)};
+ inp.onkeydown=e=>{if(e.key==='Enter'){const m=inp.value.match(/^\s*(\d{1,3})\s*[:.]\s*(\d{1,3})\s*$/);if(m&&Q[m[1]-1])qGo(+m[1],+m[2])}}}
+{const ov=view;view=function(v){ov(v);if(v==='quran')renderQuranView()}}
+{const ob=BAC2["Al-Qur'an"];BAC2["Al-Qur'an"]=()=>view('quran')}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-qgo]')){e.stopPropagation();const[s,a]=b.dataset.qgo.split(':').map(Number);qGo(s,a);return}
+ if(b=t.closest('[data-vqmode]')){e.stopPropagation();st.qMode=b.dataset.vqmode;save();renderQuranView();return}
+ if(b=t.closest('[data-vqtj]')){e.stopPropagation();st.qTj=!st.qTj;save();renderQuranView();return}
+},true);
+/* refresh daftar di menu Qur'an saat lembar baca ditutup */
+new MutationObserver(()=>{if(!$('sheet').classList.contains('on')&&document.body.dataset.v==='quran')renderQuranView()}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
+document.head.insertAdjacentHTML('beforeend','<style>.tabs{width:min(520px,calc(100% - 16px))}.tabs button{font-size:10.5px;padding:6px 1px}</style>');
+
+/* ===== Ziarah kubur ===== */
+Object.assign(REF,{
+ m977:["Hadits","HR. Muslim no. 977","«Dahulu aku melarang kalian ziarah kubur, maka (sekarang) ziarahilah.» Ziarah mengingatkan akhirat."],
+ m975:["Hadits","HR. Muslim no. 975","Salam kepada ahli kubur yang diajarkan Nabi ﷺ."],
+ m963:["Hadits","HR. Muslim no. 963","Doa Nabi ﷺ untuk jenazah: «Allâhummaghfir lahû warhamhu…»."],
+ adzkarZiarahQ:["Kitab","an-Nawawi, al-Adzkar, Bab Ma Yaquluhu Zair al-Qubur","Dianjurkan memperbanyak bacaan Al-Qur'an dan doa bagi ahli kubur; Imam Syafi'i dan ulama Syafi'iyah menganjurkannya."]
+});
+const ZR=[
+ {h:"Salam kepada ahli kubur",ar:"اَلسَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِيْنَ وَالْمُسْلِمِيْنَ، وَإِنَّا إِنْ شَاءَ اللهُ بِكُمْ لَلَاحِقُوْنَ، نَسْأَلُ اللهَ لَنَا وَلَكُمُ الْعَافِيَةَ",la:"Assalâmu ‘alaikum ahlad diyâri minal mu’minîna wal muslimîn, wa innâ in syâ’allâhu bikum lalâhiqûn, nas’alullâha lanâ wa lakumul ‘âfiyah.",id:"Salam sejahtera atas kalian, wahai penghuni kubur dari kalangan mukmin dan muslim. Kami, insyaallah, akan menyusul kalian. Kami memohon keselamatan kepada Allah untuk kami dan kalian. (Dibaca saat memasuki area pemakaman.)",r:["m975"]},
+ {h:"Doa untuk almarhum/almarhumah",ar:"اَللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مَدْخَلَهُ",la:"Allâhummaghfir lahû warhamhu wa ‘âfihî wa‘fu ‘anhu, wa akrim nuzulahû, wa wassi‘ mudkhalah.",id:"Ya Allah, ampunilah dia, rahmatilah dia, selamatkanlah dan maafkanlah dia, muliakanlah tempatnya, dan lapangkanlah kuburnya. (Untuk perempuan: lahâ, warhamhâ, wa ‘âfihâ, wa‘fu ‘anhâ, nuzulahâ, mudkhalahâ.)",r:["m963"]},
+ {h:"Doa untuk kedua orang tua",ar:"رَبِّ اغْفِرْ لِيْ وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِيْ صَغِيْرًا",la:"Rabbighfir lî wa liwâlidayya warhamhumâ kamâ rabbayânî shaghîrâ.",id:"Wahai Tuhanku, ampunilah aku dan kedua orang tuaku, dan sayangilah keduanya sebagaimana mereka mendidikku di waktu kecil. (Lihat QS. Al-Isra' 24)"}
+];
+function openZiarah(){sheetOpen("Ziarah Kubur","Adab, salam, bacaan, dan doa · amalan warga NU");
+ $('shB').innerHTML=intro(`<p><b>Ziarah kubur</b> disunnahkan untuk mengingat akhirat dan mendoakan ahli kubur. Di kalangan NU, ziarah biasanya dirangkai dengan membaca Yasin, tahlil, dan doa — dan pahalanya dihadiahkan kepada almarhum.</p>`,["m977","adzkarZiarahQ","raudhah657"])+
+ `<div class="rk">Adab ziarah</div><div class="intro"><p>1. Berniat ziarah karena Allah, dalam keadaan suci dan berpakaian sopan.<br>2. Mengucapkan salam saat memasuki pemakaman.<br>3. Tidak duduk, bersandar, atau menginjak makam; berjalan di jalur yang ada.<br>4. Berdiri atau duduk di dekat makam menghadap ke arah almarhum (bagian wajahnya).<br>5. Membaca Al-Qur'an, tahlil, dan berdoa dengan khusyuk dan suara pelan.<br>6. Tidak meratap; boleh menabur bunga dan menyiram air (amalan yang dikenal di kalangan Syafi'iyah).</p></div>`+
+ `<div class="rk">1 · Salam</div>`+readList([ZR[0]],'x')+
+ `<div class="rk">2 · Bacaan</div><div class="zrb"><button class="fb" data-qgo="36:1">📖 Surat Yasin</button><button class="fb" data-bac="Tahlil">📿 Tahlil (lengkap / singkat)</button><button class="fb" data-qgo="112:1">Al-Ikhlas · Al-Mu'awwidzatain</button></div>`+
+ `<div class="rk">3 · Doa</div>`+readList(ZR.slice(1),'x')+`<p class="note">Setelah tahlil, doa tahlil (ada di menu Tahlil) dibaca untuk menghadiahkan pahala bacaan kepada almarhum.</p>`}
+BAC2["Ziarah Kubur"]=openZiarah;
+if(!BAC.find(b=>b[1]==='Ziarah Kubur')){const i=BAC.findIndex(b=>b[1]==='Tahlil');BAC.splice(i+1,0,["🪦","Ziarah Kubur","Adab, salam, Yasin, tahlil, doa","Siap"])}
+{const ri=renderIbadah;renderIbadah=function(){ri.apply(this,arguments);const w=document.querySelector('#ibadahBody [data-open="wh"]');if(w&&!document.querySelector('#ibadahBody [data-zr]'))w.insertAdjacentHTML('afterend',`<button class="card" data-zr="1"><span class="ic">🪦</span><b>Ziarah Kubur</b><span>Adab, salam, Yasin, tahlil, doa</span></button>`)}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-zr]'))openZiarah()});
+document.head.insertAdjacentHTML('beforeend','<style>.zrb{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.zrb .fb{margin:0}</style>');
+renderIbadah();
 
 renderBelajar();
 renderBacaan();
