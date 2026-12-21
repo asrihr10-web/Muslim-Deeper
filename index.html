@@ -69,7 +69,7 @@ body{font-feature-settings:"cv62" 1}
   <button class="pill gear" id="methodPill" aria-label="Pengaturan">⚙️</button>
 </header>
 <div class="left">
-  <button class="box ask" id="locAsk" hidden>📍 Lokasi dipilih otomatis (<b id="locAskN"></b>). Ketuk untuk memilih kota Anda.</button>
+  <button class="box ask" id="locAsk" hidden>📍 Lokasi dipilih otomatis (<b id="locAskN"></b>). Ketuk untuk memilih kota atau memakai GPS.</button>
 <style>
 .ask{padding:12px 16px;text-align:left;font-size:14px;border-color:rgba(255,209,102,.5);background:rgba(255,209,102,.12)}
 .clockrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:10px 0 2px}
@@ -259,6 +259,7 @@ select option{color:#000}
   <div class="sgl">Lokasi & perhitungan</div>
   <div class="set">
     <div class="fld"><label for="sCity">Lokasi<small>Kota acuan jadwal</small></label><select id="sCity"></select></div>
+    <div class="gpsb"><button class="fb" id="gpsBtn" type="button">📍 Gunakan lokasi saat ini (GPS)</button><small id="gpsMsg">Untuk kota yang tidak ada di daftar. Koordinat & zona waktu diambil dari HP.</small><label class="gpsa"><input type="checkbox" id="gpsAuto"> Perbarui lokasi otomatis setiap aplikasi dibuka (untuk yang sedang bepergian)</label></div>
     <div class="custom" id="customBox"><input id="cLat" type="number" step="0.0001" placeholder="Lintang" aria-label="Lintang"><input id="cLng" type="number" step="0.0001" placeholder="Bujur" aria-label="Bujur"><input id="cTz" type="text" placeholder="Asia/Jakarta" aria-label="Zona waktu"></div>
     <div class="fld"><label for="sMethod">Metode hisab<small id="mDesc"></small></label><select id="sMethod"></select></div>
     <div class="fld"><label for="sAsr">Ashar<small>Panjang bayangan</small></label><select id="sAsr"><option value="1">Syafi'i (1×)</option><option value="2">Hanafi (2×)</option></select></div>
@@ -2496,6 +2497,30 @@ function safarHTML(){return intro(`<p><b>Safar</b> adalah bulan kedua Hijriah. I
  `<div class="fbs"><button class="fb" data-tsopen="1">📿 Hitung bacaan dengan tasbih</button></div>`}
 {const de=dayEvents;dayEvents=function(u){const E=de(u),h=hijriOf(u);if(h&&h.m===2&&new Date(u).getUTCDay()===3){const n=hijriOf(u+7*864e5);if(!n||n.m!==2)E.push({nm:"Rebo Wekasan",d:"Rabu terakhir Safar: perbanyak istighfar, sedekah, dan doa. Shalat hanya dengan niat sunnah mutlak (khilafiyah).",r:["nuRebo"],ic:"🌙",open:"amaliah:Safar",big:1})}if(h&&h.m===2&&h.d===1)E.push({nm:"Awal Safar",d:"Tidak ada hari sial dalam Islam; perbanyak doa dan sedekah.",r:["b5757"],ic:"🌙",open:"amaliah:Safar"});return E}}
 window.mdDebug={dayEvents:u=>dayEvents(u)};
+
+
+/* --- Lokasi via GPS --- */
+{const ol=loc;loc=function(){const r=ol();if(st.city==='c'&&st.locName)r.n=st.locName;return r}}
+L=loc();
+const kmTo=(a,b,c,d)=>{const R=Math.PI/180,x=Math.sin((c-a)*R/2)**2+Math.cos(a*R)*Math.cos(c*R)*Math.sin((d-b)*R/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+async function gpsLocate(silent){const m=$('gpsMsg'),btn=$('gpsBtn');if(!navigator.geolocation){if(!silent&&m)m.textContent='Perangkat/browser ini tidak mendukung GPS.';return}
+ if(!silent&&btn){btn.disabled=true;btn.textContent='⏳ Mencari lokasi…'}
+ navigator.geolocation.getCurrentPosition(async pos=>{const la=pos.coords.latitude,ln=pos.coords.longitude;
+  let best=null,bd=1e9;CITIES.forEach((c,i)=>{const d=kmTo(la,ln,c[1],c[2]);if(d<bd){bd=d;best=i}});
+  const near=CITIES[best];let tz=Intl.DateTimeFormat().resolvedOptions().timeZone||near[3];
+  st.city='c';st.lat=la.toFixed(4);st.lng=ln.toFixed(4);st.tz=tz;st.locSet=true;st.method=near[4];st.iht=st.method==='kemenag'?2:0;
+  st.locName=bd<8?near[0]:`Sekitar ${near[0]}`;
+  try{const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${ln}&localityLanguage=id`,{signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});if(r.ok){const j=await r.json();const n=j.city||j.locality||j.principalSubdivision;if(n)st.locName=n+(j.principalSubdivision&&j.principalSubdivision!==n&&!(j.city||'').includes(j.principalSubdivision)?', '+j.principalSubdivision.replace(/^(Provinsi|Province of) /,''):'')}}catch(_){}
+  apply();if(btn){btn.disabled=false;btn.textContent='📍 Gunakan lokasi saat ini (GPS)'}
+  if(m)m.textContent=`✓ ${st.locName} · ${(+st.lat).toFixed(3)}, ${(+st.lng).toFixed(3)} · ${tz} · metode ${st.method}${pos.coords.accuracy?` · akurasi ±${Math.round(pos.coords.accuracy)} m`:''}`;
+  if(!silent){const T=$('toast');T.innerHTML=`<b>Lokasi diperbarui</b>${st.locName} — jadwal sholat & arah kiblat menyesuaikan.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),3000)}},
+ err=>{if(btn){btn.disabled=false;btn.textContent='📍 Gunakan lokasi saat ini (GPS)'}if(!silent&&m)m.textContent=err.code===1?'Izin lokasi ditolak. Aktifkan izin lokasi untuk browser/aplikasi ini di pengaturan HP, lalu coba lagi.':'Lokasi belum didapat. Pastikan GPS aktif dan coba di tempat terbuka.'},{enableHighAccuracy:true,timeout:20000,maximumAge:300000})}
+$('gpsBtn').onclick=()=>gpsLocate(false);
+$('gpsAuto').checked=!!st.gpsAuto;$('gpsAuto').onchange=e=>{st.gpsAuto=e.target.checked;save();if(st.gpsAuto)gpsLocate(false)};
+['cLat','cLng','cTz'].forEach(id=>$(id)&&$(id).addEventListener('input',()=>{delete st.locName;save()}));
+{const sc=$('sCity');sc&&sc.addEventListener('change',()=>{if(sc.value!=='c'){delete st.locName;save()}})}
+if(st.gpsAuto)setTimeout(()=>gpsLocate(true),1500);
+document.head.insertAdjacentHTML('beforeend',`<style>.gpsb{display:flex;flex-direction:column;gap:6px;padding:4px 0 10px}.gpsb .fb{margin:0}.gpsb small{color:var(--soft);font-size:12.5px;line-height:1.45}.gpsa{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}.gpsa input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}</style>`);
 
 renderBelajar();
 renderBacaan();
