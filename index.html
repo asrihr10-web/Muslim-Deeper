@@ -2020,14 +2020,15 @@ const TSB_DZ=[["سُبْحَانَ اللهِ","Subhânallâh"],["اَلْحَم
 const TSB_MAT=[["kayu","Kayu","radial-gradient(circle at 35% 30%,#e7b98a,#a8683a 55%,#5e3417)"],["gaharu","Gaharu","radial-gradient(circle at 35% 30%,#8a6a50,#4a3324 55%,#21150d)"],["batu","Batu","radial-gradient(circle at 35% 30%,#d9d9d9,#8c8c8c 55%,#3f3f3f)"],["zamrud","Zamrud","radial-gradient(circle at 35% 30%,#b9ffd9,#1fa463 50%,#0a4a2b)"],["akik","Akik","radial-gradient(circle at 35% 30%,#ffd0a8,#c8501e 50%,#6b1d0a)"],["kristal","Kristal","radial-gradient(circle at 35% 30%,#ffffff,#cfe8ff 45%,#7fa7cc)"],["mutiara","Mutiara","radial-gradient(circle at 35% 30%,#ffffff,#f1e9dd 55%,#bfae98)"],["kokka","Kokka","radial-gradient(circle at 35% 30%,#7b5b4a,#3a2418 55%,#120a06)"]];
 const tsbS=()=>Object.assign({n:0,t:33,dz:0,mode:'d',mat:'kayu',total:0},LS.get('tsb2',{}));
 function tsbSave(s){LS.set('tsb2',s)}
-function openTasbih(){const s=tsbS();sheetOpen('Tasbih','Digital atau butiran · atur target');
- $('shB').innerHTML=`<div class="wt"><button data-tsm="d" class="${s.mode==='d'?'on':''}">🔢 Digital</button><button data-tsm="b" class="${s.mode==='b'?'on':''}">📿 Butiran</button></div>
- <div class="tsdz" lang="ar" id="tsDz">${TSB_DZ[s.dz][0]||'&nbsp;'}</div><div class="tsla" id="tsLa">${TSB_DZ[s.dz][1]}</div>
+function openTasbih(){const s=tsbS();tsPageShow();const D=dzOf(s);
+ $('tsBody').innerHTML=`<div class="wt"><button data-tsm="d" class="${s.mode==='d'?'on':''}">🔢 Digital</button><button data-tsm="b" class="${s.mode==='b'?'on':''}">📿 Butiran</button></div>
+ ${D.my?`<div class="tsmy">${D.txt.split(/\n/).map(l=>l.trim()?`<div dir="auto" class="${/[\u0600-\u06FF]/.test(l)?'a':'l'}">${esc(l)}</div>`:'').join('')}</div>`:`<div class="tsdz" lang="ar" id="tsDz">${D.ar||'&nbsp;'}</div><div class="tsla" id="tsLa">${D.nm}</div>`}
  <div id="tsStage">${s.mode==='d'?tsbDigital(s):tsbBeads(s)}</div>
  <div class="tsinfo"><span>Putaran ke-<b id="tsRound">${Math.floor(s.n/s.t)+1}</b></span><span>Total hari ini <b id="tsTot">${s.total}</b></span></div>
  <div class="anb"><button data-tsx="reset">↺ Mulai ulang</button><button data-tsx="undo">−1</button></div>
  <div class="sgl" style="margin:16px 4px 8px">Target</div><div class="tst">${[33,99,100,1000].map(t=>`<button data-tst="${t}" class="${s.t===t?'on':''}">${t}</button>`).join('')}<label>Lain <input type="number" min="1" max="100000" id="tsCustom" value="${[33,99,100,1000].includes(s.t)?'':s.t}" placeholder="…"></label></div>
- <div class="sgl" style="margin:16px 4px 8px">Bacaan</div><div class="tsg">${TSB_DZ.map((d,i)=>`<button data-tsd="${i}" class="${s.dz===i?'on':''}">${d[1]}</button>`).join('')}</div>
+ <div class="sgl" style="margin:16px 4px 8px">Bacaan</div><div class="tsg">${TSB_DZ.map((d,i)=>`<button data-tsd="${i}" class="${s.dz===i?'on':''}">${d[1]}</button>`).join('')}${(s.my||[]).map((m,i)=>`<button data-tsd="m${i}" class="${s.dz==='m'+i?'on':''}">📝 ${esc(myName(m))}</button>`).join('')}</div>
+ <div class="sgl" style="margin:16px 4px 8px">Wirid sendiri</div><div class="tspaste"><textarea id="tsMyT" rows="4" dir="auto" placeholder="Tempel (paste) atau ketik wirid di sini — Arab, Latin, atau terjemah…">${D.my?esc(D.txt):''}</textarea><div class="anb"><button data-tsx="mysave">${D.my?'💾 Simpan perubahan':'＋ Simpan & pakai'}</button>${D.my?`<button data-tsx="mydel">🗑 Hapus</button>`:''}<button data-tsx="mypaste">📋 Tempel</button></div></div>
  ${s.mode==='b'?`<div class="sgl" style="margin:16px 4px 8px">Bahan butiran</div><div class="tsmat">${TSB_MAT.map(m=>`<button data-tsmat="${m[0]}" class="${s.mat===m[0]?'on':''}"><i style="background:${m[2]}"></i>${m[1]}</button>`).join('')}</div>`:''}
  <p class="note">Getar pendek tiap hitungan (bila HP mendukung) dan getar panjang saat target tercapai. Hitungan tersimpan otomatis.</p>`;
  if(s.mode==='b')tsbBeadInit();$('tsCustom').onchange=e=>{const v=Math.max(1,+e.target.value||33);const s=tsbS();s.t=v;tsbSave(s);openTasbih()}}
@@ -2035,7 +2036,7 @@ const tsbDigital=s=>`<button class="tsbig" data-tsx="inc" aria-label="Tambah hit
 function tsbBeads(s){const m=TSB_MAT.find(x=>x[0]===s.mat)||TSB_MAT[0];return `<div class="tsbw"><div class="tscount"><b id="tsN">${s.n%s.t}</b><small>/ ${s.t}</small></div><div class="tsstr" id="tsStr" style="--bead:${m[2]}" aria-label="Geser butiran ke bawah untuk menghitung" role="button" tabindex="0"><div class="tsline"></div><div class="tsbeads" id="tsBeads">${[...Array(13)].map((_,i)=>`<i class="tbd${i===6?' cur':''}"></i>`).join('')}</div></div><p class="note" style="text-align:center;margin:6px 0 0">Tarik butiran ke bawah (atau ketuk) untuk menghitung</p></div>`}
 let tsbY=null,tsbAcc=0;
 function tsbBeadInit(){const el=$('tsStr');if(!el)return;
- el.addEventListener('pointerdown',e=>{tsbY=e.clientY;tsbAcc=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointerdown',e=>{e.preventDefault();tsbY=e.clientY;tsbAcc=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
  el.addEventListener('pointermove',e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;$('tsBeads').style.transform=`translateY(${Math.max(-10,Math.min(46,dy))}px)`;if(dy>=38){tsbY=e.clientY;tsbInc(true)}});
  const up=e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;tsbY=null;$('tsBeads').style.transform='';if(Math.abs(dy)<8&&e.type==='pointerup')tsbInc(true)};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
@@ -2044,13 +2045,13 @@ function tsbInc(bead){const s=tsbS();s.n++;s.total++;tsbSave(s);const c=s.n%s.t,
  $('tsN').textContent=hit?s.t:c;const arc=$('tsArc');if(arc)arc.style.strokeDashoffset=339.3*(1-(hit?1:c/s.t));$('tsRound').textContent=Math.floor((s.n-(hit?1:0))/s.t)+1;$('tsTot').textContent=s.total;
  try{navigator.vibrate?.(hit?[80,60,80]:12)}catch(_){}
  if(bead){const b=$('tsBeads');if(b){b.classList.remove('slide');void b.offsetWidth;b.classList.add('slide')}}
- if(hit){const T=$('toast');T.innerHTML=`<b>Target ${s.t} tercapai</b>${TSB_DZ[s.dz][1]} · putaran ${Math.floor(s.n/s.t)} selesai. Ketuk lagi untuk melanjutkan.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2500)}}
+ if(hit){const T=$('toast');T.innerHTML=`<b>Target ${s.t} tercapai</b>${dzOf(s).nm} · putaran ${Math.floor(s.n/s.t)} selesai. Ketuk lagi untuk melanjutkan.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2500)}}
 {const d=new Date().toDateString();const s=tsbS();if(s.day!==d){s.day=d;s.total=0;tsbSave(s)}}
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-tsx]')){e.stopPropagation();const k=b.dataset.tsx;if(k==='inc'){tsbInc(false);return}const s=tsbS();if(k==='reset'){s.n=0;tsbSave(s);openTasbih();return}if(k==='undo'&&s.n>0){s.n--;s.total=Math.max(0,s.total-1);tsbSave(s);openTasbih();return}return}
  if(b=t.closest('[data-tsm]')){e.stopPropagation();const s=tsbS();s.mode=b.dataset.tsm;tsbSave(s);openTasbih();return}
  if(b=t.closest('[data-tst]')){e.stopPropagation();const s=tsbS();s.t=+b.dataset.tst;tsbSave(s);openTasbih();return}
- if(b=t.closest('[data-tsd]')){e.stopPropagation();const s=tsbS();s.dz=+b.dataset.tsd;s.n=0;tsbSave(s);openTasbih();return}
+ if((b=t.closest('[data-tsd]'))&&!/^m/.test(b.dataset.tsd)){e.stopPropagation();const s=tsbS();s.dz=+b.dataset.tsd;s.n=0;tsbSave(s);openTasbih();return}
  if(b=t.closest('[data-tsmat]')){e.stopPropagation();const s=tsbS();s.mat=b.dataset.tsmat;tsbSave(s);openTasbih();return}
  if(t.closest('[data-tsopen]')){openTasbih();return}
 },true);
@@ -2127,7 +2128,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .tst label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}.tst input{width:80px;min-height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;font:inherit}
 .tsmat button{display:flex;align-items:center;gap:8px}.tsmat i{width:20px;height:20px;border-radius:50%}
 .tsbw{display:flex;flex-direction:column;align-items:center}.tscount{display:flex;align-items:baseline;gap:6px;margin:4px 0}.tscount b{font-size:46px;font-weight:800}.tscount small{color:var(--soft)}
-.tsstr{position:relative;width:120px;height:360px;overflow:hidden;touch-action:none;cursor:grab;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
+.tsstr{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;position:relative;width:120px;height:360px;overflow:hidden;touch-action:none;cursor:grab;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
 .tsline{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(#c9a24f,#8a6a2a)}
 .tsbeads{position:absolute;left:50%;top:-40px;margin-left:-23px;display:flex;flex-direction:column;gap:2px;transition:transform .12s}.tsbeads.slide{animation:tsSlide .22s ease-out}
 .tbd{display:block;width:46px;height:44px;border-radius:50%;background:var(--bead);box-shadow:inset -4px -6px 10px rgba(0,0,0,.35),0 3px 6px rgba(0,0,0,.3)}.tbd.cur{outline:3px solid rgba(255,209,102,.7);outline-offset:2px}
@@ -2138,6 +2139,37 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .qbp{width:0;height:0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:16px solid var(--gold);margin-top:-6px;order:-1}
 .qbw.ok .qb0{fill:rgba(94,230,196,.18);stroke:var(--mint)}
 .qbv{display:flex;flex-direction:column;align-items:center;text-align:center}.qbv b{font-size:40px;font-weight:800}.qbv small{color:var(--soft)}.qbv span{margin-top:6px;font-weight:700;color:var(--gold)}
+</style>`);
+
+
+/* --- Tasbih halaman penuh + wirid sendiri --- */
+const myName=m=>{const t=m.replace(/\s+/g,' ').trim();return t.length>18?t.slice(0,18)+'…':t};
+function dzOf(s){if(typeof s.dz==='string'&&s.dz[0]==='m'){const t=(s.my||[])[+s.dz.slice(1)];if(t!=null)return{my:1,txt:t,nm:myName(t),ar:/[\u0600-\u06FF]/.test(t)}}const d=TSB_DZ[+s.dz]||TSB_DZ[0];return{ar:d[0],nm:d[1]}}
+{const pg=document.createElement('div');pg.id='tsPage';pg.hidden=true;pg.innerHTML=`<div class="tsph"><button id="tsBack" aria-label="Kembali">‹</button><div><b>Tasbih</b><small>Digital atau butiran · atur target</small></div></div><div id="tsBody"></div>`;document.body.appendChild(pg)}
+let tsHist=false;
+function tsPageShow(){const p=$('tsPage');if(p.hidden){p.hidden=false;document.body.style.overflow='hidden';try{history.pushState({ts:1},'');tsHist=true}catch(_){}}}
+function tsPageHide(fromPop){const p=$('tsPage');if(p.hidden)return;p.hidden=true;document.body.style.overflow='';if(!fromPop&&tsHist){tsHist=false;try{history.back()}catch(_){}}tsHist=false}
+$('tsBack').onclick=()=>tsPageHide();
+addEventListener('popstate',()=>{if(!$('tsPage').hidden)tsPageHide(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tsPage').hidden)tsPageHide()});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-tsx]');if(!b)return;const k=b.dataset.tsx;if(!['mysave','mydel','mypaste'].includes(k))return;e.stopPropagation();e.stopImmediatePropagation();
+ const s=tsbS();s.my=s.my||[];const ta=$('tsMyT');
+ if(k==='mypaste'){try{const t=await navigator.clipboard.readText();if(t){ta.value=t;ta.focus()}}catch(_){ta.focus();const T=$('toast');T.innerHTML='<b>Tempel manual</b>Tekan lama di kolom lalu pilih «Tempel».';T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2500)}return}
+ const D=dzOf(s);
+ if(k==='mydel'&&D.my){const i=+s.dz.slice(1);s.my.splice(i,1);s.dz=0;s.n=0;tsbSave(s);openTasbih();return}
+ if(k==='mysave'){const t=ta.value.trim();if(!t){ta.focus();return}if(D.my)s.my[+s.dz.slice(1)]=t;else{s.my.push(t);s.dz='m'+(s.my.length-1);s.n=0}tsbSave(s);openTasbih();$('tsPage').scrollTop=0}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tsd]');if(!b||!/^m/.test(b.dataset.tsd))return;e.stopPropagation();e.stopImmediatePropagation();const s=tsbS();s.dz=b.dataset.tsd;s.n=0;tsbSave(s);openTasbih();$('tsPage').scrollTop=0},true);
+document.head.insertAdjacentHTML('beforeend',`<style>
+#tsPage{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet,#1b1838);color:var(--ink);padding:0 16px calc(24px + env(safe-area-inset-bottom))}
+#tsPage[hidden]{display:none}
+.tsph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 0 10px;margin:0 -16px 6px;padding-left:12px;padding-right:12px;background:var(--sheet,#1b1838);border-bottom:1px solid var(--line)}
+.tsph button{width:44px;height:44px;border-radius:50%;background:var(--card2);font-size:30px;line-height:1;padding-bottom:4px}
+.tsph b{display:block;font-size:20px}.tsph small{color:var(--soft);font-size:13px}
+#tsBody{max-width:560px;margin:0 auto}
+.tsmy{margin:10px 0 6px;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);max-height:34vh;overflow:auto;font-size:16px;line-height:1.6;text-align:center}
+.tsmy .a{font-family:var(--ar);font-size:calc(28px*var(--fz,1));line-height:2}.tsmy .l{color:var(--gold);font-weight:600;font-style:italic}
+.tspaste textarea{width:100%;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:12px;resize:vertical;min-height:96px}
+.tspaste .anb{margin-top:8px;flex-wrap:wrap}
 </style>`);
 
 renderBelajar();
