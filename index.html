@@ -2312,13 +2312,44 @@ function tsParts(L,kind){return L.map(([l,items],i)=>{const nm=/^\d$/.test(l)?(k
  const nx=i<L.length-1?`<button class="fb" data-tsnext="${i+1}">Lanjut: ${/^\d$/.test(L[i+1][0])?(kind==='t'?'Putaran ':'Sa‘i ')+L[i+1][0]:L[i+1][0]} ›</button>`:`<button class="fb" data-open="${kind==='t'?'sai':'umroh'}">${kind==='t'?'Lanjut ke Sa‘i ›':'Selesai · kembali ke Umroh ›'}</button>`;
  return{l:/^\d$/.test(l)?l:l,html:intro0+pre+readList(list,'ts'+kind+i)+nx}})}
 {const og=openGuide;openGuide=function(k,part){if(k!=='tawaf'&&k!=='sai'){og(k,part);
-  if((k==='umroh'||k==='haji')){const p=PARTS.find(x=>x.l==='Doa');if(p&&!p.html.includes('data-open="tawaf"')){p.html=`<div class="fbs">${'<button class="fb" data-open="tawaf">🕋 Doa tawaf per putaran</button><button class="fb" data-open="sai">⛰️ Doa sa‘i per perjalanan</button>'}</div>`+p.html;if(PARTS[curPart]===p)renderPart()}}return}
+  return}
  const t=k==='tawaf';SH={nm:t?'Doa Tawaf':'Doa Sa‘i',wk:'isya',build:()=>tsParts(t?TW:SA,t?'t':'s')};PARTS=SH.build();curPart=0;
  if(part){const i=PARTS.findIndex(p=>p.l===part);if(i>=0)curPart=i}
  $('shT').textContent=t?'Doa Tawaf':'Doa Sa‘i';$('shS').textContent=t?'Mulai · putaran 1–7 · Multazam · shalat · zamzam · Hijir Ismail':'Safa · perjalanan 1–7 · Marwah';renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tsnext]');if(!b)return;e.stopPropagation();curPart=+b.dataset.tsnext;renderPart();$('shB').scrollTop=0;const s=document.querySelector('#seg button.on');s&&s.scrollIntoView({inline:'center',block:'nearest'})},true);
 
 renderIbadah();
+
+/* --- Sub-menu Tawaf & Sa'i bergaya halaman (1/12 ‹ ›) --- */
+const TWT=["Doa Mulai Tawaf","Doa Putaran Pertama","Doa Putaran Kedua","Doa Putaran Ketiga","Doa Putaran Keempat","Doa Putaran Kelima","Doa Putaran Keenam","Doa Putaran Ketujuh","Doa Sesudah Tawaf · Multazam","Doa Shalat Sunnah Tawaf","Doa Minum Air Zamzam","Doa Shalat di Hijir Ismail"];
+const RBh=Object.assign({},RB,{h:"Doa dari Rukun Yamani sampai Hajar Aswad"}),TBh=Object.assign({},TB,{h:"Doa Tambahan"});
+const TWP=TW.map(([l,items],i)=>({t:TWT[i],items:/^\d$/.test(l)?[Object.assign({},items[0],{h:"Doa dari Hajar Aswad sampai Rukun Yamani"}),RBh,TBh]:items}));
+const strip=x=>Object.assign({},x,{h:''});
+const SAP=[{t:"Doa Tiap Mendekati Bukit Safa",items:[strip(SA[0][1][0])]},{t:"Doa di Atas Bukit Safa",items:[Object.assign({},SAFA,{h:"Menghadap Ka‘bah · dibaca juga setiap tiba di Safa dan Marwah"})]}];
+const SAN=["Pertama","Kedua","Ketiga","Keempat","Kelima","Keenam","Ketujuh"];
+for(let i=1;i<=7;i++){const its=SA[i][1].filter(x=>x!==LAMPU).map((x,j)=>Object.assign({},x,{h:j?'Lanjutan':''}));SAP.push({t:`Doa Sa‘i ${SAN[i-1]} dari ${i%2?'Safa ke Marwah':'Marwah ke Safa'}`,items:its});if(i===1)SAP.push({t:"Doa Tiap Melintasi Lampu Hijau",items:[Object.assign({},LAMPU,{h:''})]})}
+SAP.push({t:"Doa di Bukit Marwah",items:[strip(SA[8][1][0])]});
+function tsNav(kind){const L=kind==='t'?TWP:SAP,i=Math.min(L.length-1,Math.max(0,+LS.get('tsIdx.'+kind,0)||0)),pg=L[i];
+ return `<div class="tsn"><button data-tsv="${kind}:${i-1}" ${i?'':'disabled'} aria-label="Sebelumnya">‹</button><div><small>${i+1}/${L.length}</small><b>${pg.t}</b></div><button data-tsv="${kind}:${i+1}" ${i<L.length-1?'':'disabled'} aria-label="Berikutnya">›</button></div>
+ <div class="gch tsc">${L.map((x,j)=>`<button data-tsv="${kind}:${j}" class="${j===i?'on':''}">${kind==='t'?(j===0?'Mulai':j<=7?'Putaran '+j:['Multazam','Shalat tawaf','Zamzam','Hijir Ismail'][j-8]):(['Dekati Safa','Di Safa'][j]||(j===3?'Lampu hijau':j===10?'Marwah':'Sa‘i '+(j<3?1:j-2)))}</button>`).join('')}</div>
+ ${readList(pg.items,'tsv'+kind+i)}
+ <div class="tsn2">${i?`<button class="fb ghost" data-tsv="${kind}:${i-1}">‹ ${L[i-1].t}</button>`:''}${i<L.length-1?`<button class="fb" data-tsv="${kind}:${i+1}">${L[i+1].t} ›</button>`:kind==='t'?`<button class="fb" data-tsgo="s">Lanjut ke Sa‘i ›</button>`:''}</div>`}
+const tsPartHTML=kind=>intro(kind==='t'?`<p><b>Tawaf 7 putaran</b>, dimulai dan diakhiri sejajar Hajar Aswad, Ka‘bah di sebelah kiri. Doa per putaran mengikuti aplikasi NU Online.</p>`:`<p><b>Sa‘i 7 perjalanan</b>, mulai di Safa dan berakhir di Marwah. Doa per perjalanan mengikuti aplikasi NU Online.</p>`,["nuTS","tsNote"])+`<div class="tsbox" data-kind="${kind}">${tsNav(kind)}</div>`;
+{const og=openGuide;openGuide=function(k,part){
+ if(k==='tawaf'||k==='sai'){const t=k==='tawaf';SH={nm:t?'Doa Tawaf':'Doa Sa‘i',wk:'isya',build:()=>[{l:t?'Tawaf':'Sa‘i',html:tsPartHTML(t?'t':'s')}]};PARTS=SH.build();curPart=0;$('shT').textContent=SH.nm;$('shS').textContent=t?'12 bagian · mulai, putaran 1–7, Multazam, shalat, zamzam, Hijir Ismail':'11 bagian · Safa, perjalanan 1–7, lampu hijau, Marwah';renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0;return}
+ og(k,part);
+ if((k==='umroh'||k==='haji')&&!PARTS.find(x=>x.l==='Tawaf')){let i=PARTS.findIndex(x=>x.l==='Langkah'||x.l==='Hari demi hari');if(i<0)i=0;PARTS.splice(i+1,0,{l:'Tawaf',html:tsPartHTML('t')},{l:'Sa‘i',html:tsPartHTML('s')});
+  if(part){const j=PARTS.findIndex(x=>x.l===part);if(j>=0)curPart=j}else if(curPart>i)curPart+=2;renderPart()}}}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-tsv]');if(b){e.stopPropagation();if(b.disabled)return;const[k,i]=b.dataset.tsv.split(':');LS.set('tsIdx.'+k,+i);const box=b.closest('.tsbox')||document.querySelector(`.tsbox[data-kind="${k}"]`);if(box){box.innerHTML=tsNav(k);const top=box.getBoundingClientRect().top-$('shB').getBoundingClientRect().top+$('shB').scrollTop-8;$('shB').scrollTop=top;const on=box.querySelector('.tsc .on');on&&on.scrollIntoView({inline:'center',block:'nearest'})}return}
+ b=e.target.closest('[data-tsgo]');if(b){e.stopPropagation();const j=PARTS.findIndex(x=>x.l==='Sa‘i');if(j>=0){curPart=j;renderPart();$('shB').scrollTop=0}else openGuide('sai')}},true);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.tsn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:4px 0 8px}
+.tsn>div{flex:1;text-align:center;display:flex;flex-direction:column}.tsn small{color:var(--soft);font-weight:700}.tsn b{font-size:16px}
+.tsn button{width:44px;height:44px;border-radius:50%;background:var(--card2);font-size:26px;line-height:1;padding-bottom:3px}.tsn button[disabled]{opacity:.3}
+.tsc{position:static;margin:0 0 10px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.tsn2{display:flex;flex-direction:column;gap:8px;margin:12px 0}.tsn2 .fb{margin:0}.fb.ghost{background:var(--card2);color:var(--ink)}
+</style>`);
+
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
