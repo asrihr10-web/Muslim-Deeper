@@ -2447,6 +2447,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .tsc button{flex:1 1 calc(25% - 6px)}
 </style>`);
 
+
+/* --- Perbaikan tema terang: latin & teks berwarna --- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+html.lt .tx .la{color:#3f3a66}
+html.lt .bzp .la,html.lt .bzs .la,html.lt .bzh .la,html.lt .kmr .la,html.lt .tsla,html.lt .tsmy .l,html.lt .bzb,html.lt .bzh .ar{color:#8a6414}
+html.lt .bzc{background:rgba(196,138,22,.10);border-color:rgba(196,138,22,.45)}
+html.lt .bzq{background:rgba(18,150,120,.10);border-color:rgba(18,150,120,.4)}
+html.lt .fb.ghost{color:#1d1b2e}
+html.lt .kid,html.lt body.kid{background:linear-gradient(165deg,#e3edff 0%,#efe6ff 55%,#ffe9f4 100%) fixed}
+</style>`);
+
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
