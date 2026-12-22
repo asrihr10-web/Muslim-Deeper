@@ -1942,6 +1942,21 @@ const MF={};const mfStyle=document.createElement('style');document.head.appendCh
 function mfLoad(p){if(MF[p])return MF[p];MF[p]=(async()=>{const url=mfBase()===MF_CDN?mfUrl(p):mfUrlLocal(p);const f=new FontFace('qpc'+p,`url(${url})`,{display:'block'});await f.load();document.fonts.add(f);
  mfStyle.appendChild(document.createTextNode(`@font-palette-values --tl${p}{font-family:qpc${p};base-palette:0}@font-palette-values --td${p}{font-family:qpc${p};base-palette:1}@font-palette-values --pl${p}{font-family:qpc${p};base-palette:3}@font-palette-values --pd${p}{font-family:qpc${p};base-palette:4}`));return true})();MF[p].catch(()=>{delete MF[p]});return MF[p]}
 const mPal=p=>`--${st.qTj?'t':'p'}${mIsLight()?'l':'d'}${p}`;
+/* Mushaf Indonesia: teks Mushaf Standar Indonesia + font LPMQ. Batas halaman sama dengan 604 halaman ayat pojok, baris disusun seimbang.
+   Baris: ["a", lebar em, surat, ayat, kata awal, kata akhir, ...] */
+let MI=null,MIL=null;const mInd=()=>(st.mJn||'id')==='id';
+function loadMI(){if(MI)return Promise.resolve(MI);if(MIL)return MIL;MIL=(async()=>{const K='mushaf-id-1';try{if(window.caches){const m=await(await caches.open('md-data')).match(K);if(m)return MI=await m.json()}}catch(e){}
+ const r=await fetch('data/mushaf-id.json');if(!r.ok)throw new Error(r.status);const j=await r.json();try{if(window.caches)(await caches.open('md-data')).put(K,new Response(JSON.stringify(j)))}catch(e){}return MI=j})();MIL.catch(()=>{MIL=null});return MIL}
+const mSiap=ps=>mInd()?Promise.all([loadMI(),loadMV(),document.fonts.load('24px LPMQ','ب')]):Promise.all([loadMV(),...ps.map(mfLoad)]);
+/* lebar baris dalam em & tinggi baris; baris yang lebih lebar dari 21,5em dirapatkan sedikit */
+const mEm=p=>mInd()?Math.min(21.5,Math.max(18.6,...MI[p-1].filter(l=>l[0]==='a').map(l=>l[1]))):17.2;
+const mLh=p=>mInd()?(p<=2?2.5:2.25):(p<=2?2.3:2.08);
+const mKata=(s,a)=>{const t=Q[s-1][4][a-1][0];return (st.qTj?tajwid(t):esc(t)).split(/ (?![^<]*>)/)};
+function mBarisInd(p,hl,bmOf){const E=mEm(p),M={};return MI[p-1].map(l=>{if(l[0]==='s')return `<div class="ml ml-s">${mSurahBox(l[1])}</div>`;if(l[0]==='b')return `<div class="ml ml-b" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>`;
+  let n=0;const R=[];for(let i=2;i<l.length;i+=4){const [s,a,x,y]=l.slice(i,i+4),k=s+':'+a,W=M[k]=M[k]||mKata(s,a),bm=bmOf(s,a);n+=y-x;
+   R.push(`<span class="mw${hl&&hl[0]===s&&hl[1]===a?' hl':''}" data-sa="${k}"${bm?` style="--bc:${bm.col}" data-bm="1"`:''}>${W.slice(x,y).join(' ')}${y===W.length?`<i class="mno">${AN(a)}</i>`:''}</span>`)}
+  const sisa=E-l[1],rapat=l[1]>E?E/l[1]:1,ws=l[1]>E*(p<596&&p>2?.6:.82)&&sisa>0&&n>1?sisa/(n-1):0;
+  return `<div class="ml" lang="ar"><span class="mli" style="word-spacing:${ws.toFixed(3)}em${rapat<1?`;transform:scaleX(${rapat.toFixed(3)})`:''}">${R.join(' ')}</span></div>`}).join('')}
 function mSurahBox(s){const S=Q[s-1];return `<div class="mss"><span class="mss-a">${S[3]==='Makkiyah'?'مَكِّيَّة':'مَدَنِيَّة'}</span><span class="mss-n" lang="ar">سُورَةُ ${S[0]}</span><span class="mss-a">آيَاتُهَا ${AN(S[4].length)}</span></div>`}
 /* Dua halaman berdampingan (tablet mendatar): ganjil di kanan, genap di kiri, seperti mushaf cetak */
 const mWide=()=>innerWidth>=700&&innerHeight>=460&&innerWidth>innerHeight;
@@ -1951,32 +1966,32 @@ const mStep=d=>openMushaf(mDual?Math.max(1,mPages()[0]+2*d):mPage+d);
 const mSur=ps=>[...new Set(ps.flatMap(p=>MV[p-1].filter(l=>l[0]==='a').flatMap(l=>{const r=[];for(let i=2;i<l.length;i+=3)r.push(l[i]);return r})))];
 const mRange=ps=>ps.length>1?`${ps[0]}–${ps[1]}`:`${ps[0]}`;
 function mPageHTML(p,hl){const f=QMETA.p[p-1],B=bmGet();const bmOf=(s,a)=>B.find(b=>b.s===s&&b.a===a);
- const lines=MV[p-1].map(l=>{if(l[0]==='s')return `<div class="ml ml-s">${mSurahBox(l[1])}</div>`;if(l[0]==='b')return `<div class="ml ml-b" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>`;
+ const lines=mInd()?mBarisInd(p,hl,bmOf):MV[p-1].map(l=>{if(l[0]==='s')return `<div class="ml ml-s">${mSurahBox(l[1])}</div>`;if(l[0]==='b')return `<div class="ml ml-b" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>`;
   let h='';for(let i=2;i<l.length;i+=3){const s=l[i],a=l[i+1],bm=bmOf(s,a);h+=`<span class="mw${hl&&hl[0]===s&&hl[1]===a?' hl':''}" data-sa="${s}:${a}"${bm?` style="--bc:${bm.col}" data-bm="1"`:''}>${l[i+2]}</span>`}
   return `<div class="ml${l[1]?' ml-c':''}" style="font-family:qpc${p};font-palette:${mPal(p)}">${h}</div>`}).join('');
- return `<div class="mpg${p<=2?' mpg-1':''}" data-pg="${p}"><div class="mph"><span>${mSur([p]).map(s=>`${s}. ${Q[s-1][1]}`).join(' · ')}</span><b>${p}</b><span>Juz ${juzOf(...f)}</span></div><div class="mfr"><div class="mtx">${lines}</div></div><div class="mpf">${hzTxt(hizbQ(...f))}</div></div>`}
+ return `<div class="mpg${p<=2?' mpg-1':''}${mInd()?' mid':''}" data-pg="${p}"><div class="mph"><span>${mSur([p]).map(s=>`${s}. ${Q[s-1][1]}`).join(' · ')}</span><b>${p}</b><span>Juz ${juzOf(...f)}</span></div><div class="mfr"><div class="mtx">${lines}</div></div><div class="mpf">${hzTxt(hizbQ(...f))}</div></div>`}
 async function openMushaf(p,hl){p=Math.max(1,Math.min(604,p));mPage=p;qPage=0;qCur=0;mDual=mWide();
  const f=QMETA.p[p-1],J=juzOf(...f),H=hizbQ(...f),ps=mPages(p),nx=ps[ps.length-1]+1,pv=ps[0]-1;
  $('shT').textContent=`Mushaf · hal. ${mRange(ps)}`;$('shS').textContent=`Juz ${J} · ${hzTxt(H)}`;
  $('shB').innerHTML=`<button class="mini" data-qlist="1" style="margin:0 0 12px;background:var(--card2);color:var(--ink)">‹ Daftar surat</button>`+qCtl()+`<div class="msw"><p class="note" style="text-align:center;padding:40px 0">Memuat halaman ${mRange(ps)}…</p></div>`;
- try{await Promise.all([loadMV(),...ps.map(mfLoad)])}catch(e){if(mPage!==p)return;$('shB').querySelector('.msw').innerHTML=`<div class="intro"><p><b>Halaman mushaf belum bisa dimuat.</b> Halaman cetak membutuhkan internet saat pertama kali dibuka (atau unduh semua halaman untuk offline).</p><button class="fb" data-mpage="${p}">Coba lagi</button><button class="fb" data-qmode="p" style="margin-top:8px">Tampilkan versi teks</button></div>`;return}
+ try{await mSiap(ps)}catch(e){if(mPage!==p)return;$('shB').querySelector('.msw').innerHTML=`<div class="intro"><p><b>Halaman mushaf belum bisa dimuat.</b> ${mInd()?'Data mushaf membutuhkan internet saat pertama kali dibuka.':'Halaman cetak membutuhkan internet saat pertama kali dibuka (atau unduh semua halaman untuk offline).'}</p><button class="fb" data-mpage="${p}">Coba lagi</button><button class="fb" data-qmode="p" style="margin-top:8px">Tampilkan versi teks</button></div>`;return}
  const sw=$('shB').querySelector('.msw');if(mPage!==p||!sw)return;
  sw.outerHTML=`<div class="mspr${ps.length>1?' duo':''}" id="mpg">${ps.map(x=>mPageHTML(x,hl)).join('')}</div>`+
  `<div class="qnav"><button class="mini" data-mpage="${nx}" ${nx>604?'disabled':''}>‹ Halaman ${nx}</button><label class="pgj">Hal. <input type="number" min="1" max="604" value="${p}" id="mpgIn" inputmode="numeric"></label><button class="mini" data-mpage="${pv}" style="background:var(--card2);color:var(--ink)" ${pv<1?'disabled':''}>Halaman ${pv} ›</button></div>`+
- `<div class="mdl" id="mdl"></div><p class="note" style="text-align:center">Geser ke kanan untuk halaman berikutnya. Ketuk ayat untuk terjemah, pembatas, dan salin. Tata letak & font halaman: Mushaf Madinah — King Fahd Glorious Qur'an Printing Complex, melalui Quranic Universal Library (QUL); digunakan untuk tujuan non-komersial.</p>`;
+ `<div class="mdl" id="mdl"></div><p class="note" style="text-align:center">Geser ke kanan untuk halaman berikutnya. Ketuk ayat untuk terjemah, pembatas, dan salin. ${mInd()?'Mushaf Indonesia: teks Mushaf Standar Indonesia (Qur\'an Kemenag) dengan font LPMQ Isep Misbah. Awal dan akhir halaman mengikuti mushaf 604 halaman; susunan baris disusun aplikasi, bukan salinan cetakan.':'Tata letak & font halaman: Mushaf Madinah — King Fahd Glorious Qur\'an Printing Complex, melalui Quranic Universal Library (QUL); digunakan untuk tujuan non-komersial.'}</p>`;
  mFit();const pin=$('mpgIn');pin.onchange=()=>openMushaf(+pin.value||1);mDlUI();
  st.qLast=hl&&hl[0]?[hl[0],hl[1]]:[f[0],f[1]];save();
  setTimeout(()=>{const el=hl&&document.querySelector(`#mpg [data-sa="${hl[0]}:${hl[1]}"]`);$('shB').scrollTop=el?Math.max(0,el.closest('.ml').offsetTop-120):0},30);
- (ps.length>1?[nx,nx+1,pv,pv-1]:[nx,pv]).filter(x=>x>=1&&x<=604).forEach(x=>mfLoad(x).catch(()=>{}))}
+ (ps.length>1?[nx,nx+1,pv,pv-1]:[nx,pv]).filter(x=>!mInd()&&x>=1&&x<=604).forEach(x=>mfLoad(x).catch(()=>{}))}
 /* Putar layar: ganti satu/dua halaman (tidak saat mengetik nomor halaman) */
 let mRzT=0;addEventListener('resize',()=>{clearTimeout(mRzT);mRzT=setTimeout(()=>{if(mPage&&$('mpg')&&mWide()!==mDual&&!(document.activeElement&&document.activeElement.matches('input')))openMushaf(mPage)},120)});
 /* Tebal huruf mushaf: salinan bergeser tipis, warna tajwid tetap (text-stroke tidak berlaku pada font berwarna) */
 const MTB=[["0","Tipis (asli)"],["1","Tebal"],["2","Lebih tebal"]],mTbV=()=>String(st.mTb??1);
 document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mBold" x="-5%" y="-2%" width="110%" height="104%" color-interpolation-filters="sRGB"><feOffset id="mBa" in="SourceGraphic" result="a"/><feOffset id="mBb" in="SourceGraphic" result="b"/><feOffset id="mBc" in="SourceGraphic" result="c"/><feMerge><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/></feMerge></filter></svg>`);
 function mBold(fs){const v=mTbV(),d=fs*(v==='2'?.02:.0125);[['mBa',-d,0],['mBb',d,0],['mBc',0,d*1.2]].forEach(([i,x,y])=>{$(i).setAttribute('dx',x.toFixed(3));$(i).setAttribute('dy',y.toFixed(3))});document.querySelectorAll('#mpg .mtx').forEach(t=>{t.style.filter=v==='0'?'none':'url(#mBold)'});$('mpg')?.classList.toggle('mtb',v!=='0')}
-function mFit(){document.querySelectorAll('#mpg .mtx').forEach(t=>{t.style.fontSize=(t.clientWidth/17.2)+'px';mBold(t.clientWidth/17.2)})}
+function mFit(){document.querySelectorAll('#mpg .mtx').forEach(t=>{const f=t.clientWidth/mEm(+t.closest('.mpg').dataset.pg);t.style.fontSize=f+'px';mBold(f)})}
 addEventListener('resize',()=>{if(mPage&&$('mpg')&&!$('sheet').classList.contains('mfull'))mFit()});
-async function mDlUI(){const el=$('mdl');if(!el||!window.caches)return;let n=0;try{const c=await caches.open('md-mushaf');n=(await c.keys()).length}catch(e){}
+async function mDlUI(){const el=$('mdl');if(!el||!window.caches)return;if(mInd()){el.innerHTML='';return}let n=0;try{const c=await caches.open('md-mushaf');n=(await c.keys()).length}catch(e){}
  el.innerHTML=n>=604?`<p class="note" style="text-align:center">✓ Semua 604 halaman tersimpan untuk offline.</p>`:`<button class="fb" data-mdl="1">⬇ Unduh semua halaman untuk offline (±51 MB)${n?` · ${n}/604 tersimpan`:''}</button>`}
 let mDling=false;
 async function mDownloadAll(btn){if(mDling)return;mDling=true;const c=await caches.open('md-mushaf');let done=(await c.keys()).length;
@@ -1987,7 +2002,9 @@ let mTx=null;
 $('shB').addEventListener('touchstart',e=>{if(!mPage||!$('mpg'))return;const t=e.touches[0];mTx=[t.clientX,t.clientY,Date.now()]},{passive:true});
 $('shB').addEventListener('touchend',e=>{if(!mPage||!mTx)return;const t=e.changedTouches[0],dx=t.clientX-mTx[0],dy=t.clientY-mTx[1];if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-mTx[2]<700)mStep(dx>0?1:-1);mTx=null},{passive:true});
 /* integrasi mode */
-qCtl=function(){const m=st.qMode||'s';return `<div class="qctl"><div class="wt qm">${[['s','📜 Surat'],['p','📄 Halaman'],['m','📖 Mushaf']].map(([k,n])=>`<button data-qmode="${k}" class="${m===k?'on':''}">${n}</button>`).join('')}</div><button class="qtjb${st.qTj?' on':''}" data-qtj aria-pressed="${!!st.qTj}">🎨 Tajwid</button></div>${st.qTj?(m==='m'?mLegend():qLegend()):''}`};
+qCtl=function(){const m=st.qMode||'s';return `<div class="qctl"><div class="wt qm">${[['s','📜 Surat'],['p','📄 Halaman'],['m','📖 Mushaf']].map(([k,n])=>`<button data-qmode="${k}" class="${m===k?'on':''}">${n}</button>`).join('')}</div><button class="qtjb${st.qTj?' on':''}" data-qtj aria-pressed="${!!st.qTj}">🎨 Tajwid</button></div>${m==='m'?`<div class="wt mjn" role="group" aria-label="Jenis mushaf">${MJN.map(([k,n])=>`<button data-mjn="${k}" class="${(mInd()?'id':'mad')===k?'on':''}">${n}</button>`).join('')}</div>`:''}${st.qTj?(m==='m'&&!mInd()?mLegend():qLegend()):''}`};
+const MJN=[['id','Mushaf Indonesia'],['mad','Mushaf Madinah']];
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mjn]');if(!b)return;e.stopPropagation();st.mJn=b.dataset.mjn;save();document.querySelectorAll('[data-mjn]').forEach(x=>x.classList.toggle('on',x.dataset.mjn===st.mJn));if(mPage&&$('mpg')){$('mmode').hidden=true;openMushaf(mPage)}else{const g=b.closest('.mjn'),L=g&&g.parentNode.querySelector('.tjl');if(L)L.outerHTML=mInd()?qLegend():mLegend()}},true);
 const mLegend=()=>`<div class="tjl">${[['#09b000','Ghunnah'],['#2fadff','Qalqalah'],['#3f48e6','Tafkhim (huruf tebal)'],['#f40000','Mad wajib / jaiz (4–5)'],['#b50000','Mad lazim (6)'],['#ff7b00','Mad ‘aridh (2/4/6)'],['#ce9e00','Mad thabi‘i (2)'],['#a5a5a5','Tidak dibaca']].map(([c,n])=>`<span class="tjc_"><i style="background:${c}"></i>${n}</span>`).join('')}</div>`;
 {const os=openSurah;openSurah=function(n,ayah){if(st.qMode==='m'){openMushaf(pageOf(n,ayah||1),[n,ayah||1]);return}mPage=0;os(n,ayah)}}
 {const op=openPage;openPage=function(p,hl){mPage=0;op(p,hl)}}
@@ -2013,6 +2030,9 @@ html.lt .mpg{--paper:#fffdf5;--frame:#b8892c}
 .ml-s{display:flex;align-items:center;justify-content:center;height:2.08em}.ml-b{font-family:"Amiri Quran",var(--ar);font-size:.92em;color:var(--ink)}
 .mss{display:flex;align-items:center;justify-content:space-between;width:100%;height:1.6em;padding:0 .6em;border:2px solid var(--frame);border-radius:.5em;background:linear-gradient(90deg,rgba(201,162,79,.18),rgba(201,162,79,.05),rgba(201,162,79,.18));font-family:"Amiri Quran",var(--ar);line-height:1}
 .mss-n{font-size:.8em;color:var(--ink)}.mss-a{font-size:.42em;color:var(--ink2)}
+.mid .ml{display:flex;justify-content:center;font-family:"LPMQ",var(--ar);line-height:var(--lh,2.25em);height:var(--lh,2.25em)}.mid.mpg-1 .ml{line-height:2.5em;height:2.5em}.mid .ml-s{align-items:center}.mid .mss{font-family:"LPMQ",var(--ar)}.mid .mss-a{font-family:"Scheherazade New",var(--ar);font-size:.52em}
+.mli{display:block;flex:none;transform-origin:center}.mno{display:inline-flex;align-items:center;justify-content:center;width:2.273em;height:2.273em;margin:0 .227em 0 0;font:400 .55em/1 "Scheherazade New",var(--ar);word-spacing:0;vertical-align:.12em;color:var(--ink2);border:1.5px solid var(--frame);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--paper),inset 0 0 0 2.5px var(--frame)}
+.mjn{margin:8px 0 0}
 .mw{cursor:pointer;border-radius:4px;transition:background .6s}.mw.hl{background:rgba(255,209,102,.28)}.mw[data-bm]{box-shadow:inset 0 -3px 0 var(--bc)}.mw:active{background:rgba(255,209,102,.2)}
 .mpf{text-align:center;font-size:11px;color:var(--ink2);padding-top:6px}
 .mdl{margin:10px 0}
@@ -2028,9 +2048,9 @@ function mFullOff(){const s=$('sheet');if(s.classList.contains('mfull')||s.class
 function mFitFull(){const w=$('mpg'),sb=$('shB');if(!w||!$('sheet').classList.contains('mfull'))return;const pgs=[...w.querySelectorAll('.mpg')];
  pgs.forEach(g=>{g.style.maxWidth='';g.querySelector('.mtx').style.padding=''});
  const cs=getComputedStyle(sb),SH=sb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),SW=(sb.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/pgs.length;
- const M=pgs.map(g=>{const p=+g.dataset.pg,op=p<=2;return {g,op,t:g.querySelector('.mtx'),hh:g.querySelector('.mph').offsetHeight+g.querySelector('.mpf').offsetHeight+34,lines:MV[p-1].length,k:op?2.3:2.08}});
- const fs=Math.max(10,Math.min(...M.map(m=>Math.min((SW-28)/17.2,(SH-m.hh)/(m.lines*m.k+(m.op?3.5:.3))))));
- M.forEach(m=>{m.t.style.fontSize=fs+'px';m.g.style.maxWidth=Math.min(SW,fs*17.2+40)+'px';if(m.op)m.t.style.padding=`${Math.max(0,((SH-m.hh)-m.lines*m.k*fs)/2-6)}px 6%`});mBold(fs)}
+ const M=pgs.map(g=>{const p=+g.dataset.pg,op=p<=2;return {g,op,em:mEm(p),t:g.querySelector('.mtx'),hh:g.querySelector('.mph').offsetHeight+g.querySelector('.mpf').offsetHeight+34,lines:(mInd()?MI:MV)[p-1].length,k:mLh(p)}});
+ const fs=Math.max(10,Math.min(...M.map(m=>Math.min((SW-28)/m.em,(SH-m.hh)/(m.lines*m.k+(m.op?3.5:.3))))));
+ M.forEach(m=>{m.t.style.fontSize=fs+'px';if(mInd()&&!m.op)m.g.style.setProperty('--lh',Math.min(m.k*1.3,Math.max(m.k,(SH-m.hh-8)/(m.lines*fs))).toFixed(3)+'em');m.g.style.maxWidth=Math.min(SW,fs*m.em+40)+'px';if(m.op)m.t.style.padding=`${Math.max(0,((SH-m.hh)-m.lines*m.k*fs)/2-6)}px 6%`});mBold(fs)}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(mPage&&$('sheet').classList.contains('mfull'))requestAnimationFrame(mFitFull)}).observe($('shB'));
 addEventListener('resize',()=>{if(mPage)mFitFull()});document.addEventListener('fullscreenchange',()=>setTimeout(mFitFull,120));
 {const om=openMushaf;openMushaf=async function(p,hl){await om(p,hl);if(mPage&&$('mpg')){mFullOn();setTimeout(()=>document.querySelectorAll('#mpg .hl').forEach(x=>x.classList.remove('hl')),2500);if(!openMushaf._seen){openMushaf._seen=1;mUi(true)}}}}
@@ -2045,7 +2065,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;const s=$('sheet');
   if(k==='next'){mStep(1);return}if(k==='prev'){mStep(-1);return}
   if(k==='tj'){st.qTj=!st.qTj;save();openMushaf(mPage);return}
   if(k==='fs'){try{if(document.fullscreenElement)document.exitFullscreen();else (document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen).call(document.documentElement)}catch(_){}return}
-  if(k==='mode'){const m=$('mmode');m.hidden=!m.hidden;m.innerHTML=`<button data-mm="s">📜 Per surat</button><button data-mm="p">📄 Per halaman (teks)</button><button data-mm="list">📚 Daftar surat & juz</button><button data-mm="dl">⬇ Unduh semua halaman (offline)</button><div class="mthr">${[["auto","🔁 Ikut tema"],["l","☀️ Terang"],["d","🌙 Gelap"]].map(([v,n])=>`<button data-mth="${v}" class="${(st.mTh||"auto")===v?"on":""}">${n}</button>`).join("")}</div><small class="mtbl">Huruf</small><div class="mthr mtbr">${MTB.map(([v,n])=>`<button data-mtb="${v}" class="${mTbV()===v?"on":""}">${n}</button>`).join("")}</div>`;return}
+  if(k==='mode'){const m=$('mmode');m.hidden=!m.hidden;m.innerHTML=`<button data-mm="s">📜 Per surat</button><button data-mm="p">📄 Per halaman (teks)</button><button data-mm="list">📚 Daftar surat & juz</button>${mInd()?'':'<button data-mm="dl">⬇ Unduh semua halaman (offline)</button>'}<small class="mtbl">Mushaf</small><div class="mthr">${MJN.map(([k,n])=>`<button data-mjn="${k}" class="${(mInd()?'id':'mad')===k?'on':''}">${n.replace('Mushaf ','')}</button>`).join('')}</div><small class="mtbl">Latar</small><div class="mthr">${[["auto","🔁 Ikut tema"],["l","☀️ Terang"],["d","🌙 Gelap"]].map(([v,n])=>`<button data-mth="${v}" class="${(st.mTh||"auto")===v?"on":""}">${n}</button>`).join("")}</div><small class="mtbl">Huruf</small><div class="mthr mtbr">${MTB.map(([v,n])=>`<button data-mtb="${v}" class="${mTbV()===v?"on":""}">${n}</button>`).join("")}</div>`;return}
   return}
  if(b=t.closest('[data-mtb]')){e.stopPropagation();st.mTb=b.dataset.mtb;save();document.querySelectorAll('[data-mtb]').forEach(x=>x.classList.toggle('on',x===b));mFitFull();return}
  if(b=t.closest('[data-mm]')){e.stopPropagation();const k=b.dataset.mm;$('mmode').hidden=true;const L=st.qLast;
