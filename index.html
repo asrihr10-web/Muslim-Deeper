@@ -44,7 +44,7 @@ body{font-feature-settings:"cv62" 1}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Muslim Deeper">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/svg+xml" href="icons/logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <style>.tsstr{--glow:#ffd166}
 .tbd{box-shadow:inset -4px -6px 10px rgba(0,0,0,.35),inset 3px 4px 6px rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.22),0 0 12px 2px color-mix(in srgb,var(--glow) 55%,transparent)!important;transition:box-shadow .2s}
 .tbd.cur{outline:3px solid rgba(255,209,102,.85)!important;outline-offset:3px;box-shadow:inset -4px -6px 10px rgba(0,0,0,.3),inset 3px 4px 8px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.35),0 0 22px 6px color-mix(in srgb,var(--glow) 80%,transparent)!important}
@@ -92,14 +92,26 @@ body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 </style>
 <style>
 .top{align-items:flex-start}
-.top .brand{display:flex!important;align-items:center;gap:10px;font-size:22px!important;margin-top:4px}
-.top .brand .logo{width:42px;height:42px;font-size:22px}
+.top .brand{display:flex!important;align-items:center;gap:10px;font-size:22px!important;margin-top:4px;padding-left:10px}
+.top .brand .logo{width:48px;height:48px;font-size:22px}
 .top .brand>span:nth-child(2){letter-spacing:-.01em;display:inline!important}@media (max-width:380px){.top .brand{font-size:19px!important;gap:8px}.top .brand .logo{width:36px;height:36px}.topr #locBtn{max-width:min(128px,36vw)!important}}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:44%;min-width:0}
 .topbtn{display:flex;gap:8px}
 .topr #locBtn{max-width:min(170px,44vw)!important;min-width:0;min-height:24px!important;padding:0 9px!important;font-size:11.5px!important;font-weight:600;gap:3px;border-radius:999px}.topr #locName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 </style>
-<style>.top .brand .logo{background:none!important;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 14px rgba(242,194,91,.25);border-radius:11px;overflow:hidden}.top .brand .logo img{width:100%;height:100%;display:block}</style>
+<style>.top .brand .logo{background:none!important;padding:0;box-shadow:0 4px 14px rgba(40,10,90,.35),0 0 16px rgba(242,194,91,.3);border-radius:22%;overflow:visible}.top .brand .logo img{width:100%;height:100%;display:block}</style>
+<style>
+#hdrOrn{display:none;position:absolute;top:0;left:-14px;right:-14px;height:360px;pointer-events:none;z-index:-1;overflow:hidden;color:var(--ornC)}
+body.orn:not([data-v]) #hdrOrn,body.orn[data-v="beranda"] #hdrOrn{display:block}
+#hdrOrn .hoL{position:absolute;left:0;top:0;width:66px;height:200px;opacity:.6}
+#hdrOrn .hoL svg,#hdrOrn .hoR svg{width:100%;height:100%;display:block}
+#hdrOrn .hoR{position:absolute;right:0;bottom:6px;width:min(300px,72vw);height:150px;opacity:.32;-webkit-mask:linear-gradient(90deg,transparent,#000 30%);mask:linear-gradient(90deg,transparent,#000 30%)}
+#hdrOrn .hoSky{position:absolute;right:-60px;bottom:-40px;width:420px;height:300px;background:radial-gradient(closest-side,rgba(255,140,190,.28),rgba(255,140,190,0));}
+#hdrOrn .hoSt{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;opacity:.7}
+html.lt #hdrOrn .hoSt{display:none}html.lt #hdrOrn .hoR{opacity:.22}html.lt #hdrOrn .hoSky{background:radial-gradient(closest-side,rgba(255,170,120,.22),rgba(255,170,120,0))}
+html.lt #hdrOrn .hoL{opacity:.5}
+@media (min-width:900px){#hdrOrn .hoR{width:420px;height:200px}}
+</style>
 </head>
 <body data-phase="night">
 
@@ -121,8 +133,17 @@ body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 </style>
 <div class="glow"></div>
 <div class="app">
+<div id="hdrOrn" aria-hidden="true"><div class="hoSky"></div><i class="hoSt" style="left:62%;top:14%"></i><i class="hoSt" style="left:78%;top:8%"></i><i class="hoSt" style="left:90%;top:22%"></i><i class="hoSt" style="left:70%;top:30%"></i><div class="hoL"><svg viewBox="0 0 80 260" preserveAspectRatio="xMinYMin slice"><defs><pattern id="hoP" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width=".9"><rect x="6.5" y="6.5" width="11" height="11"/><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/><path d="M0 0L6.5 6.5M24 0L17.5 6.5M0 24L6.5 17.5M24 24L17.5 17.5"/></g></pattern>
+<clipPath id="hoC"><path d="M0 0H70C66 22 54 36 38 46C20 58 12 80 12 120V260H0Z"/></clipPath></defs>
+<rect width="150" height="260" fill="url(#hoP)" clip-path="url(#hoC)" opacity=".55"/>
+<path d="M70 0C66 22 54 36 38 46C20 58 12 80 12 120V260" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M78 0C74 28 62 42 46 52C28 64 20 86 20 124V260" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/></svg></div><div class="hoR"><svg viewBox="0 0 400 200" preserveAspectRatio="xMaxYMax meet"><defs><linearGradient id="hoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity=".15"/></linearGradient></defs><g fill="url(#hoG)">
+<path d="M140 200V152Q140 98 200 82Q260 98 260 152V200Z"/><rect x="128" y="150" width="144" height="50"/><rect x="198" y="60" width="4" height="24"/><circle cx="200" cy="56" r="5"/>
+<path d="M66 200V168Q66 142 92 134Q118 142 118 168V200Z"/><rect x="90" y="122" width="4" height="14"/><path d="M282 200V168Q282 142 308 134Q334 142 334 168V200Z"/><rect x="306" y="122" width="4" height="14"/>
+<path d="M30 200V92H46V200Z"/><path d="M28 112H48V118H28Z"/><path d="M30 92L38 58L46 92Z"/><rect x="37" y="46" width="2" height="12"/>
+<path d="M356 200V76H374V200Z"/><path d="M353 100H377V106H353Z"/><path d="M353 140H377V146H353Z"/><path d="M356 76L365 40L374 76Z"/><rect x="364" y="28" width="2" height="12"/>
+<rect x="0" y="194" width="400" height="6"/></g></svg></div></div>
 <header class="top">
-  <div class="brand"><span class="logo"><img src="icons/logo.svg" alt="Muslim Deeper" width="42" height="42"></span><span>Muslim <b>Deeper</b></span></div>
+  <div class="brand"><span class="logo"><img src="icons/logo.png" alt="Muslim Deeper" width="42" height="42"></span><span>Muslim <b>Deeper</b></span></div>
   <button class="pill" id="locBtn" aria-label="Ganti lokasi">📍 <span id="locName">Lokasi</span></button>
   <button class="pill gear" id="methodPill" aria-label="Pengaturan">⚙️</button>
 </header>
