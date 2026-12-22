@@ -82,6 +82,14 @@ body.orn .a1c.imx{box-shadow:inset 1px 1px 0 rgba(255,255,255,.18),inset -1px -1
 body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 @media (prefers-reduced-motion:reduce){body.orn .main::before{animation:none}}
 </style>
+<style>
+.side.sa{font-family:inherit;font-size:inherit;color:inherit}
+.top .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;min-width:0;flex:1 1 auto;margin-right:auto}
+.top .brand .logo{grid-row:1/3;width:42px;height:42px;border-radius:13px}
+.top .brand>span:nth-child(2){line-height:1.1}
+.top .brand #locBtn{grid-column:2;justify-self:start;min-height:28px;padding:0 10px;font-size:12.5px;max-width:100%;gap:4px}
+.top #kidBtn,.top #methodPill{flex:none}
+</style>
 </head>
 <body data-phase="night">
 
@@ -2877,6 +2885,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 const ornOn=()=>st.ornOff!==true;document.body.classList.toggle('orn',ornOn());
 $('sLa').closest('.fld').insertAdjacentHTML('beforebegin',`<div class="fld"><label for="sOrn">Ornamen Islami<small>Pola geometri, rosette & lengkung mihrab — mengikuti warna tema</small></label><input id="sOrn" class="tog" type="checkbox"></div>`);
 $('sOrn').checked=ornOn();$('sOrn').onchange=e=>{st.ornOff=!e.target.checked;save();document.body.classList.toggle('orn',ornOn())};
+
+
+/* header: lokasi di bawah nama, mode anak dekat pengaturan */
+{const br=document.querySelector('.top .brand'),lb=$('locBtn');if(br&&lb)br.appendChild(lb);const kb=$('kidBtn'),mp=$('methodPill');if(kb&&mp)mp.before(kb)}
 
 renderBelajar();
 renderBacaan();
