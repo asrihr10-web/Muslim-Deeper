@@ -90,6 +90,15 @@ body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 .top .brand #locBtn{grid-column:2;justify-self:start;min-height:28px;padding:0 10px;font-size:12.5px;max-width:100%;gap:4px}
 .top #kidBtn,.top #methodPill{flex:none}
 </style>
+<style>
+.top{align-items:flex-start}
+.top .brand{display:flex!important;align-items:center;gap:10px;font-size:22px!important;margin-top:4px}
+.top .brand .logo{width:42px;height:42px;font-size:22px}
+.top .brand>span:nth-child(2){letter-spacing:-.01em;display:inline!important}@media (max-width:380px){.top .brand{font-size:19px!important;gap:8px}.top .brand .logo{width:36px;height:36px}.topr #locBtn{max-width:min(128px,36vw)!important}}
+.topr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:44%;min-width:0}
+.topbtn{display:flex;gap:8px}
+.topr #locBtn{max-width:min(170px,44vw)!important;min-width:0;min-height:24px!important;padding:0 9px!important;font-size:11.5px!important;font-weight:600;gap:3px;border-radius:999px}.topr #locName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+</style>
 </head>
 <body data-phase="night">
 
@@ -2888,7 +2897,7 @@ $('sOrn').checked=ornOn();$('sOrn').onchange=e=>{st.ornOff=!e.target.checked;sav
 
 
 /* header: lokasi di bawah nama, mode anak dekat pengaturan */
-{const br=document.querySelector('.top .brand'),lb=$('locBtn');if(br&&lb)br.appendChild(lb);const kb=$('kidBtn'),mp=$('methodPill');if(kb&&mp)mp.before(kb)}
+{const top=document.querySelector('.top'),lb=$('locBtn'),kb=$('kidBtn'),mp=$('methodPill');if(top&&lb&&mp){const r=document.createElement('div');r.className='topr';const row=document.createElement('div');row.className='topbtn';if(kb)row.appendChild(kb);row.appendChild(mp);r.appendChild(row);r.appendChild(lb);top.appendChild(r)}}
 
 renderBelajar();
 renderBacaan();
