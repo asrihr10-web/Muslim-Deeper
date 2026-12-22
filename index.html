@@ -2037,7 +2037,9 @@ function openTasbih(){const s=tsbS();tsPageShow();const D=dzOf(s);
  <div class="sgl" style="margin:16px 4px 8px">Bacaan</div><div class="tsg">${[...TSB_DZ.keys()].sort((a,b)=>(a===7)-(b===7)).map(i=>[TSB_DZ[i],i]).map(([d,i])=>`<button data-tsd="${i}" class="${s.dz===i?'on':''}">${d[2]||d[1]}</button>`).join('')}${(s.my||[]).map((m,i)=>`<button data-tsd="m${i}" class="${s.dz==='m'+i?'on':''}">📝 ${esc(myName(m))}</button>`).join('')}</div>
  <div class="sgl" style="margin:16px 4px 8px">Wirid sendiri</div><div class="tspaste"><textarea id="tsMyT" rows="4" dir="auto" placeholder="Tempel (paste) atau ketik wirid di sini — Arab, Latin, atau terjemah…">${D.my?esc(D.txt):''}</textarea><div class="anb"><button data-tsx="mysave">${D.my?'💾 Simpan perubahan':'＋ Simpan & pakai'}</button>${D.my?`<button data-tsx="mydel">🗑 Hapus</button>`:''}<button data-tsx="mypaste">📋 Tempel</button></div></div>
  ${s.mode==='b'?`<div class="sgl" style="margin:16px 4px 8px">Bahan butiran</div><div class="tsmat">${TSB_MAT.map(m=>`<button data-tsmat="${m[0]}" class="${s.mat===m[0]?'on':''}"><i style="background:${m[2]}"></i>${m[1]}</button>`).join('')}</div>`:''}
- <p class="note">Getar pendek tiap hitungan (bila HP mendukung) dan getar panjang saat target tercapai. Hitungan tersimpan otomatis.</p>`;
+ <div class="sgl" style="margin:16px 4px 8px">Getar & bunyi</div><div class="tst">${[['0','Mati'],['30','Lemah'],['55','Sedang'],['90','Kuat']].map(([v,n])=>`<button data-tsvib="${v}" class="${String(tsVibMs())===v?'on':''}">${n}</button>`).join('')}<button data-tsx="vibtest">📳 Tes</button></div>
+ <div class="tst" style="margin-top:8px"><button data-tsclick="1" class="${st.tsClick?'on':''}">🔊 Bunyi klik ${st.tsClick?'aktif':'mati'}</button></div>
+ <p class="note">${'vibrate' in navigator?'Getar tiap hitungan dan getar panjang saat target tercapai. Bila tidak terasa: matikan mode senyap/Jangan Ganggu, dan aktifkan "Getaran sentuh" di Pengaturan HP → Suara & getaran.':'Browser/HP ini tidak mendukung getar (misalnya iPhone). Pakai <b>Bunyi klik</b> sebagai penanda hitungan.'} Hitungan tersimpan otomatis.</p>`;
  if(s.mode==='b')tsbBeadInit();$('tsCustom').onchange=e=>{const v=Math.max(1,+e.target.value||33);const s=tsbS();s.t=v;tsbSave(s);openTasbih()}}
 const tsbDigital=s=>`<button class="tsbig" data-tsx="inc" aria-label="Tambah hitungan"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="tsr0"/><circle cx="60" cy="60" r="54" class="tsr1" id="tsArc" style="stroke-dashoffset:${339.3*(1-(s.n%s.t)/s.t)}"/></svg><b id="tsN">${s.n%s.t}</b><small>/ ${s.t}</small></button>`;
 function tsbBeads(s){const m=TSB_MAT.find(x=>x[0]===s.mat)||TSB_MAT[0];return `<div class="tsbw"><div class="tscount"><b id="tsN">${s.n%s.t}</b><small>/ ${s.t}</small></div><div class="tsstr" id="tsStr" style="--bead:${m[2]}" aria-label="Geser butiran ke bawah untuk menghitung" role="button" tabindex="0"><div class="tsline"></div><div class="tsbeads" id="tsBeads">${[...Array(13)].map((_,i)=>`<i class="tbd${i===6?' cur':''}"></i>`).join('')}</div></div><p class="note" style="text-align:center;margin:6px 0 0">Tarik butiran ke bawah (atau ketuk) untuk menghitung</p></div>`}
@@ -2048,13 +2050,19 @@ function tsbBeadInit(){const el=$('tsStr');if(!el)return;
  const up=e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;tsbY=null;$('tsBeads').style.transform='';if(Math.abs(dy)<8&&e.type==='pointerup')tsbInc(true)};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();tsbInc(true)}})}
+const tsVibMs=()=>st.tsVib==null?55:+st.tsVib;
+let tsAC=null;function tsClick(hit){try{tsAC=tsAC||new (window.AudioContext||window.webkitAudioContext)();const t=tsAC.currentTime,o=tsAC.createOscillator(),g=tsAC.createGain();o.type='triangle';o.frequency.value=hit?880:1400;o.connect(g);g.connect(tsAC.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(hit?.35:.22,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+(hit?.35:.05));o.start(t);o.stop(t+(hit?.36:.06))}catch(e){}}
+function tsFeel(hit){const ms=tsVibMs();try{if(ms&&navigator.vibrate)navigator.vibrate(hit?[ms*3,120,ms*3,120,ms*3]:ms)}catch(_){}if(st.tsClick)tsClick(hit)}
 function tsbInc(bead){const s=tsbS();s.n++;s.total++;tsbSave(s);const c=s.n%s.t,hit=c===0;
  $('tsN').textContent=hit?s.t:c;const arc=$('tsArc');if(arc)arc.style.strokeDashoffset=339.3*(1-(hit?1:c/s.t));$('tsRound').textContent=Math.floor((s.n-(hit?1:0))/s.t)+1;$('tsTot').textContent=s.total;
- try{navigator.vibrate?.(hit?[80,60,80]:12)}catch(_){}
+ tsFeel(hit);
  if(bead){const b=$('tsBeads');if(b){b.classList.remove('slide');void b.offsetWidth;b.classList.add('slide')}}
  if(hit){const T=$('toast');T.innerHTML=`<b>Target ${s.t} tercapai</b>${dzOf(s).nm} · putaran ${Math.floor(s.n/s.t)} selesai. Ketuk lagi untuk melanjutkan.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),2500)}}
 {const d=new Date().toDateString();const s=tsbS();if(s.day!==d){s.day=d;s.total=0;tsbSave(s)}}
 document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-tsvib]')){e.stopPropagation();st.tsVib=+b.dataset.tsvib;save();tsFeel(false);openTasbih();return}
+ if(b=t.closest('[data-tsclick]')){e.stopPropagation();st.tsClick=!st.tsClick;save();if(st.tsClick)tsClick(false);openTasbih();return}
+ if(t.closest('[data-tsx="vibtest"]')){e.stopPropagation();const ok='vibrate' in navigator;tsFeel(true);const T=$('toast');T.innerHTML=ok?'<b>Tes getar dikirim</b>Kalau tidak terasa, cek mode senyap/Jangan Ganggu dan "Getaran sentuh" di pengaturan HP.':'<b>Getar tidak didukung</b>Browser/HP ini tidak mengizinkan getar dari web. Aktifkan Bunyi klik.';T.classList.add('on');setTimeout(()=>T.classList.remove('on'),4000);return}
  if(b=t.closest('[data-tsx]')){e.stopPropagation();const k=b.dataset.tsx;if(k==='inc'){tsbInc(false);return}const s=tsbS();if(k==='reset'){s.n=0;tsbSave(s);openTasbih();return}if(k==='undo'&&s.n>0){s.n--;s.total=Math.max(0,s.total-1);tsbSave(s);openTasbih();return}return}
  if(b=t.closest('[data-tsm]')){e.stopPropagation();const s=tsbS();s.mode=b.dataset.tsm;tsbSave(s);openTasbih();return}
  if(b=t.closest('[data-tst]')){e.stopPropagation();const s=tsbS();s.t=+b.dataset.tst;tsbSave(s);openTasbih();return}
