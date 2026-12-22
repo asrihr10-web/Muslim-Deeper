@@ -1056,7 +1056,7 @@ function renderIbadah(){
  const grp=g=>SUN.filter(s=>s.g===g).map(s=>card(s.k,s.ic,s.nm,s.d)).join('');
  $('ibadahBody').innerHTML=`<div class="sgl">Dzikir & wirid</div><div class="grid">${card('dz-p','🌤️','Dzikir Pagi','Setelah Subuh')}${card('dz-m','🌇','Dzikir Petang','Setelah Ashar')}${card('wirid','📿','Wirid Bakda Sholat','Ringkas / lengkap NU')}${card('wh','🌙','Wirid Harian NU','Sebelum Subuh · tidur · Jumat')}<button class="card" id="tsbCard"><span class="ic">🔢</span><b>Tasbih digital</b><span>Ketuk untuk menghitung: <b id="tsbN">0</b></span></button></div><div class="sgl">Haji & Umroh</div><div class="grid">${card('umroh','🕋','Umroh','Rukun, langkah, doa, miqat')}${card('haji','🕋','Haji','Hari demi hari 8–13 Dzulhijjah')}</div>
  <div class="sgl">Sholat wajib & rawatib</div><div class="grid">${Object.entries(P).filter(([k,p])=>p.kind==='Wajib').map(([k,p])=>card(k,p.ic,p.nm,`${p.fard} rakaat · ${(p.chips||[]).slice(0,2).join(' · ')}`)).join('')}</div>
- <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${grp('Harian')}</div>
+ <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${grp('Harian')}</div>
  <div class="sgl">Karena kebutuhan</div><div class="grid">${grp('Karena kebutuhan')}</div>
  <div class="sgl">Musiman · diingatkan lewat kalender</div><div class="grid">${grp('Musiman')}</div>
  <div class="sgl">Fardlu kifayah</div><div class="grid">${grp('Fardlu kifayah')}</div>
@@ -2105,7 +2105,7 @@ const CARD=(attr,ic,nm,d,soon)=>`<button class="card${soon?' soon':''}" ${attr}>
 function renderSholat(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const grp=g=>SUN.filter(s=>s.g===g).map(s=>card(s.k,s.ic,s.nm,s.d)).join('');
  $('v-sholat').innerHTML=`<h2>Sholat</h2><p class="sub">Tata cara sholat wajib dan sunnah dari niat sampai doa, dengan rujukan hadits dan kitab mazhab Syafi'i.</p><div id="sholatBody">
  <div class="sgl">Wajib & rawatib</div><div class="grid">${Object.entries(P).filter(([k,p])=>p.kind==='Wajib').map(([k,p])=>card(k,p.ic,p.nm,`${p.fard} rakaat · ${(p.chips||[]).slice(0,2).join(' · ')}`)).join('')}${card('jumat','🕌','Jumat','2 rakaat · khutbah · bilal NU')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>
- <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${grp('Harian')}</div>
+ <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${grp('Harian')}</div>
  <div class="sgl">Karena kebutuhan</div><div class="grid">${grp('Karena kebutuhan')}</div>
  <div class="sgl">Hari raya & musiman</div><div class="grid">${grp('Musiman')}</div>
  <div class="sgl">Jenazah</div><div class="grid">${grp('Fardlu kifayah')}</div></div>`;
@@ -2600,7 +2600,7 @@ const A1={
  bangun:{h:"Dzikir ketika terbangun di malam hari",ar:"لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ، اَلْحَمْدُ لِلّٰهِ، وَسُبْحَانَ اللّٰهِ، وَلَا إِلٰهَ إِلَّا اللّٰهُ، وَاللّٰهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ. اَللّٰهُمَّ اغْفِرْ لِيْ",la:"Lâ ilâha illallâhu wahdahû lâ syarîka lah, lahul mulku wa lahul hamdu wa huwa ‘alâ kulli syai’in qadîr. Alhamdu lillâh, wa subhânallâh, wa lâ ilâha illallâh, wallâhu akbar, wa lâ haula wa lâ quwwata illâ billâh. Allâhummaghfir lî.",id:"Tiada tuhan selain Allah semata, tiada sekutu bagi-Nya; milik-Nya kerajaan dan pujian, dan Dia Mahakuasa atas segala sesuatu. Segala puji bagi Allah, Mahasuci Allah, tiada tuhan selain Allah, Allah Mahabesar, tiada daya dan kekuatan kecuali dengan Allah. Ya Allah, ampunilah aku.",r:["b1154"]},
  istighfar:{h:"Istighfar waktu sahur · perbanyak",ar:"أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ الَّذِيْ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّوْمُ وَأَتُوْبُ إِلَيْهِ",la:"Astaghfirullâhal ‘azhîmal ladzî lâ ilâha illâ huwal hayyul qayyûmu wa atûbu ilaih.",id:"Aku memohon ampun kepada Allah Yang Mahaagung, yang tiada tuhan selain Dia, Yang Mahahidup lagi Maha Berdiri Sendiri, dan aku bertaubat kepada-Nya.",r:["ali17","dzar18"]},
  afwu:{h:"Doa memohon maaf",ar:"اَللّٰهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّيْ",la:"Allâhumma innaka ‘afuwwun tuhibbul ‘afwa fa‘fu ‘annî.",id:"Ya Allah, sesungguhnya Engkau Maha Pemaaf dan menyukai pemaafan, maka maafkanlah aku. (HR. at-Tirmidzi no. 3513)"}};
-const a1On=()=>st.a1Off!==true,a1Min=()=>+(st.a1m||60);
+const a1On=()=>st.a1Off!==true,a1Min=()=>+(st.a1m||60),imOn=()=>st.imOff!==true,imMin=()=>+(st.imm||10);
 const a1Next=now=>{const s=EV.find(e=>e.k==='subuh'&&e.t>now-0);return s?{s,t:s.t-a1Min()*MIN}:null};
 function a1Parts(){const m=a1Min();
  const lf=`<div class="st op"><div class="bd" style="display:block;padding-top:4px">${A1.lafal.map(([a,l,n])=>`<div class="tx"><span class="cnt">${n}×</span><div class="ar" lang="ar">${a}</div><div class="la">${l}</div></div>`).join('')}</div></div>`;
@@ -2618,26 +2618,88 @@ const SI1={h:"Sayyidul istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِ
  $('shT').textContent='Adzan Awal & Waktu Sahur';$('shS').textContent=`${a1Min()} menit sebelum Subuh · keutamaan, lafal, amalan, doa`;renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 /* kartu beranda */
 document.querySelector('section.cd').insertAdjacentHTML('afterend',`<section class="box a1c" id="a1c" hidden><button class="a1b" data-open="adzan1"><span class="a1i">🌌</span><span class="a1t"><small id="a1L">Adzan awal</small><b id="a1T">--:--:--</b><em id="a1S"></em></span><i>›</i></button></section>`);
-document.head.insertAdjacentHTML('beforeend',`<style>.a1c{padding:0;overflow:hidden}.a1b{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;background:none;border:0;color:inherit;font:inherit}.a1i{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:rgba(155,140,255,.18)}.a1t{flex:1;display:flex;flex-direction:column;gap:1px}.a1t small{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.a1t b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.a1t em{font-style:normal;font-size:12.5px;color:var(--soft)}.a1b>i{font-style:normal;font-size:22px;color:var(--soft)}.a1c.live{border-color:rgba(255,209,102,.55);box-shadow:0 0 0 3px rgba(255,209,102,.14)}.a1c.live .a1i{background:rgba(255,209,102,.22)}.amg{display:grid;gap:8px;margin:10px 0}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.a1c{padding:0;overflow:hidden}.a1b{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;background:none;border:0;color:inherit;font:inherit}.a1i{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:rgba(155,140,255,.18)}.a1t{flex:1;display:flex;flex-direction:column;gap:1px}.a1t small{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.a1t b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.a1t em{font-style:normal;font-size:12.5px;color:var(--soft)}.a1b>i{font-style:normal;font-size:22px;color:var(--soft)}.a1c.live{border-color:rgba(255,209,102,.55);box-shadow:0 0 0 3px rgba(255,209,102,.14)}.a1c.live .a1i{background:rgba(255,209,102,.22)}.a1c.imx{border-color:rgba(255,143,128,.6);box-shadow:0 0 0 3px rgba(255,143,128,.16)}.a1c.imx .a1i{background:rgba(255,143,128,.2)}.amg{display:grid;gap:8px;margin:10px 0}</style>`);
 let a1Rung=0;
-function a1Tick(){const c=$('a1c');if(!c)return;const now=Date.now(),n=a1On()&&EV.length?a1Next(now):null;
- if(!n){c.hidden=true;return}
- const live=now>=n.t,show=live||n.t-now<=10*36e5;c.hidden=!show;c.classList.toggle('live',live);if(!show)return;
- if(live){$('a1L').textContent='🔔 Adzan awal telah masuk · menuju Subuh';$('a1T').textContent=mmss(n.s.t-now);$('a1S').textContent=`Subuh ${hm(n.s.t,L.tz)} · waktu sahur, tahajud & istighfar`}
- else{$('a1L').textContent='Menuju adzan awal';$('a1T').textContent=mmss(n.t-now);$('a1S').textContent=`pukul ${hm(n.t,L.tz)} · ${a1Min()} menit sebelum Subuh ${hm(n.s.t,L.tz)}`}
- if(live&&now-n.t<60e3&&a1Rung!==n.t){a1Rung=n.t;if(st.snd){beep();setTimeout(beep,1300);setTimeout(beep,2600)}
-  try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('Adzan awal · '+hm(n.t,L.tz),{body:`Subuh ${hm(n.s.t,L.tz)}. Waktunya tahajud, sahur, dan istighfar.`,tag:'a1'}))}catch(e){}}}
+function a1Tick(){const c=$('a1c');if(!c)return;const now=Date.now(),sb=EV.length?EV.find(e=>e.k==='subuh'&&e.t>now):null;
+ const A=a1On(),I=imOn();if(!sb||(!A&&!I)){c.hidden=true;return}
+ const ta=sb.t-a1Min()*MIN,ti=sb.t-imMin()*MIN,first=A?ta:ti,show=sb.t-now<=10*36e5+(sb.t-first);c.hidden=!show;if(!show)return;
+ let ph,go,ic,lbl,tm,sub;
+ if(I&&now>=ti){ph='im';go='imsak:Niat';ic='🍽️';lbl='⛔ Imsak · berhenti sahur · menuju Subuh';tm=sb.t-now;sub=`Imsak ${hm(ti,L.tz)} · Subuh ${hm(sb.t,L.tz)} · pastikan sudah berniat puasa`}
+ else if(A&&now>=ta){ph='a1';go='adzan1';ic='🌌';lbl=I?'🔔 Adzan awal telah masuk · menuju imsak':'🔔 Adzan awal telah masuk · menuju Subuh';tm=(I?ti:sb.t)-now;sub=I?`Imsak ${hm(ti,L.tz)} · Subuh ${hm(sb.t,L.tz)} · waktu sahur & tahajud`:`Subuh ${hm(sb.t,L.tz)} · waktu sahur, tahajud & istighfar`}
+ else if(A){ph='pre';go='adzan1';ic='🌌';lbl='Menuju adzan awal';tm=ta-now;sub=`pukul ${hm(ta,L.tz)}${I?` · imsak ${hm(ti,L.tz)}`:''} · Subuh ${hm(sb.t,L.tz)}`}
+ else{ph='pre';go='imsak';ic='🍽️';lbl='Menuju imsak';tm=ti-now;sub=`pukul ${hm(ti,L.tz)} · ${imMin()} menit sebelum Subuh ${hm(sb.t,L.tz)}`}
+ c.classList.toggle('live',ph!=='pre');c.classList.toggle('imx',ph==='im');c.querySelector('.a1b').dataset.open=go;c.querySelector('.a1i').textContent=ic;
+ $('a1L').textContent=lbl;$('a1T').textContent=mmss(tm);$('a1S').textContent=sub;
+ const ring=(t,ttl,body,tag)=>{if(now>=t&&now-t<60e3&&a1Rung!==t){a1Rung=t;if(st.snd){beep();setTimeout(beep,1300);setTimeout(beep,2600)}
+  try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(ttl,{body,tag}))}catch(e){}}};
+ if(A)ring(ta,'Adzan awal · '+hm(ta,L.tz),`Subuh ${hm(sb.t,L.tz)}. Waktunya tahajud, sahur, dan istighfar.`,'a1');
+ if(I)ring(ti,'Imsak · '+hm(ti,L.tz),`Subuh ${hm(sb.t,L.tz)}. Segera akhiri sahur dan pastikan sudah berniat.`,'im')}
 setInterval(a1Tick,1000);
 /* baris jadwal */
 {const os=schedHTML;schedHTML=function(now,cur,nxt){let h=os(now,cur,nxt);if(!a1On())return h;const sb=EV.find(e=>e.k==='subuh'&&e.ymd===todayK);if(!sb)return h;const t=sb.t-a1Min()*MIN,i=h.indexOf('data-k="subuh"');if(i<0)return h;const j=h.lastIndexOf('<button',i);
  const row=`<button class="it i" data-k="adzan1"><span class="st"></span><span class="ic">🌌</span><span><span class="n">Adzan awal</span><span class="k">Sunnah</span></span><span class="t">${hm(t,L.tz)}<small>${a1Min()} mnt sblm Subuh</small></span><span class="d">Membangunkan untuk tahajud, sahur & istighfar</span></button>`;return h.slice(0,j)+row+h.slice(j)}}
 /* kartu hari ini */
-{const ot=renderToday;renderToday=function(now){ot(now);const n=a1On()&&a1Next(now);if(n&&now>=n.t){$('today').insertAdjacentHTML('afterbegin',`<button class="tc hot" data-open="adzan1:Amalan"><span class="ic">🌌</span><span><b>Waktu sahur · setelah adzan awal</b><small>Tahajud, witir, sahur & istighfar hingga Subuh ${hm(n.s.t,L.tz)}</small></span><i>›</i></button>`)}}}
+{const ot=renderToday;renderToday=function(now){ot(now);const n=a1On()&&a1Next(now);if(n&&now>=n.t&&!(imOn()&&now>=n.s.t-imMin()*MIN)){$('today').insertAdjacentHTML('afterbegin',`<button class="tc hot" data-open="adzan1:Amalan"><span class="ic">🌌</span><span><b>Waktu sahur · setelah adzan awal</b><small>Tahajud, witir, sahur & istighfar hingga Subuh ${hm(n.s.t,L.tz)}</small></span><i>›</i></button>`)}}}
 /* pengaturan */
 $('sSnd').closest('.fld').insertAdjacentHTML('afterend',`<div class="fld"><label for="sA1">Adzan awal<small>Hitung mundur & bunyi sebelum Subuh</small></label><input id="sA1" class="tog" type="checkbox"></div><div class="fld"><label for="sA1m">Waktu adzan awal<small>Menit sebelum Subuh</small></label><select id="sA1m">${[30,45,60,90,120].map(v=>`<option value="${v}">${v} menit</option>`).join('')}</select></div>`);
 $('sA1').checked=a1On();$('sA1m').value=String(a1Min());
 $('sA1').onchange=e=>{st.a1Off=!e.target.checked;save();lastSched='';a1Tick()};
 $('sA1m').onchange=e=>{st.a1m=+e.target.value;save();lastSched='';a1Tick()};
+a1Tick();
+
+/* ================= IMSAK & PUASA ================= */
+Object.assign(REF,{
+ b1921:["Hadits","HR. al-Bukhari no. 1921; Muslim no. 1097","Zaid bin Tsabit: «Kami sahur bersama Nabi ﷺ, lalu beliau berdiri untuk shalat.» Ditanya jarak antara keduanya: «Sekitar (membaca) lima puluh ayat.»"],
+ baq187:["Al-Qur'an","QS. al-Baqarah: 187","«…Makan dan minumlah hingga jelas bagimu benang putih dari benang hitam, yaitu fajar…»"],
+ ad2454:["Hadits","HR. Abu Dawud no. 2454; at-Tirmidzi no. 730; an-Nasa'i no. 2331","«Siapa yang tidak berniat puasa (wajib) sebelum fajar, tidak ada puasa baginya.»"],
+ m1154:["Hadits","HR. Muslim no. 1154","Nabi ﷺ pernah bertanya di pagi hari apakah ada makanan; ketika tidak ada, beliau bersabda «Kalau begitu aku berpuasa» — dasar bolehnya niat puasa sunnah di siang hari selama belum makan."],
+ b1904:["Hadits","HR. al-Bukhari no. 1904; Muslim no. 1151","Allah berfirman: «Setiap amal anak Adam untuknya kecuali puasa; puasa itu untuk-Ku dan Aku yang membalasnya.» Orang berpuasa memiliki dua kegembiraan: saat berbuka dan saat bertemu Rabbnya."],
+ b1896:["Hadits","HR. al-Bukhari no. 1896; Muslim no. 1152","Di surga ada pintu bernama ar-Rayyan, yang dimasuki khusus oleh orang-orang yang berpuasa."],
+ b38:["Hadits","HR. al-Bukhari no. 38; Muslim no. 760","«Siapa berpuasa Ramadhan karena iman dan mengharap pahala, diampuni dosanya yang telah lalu.»"],
+ b2840:["Hadits","HR. al-Bukhari no. 2840; Muslim no. 1153","Siapa berpuasa sehari di jalan Allah, Allah menjauhkan wajahnya dari neraka sejauh tujuh puluh tahun."],
+ b1981:["Hadits","HR. al-Bukhari no. 1981; Muslim no. 721","Abu Hurairah: kekasihku ﷺ berwasiat tiga hal — puasa tiga hari setiap bulan, dua rakaat Dhuha, dan witir sebelum tidur."],
+ t761:["Hadits","HR. at-Tirmidzi no. 761; an-Nasa'i no. 2424","Puasa tiga hari tiap bulan dianjurkan pada tanggal 13, 14, dan 15 Hijriah (ayyamul bidh)."],
+ b1131:["Hadits","HR. al-Bukhari no. 1131; Muslim no. 1159","«Puasa yang paling dicintai Allah adalah puasa Dawud: sehari berpuasa, sehari tidak.»"],
+ t3598:["Hadits","HR. at-Tirmidzi no. 3598","Tiga orang yang doanya tidak ditolak, di antaranya orang yang berpuasa hingga ia berbuka."],
+ ij1753:["Hadits","HR. Ibnu Majah no. 1753","Doa orang berpuasa ketika berbuka tidak ditolak; Abdullah bin ‘Amr membaca «Allâhumma innî as’aluka birahmatika…»."]});
+const NP=(h,ar,la,id,r)=>({h,ar,la,id,r});
+const IMN={
+ qadha:NP("Niat puasa qadha Ramadhan","نَوَيْتُ صَوْمَ غَدٍ عَنْ قَضَاءِ فَرْضِ شَهْرِ رَمَضَانَ لِلّٰهِ تَعَالَى","Nawaitu shauma ghadin ‘an qadlâ’i fardli syahri Ramadlâna lillâhi ta‘âlâ.","Aku niat berpuasa esok hari untuk mengqadha fardhu bulan Ramadhan karena Allah Ta‘ala. (Wajib berniat di malam hari.)",["ad2454"]),
+ nadzar:NP("Niat puasa nadzar","نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ النَّذْرِ فَرْضًا لِلّٰهِ تَعَالَى","Nawaitu shauma ghadin ‘an adâ’in nadzri fardlan lillâhi ta‘âlâ.","Aku niat berpuasa esok hari untuk menunaikan nadzar, fardhu karena Allah Ta‘ala. (Wajib berniat di malam hari.)",["ad2454"]),
+ senin:NP("Niat puasa Senin","نَوَيْتُ صَوْمَ يَوْمِ الْاِثْنَيْنِ سُنَّةً لِلّٰهِ تَعَالَى","Nawaitu shauma yaumil itsnaini sunnatan lillâhi ta‘âlâ.","Aku niat berpuasa hari Senin, sunnah karena Allah Ta‘ala.",["t747"]),
+ kamis:NP("Niat puasa Kamis","نَوَيْتُ صَوْمَ يَوْمِ الْخَمِيْسِ سُنَّةً لِلّٰهِ تَعَالَى","Nawaitu shauma yaumil khamîsi sunnatan lillâhi ta‘âlâ.","Aku niat berpuasa hari Kamis, sunnah karena Allah Ta‘ala.",["t747"]),
+ bidh:NP("Niat puasa Ayyamul Bidh (13–15 Hijriah)","نَوَيْتُ صَوْمَ أَيَّامِ الْبِيْضِ سُنَّةً لِلّٰهِ تَعَالَى","Nawaitu shauma ayyâmil bîdli sunnatan lillâhi ta‘âlâ.","Aku niat berpuasa hari-hari putih (tanggal 13, 14, 15), sunnah karena Allah Ta‘ala.",["t761","b1981"]),
+ dawud:NP("Niat puasa Dawud","نَوَيْتُ صَوْمَ دَاوُدَ سُنَّةً لِلّٰهِ تَعَالَى","Nawaitu shauma Dâwuda sunnatan lillâhi ta‘âlâ.","Aku niat puasa Dawud, sunnah karena Allah Ta‘ala.",["b1131"]),
+ doaBuka3:NP("Doa ketika berbuka (riwayat Ibnu Majah)","اَللّٰهُمَّ إِنِّيْ أَسْأَلُكَ بِرَحْمَتِكَ الَّتِيْ وَسِعَتْ كُلَّ شَيْءٍ أَنْ تَغْفِرَ لِيْ","Allâhumma innî as’aluka birahmatikal latî wasi‘at kulla syai’in an taghfira lî.","Ya Allah, aku memohon kepada-Mu dengan rahmat-Mu yang meliputi segala sesuatu, agar Engkau mengampuniku.",["ij1753"])};
+const amG=k=>(typeof AM!=='undefined'&&AM[k])?AM[k]:null;
+function imParts(){const m=imMin(),sb=EV.find(e=>e.k==='subuh'&&e.ymd===todayK),nx=EV.find(e=>e.k==='subuh'&&e.t>Date.now());
+ const row=(l,v)=>`<div class="ket"><b>${l}</b> ${v}</div>`;
+ return [
+ {l:'Imsak',html:intro(`<p><b>Imsak</b> adalah batas kehati-hatian (ihtiyath) untuk berhenti makan dan minum sahur, ${m} menit sebelum Subuh — sebagaimana jadwal imsakiyah Kemenag dan PBNU. Berlaku untuk <b>puasa wajib</b> (Ramadhan, qadha, nadzar, kafarat) maupun <b>puasa sunnah</b>.</p><p>Secara hukum, batas akhir makan dan minum adalah <b>terbit fajar (Subuh)</b>. Imsak memberi jeda kira-kira seukuran membaca lima puluh ayat, seperti jarak antara sahur Nabi ﷺ dan shalat Subuh, agar tidak terlewat fajar.</p>`,["baq187","b1921"])+
+  `<div class="st op"><div class="bd" style="display:block;padding-top:4px"><div class="tx"><div class="h">Waktu ${nx&&nx!==sb?'besok':'hari ini'}</div>${nx?row('Adzan awal',hm(nx.t-a1Min()*MIN,L.tz))+row('Imsak',hm(nx.t-m*MIN,L.tz))+row('Subuh',hm(nx.t,L.tz)):''}<div class="ket" style="margin-top:6px">Selisih imsak bisa diubah di Atur → Pengingat.</div></div></div></div>`+
+  intro(`<p><b>Adab sahur:</b> niat di malam hari (wajib untuk puasa fardhu), sahur walau seteguk air karena ada berkahnya, mengakhirkan sahur mendekati imsak, lalu bersiap shalat Subuh berjamaah.</p>`,["b1923","ad2454"])},
+ {l:'Niat',html:intro(`<p><b>Puasa wajib</b> (Ramadhan, qadha, nadzar) harus diniatkan pada malam hari sebelum fajar. <b>Puasa sunnah</b> boleh diniatkan hingga sebelum tergelincir matahari (zawal), selama belum makan, minum, atau melakukan yang membatalkan sejak fajar.</p>`,["ad2454","m1154"])+
+  `<div class="rk">Puasa wajib</div>`+readList([amG('nRamadhan'),amG('nRamadhanBln'),IMN.qadha,IMN.nadzar].filter(Boolean),'subuh')+
+  `<div class="rk">Puasa sunnah</div>`+readList([IMN.senin,IMN.kamis,IMN.bidh,IMN.dawud,amG('nSyawal'),amG('nTarwiyah'),amG('nArafah'),amG('nTasua'),amG('nAsyura'),amG('nRajab'),amG('nSyaban')].filter(Boolean),'subuh')},
+ {l:'Keutamaan',html:intro(`<p><b>Keutamaan puasa:</b></p><ul><li>Puasa adalah ibadah yang Allah sendiri yang membalasnya; orang berpuasa punya dua kegembiraan — saat berbuka dan saat bertemu Rabbnya.</li><li>Ada pintu surga khusus, <b>ar-Rayyan</b>, bagi orang yang berpuasa.</li><li>Puasa Ramadhan karena iman dan mengharap pahala menghapus dosa yang telah lalu.</li><li>Puasa sehari di jalan Allah menjauhkan dari neraka tujuh puluh tahun.</li><li>Doa orang berpuasa tidak ditolak hingga ia berbuka.</li></ul>`,["b1904","b1896","b38","b2840","t3598"])+
+  intro(`<p><b>Puasa sunnah dan keutamaannya:</b></p><ul><li><b>Senin & Kamis</b> — hari amal diperlihatkan kepada Allah.</li><li><b>Ayyamul Bidh</b> (13, 14, 15 Hijriah) — puasa tiga hari tiap bulan seperti puasa sepanjang tahun.</li><li><b>Puasa Dawud</b> — puasa yang paling dicintai Allah.</li><li><b>Enam hari Syawal</b> — bersama Ramadhan seperti puasa setahun.</li><li><b>Arafah</b> — menghapus dosa setahun lalu dan setahun mendatang; <b>Asyura</b> — menghapus dosa setahun lalu.</li></ul>`,["t747","t761","b1131","m1164","m1162"])},
+ {l:'Doa',html:intro(`<p>Bacaan yang dianjurkan di sekitar sahur dan ketika berbuka. Waktu berbuka adalah salah satu waktu doa yang mustajab.</p>`,["t3598"])+
+  `<div class="rk">Menjelang imsak</div>`+readList([A1.istighfar,A1.afwu].filter(Boolean),'subuh')+
+  `<div class="rk">Ketika berbuka</div>`+readList([amG('buka1'),amG('buka2'),IMN.doaBuka3].filter(Boolean),'maghrib')+
+  (amG('qadar')?`<div class="rk">Malam Ramadhan</div>`+readList([amG('qadar')],'isya'):'')}]}
+{const og=openGuide;openGuide=function(k,part){if(k!=='imsak')return og(k,part);$('sheet').classList.remove('dkmode');SH={nm:'Imsak & Puasa',wk:'subuh',build:imParts};PARTS=SH.build();curPart=0;
+ if(part){const i=PARTS.findIndex(p=>p.l.includes(part));if(i>=0)curPart=i}
+ $('shT').textContent='Imsak & Puasa';$('shS').textContent=`Imsak ${imMin()} menit sebelum Subuh · puasa wajib & sunnah`;renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
+{const os=schedHTML;schedHTML=function(now,cur,nxt){let h=os(now,cur,nxt);if(!imOn())return h;const sb=EV.find(e=>e.k==='subuh'&&e.ymd===todayK);if(!sb)return h;const i=h.indexOf('data-k="subuh"');if(i<0)return h;const j=h.lastIndexOf('<button',i);
+ const row=`<button class="it i" data-k="imsak"><span class="st"></span><span class="ic">🍽️</span><span><span class="n">Imsak</span><span class="k">Puasa</span></span><span class="t">${hm(sb.t-imMin()*MIN,L.tz)}<small>${imMin()} mnt sblm Subuh</small></span><span class="d">Batas sahur puasa wajib & sunnah</span></button>`;return h.slice(0,j)+row+h.slice(j)}}
+{const ot=renderToday;renderToday=function(now){ot(now);if(!imOn())return;const sb=EV.find(e=>e.k==='subuh'&&e.t>now);if(!sb)return;const ti=sb.t-imMin()*MIN;
+ const pz=dayEvents(todayUTC+(parts(now,L.tz).h>=12?864e5:0)).some(e=>/Puasa|Ramadhan/.test(e.nm))||hijriOf(todayUTC).m===9;
+ if(now>=ti)$('today').insertAdjacentHTML('afterbegin',`<button class="tc hot" data-open="imsak:Niat"><span class="ic">🍽️</span><span><b>Imsak · ${hm(ti,L.tz)}</b><small>Akhiri sahur sebelum Subuh ${hm(sb.t,L.tz)} · niat puasa</small></span><i>›</i></button>`);
+ else if(pz&&sb.t-now<=12*36e5)$('today').insertAdjacentHTML('beforeend',`<button class="tc" data-open="imsak"><span class="ic">🍽️</span><span><b>Imsak ${hm(ti,L.tz)} · Subuh ${hm(sb.t,L.tz)}</b><small>Untuk yang berpuasa · niat, keutamaan & doa</small></span><i>›</i></button>`)}}
+$('sA1m').closest('.fld').insertAdjacentHTML('afterend',`<div class="fld"><label for="sIm">Imsak<small>Hitung mundur & bunyi batas sahur</small></label><input id="sIm" class="tog" type="checkbox"></div><div class="fld"><label for="sImm">Waktu imsak<small>Kemenag/PBNU: 10 menit sebelum Subuh</small></label><select id="sImm">${[5,8,10,12,15].map(v=>`<option value="${v}">${v} menit</option>`).join('')}</select></div>`);
+$('sIm').checked=imOn();$('sImm').value=String(imMin());
+$('sIm').onchange=e=>{st.imOff=!e.target.checked;save();lastSched='';a1Tick()};
+$('sImm').onchange=e=>{st.imm=+e.target.value;save();lastSched='';a1Tick()};
 a1Tick();
 
 renderBelajar();
