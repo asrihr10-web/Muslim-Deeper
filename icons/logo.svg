@@ -1,0 +1,19 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'>
+<defs>
+<linearGradient id='bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#2a2470'/><stop offset='.55' stop-color='#17134a'/><stop offset='1' stop-color='#0b0a26'/></linearGradient>
+<linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#ffe7a3'/><stop offset='.5' stop-color='#f2c25b'/><stop offset='1' stop-color='#b9832b'/></linearGradient>
+<radialGradient id='glow' cx='.5' cy='.58' r='.45'><stop offset='0' stop-color='#ffd98a' stop-opacity='.35'/><stop offset='1' stop-color='#ffd98a' stop-opacity='0'/></radialGradient>
+<linearGradient id='in' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#3a2f9a'/><stop offset='1' stop-color='#120f3a'/></linearGradient>
+<mask id='cm'><rect width='512' height='512' fill='white'/><circle cx='275' cy='300' r='36' fill='black'/></mask>
+</defs>
+<rect width='512' height='512' rx='112' fill='url(#bg)'/>
+<path d='M256.0,42.0L320.3,100.8L407.3,104.7L411.2,191.7L470.0,256.0L411.2,320.3L407.3,407.3L320.3,411.2L256.0,470.0L191.7,411.2L104.7,407.3L100.8,320.3L42.0,256.0L100.8,191.7L104.7,104.7L191.7,100.8Z' fill='none' stroke='url(#g)' stroke-width='5' opacity='.28'/>
+<rect width='512' height='512' rx='112' fill='url(#glow)'/>
+<path d='M138.0 392.0V242.0C138.0 161.7 213.5 122.3 256.0 96.0C298.5 122.3 374.0 161.7 374.0 242.0V392.0Z' fill='none' stroke='url(#g)' stroke-width='14' stroke-linejoin='round'/>
+<path d='M166.0 392.0V274.0C166.0 200.3 223.6 164.1 256.0 140.0C288.4 164.1 346.0 200.3 346.0 274.0V392.0Z' fill='none' stroke='url(#g)' stroke-width='9' opacity='.75' stroke-linejoin='round'/>
+<path d='M194.0 392.0V306.0C194.0 238.9 233.7 206.0 256.0 184.0C278.3 206.0 318.0 238.9 318.0 306.0V392.0Z' fill='url(#in)' stroke='url(#g)' stroke-width='6' opacity='1' stroke-linejoin='round'/>
+<circle cx='256' cy='306' r='40' fill='url(#g)' mask='url(#cm)'/>
+<path d='M286.0,271.0L288.3,278.5L295.2,274.8L291.5,281.7L299.0,284.0L291.5,286.3L295.2,293.2L288.3,289.5L286.0,297.0L283.7,289.5L276.8,293.2L280.5,286.3L273.0,284.0L280.5,281.7L276.8,274.8L283.7,278.5Z' fill='#fff3cf'/>
+<path d='M118 392H394' stroke='url(#g)' stroke-width='14' stroke-linecap='round'/>
+<path d='M256.0,66.0L258.3,72.5L264.5,69.5L261.5,75.7L268.0,78.0L261.5,80.3L264.5,86.5L258.3,83.5L256.0,90.0L253.7,83.5L247.5,86.5L250.5,80.3L244.0,78.0L250.5,75.7L247.5,69.5L253.7,72.5Z' fill='url(#g)'/>
+</svg>

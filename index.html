@@ -44,7 +44,7 @@ body{font-feature-settings:"cv62" 1}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Muslim Deeper">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <style>.tsstr{--glow:#ffd166}
 .tbd{box-shadow:inset -4px -6px 10px rgba(0,0,0,.35),inset 3px 4px 6px rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.22),0 0 12px 2px color-mix(in srgb,var(--glow) 55%,transparent)!important;transition:box-shadow .2s}
 .tbd.cur{outline:3px solid rgba(255,209,102,.85)!important;outline-offset:3px;box-shadow:inset -4px -6px 10px rgba(0,0,0,.3),inset 3px 4px 8px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.35),0 0 22px 6px color-mix(in srgb,var(--glow) 80%,transparent)!important}
@@ -99,6 +99,7 @@ body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 .topbtn{display:flex;gap:8px}
 .topr #locBtn{max-width:min(170px,44vw)!important;min-width:0;min-height:24px!important;padding:0 9px!important;font-size:11.5px!important;font-weight:600;gap:3px;border-radius:999px}.topr #locName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 </style>
+<style>.top .brand .logo{background:none!important;padding:0;box-shadow:0 4px 14px rgba(0,0,0,.25),0 0 14px rgba(242,194,91,.25);border-radius:11px;overflow:hidden}.top .brand .logo img{width:100%;height:100%;display:block}</style>
 </head>
 <body data-phase="night">
 
@@ -121,7 +122,7 @@ body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 <div class="glow"></div>
 <div class="app">
 <header class="top">
-  <div class="brand"><span class="logo">◐</span><span>Muslim <b>Deeper</b></span></div>
+  <div class="brand"><span class="logo"><img src="icons/logo.svg" alt="Muslim Deeper" width="42" height="42"></span><span>Muslim <b>Deeper</b></span></div>
   <button class="pill" id="locBtn" aria-label="Ganti lokasi">📍 <span id="locName">Lokasi</span></button>
   <button class="pill gear" id="methodPill" aria-label="Pengaturan">⚙️</button>
 </header>
