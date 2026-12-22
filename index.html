@@ -1949,14 +1949,40 @@ function loadMI(){if(MI)return Promise.resolve(MI);if(MIL)return MIL;MIL=(async(
  const r=await fetch('data/mushaf-id.json');if(!r.ok)throw new Error(r.status);const j=await r.json();try{if(window.caches)(await caches.open('md-data')).put(K,new Response(JSON.stringify(j)))}catch(e){}return MI=j})();MIL.catch(()=>{MIL=null});return MIL}
 const mSiap=ps=>mInd()?Promise.all([loadMI(),loadMV(),document.fonts.load('24px LPMQ','ب')]):Promise.all([loadMV(),...ps.map(mfLoad)]);
 /* lebar baris dalam em & tinggi baris; baris yang lebih lebar dari 21,5em dirapatkan sedikit */
-const mEm=p=>mInd()?Math.min(21.5,Math.max(18.6,...MI[p-1].filter(l=>l[0]==='a').map(l=>l[1]))):17.2;
+const mEm=p=>mInd()?Math.min(21.5,Math.max(18.6,...MI[p-1].filter(l=>l[0]==='a').map(l=>l[1]+.15*(l.length-2)/4))):17.2;
 const mLh=p=>mInd()?(p<=2?2.5:2.25):(p<=2?2.3:2.08);
 const mKata=(s,a)=>{const t=Q[s-1][4][a-1][0];return (st.qTj?tajwid(t):esc(t)).split(/ (?![^<]*>)/)};
-function mBarisInd(p,hl,bmOf){const E=mEm(p),M={};return MI[p-1].map(l=>{if(l[0]==='s')return `<div class="ml ml-s">${mSurahBox(l[1])}</div>`;if(l[0]==='b')return `<div class="ml ml-b" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>`;
-  let n=0;const R=[];for(let i=2;i<l.length;i+=4){const [s,a,x,y]=l.slice(i,i+4),k=s+':'+a,W=M[k]=M[k]||mKata(s,a),bm=bmOf(s,a);n+=y-x;
-   R.push(`<span class="mw${hl&&hl[0]===s&&hl[1]===a?' hl':''}" data-sa="${k}"${bm?` style="--bc:${bm.col}" data-bm="1"`:''}>${W.slice(x,y).join(' ')}${y===W.length?`<i class="mno">${AN(a)}</i>`:''}</span>`)}
-  const sisa=E-l[1],rapat=l[1]>E?E/l[1]:1,ws=l[1]>E*(p<596&&p>2?.6:.82)&&sisa>0&&n>1?sisa/(n-1):0;
-  return `<div class="ml" lang="ar"><span class="mli" style="word-spacing:${ws.toFixed(3)}em${rapat<1?`;transform:scaleX(${rapat.toFixed(3)})`:''}">${R.join(' ')}</span></div>`}).join('')}
+/* Baris dirapikan seperti mushaf cetak: sisa lebar diisi kasyidah (ـ, hanya tampilan; teks salinan tidak berubah), lalu jarak kata */
+const KS_W=.39,mPolos=h=>h.replace(/<[^>]*>/g,'');
+function mKasyidah(W,sisa){const n=W.length;let u=Math.floor((sisa-.1*(n-1))/KS_W);if(u<1)return W;
+  const C=[];W.forEach((h,i)=>{const t=mPolos(h).replace(/[^\u0621-\u063A\u0641-\u064A]/g,''),z=t.slice(-1),y=t.slice(-2,-1);if(t.length<3||/لل/.test(t)||!/[بتثجحخسشصضطظعغفقكلمنهيئ]/.test(y))return;const k='بتثفكني'.includes(z)?3:'سشصضمةه'.includes(z)?2:0;if(!k)return;const m=potong(h);if(m)C.push({i,k,m,u:0})});
+  if(!C.length)return W;C.sort((a,b)=>b.k-a.k||b.i-a.i);const pakai=C.slice(0,Math.max(1,Math.ceil(n/2))),mx=sisa>4?4:2;let g=1;while(u>0&&g){g=0;for(const c of pakai)if(u>0&&c.u<mx){c.u++;u--;g=1}}
+  const o=W.slice();for(const c of pakai)if(c.u)o[c.i]=c.m[0]+'ـ'.repeat(c.u)+c.m[1];return o}
+/* posisi sebelum huruf terakhir kata, melewati tag warna tajwid */
+function potong(h){let z=-1,t=0;for(let i=0;i<h.length;i++){const c=h[i];if(c==='<')t=1;else if(c==='>')t=0;else if(!t&&/[\u0621-\u063A\u0641-\u064A]/.test(c))z=i}
+  if(z<1)return null;let k=z;while(h[k-1]==='>'){k=h.lastIndexOf('<',k-1)}return /[\u0621-\u06FF]/.test(h[k-1]||'')?[h.slice(0,k),h.slice(k)]:null}
+/* warna tanda waqaf: لا hijau, قلى/م merah, lainnya biru */
+const mWaqf=h=>h.replace(/([\u06D6-\u06DB])((?:<\/[^>]*>)*)$/,(m,c,t)=>`${t}<i class="wq${c==='\u06D9'?' wq-l':c==='\u06D7'||c==='\u06D8'?' wq-q':''}">&nbsp;${c}</i>`);
+function mBarisInd(p,hl,bmOf){const E=mEm(p),M={};return MI[p-1].map(l=>{if(l[0]==='s')return `<div class="ml ml-s">${mSurahInd(l[1],p)}</div>`;if(l[0]==='b')return `<div class="ml ml-b" lang="ar">بِسْــــــمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْـــــمِ</div>`;
+  const G=[];let A=[],rk=0;for(let i=2;i<l.length;i+=4){const [s,a,x,y]=l.slice(i,i+4),k=s+':'+a,W=M[k]=M[k]||mKata(s,a),K=W.slice(x,y);G.push([s,a,k,K.length,y===W.length]);A.push(...K);if(K.some(w=>w.includes('\u08D6')))rk=1}
+  const sisa=E-l[1],penuh=p>2&&l[1]>E*.6&&A.length>1;if(penuh&&sisa>0)A=mKasyidah(A,sisa);
+  let c=0;const R=G.map(([s,a,k,n,akhir])=>{const bm=bmOf(s,a),t=A.slice(c,c+=n).map(mWaqf).join(' ');return `<span class="mw${hl&&hl[0]===s&&hl[1]===a?' hl':''}" data-sa="${k}"${bm?` style="--bc:${bm.col}" data-bm="1"`:''}>${t}${akhir?`<i class="mno"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mRos"/></svg><b>${AN(a)}</b></i>`:''}</span>`});
+  if(!G[G.length-1][4])R.push(R.pop().replace(/<i class="wq([^"]*">[^<]*<\/i><\/span>)$/,'<i class="wq wq-u$1'));
+  return `<div class="ml" lang="ar"><span class="mli" data-n="${penuh?A.length:0}">${R.join(' ')}</span>${rk?'<i class="mrk" aria-label="Ruku\'">ع</i>':''}</div>`}).join('')}
+/* ratakan kiri-kanan memakai lebar sebenarnya */
+function mRata(t){const E=t.clientWidth-parseFloat(getComputedStyle(t).paddingLeft)*2,L=[...t.querySelectorAll('.mli')];L.forEach(x=>{x.style.wordSpacing='0px';x.style.transform=''});
+  const w=L.map(x=>x.offsetWidth);L.forEach((x,i)=>{const n=+x.dataset.n,d=E-w[i];if(d<0)x.style.transform=`scaleX(${(E/w[i]).toFixed(4)})`;else if(n>1)x.style.wordSpacing=(d/(n-1)).toFixed(3)+'px'})}
+/* Hiasan: warna dari variabel tema, jadi ikut berganti bersama tema */
+const mOrnDef=p=>`<defs><pattern id="mo${p}" width="40" height="20" patternUnits="userSpaceOnUse" x="-20"><rect width="40" height="20" fill="var(--o1)"/><path d="M0 0L9 0L0 9ZM40 0L31 0L40 9ZM0 20L9 20L0 11ZM40 20L31 20L40 11Z" fill="var(--o3)"/><path d="M3 10C10 9 11 1.5 20 1.2C29 1.5 30 9 37 10C30 11 29 18.500 20 18.800C11 18.500 10 11 3 10Z" fill="var(--o2)"/><path d="M8.500 10C13 9 14 4.300 20 4C26 4.300 27 9 31.500 10C27 11 26 15.700 20 16C14 15.700 13 11 8.500 10Z" fill="var(--o1)"/><g fill="var(--o4)"><ellipse cx="20" cy="7.200" rx="1.700" ry="2.400"/><ellipse cx="20" cy="12.800" rx="1.700" ry="2.400"/><ellipse cx="16.600" cy="10" rx="2.600" ry="1.600"/><ellipse cx="23.400" cy="10" rx="2.600" ry="1.600"/></g><circle cx="20" cy="10" r="1.500" fill="var(--o2)"/><g fill="var(--o2)"><circle cx="0" cy="10" r="2.200"/><circle cx="40" cy="10" r="2.200"/><circle cx="8" cy="4" r="1.100"/><circle cx="32" cy="4" r="1.100"/><circle cx="8" cy="16" r="1.100"/><circle cx="32" cy="16" r="1.100"/></g></pattern>
+<pattern id="mt${p}" href="#mo${p}" patternTransform="scale(${MB/20})"/><pattern id="mf${p}" width="20" height="5" patternUnits="userSpaceOnUse" x="-10"><path d="M10 0L12 2.500L16 5L4 5L8 2.500Z" fill="var(--o2)"/><path d="M0 2L2.500 5L-2.500 5ZM20 2L22.500 5L17.500 5Z" fill="var(--o1)"/></pattern></defs>`;
+const MB=15,MF_=4;
+function mBingkai(p){const R=p%2===1,b=MB+MF_;
+  const datar=`<rect x="-1500" width="3000" height="4" y="0" fill="url(#mf${p})"/><g transform="translate(0 ${MF_})"><rect x="-1500" width="3000" height="${MB}" fill="url(#mt${p})"/><path d="M-1500 .6H1500M-1500 ${MB-.6}H1500" stroke="var(--o2)" stroke-width="1.200"/></g>`;
+  const tegak=`<g transform="rotate(-90)"><rect x="-1500" width="3000" height="4" fill="url(#mf${p})"/><g transform="translate(0 ${MF_})"><rect x="-1500" width="3000" height="${MB}" fill="url(#mt${p})"/><path d="M-1500 .6H1500M-1500 ${MB-.6}H1500" stroke="var(--o2)" stroke-width="1.200"/></g></g>`;
+  const pojok=`<rect width="${b}" height="${b}" fill="var(--paper)"/><rect x="2" y="2" width="${b-2}" height="${b-2}" rx="3" fill="var(--o1)" stroke="var(--o2)" stroke-width="1.200"/><g transform="translate(${b/2+1} ${b/2+1})"><path d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" fill="var(--o2)"/><path d="M0-7L2-2L7 0L2 2L0 7L-2 2L-7 0L-2-2Z" transform="rotate(45) scale(.72)" fill="var(--o4)"/><circle r="1.800" fill="var(--o1)"/></g>`;
+  const at=(x,y,g,fx,fy)=>`<svg x="${x}" y="${y}" overflow="visible"><g transform="scale(${fx} ${fy})">${g}</g></svg>`,sx=R?'100%':'0',f=R?-1:1;
+  return `<svg class="mor" width="100%" height="100%" aria-hidden="true">${mOrnDef(p)}${at('50%','0',datar,1,1)}${at('50%','100%',datar,1,-1)}${at(sx,'50%',tegak,f,1)}${at(sx,'0',pojok,f,1)}${at(sx,'100%',pojok,f,-1)}<line x1="${R?'0':'100%'}" x2="${R?'0':'100%'}" y1="${MF_}" y2="100%" stroke="var(--o2)" stroke-width="3"/></svg>`}
+function mSurahInd(s,p){const S=Q[s-1];return `<div class="mss"><svg width="100%" height="100%" aria-hidden="true"><svg x="50%" y="50%" overflow="visible"><rect x="-1500" y="-100" width="3000" height="200" fill="url(#mt${p})"/></svg></svg><span class="mss-a">${S[3]==='Makkiyah'?'مَكِّيَّةٌ':'مَدَنِيَّةٌ'}</span><span class="mss-n" lang="ar">سُوْرَةُ ${S[0]}</span><span class="mss-a">اٰيَاتُهَا&nbsp;<b>${AN(S[4].length)}</b></span></div>`}
 function mSurahBox(s){const S=Q[s-1];return `<div class="mss"><span class="mss-a">${S[3]==='Makkiyah'?'مَكِّيَّة':'مَدَنِيَّة'}</span><span class="mss-n" lang="ar">سُورَةُ ${S[0]}</span><span class="mss-a">آيَاتُهَا ${AN(S[4].length)}</span></div>`}
 /* Dua halaman berdampingan (tablet mendatar): ganjil di kanan, genap di kiri, seperti mushaf cetak */
 const mWide=()=>innerWidth>=700&&innerHeight>=460&&innerWidth>innerHeight;
@@ -1969,7 +1995,7 @@ function mPageHTML(p,hl){const f=QMETA.p[p-1],B=bmGet();const bmOf=(s,a)=>B.find
  const lines=mInd()?mBarisInd(p,hl,bmOf):MV[p-1].map(l=>{if(l[0]==='s')return `<div class="ml ml-s">${mSurahBox(l[1])}</div>`;if(l[0]==='b')return `<div class="ml ml-b" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>`;
   let h='';for(let i=2;i<l.length;i+=3){const s=l[i],a=l[i+1],bm=bmOf(s,a);h+=`<span class="mw${hl&&hl[0]===s&&hl[1]===a?' hl':''}" data-sa="${s}:${a}"${bm?` style="--bc:${bm.col}" data-bm="1"`:''}>${l[i+2]}</span>`}
   return `<div class="ml${l[1]?' ml-c':''}" style="font-family:qpc${p};font-palette:${mPal(p)}">${h}</div>`}).join('');
- return `<div class="mpg${p<=2?' mpg-1':''}${mInd()?' mid':''}" data-pg="${p}"><div class="mph"><span>${mSur([p]).map(s=>`${s}. ${Q[s-1][1]}`).join(' · ')}</span><b>${p}</b><span>Juz ${juzOf(...f)}</span></div><div class="mfr"><div class="mtx">${lines}</div></div><div class="mpf">${hzTxt(hizbQ(...f))}</div></div>`}
+ return `<div class="mpg${p<=2?' mpg-1':''}${mInd()?` mid ${p%2?'mr':'mk'}`:''}" data-pg="${p}">${mInd()?mBingkai(p):''}<div class="mph"><span>${mSur([p]).map(s=>`${s}. ${Q[s-1][1]}`).join(' · ')}</span><b>${p}</b><span>Juz ${juzOf(...f)}</span></div><div class="mfr"><div class="mtx">${lines}</div></div><div class="mpf">${mInd()?'':hzTxt(hizbQ(...f))}</div></div>`}
 async function openMushaf(p,hl){p=Math.max(1,Math.min(604,p));mPage=p;qPage=0;qCur=0;mDual=mWide();
  const f=QMETA.p[p-1],J=juzOf(...f),H=hizbQ(...f),ps=mPages(p),nx=ps[ps.length-1]+1,pv=ps[0]-1;
  $('shT').textContent=`Mushaf · hal. ${mRange(ps)}`;$('shS').textContent=`Juz ${J} · ${hzTxt(H)}`;
@@ -1987,9 +2013,9 @@ async function openMushaf(p,hl){p=Math.max(1,Math.min(604,p));mPage=p;qPage=0;qC
 let mRzT=0;addEventListener('resize',()=>{clearTimeout(mRzT);mRzT=setTimeout(()=>{if(mPage&&$('mpg')&&mWide()!==mDual&&!(document.activeElement&&document.activeElement.matches('input')))openMushaf(mPage)},120)});
 /* Tebal huruf mushaf: salinan bergeser tipis, warna tajwid tetap (text-stroke tidak berlaku pada font berwarna) */
 const MTB=[["0","Tipis (asli)"],["1","Tebal"],["2","Lebih tebal"]],mTbV=()=>String(st.mTb??1);
-document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="mBold" x="-5%" y="-2%" width="110%" height="104%" color-interpolation-filters="sRGB"><feOffset id="mBa" in="SourceGraphic" result="a"/><feOffset id="mBb" in="SourceGraphic" result="b"/><feOffset id="mBc" in="SourceGraphic" result="c"/><feMerge><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/></feMerge></filter></svg>`);
+document.body.insertAdjacentHTML('beforeend',`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mRos" viewBox="0 0 40 40"><g fill="var(--o5)"><path id="mRk" d="M20 .5C21 3 23 3.500 25.500 4.200C23 4.600 21.500 5.500 20 7C18.500 5.500 17 4.600 14.500 4.200C17 3.500 19 3 20 .5Z"/><use href="#mRk" transform="rotate(90 20 20)"/><use href="#mRk" transform="rotate(180 20 20)"/><use href="#mRk" transform="rotate(270 20 20)"/><use href="#mRk" transform="rotate(45 20 20) translate(4 2.500) scale(.8)"/><use href="#mRk" transform="rotate(135 20 20) translate(4 2.500) scale(.8)"/><use href="#mRk" transform="rotate(225 20 20) translate(4 2.500) scale(.8)"/><use href="#mRk" transform="rotate(315 20 20) translate(4 2.500) scale(.8)"/></g><circle cx="20" cy="20" r="15.500" fill="var(--paper)" stroke="var(--o5)" stroke-width="1.800"/><circle cx="20" cy="20" r="13" fill="none" stroke="var(--o2)" stroke-width="1"/></symbol><filter id="mBold" x="-10%" y="-2%" width="120%" height="104%" color-interpolation-filters="sRGB"><feOffset id="mBa" in="SourceGraphic" result="a"/><feOffset id="mBb" in="SourceGraphic" result="b"/><feOffset id="mBc" in="SourceGraphic" result="c"/><feMerge><feMergeNode in="a"/><feMergeNode in="b"/><feMergeNode in="c"/></feMerge></filter></svg>`);
 function mBold(fs){const v=mTbV(),d=fs*(v==='2'?.02:.0125);[['mBa',-d,0],['mBb',d,0],['mBc',0,d*1.2]].forEach(([i,x,y])=>{$(i).setAttribute('dx',x.toFixed(3));$(i).setAttribute('dy',y.toFixed(3))});document.querySelectorAll('#mpg .mtx').forEach(t=>{t.style.filter=v==='0'?'none':'url(#mBold)'});$('mpg')?.classList.toggle('mtb',v!=='0')}
-function mFit(){document.querySelectorAll('#mpg .mtx').forEach(t=>{const f=t.clientWidth/mEm(+t.closest('.mpg').dataset.pg);t.style.fontSize=f+'px';mBold(f)})}
+function mFit(){document.querySelectorAll('#mpg .mtx').forEach(t=>{const f=t.clientWidth/mEm(+t.closest('.mpg').dataset.pg);t.style.fontSize=f+'px';if(mInd())mRata(t);mBold(f)})}
 addEventListener('resize',()=>{if(mPage&&$('mpg')&&!$('sheet').classList.contains('mfull'))mFit()});
 async function mDlUI(){const el=$('mdl');if(!el||!window.caches)return;if(mInd()){el.innerHTML='';return}let n=0;try{const c=await caches.open('md-mushaf');n=(await c.keys()).length}catch(e){}
  el.innerHTML=n>=604?`<p class="note" style="text-align:center">✓ Semua 604 halaman tersimpan untuk offline.</p>`:`<button class="fb" data-mdl="1">⬇ Unduh semua halaman untuk offline (±51 MB)${n?` · ${n}/604 tersimpan`:''}</button>`}
@@ -2030,8 +2056,16 @@ html.lt .mpg{--paper:#fffdf5;--frame:#b8892c}
 .ml-s{display:flex;align-items:center;justify-content:center;height:2.08em}.ml-b{font-family:"Amiri Quran",var(--ar);font-size:.92em;color:var(--ink)}
 .mss{display:flex;align-items:center;justify-content:space-between;width:100%;height:1.6em;padding:0 .6em;border:2px solid var(--frame);border-radius:.5em;background:linear-gradient(90deg,rgba(201,162,79,.18),rgba(201,162,79,.05),rgba(201,162,79,.18));font-family:"Amiri Quran",var(--ar);line-height:1}
 .mss-n{font-size:.8em;color:var(--ink)}.mss-a{font-size:.42em;color:var(--ink2)}
-.mid .ml{display:flex;justify-content:center;font-family:"LPMQ",var(--ar);line-height:var(--lh,2.25em);height:var(--lh,2.25em)}.mid.mpg-1 .ml{line-height:2.5em;height:2.5em}.mid .ml-s{align-items:center}.mid .mss{font-family:"LPMQ",var(--ar)}.mid .mss-a{font-family:"Scheherazade New",var(--ar);font-size:.52em}
-.mli{display:block;flex:none;transform-origin:center}.mno{display:inline-flex;align-items:center;justify-content:center;width:2.273em;height:2.273em;margin:0 .227em 0 0;font:400 .55em/1 "Scheherazade New",var(--ar);word-spacing:0;vertical-align:.12em;color:var(--ink2);border:1.5px solid var(--frame);border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--paper),inset 0 0 0 2.5px var(--frame)}
+.mid{position:relative;padding:0!important;border:0!important;border-radius:3px!important;overflow:hidden;--o1:color-mix(in srgb,var(--mint) 85%,#000);--o2:var(--tg);--o3:color-mix(in srgb,var(--mint) 50%,#000);--o4:color-mix(in srgb,var(--mint) 20%,#fff);--o5:var(--o2)}#sheet{--tg:var(--gold)}
+.mor{position:absolute;inset:0;pointer-events:none}
+.mid .mph{position:relative;height:23px;padding:0 24px!important;gap:10px}.mid .mph span,.mid .mph b{flex:none;height:20px;line-height:17px;padding:0 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--o2);color:var(--ink);text-align:center;font-size:10.500px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mid .mph span:first-child{max-width:52%}
+.mid .mpf{position:relative;height:21px;padding:0;display:flex;justify-content:center;align-items:center}
+.mid .mfr{border:0;border-radius:0;background:none;padding:0 5px;position:relative}.mid.mr .mfr{margin-right:19px;padding-left:7px}.mid.mk .mfr{margin-left:19px;padding-right:7px}
+.mid .ml{position:relative;display:flex;justify-content:center;font-family:"LPMQ",var(--ar);line-height:var(--lh,2.25em);height:var(--lh,2.25em);border-bottom:1px solid color-mix(in srgb,var(--o2) 45%,transparent);box-sizing:border-box}.mid .ml:last-child{border-bottom:0}.mid.mpg-1 .mtx{padding:0}.mid .ml-s{align-items:center;border-bottom:0}.mid .ml-b{font-size:1em}
+.mid .mss{position:relative;font-family:"LPMQ",var(--ar);height:min(1.85em,92%);padding:0 5%;border:1.500px solid var(--o2);border-radius:0;background:none;overflow:hidden}.mid .mss svg{position:absolute;inset:0}.mid .mss span{position:relative;display:flex;align-items:center;justify-content:center;height:88%;border-radius:999px;background:var(--paper);border:1.500px solid var(--o2);box-shadow:inset 0 0 0 1.500px var(--paper),inset 0 0 0 2.500px var(--o1);color:var(--ink);white-space:nowrap;box-sizing:border-box}.mid .mss-n{font-size:.86em;width:38%}.mid .mss-a{font-family:"LPMQ",var(--ar);font-size:.5em;width:23%}.mid .mss-a b{font:700 1.15em/1 "Scheherazade New",var(--ar)}
+.mli{display:block;flex:none;transform-origin:center;white-space:nowrap}.mno{position:relative;display:inline-flex;align-items:center;justify-content:center;width:2.45em;height:2.45em;margin:0 .1em 0 0;font:400 .55em/1 "Scheherazade New",var(--ar);word-spacing:0;vertical-align:.12em;color:var(--ink)}.mno svg{position:absolute;inset:0;width:100%;height:100%}.mno b{position:relative;font-weight:700}
+.wq{display:inline-block;width:0;position:relative;left:.25em;direction:rtl;font-style:normal;color:var(--wb)}.wq-u{left:.55em}.wq-l{color:var(--wh)}.wq-q{color:var(--wm)}
+.mrk{position:absolute;top:50%;width:17px;height:24px;margin-top:-12px;display:flex;align-items:center;justify-content:center;font:400 13px/1 "Scheherazade New",var(--ar);color:var(--ink);background:var(--paper);border:1.500px solid var(--o2);border-radius:5px;box-sizing:border-box}.mr .mrk{right:-21px}.mk .mrk{left:-21px}
 .mjn{margin:8px 0 0}
 .mw{cursor:pointer;border-radius:4px;transition:background .6s}.mw.hl{background:rgba(255,209,102,.28)}.mw[data-bm]{box-shadow:inset 0 -3px 0 var(--bc)}.mw:active{background:rgba(255,209,102,.2)}
 .mpf{text-align:center;font-size:11px;color:var(--ink2);padding-top:6px}
@@ -2048,9 +2082,9 @@ function mFullOff(){const s=$('sheet');if(s.classList.contains('mfull')||s.class
 function mFitFull(){const w=$('mpg'),sb=$('shB');if(!w||!$('sheet').classList.contains('mfull'))return;const pgs=[...w.querySelectorAll('.mpg')];
  pgs.forEach(g=>{g.style.maxWidth='';g.querySelector('.mtx').style.padding=''});
  const cs=getComputedStyle(sb),SH=sb.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),SW=(sb.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/pgs.length;
- const M=pgs.map(g=>{const p=+g.dataset.pg,op=p<=2;return {g,op,em:mEm(p),t:g.querySelector('.mtx'),hh:g.querySelector('.mph').offsetHeight+g.querySelector('.mpf').offsetHeight+34,lines:(mInd()?MI:MV)[p-1].length,k:mLh(p)}});
- const fs=Math.max(10,Math.min(...M.map(m=>Math.min((SW-28)/m.em,(SH-m.hh)/(m.lines*m.k+(m.op?3.5:.3))))));
- M.forEach(m=>{m.t.style.fontSize=fs+'px';if(mInd()&&!m.op)m.g.style.setProperty('--lh',Math.min(m.k*1.3,Math.max(m.k,(SH-m.hh-8)/(m.lines*fs))).toFixed(3)+'em');m.g.style.maxWidth=Math.min(SW,fs*m.em+40)+'px';if(m.op)m.t.style.padding=`${Math.max(0,((SH-m.hh)-m.lines*m.k*fs)/2-6)}px 6%`});mBold(fs)}
+ const M=pgs.map(g=>{const p=+g.dataset.pg,op=p<=2;return {g,op,em:mEm(p),t:g.querySelector('.mtx'),hh:g.querySelector('.mph').offsetHeight+g.querySelector('.mpf').offsetHeight+(mInd()?12:34),lines:(mInd()?MI:MV)[p-1].length,k:mLh(p)}});
+ const fs=Math.max(10,Math.min(...M.map(m=>Math.min((SW-(mInd()?MB+MF_+14:28))/m.em,(SH-m.hh)/(m.lines*m.k+(m.op?3.5:.3))))));
+ M.forEach(m=>{m.t.style.fontSize=fs+'px';if(mInd())m.g.style.setProperty('--lh',Math.min(m.k*1.3,Math.max(m.k,(SH-m.hh-8)/(m.lines*fs))).toFixed(3)+'em');m.g.style.maxWidth=Math.min(SW,fs*m.em+(mInd()?MB+MF_+14:40))+'px';if(m.op&&!mInd())m.t.style.padding=`${Math.max(0,((SH-m.hh)-m.lines*m.k*fs)/2-6)}px 6%`});if(mInd())M.forEach(m=>mRata(m.t));mBold(fs)}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(mPage&&$('sheet').classList.contains('mfull'))requestAnimationFrame(mFitFull)}).observe($('shB'));
 addEventListener('resize',()=>{if(mPage)mFitFull()});document.addEventListener('fullscreenchange',()=>setTimeout(mFitFull,120));
 {const om=openMushaf;openMushaf=async function(p,hl){await om(p,hl);if(mPage&&$('mpg')){mFullOn();setTimeout(()=>document.querySelectorAll('#mpg .hl').forEach(x=>x.classList.remove('hl')),2500);if(!openMushaf._seen){openMushaf._seen=1;mUi(true)}}}}
@@ -2597,6 +2631,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mth]');if(
 mThCls();
 document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet.mth-l .mpg{--paper:#fffdf5;--frame:#b8892c;--ink:#1d1b2e;--soft:rgba(24,28,52,.7);--gold:#8a6a1f;color:#1d1b2e}
+#sheet.mth-l .mid{--wh:#0a8a4a;--wm:#d3262e;--wb:#2b3fa8}
+#sheet.mth-d .mid{--wh:#6be39a;--wm:#ff8f88;--wb:#8fb8ff}
+html:not(.lt) #sheet.mth-l .mid{--o1:color-mix(in srgb,var(--mint) 50%,var(--g2));--o2:color-mix(in srgb,var(--tg) 68%,#3a2400);--o3:var(--g2)}
+html.lt #sheet.mth-d .mid{--o2:color-mix(in srgb,var(--tg) 55%,#ffe9b0)}
+html:not(.lt) body #sheet.mth-d.mfull:has(.mid){background:color-mix(in srgb,var(--g1) 75%,#000)}
+html:not(.lt) #sheet.mth-d .mid{--paper:color-mix(in srgb,var(--g1) 88%,var(--g3));--o1:color-mix(in srgb,var(--g3) 82%,var(--mint));--o3:var(--g2)}
 #sheet.mth-d .mpg{--paper:#15183a;--frame:#c9a24f;--ink:#fff;--soft:rgba(255,255,255,.74);color:#fff}
 html body #sheet.mth-l.mfull{background:#f6efe0}html body #sheet.mth-d.mfull{background:#0b0d24}
 .mthr{display:flex;gap:6px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)}.mthr button{flex:1;min-height:38px;border-radius:12px;background:var(--card2);font-weight:700;font-size:13px;border:1px solid transparent;padding:0 8px}.mthr button.on{border-color:var(--gold);background:rgba(255,209,102,.18)}
