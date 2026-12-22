@@ -45,7 +45,12 @@ body{font-feature-settings:"cv62" 1}
 <meta name="apple-mobile-web-app-title" content="Muslim Deeper">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-</head>
+<style>.tsstr{--glow:#ffd166}
+.tbd{box-shadow:inset -4px -6px 10px rgba(0,0,0,.35),inset 3px 4px 6px rgba(255,255,255,.28),0 0 0 1px rgba(255,255,255,.22),0 0 12px 2px color-mix(in srgb,var(--glow) 55%,transparent)!important;transition:box-shadow .2s}
+.tbd.cur{outline:3px solid rgba(255,209,102,.85)!important;outline-offset:3px;box-shadow:inset -4px -6px 10px rgba(0,0,0,.3),inset 3px 4px 8px rgba(255,255,255,.35),0 0 0 1px rgba(255,255,255,.35),0 0 22px 6px color-mix(in srgb,var(--glow) 80%,transparent)!important}
+html.lt .tbd{box-shadow:inset -4px -6px 10px rgba(0,0,0,.3),inset 3px 4px 6px rgba(255,255,255,.35),0 0 0 1.5px rgba(40,30,80,.35),0 2px 5px rgba(20,15,50,.28),0 0 10px 2px color-mix(in srgb,var(--glow) 70%,#2a1a00 30%)!important}
+html.lt .tbd.cur{outline-color:#b7791f!important;box-shadow:inset -4px -6px 10px rgba(0,0,0,.28),inset 3px 4px 8px rgba(255,255,255,.4),0 0 0 1.5px rgba(40,30,80,.45),0 0 18px 5px color-mix(in srgb,var(--glow) 75%,#2a1a00 25%)!important}
+.tsbeads.slide .tbd.cur{animation:tbdPulse .35s ease-out}@keyframes tbdPulse{40%{filter:brightness(1.35)}}</style></head>
 <body data-phase="night">
 
 <style>
@@ -2024,7 +2029,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-kmc]');if(
 
 /* --- 6. Tasbih: digital & butiran --- */
 const TSB_DZ=[["سُبْحَانَ اللّٰهِ","Subhânallâh"],["اَلْحَمْدُ لِلّٰهِ","Alhamdulillâh"],["اَللّٰهُ أَكْبَرُ","Allâhu akbar"],["لَا إِلٰهَ إِلَّا اللّٰهُ","Lâ ilâha illallâh"],["أَسْتَغْفِرُ اللّٰهَ","Astaghfirullâh"],["اَللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ","Shalawat"],["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ","Hauqalah"],["","Bebas (tanpa lafal)"],["سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيْمِ","Subhânallâh wal hamdu lillâh wa lâ ilâha illallâh wallâhu akbar, wa lâ haula wa lâ quwwata illâ billâhil ‘aliyyil ‘azhîm","Subhânallâh walhamdulillâh … al-‘azhîm"]];
-const TSB_MAT=[["kayu","Kayu","radial-gradient(circle at 35% 30%,#e7b98a,#a8683a 55%,#5e3417)"],["gaharu","Gaharu","radial-gradient(circle at 35% 30%,#8a6a50,#4a3324 55%,#21150d)"],["batu","Batu","radial-gradient(circle at 35% 30%,#d9d9d9,#8c8c8c 55%,#3f3f3f)"],["zamrud","Zamrud","radial-gradient(circle at 35% 30%,#b9ffd9,#1fa463 50%,#0a4a2b)"],["akik","Akik","radial-gradient(circle at 35% 30%,#ffd0a8,#c8501e 50%,#6b1d0a)"],["kristal","Kristal","radial-gradient(circle at 35% 30%,#ffffff,#cfe8ff 45%,#7fa7cc)"],["mutiara","Mutiara","radial-gradient(circle at 35% 30%,#ffffff,#f1e9dd 55%,#bfae98)"],["kokka","Kokka","radial-gradient(circle at 35% 30%,#7b5b4a,#3a2418 55%,#120a06)"]];
+const TSB_MAT=[["kayu","Kayu","radial-gradient(circle at 35% 30%,#e7b98a,#a8683a 55%,#5e3417)","#f0a865"],["gaharu","Gaharu","radial-gradient(circle at 35% 30%,#8a6a50,#4a3324 55%,#21150d)","#d6a274"],["batu","Batu","radial-gradient(circle at 35% 30%,#d9d9d9,#8c8c8c 55%,#3f3f3f)","#e8e8e8"],["zamrud","Zamrud","radial-gradient(circle at 35% 30%,#b9ffd9,#1fa463 50%,#0a4a2b)","#4dffa6"],["akik","Akik","radial-gradient(circle at 35% 30%,#ffd0a8,#c8501e 50%,#6b1d0a)","#ff8a4d"],["kristal","Kristal","radial-gradient(circle at 35% 30%,#ffffff,#cfe8ff 45%,#7fa7cc)","#a9dcff"],["mutiara","Mutiara","radial-gradient(circle at 35% 30%,#ffffff,#f1e9dd 55%,#bfae98)","#fff1d6"],["kokka","Kokka","radial-gradient(circle at 35% 30%,#7b5b4a,#3a2418 55%,#120a06)","#c4916f"]];
 const tsbS=()=>Object.assign({n:0,t:33,dz:0,mode:'d',mat:'kayu',total:0},LS.get('tsb2',{}));
 function tsbSave(s){LS.set('tsb2',s)}
 function openTasbih(){const s=tsbS();tsPageShow();const D=dzOf(s);
@@ -2042,12 +2047,12 @@ function openTasbih(){const s=tsbS();tsPageShow();const D=dzOf(s);
  <p class="note">${'vibrate' in navigator?'Getar tiap hitungan dan getar panjang saat target tercapai. Bila tidak terasa: matikan mode senyap/Jangan Ganggu, dan aktifkan "Getaran sentuh" di Pengaturan HP → Suara & getaran.':'Browser/HP ini tidak mendukung getar (misalnya iPhone). Pakai <b>Bunyi klik</b> sebagai penanda hitungan.'} Hitungan tersimpan otomatis.</p>`;
  if(s.mode==='b')tsbBeadInit();$('tsCustom').onchange=e=>{const v=Math.max(1,+e.target.value||33);const s=tsbS();s.t=v;tsbSave(s);openTasbih()}}
 const tsbDigital=s=>`<button class="tsbig" data-tsx="inc" aria-label="Tambah hitungan"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" class="tsr0"/><circle cx="60" cy="60" r="54" class="tsr1" id="tsArc" style="stroke-dashoffset:${339.3*(1-(s.n%s.t)/s.t)}"/></svg><b id="tsN">${s.n%s.t}</b><small>/ ${s.t}</small></button>`;
-function tsbBeads(s){const m=TSB_MAT.find(x=>x[0]===s.mat)||TSB_MAT[0];return `<div class="tsbw"><div class="tscount"><b id="tsN">${s.n%s.t}</b><small>/ ${s.t}</small></div><div class="tsstr" id="tsStr" style="--bead:${m[2]}" aria-label="Geser butiran ke bawah untuk menghitung" role="button" tabindex="0"><div class="tsline"></div><div class="tsbeads" id="tsBeads">${[...Array(13)].map((_,i)=>`<i class="tbd${i===6?' cur':''}"></i>`).join('')}</div></div><p class="note" style="text-align:center;margin:6px 0 0">Tarik butiran ke bawah (atau ketuk) untuk menghitung</p></div>`}
+function tsbBeads(s){const m=TSB_MAT.find(x=>x[0]===s.mat)||TSB_MAT[0];return `<div class="tsbw"><div class="tscount"><b id="tsN">${s.n%s.t}</b><small>/ ${s.t}</small></div><div class="tsstr" id="tsStr" style="--bead:${m[2]};--glow:${m[3]||'#ffd166'}" aria-label="Geser butiran ke bawah untuk menghitung" role="button" tabindex="0"><div class="tsline"></div><div class="tsbeads" id="tsBeads">${[...Array(13)].map((_,i)=>`<i class="tbd${i===6?' cur':''}"></i>`).join('')}</div></div><p class="note" style="text-align:center;margin:6px 0 0">Tarik butiran ke bawah (atau ketuk) untuk menghitung</p></div>`}
 let tsbY=null,tsbAcc=0;
 function tsbBeadInit(){const el=$('tsStr');if(!el)return;
- el.addEventListener('pointerdown',e=>{e.preventDefault();tsbY=e.clientY;tsbAcc=0;try{el.setPointerCapture(e.pointerId)}catch(_){}});
- el.addEventListener('pointermove',e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;$('tsBeads').style.transform=`translateY(${Math.max(-10,Math.min(46,dy))}px)`;if(dy>=38){tsbY=e.clientY;tsbInc(true)}});
- const up=e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;tsbY=null;$('tsBeads').style.transform='';if(Math.abs(dy)<8&&e.type==='pointerup')tsbInc(true)};
+ el.addEventListener('pointerdown',e=>{e.preventDefault();tsbY=e.clientY;tsbAcc=0;window.tsbHit=false;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;if(!window.tsbHit)$('tsBeads').style.transform=`translateY(${Math.max(-10,Math.min(46,dy))}px)`;if(dy>=38&&!window.tsbHit){window.tsbHit=true;tsbInc(true);$('tsBeads').style.transform=''}});
+ const up=e=>{if(tsbY==null)return;const dy=e.clientY-tsbY;tsbY=null;$('tsBeads').style.transform='';if(!window.tsbHit&&Math.abs(dy)<8&&e.type==='pointerup')tsbInc(true);window.tsbHit=false};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
  el.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'||e.key==='ArrowDown'){e.preventDefault();tsbInc(true)}})}
 const tsVibMs=()=>st.tsVib==null?55:+st.tsVib;
