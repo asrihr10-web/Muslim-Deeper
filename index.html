@@ -2199,7 +2199,7 @@ renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d)
  const rest=BAC.filter(b=>!['Yasin','Asmaul Husna','Doa harian','Tahlil','Ziarah Kubur','Wirid Harian NU','Wirdul Lathif'].includes(b[1]));
  $('ibadahBody').innerHTML=`<div class="sgl">Dzikir & wirid</div><div class="grid">${card('dz-p','🌤️','Dzikir Pagi','Setelah Subuh · al-Adzkar & Wirdul Lathif')}${card('dz-m','🌇','Dzikir Petang','Setelah Ashar')}${card('wirid','📿','Wirid Bakda Sholat','Ringkas / lengkap NU')}${card('wh','🌙','Wirid Harian NU','Sebelum Subuh · tidur · Jumat')}${CARD('data-tsopen="1"','📿','Tasbih','Digital & butiran · atur target')}</div>
  <div class="sgl">Yasin, tahlil & ziarah</div><div class="grid">${bac('Yasin')}${bac('Tahlil')}${bac('Ziarah Kubur')}</div>
- <div class="sgl">Doa & asma</div><div class="grid">${card('doak','🤲','Kumpulan Doa','Al-Qur\'an & hadits · per kategori')}${bac('Asmaul Husna')}</div>
+ <div class="sgl">Doa & asma</div><div class="grid">${card('doak','🤲','Kumpulan Doa','Al-Qur\'an & hadits · per kategori')}${card('paket','📦','Paket Doa','Susun doa pilihan sendiri')}${bac('Asmaul Husna')}</div>
  <div class="sgl">Ratib, maulid & istighotsah</div><div class="grid">${rest.map(b=>bac(b[1])).join('')}</div>
  <div class="sgl">Amaliah tahunan NU</div><div class="grid">${card('amaliah','🗓️','Amaliah NU','Akhir & awal tahun, Nisfu Sya‘ban, Ramadhan, Id, Dzulhijjah')}${card('amaliah:Daftar','📋','Inventaris','Amaliah yang sudah ada & menyusul')}</div>
  <div class="sgl">Haji & umroh</div><div class="grid">${card('umroh','🕋','Umroh','Rukun, langkah, doa, miqat')}${card('haji','🕋','Haji','Hari demi hari 8–13 Dzulhijjah')}${card('tawaf','🕋','Doa Tawaf','Per putaran · Multazam · zamzam')}${card('sai','⛰️','Doa Sa‘i','Safa–Marwah per perjalanan')}${card('kamus','💬','Kamus Jamaah','Percakapan di hotel, Haram, taksi, toko')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>`;
@@ -2920,6 +2920,79 @@ $('sOrn').checked=ornOn();$('sOrn').onchange=e=>{st.ornOff=!e.target.checked;sav
 
 /* header: lokasi di bawah nama, mode anak dekat pengaturan */
 {const top=document.querySelector('.top'),lb=$('locBtn'),kb=$('kidBtn'),mp=$('methodPill');if(top&&lb&&mp){const r=document.createElement('div');r.className='topr';const row=document.createElement('div');row.className='topbtn';if(kb)row.appendChild(kb);row.appendChild(mp);r.appendChild(row);r.appendChild(lb);top.appendChild(r)}}
+
+/* ================= PAKET DOA ================= */
+const PK_PLACE={wajib:"Setelah sholat wajib",sunnah:"Setelah sholat sunnah",dzp:"Dzikir pagi",dzm:"Dzikir petang",own:"Paket sendiri"};
+const pkAll=()=>st.pk||(st.pk=[]),pkGet=id=>pkAll().find(p=>p.id===id);
+const pkKey=x=>{let h=0;const s=(x.h||'')+'|'+(x.ar||'');for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return 'd'+(h>>>0).toString(36)};
+const pkClean=x=>{const o={};for(const k of['h','ar','la','id','src','ref','go','rs'])if(x[k]!=null&&typeof x[k]!=='function')o[k]=x[k];if(Array.isArray(x.r))o.r=x.r.slice();if(typeof x.n==='number')o.n=x.n;return o};
+const PKSEL=new Map(),PKREG=new Map();
+{const od=dkItem;dkItem=function(x){const k=pkKey(x);PKREG.set(k,x);const on=PKSEL.has(k);return od(x).replace('<div class="st op"',`<div class="st op pkit${on?' pksel':''}" data-pkk="${k}"`).replace('<div class="bd"',`<button class="pkck" data-pkc="${k}" aria-label="Pilih doa">${on?'✓':''}</button><div class="bd"`)}}
+document.body.insertAdjacentHTML('beforeend',`<div id="pkBar" class="pkbar" hidden><span id="pkN">0 doa dipilih</span><button data-pka="clear">Batal</button><button class="pri" data-pka="open">📦 Masukkan ke paket</button></div><div id="pkDlg" class="pkdlg" hidden><div class="pkbox"><h3>Masukkan ke paket doa</h3><div id="pkBody"></div></div></div>`);
+function pkBarUp(){const n=PKSEL.size,b=$('pkBar');b.hidden=!(n&&$('sheet').classList.contains('dkmode')&&$('sheet').classList.contains('on'));$('pkN').textContent=`${n} doa dipilih`}
+function pkDlg(){const P=pkAll();let tgt=P.length?P[P.length-1].id:'new';
+ const draw=()=>{const cur=tgt==='new'?null:pkGet(tgt);
+  $('pkBody').innerHTML=`<div class="pkl">Pilih paket</div><div class="pkopt">${P.map(p=>`<button data-pkt="${p.id}" class="${tgt===p.id?'on':''}">📦 ${esc(p.nm)} <small>${p.items.length}</small></button>`).join('')}<button data-pkt="new" class="${tgt==='new'?'on':''}">＋ Paket baru</button></div>
+  ${tgt==='new'?`<div class="pkl">Nama paket</div><input id="pkNm" class="pkin" maxlength="40" placeholder="mis. Doa pagi keluarga, Wirid Jumat…" value="${esc($('pkNm')?.value||'')}">`:''}
+  <div class="pkl">Tampilkan di</div><div class="pkopt">${Object.entries(PK_PLACE).map(([k,v])=>`<button data-pkp="${k}" class="${(cur?cur.place:(window.pkPlace||'own'))===k?'on':''}">${v}</button>`).join('')}</div>
+  <label class="pktrk"><input type="checkbox" id="pkTrk" ${(cur?cur.trk:window.pkTrk)?'checked':''}> Tambahkan ke <b>Pelacak Muslim Deeper</b> (MDT)</label>
+  <div class="pkact"><button data-pka="cancel">Batal</button><button class="pri" data-pka="save">Simpan ${PKSEL.size} doa</button></div>`};
+ window.pkDraw=draw;window.pkTgt=v=>{if(v!==undefined)tgt=v;return tgt};draw();$('pkDlg').hidden=false}
+function pkSave(){const tgt=window.pkTgt();const place=(document.querySelector('#pkBody [data-pkp].on')||{}).dataset?.pkp||'own',trk=$('pkTrk').checked;let p;
+ if(tgt==='new'){const nm=($('pkNm').value||'').trim()||`Paket ${pkAll().length+1}`;p={id:'p'+Date.now().toString(36),nm,place,trk,items:[]};pkAll().push(p)}else{p=pkGet(tgt);p.place=place;p.trk=trk}
+ const have=new Set(p.items.map(pkKey));for(const[k,x]of PKSEL)if(!have.has(k))p.items.push(pkClean(x));
+ save();PKSEL.clear();$('pkDlg').hidden=true;trkSync();
+ const y=$('shB').scrollTop;PARTS=SH.build();renderPart();$('shB').scrollTop=y;pkBarUp();
+ const T=$('toast');T.innerHTML=`<b>Tersimpan di paket «${esc(p.nm)}»</b>${p.items.length} doa · tampil di ${PK_PLACE[p.place]}${p.trk?' · masuk Pelacak':''}. Buka di Ibadah → Paket Doa.`;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),4500)}
+function pkItemsHTML(p){return p.items.map((x,i)=>{const n=x.n;return dkItem(x).replace(/<button class="pkck"[^>]*>[^<]*<\/button>/,'').replace('<div class="bd"',`<div class="pkctl"><span>${i+1}</span><button data-pkx="${p.id}:${i}:up" ${i?'':'disabled'}>↑</button><button data-pkx="${p.id}:${i}:dn" ${i<p.items.length-1?'':'disabled'}>↓</button><button data-pkx="${p.id}:${i}:rm">✕</button></div><div class="bd"`)+(n?`<div class="ctr pkctr"><button class="big" data-cnt="${n}">Hitung: <span>0</span> / ${n}</button><button data-reset>Ulang</button></div>`:'')}).join('')}
+function pkPart(p,embed){return{l:'📦 '+p.nm,html:(embed?intro(`<p><b>Paket doa: ${esc(p.nm)}</b> — susunan doa pilihan Anda. Ubah di Ibadah → Paket Doa.</p>`,[]):`<div class="pkhd"><div class="pkl">Tampilkan di</div><div class="pkopt">${Object.entries(PK_PLACE).map(([k,v])=>`<button data-pkmv="${p.id}:${k}" class="${p.place===k?'on':''}">${v}</button>`).join('')}</div><label class="pktrk"><input type="checkbox" data-pktk="${p.id}" ${p.trk?'checked':''}> Masuk Pelacak Muslim Deeper</label><div class="pkact" style="justify-content:flex-start"><button data-pkrn="${p.id}">✏️ Ganti nama</button><button data-pkdel="${p.id}">🗑 Hapus paket</button></div></div>`)+(p.items.length?pkItemsHTML(p):`<p class="note">Paket masih kosong.</p>`)+(embed?'':`<button class="fb" data-open="doak">＋ Tambah doa dari Kumpulan Doa</button>`)}}
+function pkParts(){const P=pkAll();return[{l:'Semua paket',html:intro(`<p><b>Paket Doa</b> — kumpulkan doa pilihan menjadi satu susunan. Caranya: buka <b>Kumpulan Doa</b>, centang doa yang diinginkan, lalu ketuk <b>📦 Masukkan ke paket</b>. Paket bisa ditampilkan setelah sholat wajib, setelah sholat sunnah, di dzikir pagi/petang, atau sebagai paket sendiri, dan bisa dimasukkan ke Pelacak.</p>`,[])+
+ (P.length?`<div class="dkg">${P.map((p,i)=>`<button class="card" data-pkgo="${i+1}"><span class="ic">📦</span><b>${esc(p.nm)}</b><span>${p.items.length} doa · ${PK_PLACE[p.place]}${p.trk?' · MDT':''}</span></button>`).join('')}</div>`:`<p class="note">Belum ada paket.</p>`)+`<button class="fb" data-open="doak">🤲 Pilih doa dari Kumpulan Doa</button>`},...P.map(p=>pkPart(p,false))]}
+{const og=openGuide;openGuide=function(k,part){
+ if(k==='paket'){$('sheet').classList.remove('dkmode','dtmode');SH={nm:'Paket Doa',wk:'isya',build:pkParts};PARTS=SH.build();curPart=0;if(part){const i=pkAll().findIndex(p=>p.id===part);if(i>=0)curPart=i+1}
+  $('shT').textContent='Paket Doa';$('shS').textContent=`${pkAll().length} paket · susunan doa pilihan sendiri`;renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0;pkBarUp();return}
+ og(k,part);pkBarUp();
+ const cat=(k==='dz-p'||k==='wh'&&part==='Sebelum Subuh')?'dzp':k==='dz-m'?'dzm':(P[k]&&P[k].kind==='Wajib')?'wajib':((P[k]&&!P[k].info)||SUN.some(x=>x.k===k))?'sunnah':(k==='wirid')?'wajib':null;
+ const ex=cat?pkAll().filter(p=>p.place===cat&&p.items.length):[];if(!ex.length)return;
+ const ob=SH.build;SH.build=function(){const A=ob.apply(this,arguments);return A.concat(ex.map(p=>pkPart(p,true)))};const cp=curPart;PARTS=SH.build();curPart=Math.min(cp,PARTS.length-1);renderPart()}}
+document.addEventListener('click',e=>{let b;const t=e.target;
+ if(b=t.closest('[data-pkc]')){e.stopPropagation();const k=b.dataset.pkc;if(PKSEL.has(k))PKSEL.delete(k);else PKSEL.set(k,PKREG.get(k));const c=b.closest('.pkit');c.classList.toggle('pksel',PKSEL.has(k));b.textContent=PKSEL.has(k)?'✓':'';try{navigator.vibrate?.(12)}catch(_){}pkBarUp();return}
+ if(b=t.closest('[data-pka]')){e.stopPropagation();const a=b.dataset.pka;if(a==='clear'){PKSEL.clear();document.querySelectorAll('.pksel').forEach(x=>{x.classList.remove('pksel');x.querySelector('.pkck').textContent=''});pkBarUp()}else if(a==='open')pkDlg();else if(a==='cancel')$('pkDlg').hidden=true;else if(a==='save')pkSave();return}
+ if(b=t.closest('[data-pkt]')){e.stopPropagation();window.pkPlace=(document.querySelector('#pkBody [data-pkp].on')||{}).dataset?.pkp;window.pkTrk=$('pkTrk')?.checked;window.pkTgt(b.dataset.pkt);window.pkDraw();if(b.dataset.pkt==='new')setTimeout(()=>$('pkNm')?.focus(),50);return}
+ if(b=t.closest('[data-pkp]')){e.stopPropagation();document.querySelectorAll('#pkBody [data-pkp]').forEach(x=>x.classList.toggle('on',x===b));return}
+ const re=()=>{save();trkSync();const y=$('shB').scrollTop;PARTS=SH.build();renderPart();$('shB').scrollTop=y};
+ if(b=t.closest('[data-pkgo]')){e.stopPropagation();curPart=+b.dataset.pkgo;renderPart();$('shB').scrollTop=0;return}
+ if(b=t.closest('[data-pkx]')){e.stopPropagation();const[id,i,a]=b.dataset.pkx.split(':'),p=pkGet(id),n=+i;if(!p)return;if(a==='rm')p.items.splice(n,1);else{const j=a==='up'?n-1:n+1;[p.items[n],p.items[j]]=[p.items[j],p.items[n]]}re();return}
+ if(b=t.closest('[data-pkmv]')){e.stopPropagation();const[id,pl]=b.dataset.pkmv.split(':');pkGet(id).place=pl;re();return}
+ if(b=t.closest('[data-pktk]')){e.stopPropagation();pkGet(b.dataset.pktk).trk=b.checked;re();return}
+ if(b=t.closest('[data-pkrn]')){e.stopPropagation();const p=pkGet(b.dataset.pkrn),nm=prompt('Nama paket',p.nm);if(nm&&nm.trim()){p.nm=nm.trim().slice(0,40);re()}return}
+ if(b=t.closest('[data-pkdel]')){e.stopPropagation();const p=pkGet(b.dataset.pkdel);if(confirm(`Hapus paket «${p.nm}»? Doa di Kumpulan Doa tidak ikut terhapus.`)){st.pk=pkAll().filter(x=>x!==p);curPart=0;re()}return}
+},true);
+document.addEventListener('click',()=>setTimeout(pkBarUp,0));
+/* pelacak: grup paket doa */
+function trkSync(){const i=TRK.findIndex(g=>g[3]==='pk');if(i>=0)TRK.splice(i,1);const P=pkAll().filter(p=>p.trk);for(const k in DTGO)if(k.startsWith('pk_'))delete DTGO[k];
+ if(P.length){TRK.push(["📦","Paket doa",P.map(p=>['pk_'+p.id,p.nm]),'pk']);P.forEach(p=>DTGO['pk_'+p.id]='paket:'+p.id)}
+ TRK_ALL.length=0;TRK.flatMap(g=>g[2].map(x=>x[0])).forEach(x=>TRK_ALL.push(x));try{dtCard()}catch(e){}}
+trkSync();
+document.head.insertAdjacentHTML('beforeend',`<style>
+.pkit{position:relative}.st.pkit>button.pkck{position:absolute!important;right:10px!important;top:10px!important;left:auto!important;z-index:2;width:30px!important;height:30px!important;min-height:0!important;padding:0!important;margin:0!important;display:grid!important;place-items:center;border-radius:10px!important;border:2px solid var(--line)!important;background:var(--card)!important;color:#0b2a22!important;font-weight:900;font-size:16px;box-shadow:none!important}
+.pkit.pksel{border-color:var(--mint,#5ee6c4)!important;box-shadow:0 0 0 2px rgba(94,230,196,.35)!important}.st.pkit.pksel>button.pkck{background:var(--mint,#5ee6c4)!important;border-color:transparent!important}
+.pkit .bd .tx .h{padding-right:38px}
+.pkbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:40;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--sheet,#1b1740);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);width:min(520px,calc(100% - 20px))}
+.pkbar[hidden],.pkdlg[hidden]{display:none}.pkbar span{flex:1;font-weight:800;font-size:14px}
+.pkbar button,.pkact button,.pkopt button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:700;font-size:13.5px}
+.pkbar .pri,.pkact .pri{background:var(--gold,#ffd166);color:#1b1740;border-color:transparent}
+.pkdlg{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;background:rgba(5,4,20,.55)}
+.pkbox{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--sheet,#1b1740);border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line)}
+.pkbox h3{margin:0 0 6px;font-size:19px}.pkl{font-size:12.5px;font-weight:800;color:var(--soft);margin:14px 2px 8px}
+.pkopt{display:flex;flex-wrap:wrap;gap:8px}.pkopt button.on{background:rgba(255,209,102,.2);border-color:var(--gold,#ffd166)}.pkopt small{opacity:.7;margin-left:4px}
+.pkin{width:100%;box-sizing:border-box;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:15px}
+.pktrk{display:flex;align-items:center;gap:10px;margin:16px 2px 4px;font-size:14px}.pktrk input{width:22px;height:22px;accent-color:var(--mint,#5ee6c4)}
+.pkact{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.pkctl{display:flex;align-items:center;gap:6px;padding:8px 10px 0}.pkctl span{flex:1;font-weight:800;color:var(--gold)}.pkctl button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;font-weight:800}.pkctl button:disabled{opacity:.3}
+.pkhd{padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}.pkhd .pkl{margin-top:0}
+.pkctr{padding:0 12px 12px}
+</style>`);
 
 renderBelajar();
 renderBacaan();
