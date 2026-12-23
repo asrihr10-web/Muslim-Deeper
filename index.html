@@ -4245,6 +4245,13 @@ body.orn .tsph::after{content:'';position:absolute;left:16px;right:16px;bottom:2
 .lw .ik{width:26px;height:26px}.lw b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
 .lw .lwt .ik{opacity:.6}.lw .nx{border-color:var(--gold)}
 .lw .nw,html.lt .lw .nw{background:var(--gold);color:var(--dark)}.lw .nw b{color:var(--dark)}.lw .nw .ik,html.lt .lw .nw .ik{--i1:currentColor;--i2:color-mix(in srgb,currentColor 70%,#ffd166);--i3:#ffd166}
+/* mutiara hari ini */
+.mtr{padding:12px 16px 8px}.mtr[hidden],.mtr .ar[hidden]{display:none}
+.mtrh{display:flex;align-items:center;justify-content:space-between;gap:8px}.mtrh h3{margin:0;font-size:14px;font-weight:800;color:var(--gold)}.mtrh span{font-size:12px;font-weight:700;color:var(--soft)}
+.mtrt{margin:6px 0 4px;font-size:16px;line-height:1.5;color:var(--ink);text-wrap:pretty}.mtr .ar{font-size:calc(24px * var(--fz,1));line-height:1.95;margin:2px 0 4px}
+.mtrs{font-size:13px;line-height:1.4;color:var(--soft)}
+.mtrb{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:2px}.mtrb button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;font-size:13px;font-weight:700;color:var(--soft)}.mtrb button:last-child{margin-left:auto;color:var(--gold)}.mtrb .ik{width:18px;height:18px}.mtrb [aria-expanded=true]{color:var(--gold)}
+html.lt .mtrh h3,html.lt .mtrb button:last-child,html.lt .mtrb [aria-expanded=true]{color:color-mix(in srgb,var(--gold) 85%,#000)}
 </style>`);
 /* penunjuk panel mengarah ke menu yang terpilih bila menunya di baris terakhir */
 function panelTunjuk(bar){const on=bar.querySelector('.on'),box=bar.parentElement;if(!on||!bar.offsetWidth)return;const B=[...bar.children],bawah=Math.max(...B.map(b=>b.offsetTop)),kiri=bar.getBoundingClientRect().left-box.getBoundingClientRect().left;
@@ -4261,6 +4268,65 @@ function lima(){const now=Date.now(),W=EV.filter(e=>P[e.k].kind==='Wajib'),nx=W.
  if(h!==limaLalu){limaLalu=h;$('lw').innerHTML=h}}
 $('lw').onclick=e=>{const b=e.target.closest('[data-lw]');if(b)openGuide(b.dataset.lw==='dzuhur'&&fri?'jumat':b.dataset.lw)};
 {const ot=tick;tick=function(){ot();lima()}}
+
+/* ===== Mutiara Hari Ini: ayat, hadits, nasihat ulama bergantian, berganti tiap hari ===== */
+/* [jenis, teks Arab, terjemah, sumber, "surat:ayat"]; ayat diambil dari data/quran-v2.json */
+const MTR=[
+ ["q", "اَلَا بِذِكْرِ اللّٰهِ تَطْمَىِٕنُّ الْقُلُوْبُ", "Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.", "QS. ar-Ra‘d: 28", "13:28"],
+ ["h", "إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى", "Sesungguhnya setiap amal bergantung pada niatnya, dan setiap orang mendapat sesuai yang ia niatkan.", "HR. al-Bukhari no. 1; Muslim no. 1907"],
+ ["u", "طَلَبُ الْعِلْمِ أَفْضَلُ مِنْ صَلَاةِ النَّافِلَةِ", "Menuntut ilmu lebih utama daripada shalat sunnah.", "Imam asy-Syafi‘i, Hilyatul Auliya’ 9/119"],
+ ["q", "اِنَّ مَعَ الْعُسْرِ يُسْرًا", "Sesungguhnya bersama kesulitan ada kemudahan.", "QS. al-Insyirah: 6", "94:6"],
+ ["h", "أَحَبُّ الْأَعْمَالِ أَدْوَمُهَا إِلَى اللّٰهِ وَإِنْ قَلَّ", "Amal yang paling dicintai Allah adalah yang paling terus-menerus, walaupun sedikit.", "HR. al-Bukhari no. 6464"],
+ ["u", "فَالتَّفَرُّقُ سَبَبُ الضُّعْفِ وَالْخِذْلَانِ وَالْفَشَلِ فِيْ جَمِيْعِ الْأَزْمَانِ", "Perpecahan adalah sebab kelemahan, kekalahan, dan kegagalan di sepanjang zaman.", "KH Hasyim Asy‘ari, Muqaddimah Qanun Asasi"],
+ ["q", "فَاذْكُرُوْنِيْٓ اَذْكُرْكُمْ وَاشْكُرُوْا لِيْ وَلَا تَكْفُرُوْنِ", "Ingatlah kepada-Ku, Aku pun akan ingat kepadamu. Bersyukurlah kepada-Ku, dan janganlah kamu ingkar kepada-Ku.", "QS. al-Baqarah: 152", "2:152"],
+ ["h", "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيْهِ مَا يُحِبُّ لِنَفْسِهِ", "Tidak sempurna iman salah seorang dari kalian hingga ia mencintai untuk saudaranya apa yang ia cintai untuk dirinya.", "HR. al-Bukhari no. 13; Muslim no. 45"],
+ ["u", "اَلْأَعْمَالُ صُوَرٌ قَائِمَةٌ، وَأَرْوَاحُهَا وُجُوْدُ سِرِّ الْإِخْلَاصِ فِيْهَا", "Amal adalah bentuk yang tegak, sedangkan ruhnya adalah rahasia keikhlasan di dalamnya.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "وَمَنْ يَّتَوَكَّلْ عَلَى اللّٰهِ فَهُوَ حَسْبُهٗ", "Barangsiapa bertawakal kepada Allah, niscaya Allah akan mencukupkan (keperluan)nya.", "QS. ath-Thalaq: 3", "65:3"],
+ ["h", "خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ", "Sebaik-baik kalian adalah yang mempelajari Al-Qur’an dan mengajarkannya.", "HR. al-Bukhari no. 5027"],
+ ["u", "اَلْعِلْمُ بِلَا عَمَلٍ جُنُوْنٌ، وَالْعَمَلُ بِغَيْرِ عِلْمٍ لَا يَكُوْنُ", "Ilmu tanpa amal adalah kegilaan, dan amal tanpa ilmu tidak akan terwujud.", "Imam al-Ghazali, Ayyuhal Walad"],
+ ["q", "لَىِٕنْ شَكَرْتُمْ لَاَزِيْدَنَّكُمْ", "Sesungguhnya jika kamu bersyukur, niscaya Aku akan menambah (nikmat) kepadamu.", "QS. Ibrahim: 7", "14:7"],
+ ["h", "مَنْ كَانَ يُؤْمِنُ بِاللّٰهِ وَالْيَوْمِ الْآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ", "Siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.", "HR. al-Bukhari no. 6018; Muslim no. 47"],
+ ["u", "مَنْ وَعَظَ أَخَاهُ سِرًّا فَقَدْ نَصَحَهُ وَزَانَهُ، وَمَنْ وَعَظَهُ عَلَانِيَةً فَقَدْ فَضَحَهُ وَخَانَهُ", "Siapa menasihati saudaranya diam-diam, ia telah menasihati dan menghiasinya. Siapa menasihatinya di depan umum, ia telah mempermalukan dan mengkhianatinya.", "Imam asy-Syafi‘i, Hilyatul Auliya’ 9/140"],
+ ["q", "اسْتَعِيْنُوْا بِالصَّبْرِ وَالصَّلٰوةِۗ اِنَّ اللّٰهَ مَعَ الصّٰبِرِيْنَ", "Mohonlah pertolongan (kepada Allah) dengan sabar dan salat. Sungguh, Allah beserta orang-orang yang sabar.", "QS. al-Baqarah: 153", "2:153"],
+ ["h", "لَيْسَ الشَّدِيْدُ بِالصُّرَعَةِ، إِنَّمَا الشَّدِيْدُ الَّذِيْ يَمْلِكُ نَفْسَهُ عِنْدَ الْغَضَبِ", "Orang kuat bukanlah yang menang bergulat. Orang kuat adalah yang mampu menguasai dirinya ketika marah.", "HR. al-Bukhari no. 6114; Muslim no. 2609"],
+ ["u", "فَالْاِتِّحَادُ وَارْتِبَاطُ الْقُلُوْبِ بِبَعْضِهَا وَتَضَافُرُهَا عَلَى أَمْرٍ وَاحِدٍ وَاجْتِمَاعُهَا عَلَى كَلِمَةٍ وَاحِدَةٍ مِنْ أَهَمِّ أَسْبَابِ السَّعَادَةِ", "Persatuan, keterikatan hati, saling membantu dalam satu urusan, dan seia sekata adalah di antara sebab kebahagiaan yang terpenting.", "KH Hasyim Asy‘ari, Muqaddimah Qanun Asasi"],
+ ["q", "لَا تَقْنَطُوْا مِنْ رَّحْمَةِ اللّٰهِۗ اِنَّ اللّٰهَ يَغْفِرُ الذُّنُوْبَ جَمِيْعًا", "Janganlah kamu berputus asa dari rahmat Allah. Sesungguhnya Allah mengampuni dosa-dosa semuanya.", "QS. az-Zumar: 53", "39:53"],
+ ["h", "نِعْمَتَانِ مَغْبُوْنٌ فِيْهِمَا كَثِيْرٌ مِنَ النَّاسِ: الصِّحَّةُ وَالْفَرَاغُ", "Ada dua nikmat yang banyak orang merugi karenanya: kesehatan dan waktu luang.", "HR. al-Bukhari no. 6412"],
+ ["u", "مَنْ لَمْ يَشْكُرِ النِّعَمَ فَقَدْ تَعَرَّضَ لِزَوَالِهَا، وَمَنْ شَكَرَهَا فَقَدْ قَيَّدَهَا بِعِقَالِهَا", "Siapa tidak mensyukuri nikmat, ia mengundang hilangnya. Siapa mensyukurinya, ia telah mengikatnya dengan kuat.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "اُجِيْبُ دَعْوَةَ الدَّاعِ اِذَا دَعَانِ", "Aku kabulkan permohonan orang yang berdoa apabila dia berdoa kepada-Ku.", "QS. al-Baqarah: 186", "2:186"],
+ ["h", "تَبَسُّمُكَ فِيْ وَجْهِ أَخِيْكَ لَكَ صَدَقَةٌ", "Senyummu di hadapan saudaramu bernilai sedekah bagimu.", "HR. at-Tirmidzi no. 1956"],
+ ["u", "اِبْنَ آدَمَ، إِنَّمَا أَنْتَ أَيَّامٌ، كُلَّمَا ذَهَبَ يَوْمٌ ذَهَبَ بَعْضُكَ", "Wahai anak Adam, engkau hanyalah kumpulan hari. Setiap satu hari pergi, pergi pula sebagian dirimu.", "Hasan al-Bashri, Hilyatul Auliya’ 2/148"],
+ ["q", "اِنَّمَا الْمُؤْمِنُوْنَ اِخْوَةٌ فَاَصْلِحُوْا بَيْنَ اَخَوَيْكُمْ", "Sesungguhnya orang-orang mukmin itu bersaudara, karena itu damaikanlah antara kedua saudaramu (yang berselisih).", "QS. al-Hujurat: 10", "49:10"],
+ ["h", "وَمَنْ سَلَكَ طَرِيْقًا يَلْتَمِسُ فِيْهِ عِلْمًا سَهَّلَ اللّٰهُ لَهُ بِهِ طَرِيْقًا إِلَى الْجَنَّةِ", "Siapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya dengan itu jalan menuju surga.", "HR. Muslim no. 2699"],
+ ["u", "حَاسِبُوْا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوْا", "Hisablah diri kalian sebelum kalian dihisab.", "Sayyidina Umar bin al-Khaththab, az-Zuhd Imam Ahmad no. 633"],
+ ["q", "فَمَنْ يَّعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَّرَهٗ", "Barangsiapa mengerjakan kebaikan seberat zarah, niscaya dia akan melihat (balasan)nya.", "QS. az-Zalzalah: 7", "99:7"],
+ ["h", "اَلرَّاحِمُوْنَ يَرْحَمُهُمُ الرَّحْمٰنُ", "Orang-orang yang penyayang akan disayangi oleh Yang Maha Pengasih.", "HR. at-Tirmidzi no. 1924"],
+ ["u", "فَإِنَّ الْاِجْتِمَاعَ وَالتَّعَارُفَ وَالْاِتِّحَادَ وَالتَّآلُفَ هُوَ الْأَمْرُ الَّذِيْ لَا يَجْهَلُ أَحَدٌ مَنْفَعَتَهُ", "Berkumpul, saling mengenal, bersatu, dan rukun adalah perkara yang manfaatnya diketahui semua orang.", "KH Hasyim Asy‘ari, Muqaddimah Qanun Asasi"],
+ ["q", "وَاِنْ تَعُدُّوْا نِعْمَةَ اللّٰهِ لَا تُحْصُوْهَا", "Jika kamu menghitung nikmat Allah, niscaya kamu tidak akan mampu menghitungnya.", "QS. an-Nahl: 18", "16:18"],
+ ["h", "مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ", "Sedekah tidak akan mengurangi harta.", "HR. Muslim no. 2588"],
+ ["u", "لَا تَتْرُكِ الذِّكْرَ لِعَدَمِ حُضُوْرِكَ مَعَ اللّٰهِ فِيْهِ", "Jangan tinggalkan dzikir hanya karena hatimu belum hadir bersama Allah di dalamnya.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "وَتَعَاوَنُوْا عَلَى الْبِرِّ وَالتَّقْوٰى", "Tolong-menolonglah kamu dalam (mengerjakan) kebajikan dan takwa.", "QS. al-Ma’idah: 2", "5:2"],
+ ["h", "مَنْ صَلَّى عَلَيَّ وَاحِدَةً صَلَّى اللّٰهُ عَلَيْهِ عَشْرًا", "Siapa bershalawat kepadaku satu kali, Allah bershalawat kepadanya sepuluh kali.", "HR. Muslim no. 408"],
+ ["u", "رُبَّ عَمَلٍ صَغِيْرٍ تُكَثِّرُهُ النِّيَّةُ، وَرُبَّ عَمَلٍ كَثِيْرٍ تُصَغِّرُهُ النِّيَّةُ", "Betapa banyak amal kecil menjadi besar karena niat, dan betapa banyak amal besar menjadi kecil karena niat.", "Abdullah bin al-Mubarak, Siyar A‘lam an-Nubala’ 8/400"],
+ ["q", "رَبِّ زِدْنِيْ عِلْمًا", "Ya Tuhanku, tambahkanlah ilmu kepadaku.", "QS. Thaha: 114", "20:114"],
+ ["h", "وَاللّٰهُ فِيْ عَوْنِ الْعَبْدِ مَا كَانَ الْعَبْدُ فِيْ عَوْنِ أَخِيْهِ", "Allah senantiasa menolong hamba-Nya selama hamba itu menolong saudaranya.", "HR. Muslim no. 2699"],
+ ["u", "مَا وَصَلَ مَنْ وَصَلَ إِلَّا بِالْحُرْمَةِ، وَمَا سَقَطَ مَنْ سَقَطَ إِلَّا بِتَرْكِ الْحُرْمَةِ", "Orang berhasil hanya karena menjaga hormat, dan orang gagal hanya karena meninggalkan hormat.", "Dinukil az-Zarnuji, Ta‘limul Muta‘allim"],
+ ["q", "لَا يُكَلِّفُ اللّٰهُ نَفْسًا اِلَّا وُسْعَهَا", "Allah tidak membebani seseorang melainkan sesuai dengan kesanggupannya.", "QS. al-Baqarah: 286", "2:286"],
+ ["h", "إِنَّ اللّٰهَ لَا يَنْظُرُ إِلَى صُوَرِكُمْ وَأَمْوَالِكُمْ، وَلٰكِنْ يَنْظُرُ إِلَى قُلُوْبِكُمْ وَأَعْمَالِكُمْ", "Sesungguhnya Allah tidak memandang rupa dan harta kalian, tetapi memandang hati dan amal kalian.", "HR. Muslim no. 2564"],
+ ["u", "إِحَالَتُكَ الْأَعْمَالَ عَلَى وُجُوْدِ الْفَرَاغِ مِنْ رُعُوْنَاتِ النَّفْسِ", "Menunda amal sampai ada waktu luang termasuk kebodohan nafsu.", "Ibnu ‘Athaillah, al-Hikam"]];
+const MTRJ={q:'Ayat',h:'Hadits',u:'Nasihat ulama'};
+$('lw').insertAdjacentHTML('afterend','<section class="box mtr" id="mtr" aria-labelledby="mtrJ" hidden></section>');
+let mtrHari=-1;
+const mtrIni=()=>MTR[Math.floor(todayUTC/864e5)%MTR.length];
+function mutiara(){if(!todayUTC||mtrHari===todayUTC)return;mtrHari=todayUTC;const[j,ar,id,s,q]=mtrIni();
+ $('mtr').innerHTML=`<div class="mtrh"><h3 id="mtrJ">Mutiara Hari Ini</h3><span>${MTRJ[j]}</span></div><p class="mtrt">${esc(id)}</p><div class="ar" lang="ar" id="mtrA" hidden>${ar}</div><div class="mtrs">${esc(s)}</div><div class="mtrb"><button data-mtr="ar" aria-expanded="false" aria-controls="mtrA">Teks Arab</button>${q?`<button data-dtq="${q}">Buka ayat</button>`:''}<button data-mtr="bagi">${ikon('bagi')}Bagikan</button></div>`;$('mtr').hidden=false}
+async function mtrBagi(){const[,ar,id,s]=mtrIni(),text=`${ar}\n\n“${id}”\n(${s})\n\nMutiara Hari Ini · Muslim Deeper\nhttps://asrihr10-web.github.io/Muslim-Deeper/`;
+ if(navigator.share)try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}
+ let ok=true;try{await navigator.clipboard.writeText(text)}catch(e){ok=false}
+ const T=$('toast');T.innerHTML=ok?'<b>Tersalin</b>Kutipan siap ditempel di WhatsApp atau aplikasi lain.':'<b>Belum bisa dibagikan</b>Peramban ini menolak berbagi dan menyalin.';T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),4000)}
+$('mtr').onclick=e=>{const b=e.target.closest('[data-mtr]');if(!b)return;if(b.dataset.mtr==='bagi'){mtrBagi();return}
+ const a=$('mtrA');a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden))};
+{const ot=tick;tick=function(){ot();mutiara()}}
 
 renderBelajar();
 renderBacaan();
