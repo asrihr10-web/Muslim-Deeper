@@ -31,7 +31,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gch button.on{background:var(--gold);color:var(--dark);border-color:transparent}
 .gp[hidden]{display:none}.gp .sgl{display:none}
 .gp .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));gap:8px}
-.gp .card{min-height:0;padding:12px;border-radius:18px;gap:2px}.gp .card .ic{font-size:22px;margin-bottom:2px}.gp .card b{font-size:14px;line-height:1.25}.gp .card span{font-size:11px}
+.gp .card{min-height:0;padding:12px;border-radius:18px;gap:2px}.gp .card .ic{font-size:22px;margin-bottom:2px}.gp .card b{font-size:14px;line-height:1.25}.gp .card span{font-size:12px}
 body{font-feature-settings:"cv62" 1}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -85,19 +85,19 @@ body.orn .it.nw{border-color:var(--mint,#5ee6c4)!important}
 <style>
 .side.sa{font-family:inherit;font-size:inherit;color:inherit}
 .top .brand{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;min-width:0;flex:1 1 auto;margin-right:auto}
-.top .brand .logo{grid-row:1/3;width:42px;height:42px;border-radius:13px}
+.top .brand .logo{grid-row:1/3;width:42px;height:42px;border-radius:12px}
 .top .brand>span:nth-child(2){line-height:1.1}
-.top .brand #locBtn{grid-column:2;justify-self:start;min-height:28px;padding:0 10px;font-size:12.5px;max-width:100%;gap:4px}
+.top .brand #locBtn{grid-column:2;justify-self:start;min-height:28px;padding:0 10px;font-size:13px;max-width:100%;gap:4px}
 .top #kidBtn,.top #methodPill{flex:none}
 </style>
 <style>
 .top{align-items:flex-start}
 .top .brand{display:flex!important;align-items:center;gap:10px;font-size:22px!important;margin-top:4px;padding-left:10px}
 .top .brand .logo{width:48px;height:48px;font-size:22px}
-.top .brand>span:nth-child(2){letter-spacing:-.01em;display:inline!important}@media (max-width:380px){.top .brand{font-size:19px!important;gap:8px}.top .brand .logo{width:36px;height:36px}.topr #locBtn{max-width:min(128px,36vw)!important}}
+.top .brand>span:nth-child(2){letter-spacing:-.01em;display:inline!important}@media (max-width:380px){.top .brand{font-size:20px!important;gap:8px}.top .brand .logo{width:36px;height:36px}.topr #locBtn{max-width:min(128px,36vw)!important}}
 .topr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:44%;min-width:0}
 .topbtn{display:flex;gap:8px}
-.topr #locBtn{max-width:min(170px,44vw)!important;min-width:0;min-height:24px!important;padding:0 9px!important;font-size:11.5px!important;font-weight:600;gap:3px;border-radius:999px}.topr #locName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.topr #locBtn{max-width:min(170px,44vw)!important;min-width:0;min-height:24px!important;padding:0 9px!important;font-size:12px!important;font-weight:600;gap:3px;border-radius:999px}.topr #locName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 </style>
 <style>.top .brand .logo{background:none!important;padding:0;box-shadow:0 4px 14px rgba(40,10,90,.35),0 0 16px rgba(242,194,91,.3);border-radius:22%;overflow:visible}.top .brand .logo img{width:100%;height:100%;display:block}</style>
 <style>
@@ -120,12 +120,12 @@ html.lt #hdrOrn .hoL{opacity:.5}
 .app{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 110px);display:grid;gap:18px}
 @media (min-width:900px){.app{grid-template-columns:minmax(380px,440px) minmax(0,1fr);gap:28px;padding-left:24px;padding-right:24px}.left{position:sticky;top:14px;align-self:start}}
 .left{container-type:inline-size;display:grid;gap:14px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%)}
 .bar{display:flex;gap:8px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top{grid-column:1/-1;display:flex;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin-right:auto;white-space:nowrap}.brand b{font-weight:800;color:var(--gold)}
-.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#ff9f5a);color:var(--dark);font-size:20px;font-weight:900}
+.logo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),#ff9f5a);color:var(--dark);font-size:20px;font-weight:900}
 .gear{width:40px;padding:0;justify-content:center;flex:none}
 #locBtn{flex:0 1 auto;max-width:46%}
 @media (max-width:899px){body:not([data-v=beranda]) .left{display:none}}
@@ -154,8 +154,8 @@ html.lt #hdrOrn .hoL{opacity:.5}
 .clockrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;padding:10px 0 2px}
 .side{position:relative;padding:10px 8px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
 .side b{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
-.side span{display:block;font-size:11px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side small{font-size:10px;color:var(--faint)}
+.side span{display:block;font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side small{font-size:12px;color:var(--faint)}
 .side select{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .main{text-align:center}
 .clock{font-size:min(23cqi,108px);font-weight:800;letter-spacing:-.045em;line-height:.95;font-variant-numeric:tabular-nums}
@@ -174,8 +174,8 @@ html.lt #hdrOrn .hoL{opacity:.5}
 <style>
 .cd{padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center}
 .ring{width:96px;height:96px;position:relative;flex:none}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:8;stroke-linecap:round}
+.ring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring>svg circle{fill:none;stroke-width:8;stroke-linecap:round}
 .ring .bg{stroke:rgba(var(--fg),.14)}.ring .fg{stroke:var(--gold);transition:stroke-dashoffset .6s}
 .ring span{position:absolute;inset:0;display:grid;place-items:center;font-size:30px}
 .cd .lbl{font-size:13px;color:var(--soft);font-weight:600}
@@ -199,7 +199,7 @@ html.lt #hdrOrn .hoL{opacity:.5}
 <style>
 .flow{padding:16px;display:none}
 .flow.on{display:block}
-.flow h3{margin:0;font-size:17px;font-weight:800}
+.flow h3{margin:0;font-size:16px;font-weight:800}
 .flow p{margin:2px 0 12px;font-size:13px;color:var(--soft)}
 .fl{display:grid;gap:8px}
 .fs{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left;min-height:52px}
@@ -224,14 +224,14 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 .it::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
 .it.w{--c:var(--gold)}.it.s{--c:var(--mint)}.it.i{--c:rgba(var(--fg),.35);background:transparent;border-style:dashed}
 .it .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:var(--card2)}
-.it .n{font-weight:800;font-size:17px;line-height:1.2}
-.it .k{display:table;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.it .n{font-weight:800;font-size:16px;line-height:1.2}
+.it .k{display:table;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:4px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
 .it .t{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
-.it .t small{display:block;font-size:11px;font-weight:600;color:var(--soft)}
+.it .t small{display:block;font-size:12px;font-weight:600;color:var(--soft)}
 .it .d{grid-column:2/-1;font-size:13px;color:var(--soft);line-height:1.4}
 .it .ch{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .it .ch span{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.18);border:1px solid var(--line);color:var(--soft)}
-.it .st{grid-column:1/-1;justify-self:start;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;display:none;margin-bottom:4px}
+.it .st{grid-column:1/-1;justify-self:start;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;display:none;margin-bottom:4px}
 .it.nx{border-color:var(--c);border-width:1.5px}
 .it.nx .st{display:block;background:var(--card2);color:var(--ink)}
 .it.nw{background:linear-gradient(135deg,var(--gold),#ffb35c);border-color:transparent;color:var(--dark);box-shadow:0 12px 34px rgba(255,190,80,.35);transform:scale(1.01)}
@@ -250,7 +250,7 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 .tc .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card2);font-size:20px}
 .tc b{display:block;font-size:15px}.tc small{display:block;font-size:12px;color:var(--soft);line-height:1.4}.tc>i{font-style:normal;color:var(--faint);font-size:20px}
 .tc.hot{background:linear-gradient(135deg,rgba(94,230,196,.22),rgba(127,209,255,.14));border-color:rgba(94,230,196,.5)}
-.isb{white-space:nowrap;display:inline-block;font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,143,128,.2);color:var(--rose);vertical-align:2px}
+.isb{white-space:nowrap;display:inline-block;font-style:normal;font-size:12px;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,143,128,.2);color:var(--rose);vertical-align:2px}
 </style>
 <section class="view on" id="v-beranda">
   <h2>Hari ini</h2>
@@ -268,11 +268,11 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 .card .ic{font-size:26px;margin-bottom:4px}.card b{font-size:16px}.card span{font-size:12px;color:var(--soft);line-height:1.4}
 </style>
 <style>
-.card{position:relative}.card em{font-style:normal;font-size:11px;font-weight:800;color:var(--gold);margin-top:auto}
+.card{position:relative}.card em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);margin-top:auto}
 .card.soon{opacity:.85}
 .lsn{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px 16px;border-top:1px solid var(--line);text-align:left;min-height:52px}.lsn:first-child{border-top:0}
 .lsn i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800}
-.lsn em{font-style:normal;font-size:11px;font-weight:800;color:var(--gold)}
+.lsn em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold)}
 #v-ibadah .sgl,#v-belajar .sgl{margin:20px 4px 10px;font-size:13px}
 </style>
 <section class="view" id="v-ibadah"><h2>Ibadah</h2><p class="sub">Tata cara sholat wajib, semua sholat sunnah, wirid, dan dzikir — bacaan dengan rujukan hadits dan kitab mazhab Syafi'i.</p><div id="ibadahBody"></div></section>
@@ -282,9 +282,9 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 .calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.calh div{flex:1}.calh b{display:block;font-size:20px;font-weight:800}.calh span{font-size:13px;color:var(--soft)}
 .calh button{min-width:44px;height:44px;border-radius:14px;background:var(--card2);font-size:18px;font-weight:800;padding:0 10px}.calh #calToday{font-size:13px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
-.ch{text-align:center;font-size:11px;font-weight:800;color:var(--soft);padding:4px 0}.ch.fr{color:var(--mint)}
+.ch{text-align:center;font-size:12px;font-weight:800;color:var(--soft);padding:4px 0}.ch.fr{color:var(--mint)}
 .cell{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border-radius:12px;min-height:56px;border:1px solid transparent}
-.cell b{font-size:15px;font-weight:800;line-height:1.2}.cell small{font-size:10px;color:var(--soft);white-space:nowrap}
+.cell b{font-size:15px;font-weight:800;line-height:1.2}.cell small{font-size:12px;color:var(--soft);white-space:nowrap}
 .cell.fr b{color:var(--mint)}.cell.td{border-color:var(--gold)}.cell.sel{background:var(--gold);color:var(--dark)}.cell.sel small,.cell.sel.fr b{color:var(--dark)}
 .dots{display:flex;gap:3px;height:6px}.dots i{width:6px;height:6px;border-radius:50%}.dots .g{background:var(--gold)}.dots .m{background:var(--mint)}.cell.sel .dots .g{background:var(--dark)}
 .cald{margin-top:12px;padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
@@ -373,8 +373,8 @@ select option{color:#000}
 
 <style>
 .tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:5;display:flex;gap:4px;padding:6px;border-radius:999px;width:min(440px,calc(100% - 24px));background:var(--bar);border:1px solid var(--line);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
-.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:999px;font-size:11px;font-weight:700;color:var(--soft);min-height:52px;justify-content:center}
-.tabs button i{font-style:normal;font-size:19px;line-height:1.15}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:999px;font-size:12px;font-weight:700;color:var(--soft);min-height:52px;justify-content:center}
+.tabs button i{font-style:normal;font-size:20px;line-height:1.15}
 .tabs button.on{background:rgba(var(--fg),.16);color:var(--ink)}
 </style>
 <nav class="tabs" aria-label="Navigasi">
@@ -390,7 +390,7 @@ select option{color:#000}
 .sheet{position:fixed;left:50%;bottom:0;width:min(720px,100%);height:94vh;height:94dvh;transform:translate(-50%,105%);z-index:11;border-radius:30px 30px 0 0;transition:transform .42s cubic-bezier(.2,.9,.25,1);display:flex;flex-direction:column;background:var(--sheet);border:1px solid var(--line)}
 .sheet:not(.on){visibility:hidden;transition:transform .42s,visibility 0s .42s}
 .sheet.on{transform:translate(-50%,0)}
-.grab{width:40px;height:5px;border-radius:9px;background:rgba(var(--fg),.35);margin:8px auto 2px}
+.grab{width:40px;height:5px;border-radius:10px;background:rgba(var(--fg),.35);margin:8px auto 2px}
 .sh-h{display:flex;align-items:flex-start;gap:12px;padding:8px 18px 10px}
 .sh-h h3{margin:0;font-size:24px;line-height:1.15;font-weight:800}.sh-h p{margin:2px 0 0;font-size:13px;color:var(--soft)}
 .x{width:44px;height:44px;border-radius:50%;background:var(--card2);font-size:18px;flex:none}
@@ -413,7 +413,7 @@ body.no-la .tx .la,body.no-la .pv,body.no-id .tx .id,body.no-nt .nt,body.no-nt .
 .qnav{display:flex;justify-content:space-between;gap:10px;padding:16px 0}
 .asm{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
 .as{position:relative;padding:12px;border-radius:16px;background:rgba(var(--fg),.06);border:1px solid var(--line);text-align:center}
-.as i{position:absolute;top:8px;left:10px;font-style:normal;font-size:11px;font-weight:800;color:var(--faint)}.as .ar{text-align:center;font-size:calc(26px * var(--fz,1));line-height:1.8;color:var(--gold)}
+.as i{position:absolute;top:8px;left:10px;font-style:normal;font-size:12px;font-weight:800;color:var(--faint)}.as .ar{text-align:center;font-size:calc(26px * var(--fz,1));line-height:1.8;color:var(--gold)}
 .as b{display:block;font-size:14px}.as span{display:block;font-size:12px;color:var(--soft)}
 body.no-id .qt,body.no-id .as .id,body.no-la .as .la{display:none}
 .sh-b{overflow-y:auto;padding:4px 18px calc(env(safe-area-inset-bottom) + 30px);flex:1;overscroll-behavior:contain}
@@ -428,7 +428,7 @@ body.no-id .qt,body.no-id .as .id,body.no-la .as .la{display:none}
 .st>button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px 14px;text-align:left;min-height:56px}
 .no{width:30px;height:30px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800}
 .tt{font-weight:800;font-size:15px}.pv{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.kk{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--card2)}.kk.R{background:var(--gold);color:var(--dark)}.kk.W{background:rgba(94,234,212,.22);color:#5eead4}
+.kk{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--card2)}.kk.R{background:var(--gold);color:var(--dark)}.kk.W{background:rgba(94,234,212,.22);color:#5eead4}
 .st .bd{display:none;padding:0 16px 16px}.st.op .bd{display:block}
 .tx{padding:12px 0;border-top:1px solid var(--line)}.tx:first-child{border-top:0}
 .tx .h{font-size:12px;font-weight:800;color:var(--soft)}
@@ -439,13 +439,13 @@ body.no-id .qt,body.no-id .as .id,body.no-la .as .la{display:none}
 .ctr{display:flex;gap:10px;margin-top:10px}.ctr button{min-height:46px;padding:0 18px;border-radius:999px;background:var(--card2);font-weight:800}.ctr .big{background:var(--gold);color:var(--dark);flex:1;font-size:16px}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px;margin-bottom:12px}
 .opt{padding:12px;border-radius:16px;background:rgba(var(--fg),.06);border:1px solid var(--line);text-align:left;min-height:62px}
-.opt b{display:block;font-size:17px}.opt span{font-size:12px;color:var(--soft)}
+.opt b{display:block;font-size:16px}.opt span{font-size:12px;color:var(--soft)}
 .opt.on{background:rgba(255,209,102,.16);border-color:var(--gold)}
 .trk{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
 .trk button{min-width:56px;min-height:44px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:800;padding:4px 8px}
 .trk button.dn{background:#34c759;border-color:#34c759}
 .stp{display:flex;align-items:center;gap:10px;margin:6px 0}.stp button{width:44px;height:44px;border-radius:50%;background:var(--card2);font-size:20px;font-weight:800}.stp output{min-width:44px;text-align:center;font-size:22px;font-weight:800}
-.prog{height:6px;border-radius:9px;background:rgba(var(--fg),.16);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:#34c759;width:0;transition:width .3s}
+.prog{height:6px;border-radius:10px;background:rgba(var(--fg),.16);overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:#34c759;width:0;transition:width .3s}
 .wt{display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(var(--fg),.08);margin-bottom:12px}.wt button{flex:1;min-height:42px;border-radius:10px;font-weight:800;color:var(--soft)}.wt button.on{background:var(--mint);color:var(--dark)}
 </style>
 <div class="scrim" id="scrim"></div>
@@ -1629,7 +1629,7 @@ const LES={
  syarat:["Syarat & rukun sholat",syaratHTML],sunnah:["Sunnah & yang membatalkan",sunnahHTML],sahwi:["Sujud sahwi",sahwiHTML],jamaah:["Sholat berjamaah",jamaahHTML],qashar:["Jamak & qashar",qasharHTML],sakit:["Sholat orang sakit",sakitHTML],
  hijaiyah:["Huruf hijaiyah",hijaiyahHTML],tulis:["Menulis huruf",traceHTML],harakat:["Harakat & tanwin",harakatHTML],jilid:["Belajar membaca (Jilid 1–6)",()=>jilidHTML(LS.get('jl',0))],tajwid:["Tajwid dasar",tajwidHTML]};
 const BELG=[["💧","Bersuci",["air","najis","wc","wudhu","tayamum","mandi","haid"]],["🕌","Sholat",["syarat","sunnah","sahwi","jamaah","qashar","sakit"]],["📖","Ngaji",["hijaiyah","tulis","harakat","jilid","tajwid"]]];
-const LIC={wudhu:"🎬",tayamum:"🎬",wc:"🎬",mandi:"🎬",tulis:"✍️",hijaiyah:"🔊",jilid:"🔊",tajwid:"🔊",harakat:"🔊"};
+const LIC={wudhu:"🎬 Video",tayamum:"🎬 Video",wc:"🎬 Video",mandi:"🎬 Video",tulis:"✍️ Latihan",hijaiyah:"🔊 Suara",jilid:"🔊 Suara",tajwid:"🔊 Suara",harakat:"🔊 Suara"};
 renderBelajar=function(){$('belajarBody').innerHTML=BELG.map(b=>`<div class="sgl">${b[0]} ${b[1]}</div><div class="rl">${b[2].map((k,i)=>`<button class="lsn" data-les="${k}"><i>${i+1}</i><span>${LES[k][0]}</span><em style="color:var(--mint)">${LIC[k]||'Baca'}</em></button>`).join('')}</div>`).join('');groupify('belajarBody','grp.belajar')};
 function openLesson(k,kid){const L=LES[k];if(!L)return;sheetOpen(L[0],kid?'Mode anak · Muslim Deeper':'Belajar · mazhab Syafi\'i');$('shB').innerHTML=`<div class="lesson">${L[1](kid)}</div>`;$('shB').scrollTop=0;
  if(k==='tulis')traceInit();if(k==='jilid')jilidQuran()}
@@ -1659,7 +1659,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>${SCSS}
 .anf{margin:8px 0 4px}.anf figcaption{text-align:center;font-size:13px;color:var(--soft);margin-top:6px}.anb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}.anb button{min-height:40px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:13px}.anb button.pri{background:var(--gold);color:var(--dark)}
 .ls{padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}.lh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.lh b{flex:1}.lh .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:800;font-size:13px}.lp{margin:8px 4px 0;color:var(--soft);font-size:14px}
 .hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;margin-bottom:12px}.hg.sm{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));margin-top:12px}
-.ht{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:74px;padding:6px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .15s,background .15s}.ht .ar{font-size:30px;line-height:1.5;font-family:var(--ar)}.ht small{font-size:11px;color:var(--soft)}.ht.hit{transform:scale(1.08);background:rgba(255,209,102,.25)}
+.ht{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:74px;padding:6px 4px;border-radius:16px;background:var(--card);border:1px solid var(--line);transition:transform .15s,background .15s}.ht .ar{font-size:30px;line-height:1.5;font-family:var(--ar)}.ht small{font-size:12px;color:var(--soft)}.ht.hit{transform:scale(1.08);background:rgba(255,209,102,.25)}
 .hg.sm .ht{min-height:56px}.hg.sm .ht .ar{font-size:24px}
 .frm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.frm div{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.frm span{font-family:var(--ar);font-size:24px;direction:rtl}
 .tjc{padding:12px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}.tjc p{margin:4px 0 8px;color:var(--soft);font-size:14px}.tjc .hg{margin:0;grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.tjc .ht .ar{font-size:24px}
@@ -1669,17 +1669,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>${SCSS}
 .kidsay{text-align:center;font-size:16px;font-weight:700;color:var(--gold);margin:10px 0}
 .kidb span{font-size:13px}@media(max-width:420px){.kidb span{display:none}.top .pill{padding:0 11px}}
 .kidhd{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}.kidhd>div{flex:1}.kidhd h2{margin:0;font-size:26px}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:12px}.kc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;border-radius:28px;background:linear-gradient(160deg,var(--kc),rgba(var(--fg),.08));color:#1b1640;box-shadow:0 8px 24px rgba(0,0,0,.25);border:2px solid rgba(var(--fg),.4)}.kc span{font-size:46px}.kc b{font-size:17px;text-align:center}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:12px}.kc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;border-radius:24px;background:linear-gradient(160deg,var(--kc),rgba(var(--fg),.08));color:#1b1640;box-shadow:0 8px 24px rgba(0,0,0,.25);border:2px solid rgba(var(--fg),.4)}.kc span{font-size:46px}.kc b{font-size:16px;text-align:center}
 body.kid .tabs,body.kid #locBtn,body.kid #methodPill,body.kid #kidBtn{display:none}
 body.kid{background:linear-gradient(165deg,#1b3a8a 0%,#4a3aa8 55%,#7a3f9e 100%) fixed}
-body.kid .sheet .lesson{font-size:17px}body.kid .ht .ar{font-size:36px}body.kid .ht{min-height:86px}
+body.kid .sheet .lesson{font-size:16px}body.kid .ht .ar{font-size:36px}body.kid .ht{min-height:86px}
 </style>`);
 if(LS.get('kidMode',0)){setTimeout(()=>kidOn(true),0)}
 
 function awkHTML(s){const key='awk.'+s.k+'.'+todayK,done=LS.get(key,[]);
  return intro(`<p><b>${s.salam*2} rakaat = ${s.salam} kali salam.</b> Kerjakan 2 rakaat lalu salam, ulangi ${s.salam} kali. Setiap 2 rakaat memakai niat dan tata cara di bawah ini.</p><div class="awk">${[...Array(s.salam)].map((_,i)=>`<button data-awk="${s.k}:${i}" class="${done.includes(i)?'dn':''}"><b>Salam ${i+1}</b><small>rakaat ${i*2+1}–${i*2+2}</small></button>`).join('')}</div><p class="note" style="margin:6px 0 0">Ketuk setelah selesai salam untuk menandai.</p>`,[])}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-awk]');if(!b)return;const[k,i]=b.dataset.awk.split(':'),key='awk.'+k+'.'+todayK;let d=LS.get(key,[]);const n=+i;d=d.includes(n)?d.filter(x=>x!==n):[...d,n];LS.set(key,d);b.classList.toggle('dn',d.includes(n))});
-document.head.insertAdjacentHTML('beforeend','<style>.awk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.awk button{display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}.awk button small{font-size:11px;color:var(--soft)}.awk button.dn{background:var(--mint);color:var(--dark)}.awk button.dn small{color:var(--dark)}.awk button.dn b::before{content:"✓ "}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>.awk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.awk button{display:flex;flex-direction:column;align-items:center;padding:10px 6px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}.awk button small{font-size:12px;color:var(--soft)}.awk button.dn{background:var(--mint);color:var(--dark)}.awk button.dn small{color:var(--dark)}.awk button.dn b::before{content:"✓ "}</style>');
 
 /* ===== Huruf Arab & mode offline ===== */
 const ARF={lpmq:'"LPMQ"',sch:'"Scheherazade New"',amq:'"Amiri Quran"'};
@@ -1747,12 +1747,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .bmp{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .bmr{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left}.bmr>span:nth-child(2){flex:1;display:flex;flex-direction:column}.bmr small{color:var(--soft);font-size:12px}.bmr i{font-style:normal;color:var(--soft)}
 .rib{display:inline-block;width:14px;height:22px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);flex:none}.bmr .rib:not(:empty){width:auto;height:auto;background:none;clip-path:none;font-size:18px}
-.bmt{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 10px 3px 8px;border-radius:999px;background:color-mix(in srgb,var(--bc) 22%,transparent);color:var(--bc);border:1px solid color-mix(in srgb,var(--bc) 60%,transparent)}.bmt::before{content:"";width:8px;height:12px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
+.bmt{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:3px 10px 3px 8px;border-radius:999px;background:color-mix(in srgb,var(--bc) 22%,transparent);color:var(--bc);border:1px solid color-mix(in srgb,var(--bc) 60%,transparent)}.bmt::before{content:"";width:8px;height:12px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}
 #shB .ay{cursor:pointer;border-radius:12px;transition:background .15s}#shB .ay:active{background:rgba(var(--fg),.05)}
 .aym{position:fixed;inset:0;z-index:60;background:rgba(5,8,20,.5);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .2s}.aym.on{opacity:1}
 .aymb{width:min(560px,100%);max-height:80vh;overflow:auto;background:var(--pop2);border-radius:26px 26px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line);transform:translateY(20px);transition:transform .2s}.aym.on .aymb{transform:none}
 .aymh{display:flex;align-items:center;justify-content:space-between}.aymh button{width:40px;height:40px;border-radius:50%;background:var(--card2)}
-.bmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.bmg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.bmg .rib{grid-row:1/3}.bmg small{color:var(--soft);font-size:11px}.bmg button.on{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 18%,transparent)}
+.bmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.bmg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}.bmg .rib{grid-row:1/3}.bmg small{color:var(--soft);font-size:12px}.bmg button.on{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 18%,transparent)}
 .aymx{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.aymx button{flex:1;min-height:44px;padding:0 12px;border-radius:14px;background:var(--card2);font-weight:700;font-size:14px}.aymx .pri{background:var(--gold);color:var(--dark)}
 .bmn{display:flex;align-items:center;gap:10px;margin:10px 0}.bmn input{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit}
 </style>`);
@@ -1841,12 +1841,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .pgh{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:6px}.pgf{text-align:center;color:var(--gold);font-family:var(--ar);font-size:18px;margin-top:6px}
 .pgt{font-family:var(--ar);font-size:calc(26px*var(--fz,1));line-height:2.25;text-align:justify;text-align-last:right;word-spacing:1px}.pgt .bsm{text-align:center;margin:4px 0 2px}
 .pa{cursor:pointer;border-radius:8px;transition:background .15s}.pa:active,.pa.hl{background:rgba(255,209,102,.16)}.pa .ae{color:var(--gold)}
-.psh{display:flex;flex-direction:column;align-items:center;margin:12px 0 4px;padding:6px;border-radius:14px;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.08);line-height:1.6}.psh span{font-size:24px;color:var(--gold)}.psh small{font-family:var(--sans);font-size:11px;color:var(--soft)}
+.psh{display:flex;flex-direction:column;align-items:center;margin:12px 0 4px;padding:6px;border-radius:14px;border:1px solid rgba(255,209,102,.4);background:rgba(255,209,102,.08);line-height:1.6}.psh span{font-size:24px;color:var(--gold)}.psh small{font-family:var(--sans);font-size:12px;color:var(--soft)}
 .prib{display:inline-block;width:9px;height:15px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%);margin:0 2px;vertical-align:middle}
 .pgj{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}.pgj input{width:64px;min-height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;font:inherit}
 .qnav{align-items:center}.qnav .mini[disabled]{opacity:.35}
-.qtb{margin:12px 0}.jzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.jzg button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.jzg b{font-size:16px}.jzg small{font-size:10px;color:var(--soft)}
-.pgno{margin-left:auto;font-size:11px;color:var(--faint)}
+.qtb{margin:12px 0}.jzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.jzg button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.jzg b{font-size:16px}.jzg small{font-size:12px;color:var(--soft)}
+.pgno{margin-left:auto;font-size:12px;color:var(--faint)}
 .aytr{margin:8px 2px 4px;font-size:14px;color:var(--soft);line-height:1.5;max-height:9em;overflow:auto}
 </style>`);
 
@@ -1873,7 +1873,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
 },true);
 /* refresh daftar di menu Qur'an saat lembar baca ditutup */
 {let wasOn=false;new MutationObserver(()=>{const on=$('sheet').classList.contains('on');if(wasOn&&!on&&document.body.dataset.v==='quran')renderQuranView();wasOn=on}).observe($('sheet'),{attributes:true,attributeFilter:['class']})}
-document.head.insertAdjacentHTML('beforeend','<style>.tabs{width:min(520px,calc(100% - 16px))}.tabs button{font-size:10.5px;padding:6px 1px}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>.tabs{width:min(520px,calc(100% - 16px))}.tabs button{font-size:12px;padding:6px 1px}</style>');
 
 /* ===== Ziarah kubur ===== */
 Object.assign(REF,{
@@ -1933,7 +1933,7 @@ html.lt .box,html.lt .card,html.lt .tc{box-shadow:0 2px 10px rgba(24,28,52,.06)}
 html.lt .kc{color:#1b1640}
 .thg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:12px}
 .thb{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 6px;border-radius:18px;border:2px solid transparent;background:var(--card2)}.thb.on{border-color:var(--gold)}
-.thb i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.thb b{font-size:13px}.thb small{font-size:10.5px;color:var(--soft);text-align:center;line-height:1.3}
+.thb i{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}.thb b{font-size:13px}.thb small{font-size:12px;color:var(--soft);text-align:center;line-height:1.3}
 </style>`);
 function applyTheme(){const k0=st.theme||'langit',k=k0==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'langitd':'langit'):k0,t=THEMES.find(x=>x.k===k)||THEMES[0],H=document.documentElement;
  if(k==='langitd')delete H.dataset.theme;else H.dataset.theme=k;H.classList.toggle('lt',!!t.l);
@@ -2065,7 +2065,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .qctl .qm button{padding:0 4px}
 .mpg{--paper:#15183a;--frame:#c9a24f;--ink2:var(--gold);border-radius:14px;padding:10px 8px 8px;background:var(--paper);border:1px solid rgba(201,162,79,.5);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 html.lt .mpg{--paper:#fffdf5;--frame:#b8892c}
-.mph{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:700;color:var(--ink2);padding:0 6px 6px}.mph b{min-width:38px;text-align:center;padding:2px 10px;border-radius:999px;border:1px solid var(--frame)}.mph span{flex:1}.mph span:last-child{text-align:right}
+.mph{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--ink2);padding:0 6px 6px}.mph b{min-width:38px;text-align:center;padding:2px 10px;border-radius:999px;border:1px solid var(--frame)}.mph span{flex:1}.mph span:last-child{text-align:right}
 .mfr{border:3px double var(--frame);border-radius:6px;padding:6px 4px;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(45deg,rgba(201,162,79,.25) 0 4px,transparent 4px 8px) border-box}
 .mtx{direction:rtl;font-kerning:none;font-feature-settings:normal;color:var(--ink)}
 .ml{white-space:nowrap;text-align:center;line-height:2.08em;height:2.08em;overflow:visible}
@@ -2086,7 +2086,7 @@ html.lt .mpg{--paper:#fffdf5;--frame:#b8892c}
 .mrk{position:absolute;top:50%;width:17px;height:24px;margin-top:-12px;display:flex;align-items:center;justify-content:center;font:400 13px/1 "Scheherazade New",var(--ar);color:var(--ink);background:var(--paper);border:1.500px solid var(--o2);border-radius:5px;box-sizing:border-box}.mr .mrk{right:-21px}.mk .mrk{left:-21px}
 .mjn{margin:8px 0 0}
 .mw{cursor:pointer;border-radius:4px;transition:background .6s}.mw.hl{background:rgba(255,209,102,.28)}.mw[data-bm]{box-shadow:inset 0 -3px 0 var(--bc)}.mw:active{background:rgba(255,209,102,.2)}
-.mpf{text-align:center;font-size:11px;color:var(--ink2);padding-top:6px}
+.mpf{text-align:center;font-size:12px;color:var(--ink2);padding-top:6px}
 .mdl{margin:10px 0}
 </style>`);
 
@@ -2161,13 +2161,13 @@ html.lt #sheet.mfull{background:#f6efe0}
 #sheet.mfull .mtop{top:calc(env(safe-area-inset-top) + 8px);transform:translateY(-10px)}#sheet.mfull .mbot{bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateY(10px);justify-content:space-between}
 #sheet.mfull.mui .mtop,#sheet.mfull.mui .mbot{opacity:1;pointer-events:auto;transform:none}
 .mthr [data-mtb]{flex:1 1 42%}@media(max-width:480px){#sheet .mtop{gap:4px}#sheet .mtop button{width:36px}}.mtop button{width:40px;height:40px;border-radius:12px;background:var(--card2);flex:none;font-size:16px}.mtop button.on{background:var(--gold);color:var(--dark)}
-.mtt{flex:1;display:flex;flex-direction:column;line-height:1.2;overflow:hidden}.mtt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtt small{font-size:11px;color:var(--soft)}
+.mtt{flex:1;display:flex;flex-direction:column;line-height:1.2;overflow:hidden}.mtt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mtt small{font-size:12px;color:var(--soft)}
 .mbot button{min-height:40px;padding:0 12px;border-radius:12px;background:var(--card2);font-weight:700;font-size:13px}.mbot button:first-child{background:var(--gold);color:var(--dark)}
 .mbot label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--soft)}.mbot input{width:58px;min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-align:center;font:inherit}
 #sheet.mfull .mmode:not([hidden]){display:flex;flex-direction:column;gap:6px;position:absolute;right:8px;top:calc(env(safe-area-inset-top) + 66px);z-index:4;padding:8px;border-radius:16px;background:var(--pop);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .mmode button{min-height:42px;padding:0 14px;border-radius:12px;background:var(--card2);text-align:left;font-weight:700;font-size:13px}
 #sheet.mfull .mph{padding:0 4px 4px}
-.mtb .mw.hl{background:rgba(255,209,102,.11)}.mtb .mw:active{background:rgba(255,209,102,.08)}.mtbl{font-size:11px;color:var(--soft);padding:2px 4px 0}.mtbr{border-top:0;padding-top:0}
+.mtb .mw.hl{background:rgba(255,209,102,.11)}.mtb .mw:active{background:rgba(255,209,102,.08)}.mtbl{font-size:12px;color:var(--soft);padding:2px 4px 0}.mtbr{border-top:0;padding-top:0}
 /* dua halaman: lipatan tengah seperti mushaf cetak */
 #sheet.mfull .mspr.duo{align-items:center}#sheet.mfull .mpg{box-sizing:border-box}.mmode{max-height:calc(100dvh - 84px);overflow:auto}.mid .mno,.mid .mss-a,.mid .mrk{-webkit-text-stroke-width:0}
 .mspr.duo{display:flex;gap:12px;direction:rtl;justify-content:center}.mspr.duo .mpg{flex:1 1 0;min-width:0;direction:ltr;position:relative}
@@ -2288,7 +2288,7 @@ function openQibla(){const q=qiblaOf(L.lat,L.lng),dk=distKm(L.lat,L.lng),sa=sunA
  sheetOpen('Arah Kiblat',`${L.n} · ${q.toFixed(1)}° dari utara (${DIR8(q)})`);
  const rsS=new Intl.DateTimeFormat('id-ID',{timeZone:tz,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}).format(rs);
  let sunTxt=sa.alt>2?`Matahari kini di arah <b>${sa.az.toFixed(0)}°</b>. Kiblat berada <b>${Math.abs(((q-sa.az+540)%360)-180).toFixed(0)}° ${(((q-sa.az+360)%360)<180)?'di sebelah kanan':'di sebelah kiri'}</b> matahari bila Anda menghadap matahari.`:'Matahari sedang di bawah ufuk — gunakan kompas atau sudut kiblat.';
- $('shB').innerHTML=`<div class="qbw"><div class="qbd" id="qbDial"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="112" class="qb0"/>${[...Array(72)].map((_,i)=>`<line x1="120" y1="12" x2="120" y2="${i%18===0?28:i%2?18:22}" transform="rotate(${i*5} 120 120)" class="qbt"/>`).join('')}${['U','T','S','B'].map((c,i)=>`<text x="120" y="44" transform="rotate(${i*90} 120 120)" class="qbc${i===0?' n':''}">${c}</text>`).join('')}<g transform="rotate(${q} 120 120)"><line x1="120" y1="120" x2="120" y2="40" class="qbl"/><text x="120" y="36" class="qbk">🕋</text></g></svg></div><div class="qbp"></div>
+ $('shB').innerHTML=`<div class="qbw"><div class="qbd" id="qbDial"><svg viewBox="0 0 240 240"><circle cx="120" cy="120" r="112" class="qb0"/>${[...Array(72)].map((_,i)=>`<line x1="120" y1="12" x2="120" y2="${i%18===0?28:i%2?18:22}" transform="rotate(${i*5} 120 120)" class="qbt"/>`).join('')}${['U','T','S','B'].map((c,i)=>`<text x="120" y="44" transform="rotate(${i*90} 120 120)" class="qbc${i===0?' n':''}">${c}</text>`).join('')}<g transform="rotate(${q} 120 120)"><line x1="120" y1="120" x2="120" y2="40" class="qbl"/><svg x="105" y="12" width="30" height="30" viewBox="0 0 48 48" class="ik">${IK.kakbah}</svg></g></svg></div><div class="qbp"></div>
  <div class="qbv"><b id="qbDeg">${q.toFixed(1)}°</b><small>${DIR8(q)} · ${Math.round(dk).toLocaleString('id-ID')} km ke Ka'bah</small><span id="qbStat">Ketuk «Aktifkan kompas», lalu putar badan sampai 🕋 tepat di atas.</span></div>
  <button class="fb" id="qbBtn">🧭 Aktifkan kompas</button></div>
  <div class="intro"><p><b>Tanpa kompas:</b> ${sunTxt}</p><p><b>Rashdul Qiblat berikutnya:</b> ${rsS} (waktu ${L.n}). Saat itu matahari tepat di atas Ka'bah, sehingga bayangan benda tegak lurus di mana pun menunjuk berlawanan arah kiblat — arah kiblat = menuju matahari.${new Date(rs).toLocaleString('en',{timeZone:tz,hour:'numeric',hour12:false})<6||new Date(rs).toLocaleString('en',{timeZone:tz,hour:'numeric',hour12:false})>18?' (Di lokasi Anda matahari belum/sudah terbenam pada jam itu.)':''}</p><p class="note" style="margin:0">Kompas HP bisa meleset beberapa derajat. Kalibrasi dengan menggerakkan HP membentuk angka 8, dan jauhkan dari benda logam atau magnet. Sudut dihitung dengan rumus lingkaran besar dari koordinat ${L.n}.</p></div>`;
@@ -3192,7 +3192,7 @@ const fqCards=()=>FIQ.map(f=>CARD(`data-open="fiqih-${f.k}"`,f.ic,f.nm,f.d)).joi
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fqn]');if(!b)return;curPart=+b.dataset.fqn;renderPart();$('shB').scrollTop=0});
 renderRefs();
 document.head.insertAdjacentHTML('beforeend',`<style>
-.fq .fqj{display:block;font-size:13.5px;line-height:1.45;color:var(--soft);margin-top:2px}
+.fq .fqj{display:block;font-size:14px;line-height:1.45;color:var(--soft);margin-top:2px}
 .fq .fqc{font-size:22px;color:var(--gold);transition:transform .2s}.fq.op .fqc{transform:rotate(90deg)}
 .fq .bd{font-size:15px;line-height:1.6;color:var(--ink)}.fq .bd p{margin:0 0 8px}
 .fql{margin:0 0 8px;padding-left:24px}.fql li{margin-bottom:5px}.fql li::marker{color:var(--gold);font-weight:800}
@@ -3563,10 +3563,10 @@ renderIbadah();
 /* --- Sub-menu & tab membungkus mengikuti lebar layar --- */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .gch{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
-.gch button{flex:1 1 auto;min-height:36px;padding:0 12px;font-size:12.5px}
+.gch button{flex:1 1 auto;min-height:36px;padding:0 12px;font-size:13px}
 /* Grid ikon kategori (tab Ibadah) */
 .gch.icg{position:static;justify-content:center;gap:10px 0;padding:6px 0 4px;margin:0 0 10px;backdrop-filter:none;-webkit-backdrop-filter:none}
-.icg button{flex:0 0 25%;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;padding:0 2px;border-radius:16px;background:none;border:0;white-space:normal;font-size:12.5px;line-height:1.2;font-weight:700;color:var(--ink)}
+.icg button{flex:0 0 25%;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;padding:0 2px;border-radius:16px;background:none;border:0;white-space:normal;font-size:13px;line-height:1.2;font-weight:700;color:var(--ink)}
 .icg button.on{background:none;color:var(--gold)}
 .icg svg{display:block;width:70px;height:74px;overflow:visible;--t1:#5a3fd0;--t2:#1d1458;--rim:#e9bd52;--i1:#ffd985;--i2:#fff5da;--i3:#2a1c72;filter:drop-shadow(0 5px 8px rgba(8,6,36,.38));transition:transform .18s}
 .icg button.on svg{--t1:#ffe6a0;--t2:#e9a92c;--rim:#fff3cf;--i1:#2f1f7d;--i2:#4a2fb8;--i3:#ffe3a0;transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 0 9px rgba(255,200,80,.6))}
@@ -3624,8 +3624,8 @@ const IHR=(ib)=>{const u=ib==='u';return {
  if(st_=f("Mencukur atau memendekkan rambut"))st_.x.push({h:"Tata cara tahallul",c:["Dilakukan setelah sa‘i selesai di Marwah.","Laki-laki: lebih utama mencukur habis (gundul); boleh memendekkan.","Perempuan: cukup memotong ujung rambut kira-kira satu ruas jari.","Minimal memotong tiga helai rambut.","Menghadap kiblat dan bertakbir; setelah itu semua larangan ihram umrah gugur."]});}
 {const I=IHR('h'),s0=HAJI.find(s=>s.t==="Ihram haji dari Makkah");if(s0){s0.x=[I.mandiNiat,I.mandiCara,I.shalatNiat,I.shalatCara,I.doa,...s0.x];s0.r=[...(s0.r||[]),"adzIhram"]}}
 document.head.insertAdjacentHTML('beforeend',`<style>
-.tx .ket{font-size:14.5px;line-height:1.6;margin-top:6px;color:var(--ink)}
-.tx .cara{margin:8px 0 2px;padding-left:22px;font-size:14.5px;line-height:1.6;color:var(--ink)}.tx .cara li{margin-bottom:6px}.tx .cara li::marker{color:var(--gold);font-weight:800}
+.tx .ket{font-size:15px;line-height:1.6;margin-top:6px;color:var(--ink)}
+.tx .cara{margin:8px 0 2px;padding-left:22px;font-size:15px;line-height:1.6;color:var(--ink)}.tx .cara li{margin-bottom:6px}.tx .cara li::marker{color:var(--gold);font-weight:800}
 </style>`);
 
 
@@ -3664,7 +3664,7 @@ $('gpsAuto').checked=!!st.gpsAuto;$('gpsAuto').onchange=e=>{st.gpsAuto=e.target.
 ['cLat','cLng','cTz'].forEach(id=>$(id)&&$(id).addEventListener('input',()=>{delete st.locName;delete st.elv;save()}));
 {const sc=$('sCity');sc&&sc.addEventListener('change',()=>{if(sc.value!=='c'){delete st.locName;save()}})}
 if(st.gpsAuto)setTimeout(()=>gpsLocate(true),1500);
-document.head.insertAdjacentHTML('beforeend',`<style>.gpsb{display:flex;flex-direction:column;gap:6px;padding:4px 0 10px}.gpsb .fb{margin:0}.gpsb small{color:var(--soft);font-size:12.5px;line-height:1.45}.gpsa{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}.gpsa input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.gpsb{display:flex;flex-direction:column;gap:6px;padding:4px 0 10px}.gpsb .fb{margin:0}.gpsb small{color:var(--soft);font-size:13px;line-height:1.45}.gpsa{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}.gpsa input{margin-top:3px;width:18px;height:18px;accent-color:var(--gold)}</style>`);
 
 
 /* --- Cegah "mode gelap paksa" browser HP menggelapkan tema terang --- */
@@ -3718,7 +3718,7 @@ function dkParts(){const f=st.dkF||'a',home=`<button class="fb ghost dkhome" dat
 openDoa=function(){openGuide('doak')};BAC2["Doa harian"]=()=>openGuide('doak');renderIbadah();
 document.addEventListener('click',e=>{let b=e.target.closest('[data-dkn]');if(b){e.stopPropagation();curPart=+b.dataset.dkn;renderPart();$('shB').scrollTop=0;return}
  b=e.target.closest('[data-dkf]');if(b){e.stopPropagation();st.dkF=b.dataset.dkf;save();const y=$('shB').scrollTop;PARTS=SH.build();renderPart();$('shB').scrollTop=y}},true);
-document.head.insertAdjacentHTML('beforeend',`<style>.dksrc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.dksrc>span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.dksrc.q>span{background:rgba(94,230,196,.16);color:var(--mint)}.dksrc.h>span{background:rgba(255,209,102,.16);color:var(--gold)}.dksrc .qref{flex:1 1 auto;min-height:34px;font-size:12.5px}.dkf{margin:6px 0 10px}#sheet.dkmode #seg{display:none!important}.dkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dkg .card{min-height:0}.dkhd{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}.dkhd b{font-size:18px}.dkhome{margin:8px 0 0}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.dksrc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.dksrc>span{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}.dksrc.q>span{background:rgba(94,230,196,.16);color:var(--mint)}.dksrc.h>span{background:rgba(255,209,102,.16);color:var(--gold)}.dksrc .qref{flex:1 1 auto;min-height:34px;font-size:13px}.dkf{margin:6px 0 10px}#sheet.dkmode #seg{display:none!important}.dkg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dkg .card{min-height:0}.dkhd{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}.dkhd b{font-size:18px}.dkhome{margin:8px 0 0}</style>`);
 
 /* ================= ADZAN AWAL (sebelum Subuh) ================= */
 Object.assign(REF,{
@@ -3760,7 +3760,7 @@ const SI1={h:"Sayyidul istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِ
  $('shT').textContent='Adzan Awal & Waktu Sahur';$('shS').textContent=`${a1Min()} menit sebelum Subuh · keutamaan, lafal, amalan, doa`;renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 /* kartu beranda */
 document.querySelector('section.cd').insertAdjacentHTML('afterend',`<section class="box a1c" id="a1c" hidden><button class="a1b" data-open="adzan1"><span class="a1i">🌌</span><span class="a1t"><small id="a1L">Adzan awal</small><b id="a1T">--:--:--</b><em id="a1S"></em></span><i>›</i></button></section>`);
-document.head.insertAdjacentHTML('beforeend',`<style>.a1c{padding:0;overflow:hidden}.a1b{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;background:none;border:0;color:inherit;font:inherit}.a1i{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:rgba(155,140,255,.18)}.a1t{flex:1;display:flex;flex-direction:column;gap:1px}.a1t small{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.a1t b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.a1t em{font-style:normal;font-size:12.5px;color:var(--soft)}.a1b>i{font-style:normal;font-size:22px;color:var(--soft)}.a1c.live{border-color:rgba(255,209,102,.55);box-shadow:0 0 0 3px rgba(255,209,102,.14)}.a1c.live .a1i{background:rgba(255,209,102,.22)}.a1c.imx{border-color:rgba(255,143,128,.6);box-shadow:0 0 0 3px rgba(255,143,128,.16)}.a1c.imx .a1i{background:rgba(255,143,128,.2)}.amg{display:grid;gap:8px;margin:10px 0}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.a1c{padding:0;overflow:hidden}.a1b{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;text-align:left;background:none;border:0;color:inherit;font:inherit}.a1i{font-size:30px;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:rgba(155,140,255,.18)}.a1t{flex:1;display:flex;flex-direction:column;gap:1px}.a1t small{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.a1t b{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}.a1t em{font-style:normal;font-size:13px;color:var(--soft)}.a1b>i{font-style:normal;font-size:22px;color:var(--soft)}.a1c.live{border-color:rgba(255,209,102,.55);box-shadow:0 0 0 3px rgba(255,209,102,.14)}.a1c.live .a1i{background:rgba(255,209,102,.22)}.a1c.imx{border-color:rgba(255,143,128,.6);box-shadow:0 0 0 3px rgba(255,143,128,.16)}.a1c.imx .a1i{background:rgba(255,143,128,.2)}.amg{display:grid;gap:8px;margin:10px 0}</style>`);
 let a1Rung=0;
 function a1Tick(){const c=$('a1c');if(!c)return;const now=Date.now(),sb=EV.length?EV.find(e=>e.k==='subuh'&&e.t>now):null;
  const A=a1On(),I=imOn();if(!sb||(!A&&!I)){c.hidden=true;return}
@@ -3875,14 +3875,14 @@ DK.splice(2,0,["🕋","Doa usai shalat",()=>[Object.assign({},X.doaTahajud,{h:"U
  sunDoa('istikharah')&&Object.assign({},sunDoa('istikharah'),{h:"Usai shalat Istikharah",src:'h',r:['b1162']}),
  Object.assign({},UW.tb1,{h:"Usai shalat Taubat (1)"}),Object.assign({},UW.tb2,{h:"Usai shalat Taubat (2)"}),Object.assign({},UW.tb3,{h:"Usai shalat Taubat (3)"}),
  UW.kamilin,UW.tsb1,UW.tsb2,Object.assign({},X.qunut,{h:"Doa qunut (Subuh & witir paruh akhir Ramadhan)",src:'h',r:['ad1425']})]]);
-document.head.insertAdjacentHTML('beforeend',`<style>.dksrc.u>span:first-child{background:rgba(155,140,255,.16);color:var(--violet,#9b8cff)}.dksrc .rs{font-size:12.5px;color:var(--soft);font-weight:600;background:none!important;padding:0!important}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.dksrc.u>span:first-child{background:rgba(155,140,255,.16);color:var(--violet,#9b8cff)}.dksrc .rs{font-size:13px;color:var(--soft);font-weight:600;background:none!important;padding:0!important}</style>`);
 
 /* ================= ALARM BANGUN ================= */
 const wkOn=()=>st.wkOff!==true,wkMin=()=>+(st.wkm||10);
 let wkSnooze=0,wkRingT=0,wkLoop=null,wkDone=LS.get('wkDone',0);
 const wkTime=sb=>sb.t-a1Min()*MIN-wkMin()*MIN;
 document.body.insertAdjacentHTML('beforeend',`<div id="wkOv" class="wkov" hidden><div class="wkb"><div class="wki">⏰</div><div class="wkt" id="wkT">Waktunya bangun</div><div class="wks" id="wkS"></div><div class="wkc" id="wkC">--:--</div><button class="wkbtn" id="wkUp">🌙 Saya sudah bangun</button><button class="wkbtn2" id="wkSn">Tunda 5 menit</button></div></div>`);
-document.head.insertAdjacentHTML('beforeend',`<style>.wkov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2b2466,#0b0a1f 70%);color:#fff;padding:24px}.wkov[hidden]{display:none}.wkb{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:360px;width:100%}.wki{font-size:64px;animation:wkr 1s ease-in-out infinite}@keyframes wkr{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}.wkt{font-size:26px;font-weight:800}.wks{font-size:15px;opacity:.8;line-height:1.5}.wkc{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 14px}.wkbtn{width:100%;min-height:58px;border-radius:20px;border:0;background:#ffd166;color:#1b1740;font-weight:800;font-size:17px}.wkbtn2{width:100%;min-height:50px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:15px}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>.wkov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#2b2466,#0b0a1f 70%);color:#fff;padding:24px}.wkov[hidden]{display:none}.wkb{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;max-width:360px;width:100%}.wki{font-size:64px;animation:wkr 1s ease-in-out infinite}@keyframes wkr{25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}.wkt{font-size:26px;font-weight:800}.wks{font-size:15px;opacity:.8;line-height:1.5}.wkc{font-size:52px;font-weight:800;font-variant-numeric:tabular-nums;margin:6px 0 14px}.wkbtn{width:100%;min-height:58px;border-radius:20px;border:0;background:#ffd166;color:#1b1740;font-weight:800;font-size:16px}.wkbtn2{width:100%;min-height:50px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:700;font-size:15px}</style>`);
 function wkStart(sb){const o=$('wkOv');o.hidden=false;$('wkS').innerHTML=`Adzan awal ${hm(sb.t-a1Min()*MIN,L.tz)} · Imsak ${hm(sb.t-imMin()*MIN,L.tz)} · Subuh ${hm(sb.t,L.tz)}<br>Waktunya tahajud, witir & sahur.`;
  const ring=()=>{beep();try{navigator.vibrate?.([400,200,400,200,800])}catch(e){}};ring();clearInterval(wkLoop);wkLoop=setInterval(ring,2600);
  try{if(window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification('⏰ Waktunya bangun',{body:`Adzan awal ${hm(sb.t-a1Min()*MIN,L.tz)} · Subuh ${hm(sb.t,L.tz)}`,tag:'wk',requireInteraction:true,vibrate:[400,200,400]}))}catch(e){}}
@@ -3951,19 +3951,19 @@ setInterval(dtCard,30000);setTimeout(dtCard,500);
 document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet.dtmode #vt{display:none!important}.dtc{padding:0}.dtcb{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left}.dtcb>i{font-style:normal;font-size:22px;color:var(--soft)}
 .dtring{--p:0;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--mint,#5ee6c4) calc(var(--p)*1%),rgba(127,127,160,.2) 0);flex:none}.dtring span{width:78%;height:78%;border-radius:50%;display:grid;place-items:center;background:var(--card2,var(--bg,#1b1740));font-weight:800;font-size:16px}.dtring.sm{width:52px;height:52px}.dtring.sm span{font-size:13px}
-.dtnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dtnav b{font-size:17px}.dtnav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:20px}.dtnav button:disabled{opacity:.3}
-.dtsum{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:6px}.dtsum b{display:block;font-size:17px}.dtsum small{color:var(--soft);font-size:12.5px}
+.dtnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.dtnav b{font-size:16px}.dtnav button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:20px}.dtnav button:disabled{opacity:.3}
+.dtsum{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:6px}.dtsum b{display:block;font-size:16px}.dtsum small{color:var(--soft);font-size:13px}
 .dtg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.dtg.sh{grid-template-columns:repeat(5,1fr)}
-.dti{display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:13.5px;font-weight:700;text-align:left}.dti i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
+.dti{display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:14px;font-weight:700;text-align:left}.dti i{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
 .dti.on{background:rgba(94,230,196,.16);border-color:rgba(94,230,196,.55)}.dti.on i{background:var(--mint,#5ee6c4);border-color:transparent;color:#0b2a22}
-.dti.s{flex-direction:column;font-size:12.5px}.dti.s small{font-size:10.5px;color:var(--soft);font-weight:600}.dti.jm{background:rgba(255,209,102,.18);border-color:rgba(255,209,102,.6)}.dti.jm i{background:var(--gold,#ffd166)}
+.dti.s{flex-direction:column;font-size:13px}.dti.s small{font-size:12px;color:var(--soft);font-weight:600}.dti.jm{background:rgba(255,209,102,.18);border-color:rgba(255,209,102,.6)}.dti.jm i{background:var(--gold,#ffd166)}
 .dti{padding:0;overflow:hidden}.dtck{flex:1;display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 10px;background:none;border:0;color:inherit;font:inherit;text-align:left;min-width:0}.dtgo{flex:none;align-self:stretch;min-width:42px;padding:0 8px;font-size:24px!important;border:0;border-left:1px solid var(--line);background:rgba(127,127,160,.08);color:var(--soft);font:inherit;font-size:13px;font-weight:800}.dtgo.hot{color:var(--gold,#ffd166);background:rgba(255,209,102,.12)}
 .dti.s{padding:0}.dti.s .dtck{flex-direction:column;justify-content:center;gap:3px;padding:8px 2px 4px;text-align:center;width:100%}.dtgo.s{border-left:0;border-top:1px solid var(--line);min-height:32px;width:100%;font-size:15px!important;color:var(--ink,inherit);opacity:.9}
 .dti.n{grid-column:1/-1;flex-direction:column;align-items:stretch;padding:10px 12px;gap:10px}.dtnr{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.dtqs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.dtq{flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;max-width:220px}.dtq span{grid-row:span 2;font-size:18px}.dtq b{font-size:13px}.dtq small{font-size:11.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtq.hot{border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.14)}.dtq .rb{width:10px;height:22px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}.dtn{display:flex;align-items:center;gap:10px}.dtn button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:18px;font-weight:800}.dtn b{min-width:24px;text-align:center;font-size:17px}
+.dtqs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.dtq{flex:none;display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;text-align:left;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;max-width:220px}.dtq span{grid-row:span 2;font-size:18px}.dtq b{font-size:13px}.dtq small{font-size:12px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dtq.hot{border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.14)}.dtq .rb{width:10px;height:22px;background:var(--bc);clip-path:polygon(0 0,100% 0,100% 100%,50% 75%,0 100%)}.dtn{display:flex;align-items:center;gap:10px}.dtn button{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font-size:18px;font-weight:800}.dtn b{min-width:24px;text-align:center;font-size:16px}
 .dtst{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.dtst div{padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.dtst b{display:block;font-size:20px}.dtst small{color:var(--soft);font-size:12px}
-.dtbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:190px;margin:6px 0 4px}.dtbars button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;border:0;color:inherit;font:inherit;padding:0;height:100%}.dtbars span{width:70%;border-radius:8px 8px 4px 4px;background:linear-gradient(var(--mint,#5ee6c4),rgba(94,230,196,.45));max-height:110px}.dtbars b{font-size:11px}.dtbars small{font-size:11px;color:var(--soft)}.dtbars em{font-style:normal;font-size:7px;letter-spacing:1px;color:var(--gold,#ffd166)}
-.dtheat{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.dtheat button{aspect-ratio:1;border-radius:9px;border:1px solid var(--line);background:rgba(94,230,196,var(--a));color:inherit;font:inherit;padding:0}.dtheat small{font-size:10.5px;font-weight:700}
+.dtbars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:190px;margin:6px 0 4px}.dtbars button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;background:none;border:0;color:inherit;font:inherit;padding:0;height:100%}.dtbars span{width:70%;border-radius:8px 8px 4px 4px;background:linear-gradient(var(--mint,#5ee6c4),rgba(94,230,196,.45));max-height:110px}.dtbars b{font-size:12px}.dtbars small{font-size:12px;color:var(--soft)}.dtbars em{font-style:normal;font-size:7px;letter-spacing:1px;color:var(--gold,#ffd166)}
+.dtheat{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.dtheat button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:rgba(94,230,196,var(--a));color:inherit;font:inherit;padding:0}.dtheat small{font-size:12px;font-weight:700}
 </style>`);
 
 
@@ -4035,11 +4035,11 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .pkit .bd .tx .h{padding-right:38px}
 .pkbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:40;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px;background:var(--sheet,#1b1740);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);width:min(520px,calc(100% - 20px))}
 .pkbar[hidden],.pkdlg[hidden]{display:none}.pkbar span{flex:1;font-weight:800;font-size:14px}
-.pkbar button,.pkact button,.pkopt button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:700;font-size:13.5px}
+.pkbar button,.pkact button,.pkopt button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-weight:700;font-size:14px}
 .pkbar .pri,.pkact .pri{background:var(--gold,#ffd166);color:#1b1740;border-color:transparent}
 .pkdlg{position:fixed;inset:0;z-index:60;display:grid;place-items:end center;background:rgba(5,4,20,.55)}
 .pkbox{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--sheet,#1b1740);border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);border:1px solid var(--line)}
-.pkbox h3{margin:0 0 6px;font-size:19px}.pkl{font-size:12.5px;font-weight:800;color:var(--soft);margin:14px 2px 8px}
+.pkbox h3{margin:0 0 6px;font-size:20px}.pkl{font-size:13px;font-weight:800;color:var(--soft);margin:14px 2px 8px}
 .pkopt{display:flex;flex-wrap:wrap;gap:8px}.pkopt button.on{background:rgba(255,209,102,.2);border-color:var(--gold,#ffd166)}.pkopt small{opacity:.7;margin-left:4px}
 .pkin{width:100%;box-sizing:border-box;min-height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;font-size:15px}
 .pktrk{display:flex;align-items:center;gap:10px;margin:16px 2px 4px;font-size:14px}.pktrk input{width:22px;height:22px;accent-color:var(--mint,#5ee6c4)}
@@ -4048,6 +4048,211 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .pkhd{padding:12px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}.pkhd .pkl{margin-top:0}
 .pkctr{padding:0 12px 12px}
 </style>`);
+
+/* ===== Keluarga ikon Muslim Deeper =====
+   Semua ikon digambar di kisi 48×48 dengan tiga warna: --i1 utama, --i2 aksen, --i3 potongan.
+   Emoji di teks menu diganti ikon ini secara otomatis (lihat ikonkan). Mode Anak tetap memakai emoji. */
+const IK=(()=>{
+ const f=(d,c=1)=>`<path fill="var(--i${c})" d="${d}"/>`,l=(d,c=1,w=3)=>`<path fill="none" stroke="var(--i${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`,o=(x,y,r,c=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--i${c})"/>`,
+ r=(x,y,w,h,q,c=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="var(--i${c})"/>`;
+ const bln=(x,y,s,c=1)=>f(`M${x} ${y-s}A${s} ${s} 0 1 0 ${x+s} ${y}A${s*.8} ${s*.8} 0 0 1 ${x} ${y-s}Z`,c);
+ const btg=(x,y,s,c=2)=>f(`M${x} ${y-s}L${x+s*.28} ${y-s*.28}L${x+s} ${y}L${x+s*.28} ${y+s*.28}L${x} ${y+s}L${x-s*.28} ${y+s*.28}L${x-s} ${y}L${x-s*.28} ${y-s*.28}Z`,c);
+ const sinar=(x,y,a,b,L,c=1,w=3)=>l(L.map(t=>{const q=t*Math.PI/180;return `M${(x+a*Math.cos(q)).toFixed(1)} ${(y+a*Math.sin(q)).toFixed(1)}L${(x+b*Math.cos(q)).toFixed(1)} ${(y+b*Math.sin(q)).toFixed(1)}`}).join(''),c,w);
+ const putar=[0,45,90,135,180,225,270,315],atas=[180,225,270,315,360];
+ const lama=k=>`<g transform="translate(-13.500 -20) scale(1.04)">${IBIC[k]}</g>`;
+ const kubus=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">`+f('M0 -12L13 -6L0 0L-13 -6Z',2)+f('M-13 -4.500L-.8 1V16L-13 10Z')+f('M13 -4.500L.8 1V16L13 10Z')+l('M-13 0L-.8 5.500M13 0L.8 5.500',3,2)+'</g>';
+ const buku=(y=0)=>f(`M24 ${15+y}Q15 ${9+y} 4 ${11+y}V${35+y}Q15 ${33+y} 24 ${39+y}Z`)+f(`M24 ${15+y}Q33 ${9+y} 44 ${11+y}V${35+y}Q33 ${33+y} 24 ${39+y}Z`,2);
+ const orang=(x,y,s,c)=>o(x,y,5*s,c)+f(`M${x-9*s} ${y+17*s}Q${x-9*s} ${y+7*s} ${x} ${y+7*s}Q${x+9*s} ${y+7*s} ${x+9*s} ${y+17*s}Z`,c);
+ const masjid=f('M24 9Q25 14 31 17Q37 21 37 28H11Q11 21 17 17Q23 14 24 9Z')+o(24,6,2)+r(11,30,26,14,1,2)+f('M3 19L6 12L9 19V44H3ZM39 19L42 12L45 19V44H39Z',2)+f('M19 44V38Q19 34 24 31.500Q29 34 29 38V44Z',3);
+ const kakbahPutar=kubus(24,23,.78)+l('M8 33A18 18 0 0 0 40 33',2,3)+f('M43.500 35L41 27L35 32.500Z',2);
+ const daun=(x,y,s,c=1)=>f(`M${x} ${y}Q${x-7*s} ${y-5*s} ${x} ${y-15*s}Q${x+7*s} ${y-5*s} ${x} ${y}Z`,c);
+ return{
+ masjid,beads:lama('dzikir'),mushaf:lama('yasin'),lentera:lama('maulid'),kalender:lama('amaliah'),kakbah:kubus(24,22,1.35),kitab:lama('fiqih'),doa:lama('doa'),
+ /* waktu sholat: matahari dan bulan terhadap ufuk */
+ subuh:f('M13 36A11 11 0 0 1 35 36Z',2)+bln(25,11,8)+l('M4 36H44M12 43H36')+sinar(24,36,16,19,[200,235,305,340],2),
+ terbit:f('M12 35A12 12 0 0 1 36 35Z')+sinar(24,35,17,22,atas.slice(1,4).concat(200,340),2)+l('M4 35H44M12 42H36'),
+ isyraq:o(24,21,9)+sinar(24,21,13,17,[180,225,270,315,0],2)+l('M4 37H44M13 43H35')+l('M24 34V34',2),
+ dhuha:o(24,24,10)+sinar(24,24,15,20,putar,2),
+ dzuhur:o(24,17,10)+sinar(24,17,13.500,16.500,[0,180,225,270,315],2)+f('M22 32H26V43H22Z',2)+l('M10 43H38'),
+ ashar:o(13,14,8)+sinar(13,14,11,14,[0,90,45,180],2)+f('M22 24H27V41H22Z',2)+l('M4 42H44')+f('M27 41H44L27 33Z',1),
+ maghrib:f('M12 28A12 12 0 0 1 36 28Z')+l('M4 28H44')+l('M10 35H38M17 42H31',2)+l('M24 5V11M20.500 8.500L24 12L27.500 8.500',2,2.600),
+ isya:bln(21,22,15)+btg(35,13,6)+btg(39,27,4)+l('M8 43H40',2),
+ bulan:bln(22,25,17)+btg(36,14,7),
+ tahajud:bln(17,14,10)+btg(32,10,5)+f('M8 31H40L44 43H4Z',2)+f('M20 43V39Q20 36 24 34Q28 36 28 39V43Z',3),
+ menara:f('M19 18H29L31 44H17Z',2)+r(16,15,16,4,1)+f('M19 14Q19 9 24 5Q29 9 29 14Z')+f('M22 44V36Q22 34 24 33Q26 34 26 36V44Z',3)+l('M10 9Q6 15 10 21M38 9Q42 15 38 21'),
+ sahur:f('M5 25H43Q43 39 30 41H18Q5 39 5 25Z')+r(17,41,14,3,1.500)+l('M17 19Q14 16 17 12M27 19Q24 16 27 12',2)+bln(38,11,6,2),
+ makan:f('M5 24H43Q43 38 30 41H18Q5 38 5 24Z')+r(16,41,16,3,1.500)+l('M16 18Q13 14 16 10M24 18Q21 14 24 10M32 18Q29 14 32 10',2),
+ kurma:f('M6 30H42Q41 41 30 42H18Q7 41 6 30Z')+daun(16,28,1.100,2)+daun(25,28,1.300,1)+daun(34,28,1.100,2),
+ tidur:f('M4 14V41H8V36H40V41H44V28Q44 24 40 24H8V14Z')+r(10,17,12,8,3,2)+bln(33,12,7,2),
+ purnama:o(24,24,17)+o(18,19,3.500,2)+o(30,27,4.500,2)+o(20,32,2.500,2),
+ gerhana:o(24,24,17,2)+o(27,22,14,1),
+ hujan:f('M13 27A8 8 0 0 1 13 12A11 11 0 0 1 34 11A8.500 8.500 0 0 1 35 27Z')+l('M14 33L12 38M24 33L22 41M34 33L32 38',2),
+ /* ibadah */
+ haji:f('M24 6L44 38H4Z',2)+f('M24 6L33 38H15Z')+f('M24 24L29 38H19Z',3)+l('M3 41H45'),
+ umroh:kakbahPutar,tawaf:kubus(24,24,.62)+l('M42 24A18 18 0 1 1 31 7.400')+f('M29 2L38 7L29 13Z'),
+ sai:f('M2 40L14 16L26 40Z')+f('M22 40L34 16L46 40Z',2)+l('M14 11Q24 3 33 10',1,2.600)+f('M37 13L30 13L35 6.500Z'),
+ bakda:f('M10 6H38Q41 6 41 9V42H7V9Q7 6 10 6Z',2)+f('M14 42V25Q14 17 24 12Q34 17 34 25V42Z')+o(24,29,4,3),
+ pagi:buku(6)+o(24,10,5)+sinar(24,10,8,11,[180,225,315,0],1,2.400),petang:buku(6)+bln(23,9,7),
+ harian:f('M9 10H39Q42 10 42 13V40Q42 43 39 43H9Q6 43 6 40V13Q6 10 9 10Z',2)+l('M15 6V13M33 6V13')+bln(22,28,8),
+ hitung:r(9,5,30,38,13)+r(15,11,18,10,3,3)+o(24,32,6.500,2)+l('M19 16H29',2,2.600),
+ tahlil:orang(12,15,.95,2)+orang(36,15,.95,2)+orang(24,19,1.300,1),
+ ziarah:f('M14 40V18Q14 8 24 8Q34 8 34 18V40Z')+bln(23,22,6.5,3)+f('M6 40H42V44H6Z',2)+l('M8 38Q8 32 5 30M40 38Q40 32 43 30',2),
+ asma:f('M24 3L30 11H37V18L45 24L37 30V37H30L24 45L18 37H11V30L3 24L11 18V11H18Z')+o(24,24,8.500,3)+btg(24,24,7),
+ lilin:r(17,19,14,20,2,2)+f('M24 3Q31 10 24 17Q17 10 24 3Z')+f('M9 39H39L36 44H12Z'),
+ barzanji:buku(6)+btg(24,9,7,1),
+ rebana:o(24,24,19)+o(24,24,13.500,2)+o(24,6.500,2,3)+o(24,41.500,2,3)+o(6.500,24,2,3)+o(41.500,24,2,3),
+ mawar:o(24,15,11)+l('M24 9Q18 12 21 17Q25 21 29 16',3,2.400)+l('M24 26V45',2)+f('M24 40Q13 40 11 30Q22 30 24 40ZM24 36Q34 36 37 27Q26 27 24 36Z',2),
+ jamaah:orang(24,10,1.100,1)+f('M4 44Q4 32 13 32Q20 32 24 36Q28 32 35 32Q44 32 44 44Z',2),
+ paket:f('M5 17H43V40Q43 43 40 43H8Q5 43 5 40Z',2)+f('M9 7H39L44 17H4Z')+f('M20 17H28V28L24 25L20 28Z'),
+ daftar:f('M10 8H38Q41 8 41 11V42Q41 45 38 45H10Q7 45 7 42V11Q7 8 10 8Z',2)+r(16,4,16,8,3)+l('M14 21L16.500 23.500L21 18.500M14 32L16.500 34.500L21 29.500M26 22H35M26 33H35',3,2.600),
+ percakapan:f('M7 6H31Q35 6 35 10V22Q35 26 31 26H17L9 33V26H7Q3 26 3 22V10Q3 6 7 6Z')+f('M38 17H41Q45 17 45 21V33Q45 37 41 37H40V43L33 37H22Q18 37 18 33V30H32Q38 30 38 24Z',2)+l('M10 13H28M10 19H22',3,2.600),
+ kompas:o(24,24,20)+o(24,24,15.500,3)+f('M33 13L27.500 27.500L20.500 20.500Z')+f('M15 35L20.500 20.500L27.500 27.500Z',2),
+ pelacak:f('M10 5H38Q42 5 42 9V39Q42 43 38 43H10Q6 43 6 39V9Q6 5 10 5Z',2)+l('M15 34V27M24 34V20M33 34V14',1,5),
+ istikharah:l('M24 44V25Q24 18 14 14M24 25Q24 18 34 14')+f('M4 12L16 5V19ZM44 12L32 5V19Z',2),
+ hajat:f('M24 43Q5 30 5 17Q5 7 14 7Q21 7 24 13Q27 7 34 7Q43 7 43 17Q43 30 24 43Z')+btg(24,22,8),
+ hati:f('M24 43Q5 30 5 17Q5 7 14 7Q21 7 24 13Q27 7 34 7Q43 7 43 17Q43 30 24 43Z')+l('M13 17Q13 14 16 13',2),
+ taubat:l('M38 14A17 17 0 1 0 41 27')+f('M43 6V19H30Z')+f('M24 34Q15 28 15 22Q15 17 19.500 17Q23 17 24 20Q25 17 28.500 17Q33 17 33 22Q33 28 24 34Z',2),
+ ketupat:f('M24 4L44 24L24 44L4 24Z')+l('M14 14L34 34M34 14L14 34M9 19L29 39M19 9L39 29M39 19L19 39M29 9L9 29',3,1.800)+l('M24 4Q24 1 28 1',2),
+ domba:o(17,22,8)+o(26,18,8)+o(33,24,8)+o(23,28,9)+r(15,33,4,10,1.500,2)+r(29,33,4,10,1.500,2)+f('M34 14Q44 13 45 21Q45 28 39 28Q34 28 34 21Z',2)+o(40,20,1.500,3),
+ keranda:f('M6 25Q24 9 42 25V31H6Z')+l('M2 34H46')+l('M10 34V43M38 34V43',2)+l('M15 24H33',3,2.600),
+ air:f('M24 4Q39 22 39 31A15 14 0 0 1 9 31Q9 22 24 4Z')+l('M16 31Q17 38 24 39',2),
+ bunga:[0,72,144,216,288].map(a=>`<g transform="rotate(${a} 24 23)">${f('M24 21Q15 13 24 4Q33 13 24 21Z')}</g>`).join('')+o(24,23,5,2)+l('M24 38V45',2),
+ gandum:l('M24 45V16',2)+f('M24 15Q18 9 24 2Q30 9 24 15ZM22 24Q13 23 13 14Q22 15 22 24ZM26 24Q35 23 35 14Q26 15 26 24ZM22 35Q13 34 13 25Q22 26 22 35ZM26 35Q35 34 35 25Q26 26 26 35Z'),
+ cincin:l('M24 18A13 13 0 1 0 24.100 18',1,5)+f('M17 4H31L35 9L24 19L13 9Z',2),
+ timbang:l('M24 7V40M9 13H39')+f('M3 27L9 14L15 27Q15 33 9 33Q3 33 3 27ZM33 27L39 14L45 27Q45 33 39 33Q33 33 33 27Z',2)+f('M14 40H34V44H14Z')+o(24,7,3.500),
+ gulungan:f('M11 6H37V38H11Z',2)+r(6,3,36,8,4)+r(6,37,36,8,4)+l('M17 18H31M17 24H31M17 30H26',3,2.600),
+ janji:r(9,20,30,24,5)+l('M15 20V14A9 9 0 0 1 33 14V20',2,4)+o(24,30,4,3)+l('M24 32V37',3),
+ /* doa per keperluan */
+ dunia:o(24,24,19)+l('M5 24H43M24 5Q13 24 24 43Q35 24 24 5',2,2.600),keluarga:orang(13,10,1,1)+orang(35,10,1,1)+orang(24,22,1.050,2)+l('M4 43H44',1),
+ perisai:f('M24 4L42 10V23Q42 37 24 45Q6 37 6 23V10Z')+l('M15 24L22 31L34 17',2,4.500),obat:'<g transform="rotate(45 24 24)">'+r(14,4,20,40,10)+f('M14 24H34V34A10 10 0 0 1 14 34Z',2)+'</g>',
+ koper:r(5,15,38,27,5)+l('M17 15V10Q17 7 20 7H28Q31 7 31 10V15')+r(5,25,38,5,0,2)+r(20,22,8,10,2,2),salaman:orang(14,13,1.150,1)+orang(34,13,1.150,2)+l('M18 34H30',3),
+ hotel:f('M10 5H38V44H10Z')+[[16,11],[27,11],[16,20],[27,20]].map(([x,y])=>r(x,y,5,5,1,3)).join('')+r(20,31,8,13,1,2)+l('M5 44H43',2),petugas:o(24,19,9,2)+f('M11 13Q24 -2 37 13L34 17H14Z')+f('M7 45Q7 31 24 31Q41 31 41 45Z')+btg(24,38,4,2),
+ taksi:f('M4 26L10 14H38L44 26V38H4Z')+f('M13 17H35L38 25H10Z',3)+r(18,7,12,6,2,2)+o(13,38,5,2)+o(35,38,5,2),belanja:f('M7 15H41L44 44H4Z')+l('M16 20V12A8 8 0 0 1 32 12V20',2),
+ ambulans:r(3,12,27,26,3)+f('M31 19H39L45 28V38H31Z',2)+bln(16,25,6,3)+o(13,39,5,2)+o(36,39,5),pesawat:f('M21 5Q24 0 27 5V17L45 29V34L27 28V38L32 42V45L24 43L16 45V42L21 38V28L3 34V29L21 17Z'),
+ salam:orang(18,9,1.300,1)+l('M33 27V15M38 25V11M43 27V15',2,3.400),
+ /* kendali */
+ pin:f('M24 3Q39 3 39 18Q39 29 24 45Q9 29 9 18Q9 3 24 3Z')+o(24,18,6,2),
+ atur:[0,45,90,135].map(a=>`<g transform="rotate(${a} 24 24)">${r(20,3,8,42,3)}</g>`).join('')+o(24,24,15)+o(24,24,7,2),
+ anak:o(24,26,15,2)+f('M8 25Q7 7 24 7Q41 7 40 25Q31 24 27 16Q22 24 8 25Z')+o(18,29,2.200,3)+o(30,29,2.200,3)+l('M19 35Q24 39 29 35',3,2.600),
+ lonceng:f('M24 4Q37 6 37 21V30L42 37H6L11 30V21Q11 6 24 4Z')+f('M18 40H30Q29 45 24 45Q19 45 18 40Z',2),alarm:o(24,27,16)+l('M24 18V27L30 31',3,3.400)+l('M7 12L14 6M41 12L34 6',2,4),
+ suara:f('M5 17H14L26 7V41L14 31H5Z')+l('M32 17Q36 24 32 31M38 11Q45 24 38 37',2,3.400),putarv:f('M12 6L41 24L12 42Z'),jeda:r(10,7,10,34,3)+r(28,7,10,34,3),
+ unduh:l('M24 5V29M14 20L24 30L34 20',1,4.500)+l('M7 35V42H41V35',2,4.500),bagi:l('M24 31V6M14 15L24 5L34 15',1,4.500)+l('M12 23H7V43H41V23H36',2,4.500),
+ pena:f('M8 32L32 8L40 16L16 40L5 43Z')+f('M32 8L36 4Q38 3 40 4L44 8Q45 10 44 12L40 16Z',2),hapus:f('M10 15H38L35 45H13Z')+l('M5 11H43M18 10V5H30V10',2,4)+l('M20 22V37M28 22V37',3),
+ simpan:f('M6 6H35L42 13V42H6Z')+r(14,6,17,12,1,2)+r(13,26,22,16,2,2),salin:r(15,13,27,31,4)+f('M10 4H30Q33 4 33 7V10H15Q12 10 12 13V34H10Q6 34 6 30V8Q6 4 10 4Z',2),
+ cari:l('M31 31L43 43',2,6)+l('M20 6A14 14 0 1 0 20.100 6',1,5),tajwid:f('M24 4A20 20 0 0 0 24 44Q30 44 28 38Q27 32 33 32H38Q44 32 44 24Q43 5 24 4Z')+o(15,17,3.500,3)+o(27,12,3.500,2)+o(37,20,3.500,3)+o(13,29,3.500,2),
+ otomatis:l('M41 20A17.500 17.500 0 0 0 10 14M7 28A17.500 17.500 0 0 0 38 34',1,4)+f('M5 7V20H18ZM43 41V28H30Z',2),pembatas:f('M11 4H37V45L24 34L11 45Z')+btg(24,18,8),
+ halaman:f('M9 4H29L40 15V44H9Z')+f('M29 4L40 15H29Z',2)+l('M16 22H33M16 29H33M16 36H26',3,2.600),centang:o(24,24,20)+l('M14 25L21 32L34 17',3,4.500),
+ pasir:f('M12 9H36Q36 18 26 24Q36 30 36 39H12Q12 30 22 24Q12 18 12 9Z',2)+r(9,4,30,5,2)+r(9,39,30,5,2)+f('M16 39Q17 33 24 30Q31 33 32 39Z'),
+ api:f('M26 3Q28 12 36 19Q42 25 40 33Q37 45 24 45Q11 45 8 33Q7 25 14 19Q16 24 19 25Q17 12 26 3Z')+f('M24 26Q32 33 30 38Q28 42 24 42Q18 42 18 36Q18 31 24 26Z',2),
+ info:o(24,24,20)+l('M24 22V34',3,4.500)+o(24,14.500,2.800,3),larang:o(24,24,20)+r(12,20.500,24,7,2,3),getar:r(15,5,18,38,4)+l('M9 15V33M39 15V33',2)+r(19,10,10,22,1,3),
+ qiyam:o(24,8,6)+f('M15 18H33L36 44H12Z',2)+l('M17 26Q24 32 31 26',1,4),video:r(4,9,40,30,6)+f('M20 17L32 24L20 31Z',3)}})();
+/* emoji -> ikon */
+const IK_E={'📍':'pin','⚙':'atur','🕌':'masjid','📖':'mushaf','📚':'kitab','📅':'kalender','🗓':'kalender','🌙':'bulan','🌄':'subuh','🌅':'terbit','🌤':'isyraq','☀':'dhuha','🌞':'dzuhur','🌇':'ashar','🌆':'maghrib','🌃':'isya','💧':'air','🧭':'kompas','🤲':'doa','💚':'hati','📿':'beads','🎉':'ketupat','🐑':'domba','🌑':'gerhana','🌕':'purnama','🌧':'hujan','🤍':'keranda','⚱':'keranda','🍽':'makan','✨':'barzanji','📢':'suara','🔔':'lonceng','⏸':'jeda','ℹ':'info','▶':'putarv','🌌':'menara','🛏':'tidur','🔢':'hitung','🕋':'kakbah','📊':'pelacak','📗':'mushaf','🕯':'lilin','🌹':'mawar','💠':'asma','📝':'daftar','🔖':'pembatas','⬇':'unduh','🔊':'suara','✅':'centang','🎬':'video','✍':'pena','📋':'salin','📤':'bagi','✏':'pena','📜':'gulungan','📄':'halaman','🎨':'tajwid','🪦':'ziarah','🔁':'otomatis','🔍':'cari','🏨':'hotel','👮':'petugas','🚕':'taksi','🛍':'belanja','🚑':'ambulans','✈':'pesawat','💾':'simpan','🗑':'hapus','📳':'getar','🌷':'bunga','🌾':'gandum','💍':'cincin','🤝':'salaman','📦':'paket','⛰':'sai','💬':'percakapan','⏳':'pasir','🧍':'qiyam','🌍':'dunia','👨':'keluarga','🛡':'perisai','💊':'obat','🧳':'koper','⛔':'larang','⏰':'alarm','🔥':'api','👥':'tahlil','🧒':'anak','👋':'salam'};
+/* menu yang emojinya sama mendapat gambar sendiri menurut namanya */
+const IK_N={'Umroh':'umroh','Haji':'haji','Fiqih Haji & Umrah':'haji','Doa Tawaf':'tawaf','Doa Sa‘i':'sai','Tasbih digital':'hitung','Wirid Bakda Sholat':'beads','Dzikir Pagi':'pagi','Dzikir Petang':'petang','Waktunya dzikir pagi':'pagi','Waktunya dzikir petang':'petang','Wirid Harian NU':'harian','Tahlil':'tahlil','Ratib al-Haddad':'lentera','Ratib al-Attas':'lilin','Maulid Barzanji':'barzanji',"Maulid Diba'":'rebana','Istighotsah':'jamaah','Doa harian':'doa','Kumpulan Doa':'doa','Inventaris':'daftar','Tahajud & Witir':'tahajud','Tahajud':'tahajud','Witir':'bulan','Tarawih':'tahajud','Awwabin':'bulan','Tahiyatul Masjid':'masjid','Jumat':'bakda','Istikharah':'istikharah','Hajat':'hajat','Taubat':'taubat','Imsak & Puasa':'sahur','Imsak':'sahur','Sahur':'sahur','Fiqih Shalat':'bakda','Fiqih Puasa':'kurma','Fiqih Jenazah':'keranda','Fiqih Muamalah':'timbang','Fiqih Sumpah & Wakaf':'janji','Doa usai shalat':'bakda','Ampunan & taubat':'taubat','Istighfar & doa':'taubat','Ayyamul Bidh':'purnama','Yasin':'mushaf','Gerhana Matahari':'gerhana','Gerhana Bulan':'purnama'};
+const IK_RE=/(?:👨‍👩‍👧|[📍⚙🕌📖📚📅🗓🌙🌄🌅🌤☀🌞🌇🌆🌃💧🧭🤲💚📿🎉🐑🌑🌕🌧🤍⚱🍽✨📢🔔⏸ℹ▶🌌🛏🔢🕋📊📗🕯🌹💠📝🔖⬇🔊✅🎬✍📋📤✏📜📄🎨🪦🔁🔍🏨👮🚕🛍🚑✈💾🗑📳🌷🌾💍🤝📦⛰💬⏳🧍🌍🛡💊🧳⛔⏰🔥👥🧒👋])[\uFE0E\uFE0F]?/gu;
+const ikon=k=>`<svg class="ik" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${IK[k]}</svg>`;
+function ikonTeks(n){const p=n.parentElement;if(!p||p.closest('svg,style,script,select,textarea,#v-anak,.ar,[lang=ar]'))return;const t=n.data;IK_RE.lastIndex=0;if(!IK_RE.test(t))return;
+ const w=p.classList.contains('ic')&&p.parentElement.querySelector('b,.n'),nm=w?w.textContent.trim():'';
+ const s=document.createElement('template');s.innerHTML=esc(t).replace(IK_RE,m=>ikon((nm==='Tasbih'&&p.parentElement.dataset.tsopen?'hitung':IK_N[nm])||IK_E[String.fromCodePoint(m.codePointAt(0))]));n.replaceWith(s.content)}
+function ikonkan(r){if(r.nodeType===3){ikonTeks(r);return}if(r.nodeType!==1)return;IK_RE.lastIndex=0;if(!IK_RE.test(r.textContent))return;
+ const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(ikonTeks)}
+ikonkan(document.body);
+new MutationObserver(M=>{for(const m of M)for(const n of m.addedNodes)if(n.isConnected)ikonkan(n)}).observe(document.body,{childList:true,subtree:true});
+
+/* ===== Tampilan seragam (ditaruh di akhir body agar menang atas gaya lama) ===== */
+document.body.insertAdjacentHTML('beforeend',`<style>
+/* warna teks: kontras minimal 4,5 di semua tema */
+:root{--soft:rgba(var(--fg),.82);--faint:rgba(var(--fg),.72)}
+html.lt{--soft:rgba(24,28,52,.82);--faint:rgba(24,28,52,.74)}
+html[data-theme=langit]{--gold:#8a5600;--mint:#08705a;--rose:#b8372c}
+html[data-theme=topaz]{--gold:#9c4600;--mint:#0a6b52;--rose:#ad3324}
+html[data-theme=gading]{--gold:#745309;--mint:#25664a;--rose:#9c3827}
+html[data-theme=mutiara]{--gold:#855300;--mint:#08705a;--rose:#b8372c}
+html[data-theme=aquamarine]{--gold:#085f6e;--mint:#08694f;--rose:#b03535}
+/* tema terang: yang terpilih atau sedang berlangsung memakai emas terang dengan tulisan ungu, sama dengan menu bawah */
+html.lt :is(.it.nw,.it.s.nw,.gch:not(.icg) button.on,.seg button.on,.wt button.on,.lw .nw,.fb,.go,.cell.sel,.anb button.pri,.kk.R,.ctr .big){background:linear-gradient(180deg,#ffe08f,#efb440);color:#2a1c72;border-color:#c98f22}
+html.lt .it.nw :is(.d,.t small),html.lt .cell.sel :is(b,small),html.lt .cell.sel.fr b,html.lt .lw .nw b{color:#2a1c72}
+html.lt .it.nw::before{background:#2a1c72}html.lt .it.nw :is(.k,.st){background:#2a1c72;color:#fff}
+html.lt .it .ch span{background:rgba(24,28,52,.06)}html.lt .it.nw .ch span{background:rgba(255,255,255,.5);color:#2a1c72}
+html.lt .it:not(.nw) .k{background:color-mix(in srgb,var(--c) 11%,transparent)}
+html.lt .rc,html.lt .rc.nu{background:rgba(255,255,255,.7)}
+.kc{background:linear-gradient(160deg,var(--kc),color-mix(in srgb,var(--kc) 62%,#fff))}
+.gch:not(.icg) button{padding:0 9px}
+html:not(.lt) .it:not(.nw) .k{color:color-mix(in srgb,var(--c) 60%,#fff);background:color-mix(in srgb,var(--c) 16%,transparent)}
+html.lt .it:not(.nw) .k{color:color-mix(in srgb,var(--c) 90%,#000)}html.lt .it.i .k{color:var(--soft)}
+html:not(.lt) .isb{color:#ffd0c8;background:rgba(255,143,128,.16)}html.lt .isb{color:#9c2c20}
+html:not(.lt) .lsn em{color:color-mix(in srgb,var(--mint) 55%,#fff)!important}html:not(.lt) .gp .lsn i{background:rgba(0,0,0,.25)}
+html.lt .crd b{color:color-mix(in srgb,var(--gold) 85%,#000)}
+.mtop>div small,.mtop>div b,.mtop>span small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;letter-spacing:-.02em}
+/* ikon */
+.ik{width:1.3em;height:1.3em;display:inline-block;vertical-align:-.28em;flex:none;overflow:visible;--i1:#ffd985;--i2:#fff5da;--i3:#241a5c}
+html.lt .ik{--i1:#4a2fb8;--i2:#c08a22;--i3:#fff}
+.card .ic .ik,.gp .card .ic .ik{width:36px;height:36px;display:block}
+.it .ic .ik,.tc .ic .ik,.a1i .ik,.evr .ic .ik{width:28px;height:28px;display:block}
+#ringIc .ik{width:42px;height:42px}
+.gear .ik,.kidb .ik{width:22px;height:22px;vertical-align:middle}
+.on>.ik,.fb .ik,.go .ik,.pri .ik,html.lt .on>.ik,html.lt .fb .ik,html.lt .go .ik,html.lt .pri .ik{--i1:currentColor;--i2:color-mix(in srgb,currentColor 70%,var(--gold));--i3:var(--gold)}
+html.lt :is(.on>.ik,.fb .ik,.go .ik,.pri .ik){--i2:#6a4fc4;--i3:#ffe3a0}
+.vt .on>.ik,.tsg .on>.ik,.tst .on>.ik{--i1:var(--gold)}
+.it.nw .ic,html.lt .it.nw .ic{background:#2a1c72}.it.nw .ic .ik,html.lt .it.nw .ic .ik{--i1:#ffd985;--i2:#fff5da;--i3:#241a5c}
+.ik.qbk{color:var(--ink)}
+/* panel isi: membedakan isi dari menunya */
+.gp{position:relative;margin-top:14px;padding:14px 12px;border-radius:24px;background:linear-gradient(180deg,rgba(255,209,102,.17),rgba(255,209,102,.09));border:1.5px solid rgba(255,209,102,.5)}
+html.lt .gp{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border-color:color-mix(in srgb,var(--ornC,var(--gold)) 55%,transparent)}
+.gp.nt::before{content:'';position:absolute;top:-9px;left:var(--nx);width:16px;height:16px;transform:translateX(-50%) rotate(45deg);border:1.5px solid;border-color:inherit;border-right:0;border-bottom:0;border-radius:5px 0 0 0;background:color-mix(in srgb,var(--gold) 34%,var(--g2));clip-path:polygon(-10% -10%,100% -10%,-10% 100%)}
+html.lt .gp.nt::before{background:color-mix(in srgb,#fff 82%,var(--g2))}
+#v-ibadah .gp .sgl{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-size:16px;font-weight:800;color:var(--ink)}
+#v-ibadah .gp .sgl::after{content:'';flex:1;height:1px;background:rgba(var(--fg),.18)}
+.gp .rl{margin:0}
+.gch.icg{margin-bottom:4px}
+.gp .card{background:rgba(var(--fg),.09)}html.lt .gp .card{background:#fff}
+.card.soon,html.lt .gp .card.soon{order:1;opacity:1;background:transparent;border-style:dashed!important;box-shadow:none!important}
+.card.soon .ic{opacity:.6}
+/* tab terpilih selalu emas */
+.wt button.on{background:var(--gold);color:var(--dark)}
+/* judul halaman seragam */
+.sh-h{padding-bottom:18px}body.orn .sh-h::after{bottom:4px}
+.tsph{border-bottom:0;padding-bottom:16px}.tsph b{font-size:24px;line-height:1.15;font-weight:800}.tsph button{font-size:18px;padding:0}
+body.orn .tsph::after{content:'';position:absolute;left:16px;right:16px;bottom:2px;height:10px;-webkit-mask:var(--ornB) center/34px 10px repeat-x;mask:var(--ornB) center/34px 10px repeat-x;background:var(--ornC);opacity:.4;pointer-events:none}
+#vt.kosong{display:none!important}
+/* area sentuh 48 */
+.top .gear,.top .kidb{min-height:44px;min-width:44px;overflow:visible}.top .gear{width:44px}
+.topr #locBtn{min-height:32px!important;overflow:visible;font-size:12px!important}
+.top .gear,.top .kidb,.topr #locBtn,.gch:not(.icg) button,.seg button,.vt button,.rc,.wt button,.qtjb,.qchip button,.mini,.anb button,.x{position:relative}
+:is(.top .gear,.top .kidb,.gch:not(.icg) button,.vt button,.qchip button,.mini,.anb button,.rc)::after{content:'';position:absolute;inset:-4px 0}
+.topr #locBtn::after{content:'';position:absolute;inset:-4px 0 -12px}
+.gch:not(.icg){row-gap:8px;position:static;backdrop-filter:none;-webkit-backdrop-filter:none}.gch:not(.icg) button,.vt button,.qchip button,.anb button,.mini{min-height:40px}.vt button{min-width:48px}
+.seg button,.wt button,.qtjb{min-height:48px}
+.rc{min-height:40px}.refs{gap:8px}
+.vt{padding:4px 0;margin-bottom:6px}
+/* Beranda ringkas: jam kecil, lima waktu di layar pertama */
+@container (max-width:480px){.clockrow{row-gap:8px;padding:2px 0 0}.clock{font-size:56px}.side{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px;min-height:48px;border-radius:14px}.side span{font-size:12px;flex:0 1 auto}.side b{font-size:16px}.side small{flex:none}}
+@container (min-width:481px){.clock{font-size:min(15cqi,84px)}}
+@container (min-width:290px) and (max-width:360px){.cd{grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:stretch;gap:12px}.ring{width:76px;height:76px}#ringIc .ik{width:34px;height:34px}}
+@container (min-width:600px){.cd{grid-template-columns:auto minmax(0,1fr) minmax(0,auto)}.cd .go{grid-column:3;padding:0 22px;max-width:340px}.cd .ban{grid-row:2}.clockrow{padding:0}}
+.dates{margin-top:0}.qchip{margin:-6px 0 0}
+.lw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px}
+.lw button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:84px;justify-content:center;padding:6px 2px;border-radius:16px;border:1.5px solid transparent;font-size:12px;font-weight:700;color:var(--soft)}
+.lw .ik{width:26px;height:26px}.lw b{font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.lw .lwt .ik{opacity:.6}.lw .nx{border-color:var(--gold)}
+.lw .nw,html.lt .lw .nw{background:var(--gold);color:var(--dark)}.lw .nw b{color:var(--dark)}.lw .nw .ik,html.lt .lw .nw .ik{--i1:currentColor;--i2:color-mix(in srgb,currentColor 70%,#ffd166);--i3:#ffd166}
+</style>`);
+/* penunjuk panel mengarah ke menu yang terpilih bila menunya di baris terakhir */
+function panelTunjuk(bar){const on=bar.querySelector('.on'),box=bar.parentElement;if(!on||!bar.offsetWidth)return;const B=[...bar.children],bawah=Math.max(...B.map(b=>b.offsetTop)),kiri=bar.getBoundingClientRect().left-box.getBoundingClientRect().left;
+ box.querySelectorAll(':scope>.gp').forEach(g=>{g.classList.toggle('nt',on.offsetTop>=bawah-4);const r=on.getBoundingClientRect();g.style.setProperty('--nx',(r.left+r.width/2-box.getBoundingClientRect().left)+'px')})}
+{const og=groupify;groupify=function(id,key){og(id,key);const bar=$(id)&&$(id).querySelector(':scope>.gch');if(!bar||bar.dataset.pn)return;bar.dataset.pn=1;bar.addEventListener('click',()=>panelTunjuk(bar));new ResizeObserver(()=>panelTunjuk(bar)).observe(bar)}}
+renderIbadah();renderSholat();
+/* tombol Latin/Terjemah/Keterangan hanya bila halamannya memuat bacaan atau rujukan */
+new MutationObserver(()=>$('vt').classList.toggle('kosong',!!$('shB').querySelector('.dkg')&&!$('shB').querySelector('.tx')||!$('shB').querySelector('.ar,.qa,.la,.tx,.nt,.refs,[lang=ar]'))).observe($('shB'),{childList:true});
+/* lima waktu */
+document.querySelector('section.cd').insertAdjacentHTML('afterend','<section class="box lw" id="lw" aria-label="Lima waktu hari ini"></section>');
+let limaLalu='';
+function lima(){const now=Date.now(),W=EV.filter(e=>P[e.k].kind==='Wajib'),nx=W.find(e=>e.t>now),h=W.filter(e=>e.ymd===todayK).map(e=>{const s=e.t<=now&&now<e.end?'nw':e===nx?'nx':e.t<=now?'lwt':'';
+ return `<button data-lw="${e.k}" class="${s}" aria-label="${P[e.k].nm} ${hm(e.t,L.tz)}${s==='nw'?', sekarang':s==='nx'?', berikutnya':''}">${ikon(e.k)}<span>${e.k==='dzuhur'&&fri?'Jumat':P[e.k].nm}</span><b>${hm(e.t,L.tz)}</b></button>`}).join('');
+ if(h!==limaLalu){limaLalu=h;$('lw').innerHTML=h}}
+$('lw').onclick=e=>{const b=e.target.closest('[data-lw]');if(b)openGuide(b.dataset.lw==='dzuhur'&&fri?'jumat':b.dataset.lw)};
+{const ot=tick;tick=function(){ot();lima()}}
 
 renderBelajar();
 renderBacaan();
