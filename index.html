@@ -239,7 +239,7 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 .it.nw::before{background:var(--dark)}
 .it.nw .d,.it.nw .t small,.it.nw .ch span{color:var(--bar)}.it.nw .ch span{background:rgba(var(--fg),.35);border-color:transparent}
 .it.nw .ic{background:rgba(var(--fg),.45)}.it.nw .k{background:var(--dark);color:#fff}
-.it.nw .st{display:block;background:var(--dark);color:#fff}
+.it.nw .st{display:block;background:var(--dark);color:#fff}html.lt .it.nw :is(.k,.st){color:#151a30}
 .it.nw .st::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#5ee6c4;margin-right:5px;animation:pulse 1.4s infinite}
 .crd{margin:26px 0 4px;text-align:center;font-size:13px;color:var(--soft)}.crd b{color:var(--gold);font-weight:700}
 .note{font-size:12px;color:var(--faint);margin:12px 2px 0;line-height:1.5}
@@ -3211,7 +3211,14 @@ const IBIC=(()=>{const f=(d,c='i1')=>`<path fill="var(--${c})" d="${d}"/>`,l=(d,
  amaliah:f('M22 26H50Q54 26 54 30V35H18V30Q18 26 22 26Z')+f('M18 37H54V60Q54 64 50 64H22Q18 64 18 60Z','i2')+l('M27 22V29M45 22V29',3.2,'i2')+f('M38.5 41.5A9 9 0 1 0 44.6 54.4A7.4 7.4 0 1 1 38.5 41.5Z','i3')+f('M44 43.5L45 46L47.6 46.2L45.6 47.9L46.3 50.5L44 49.1L41.7 50.5L42.4 47.9L40.4 46.2L43 46Z','i3'),
  haji:f('M36 23L55 31L36 39L17 31Z','i2')+f('M17 33L35 40.6V66L17 57.5Z')+f('M55 33L37 40.6V66L55 57.5Z')+l('M17 39.5L35 47.3M55 39.5L37 47.3',3,'i3')+f('M42 53L48 50.3V60.9L42 63.7Z','i3'),
  fiqih:f('M22 26H49Q51 26 51 28V34.5Q51 36.5 49 36.5H22Q17.5 36.5 17.5 31.2T22 26Z','i2')+f('M25 39H52Q54 39 54 41V48Q54 50 52 50H25Q20.5 50 20.5 44.5T25 39Z')+f('M21 52.5H50Q52 52.5 52 54.5V62Q52 64 50 64H21Q16.5 64 16.5 58.2T21 52.5Z','i2')+l('M24 31.2H51M27 44.5H54M23 58.2H52',2,'i3')}})();
-const ibLbl=(k,nm)=>`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="ibg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t1)"/><stop offset="1" style="stop-color:var(--t2)"/></linearGradient></defs><path d="M36 1.5C38.5 6 43 8 49 10.5C61 15.5 69 21 69 34V64Q69 74 59 74H13Q3 74 3 64V34C3 21 11 15.5 23 10.5C29 8 33.5 6 36 1.5Z" fill="url(#ibg-${k})" stroke="var(--rim)" stroke-width="1.8"/><g transform="translate(0 1)">${IBIC[k]}</g></svg><span>${nm}</span>`;
+Object.assign(IBIC,{
+ rumah:'<path fill="var(--i2)" d="M20 40V61Q20 65 24 65H48Q52 65 52 61V40L36 27Z"/><path fill="none" stroke="var(--i1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M16 40L36 23L56 40"/><path fill="var(--i3)" d="M30 65V52Q30 47 36 43Q42 47 42 52V65Z"/>',
+ masjid:'<path fill="var(--i1)" d="M36 24Q37 30 43 33.5Q50 38 50 46H22Q22 38 29 33.5Q35 30 36 24Z"/><circle cx="36" cy="21" r="2.4" fill="var(--i1)"/><path fill="var(--i2)" d="M22 48.5H50V65H22ZM13.5 35L16.5 28L19.5 35V65H13.5ZM52.5 35L55.5 28L58.5 35V65H52.5Z"/><path fill="var(--i3)" d="M31 65V57Q31 53 36 50.5Q41 53 41 57V65Z"/>',
+ toga:'<path fill="var(--i2)" d="M23 43V55Q23 62 36 62Q49 62 49 55V43L36 49.5Z"/><path fill="var(--i1)" d="M36 25L60 36.5L36 48L12 36.5Z"/><path fill="none" stroke="var(--i1)" stroke-width="2.6" stroke-linecap="round" d="M36 36.5L55.5 41V53"/><circle cx="55.5" cy="55.5" r="3.4" fill="var(--i1)"/>'});
+const MHR='M36 1.5C38.5 6 43 8 49 10.5C61 15.5 69 21 69 34V64Q69 74 59 74H13Q3 74 3 64V34C3 21 11 15.5 23 10.5C29 8 33.5 6 36 1.5Z';
+document.querySelectorAll('.tabs button').forEach(b=>{const k={beranda:'rumah',sholat:'masjid',quran:'yasin',ibadah:'dzikir',belajar:'toga',kalender:'amaliah'}[b.dataset.v],i=b.querySelector('i');if(!k||!i)return;
+ i.innerHTML=`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="nvg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset="1" stop-color="#e9a92c"/></linearGradient></defs><path class="mh" d="${MHR}" fill="url(#nvg-${k})" stroke="#fff3cf" stroke-width="2"/><g class="gl">${IBIC[k]}</g></svg>`});
+const ibLbl=(k,nm)=>`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="ibg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t1)"/><stop offset="1" style="stop-color:var(--t2)"/></linearGradient></defs><path d="${MHR}" fill="url(#ibg-${k})" stroke="var(--rim)" stroke-width="1.8"/><g transform="translate(0 1)">${IBIC[k]}</g></svg><span>${nm}</span>`;
 renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const bac=n=>{const b=BAC.find(x=>x[1]===n);if(!b)return'';const ready=!!BAC2[n]&&b[3]==='Siap';return CARD(ready?`data-bac="${n}"`:`data-soon="${n}"`,b[0],b[1],b[2],ready?'':b[3])};
  const rest=BAC.filter(b=>!['Yasin','Asmaul Husna','Doa harian','Tahlil','Ziarah Kubur','Wirid Harian NU','Wirdul Lathif'].includes(b[1]));
  $('ibadahBody').innerHTML=`<div class="sgl">Dzikir & wirid</div><div class="grid">${card('dz-p','🌤️','Dzikir Pagi','Setelah Subuh · al-Adzkar & Wirdul Lathif')}${card('dz-m','🌇','Dzikir Petang','Setelah Ashar')}${card('wirid','📿','Wirid Bakda Sholat','Ringkas / lengkap NU')}${card('wh','🌙','Wirid Harian NU','Sebelum Subuh · tidur · Jumat')}${CARD('data-tsopen="1"','📿','Tasbih','Digital & butiran · atur target')}</div>
@@ -3569,6 +3576,18 @@ html.lt .icg button.on{color:#4a2fb8}
 html.lt .icg button.on svg{--rim:#b7841d;filter:drop-shadow(0 4px 8px rgba(190,130,20,.45))}
 .icg~.gp .sgl{display:block}
 @media (min-width:600px){.icg button{flex-basis:14.28%}}
+/* Ikon menu bawah: terpilih = ubin mihrab emas */
+.tabs button i svg{display:block;width:32px;height:34px;overflow:visible;--i1:#ffd985;--i2:#fff5da;--i3:#241a5c;transition:transform .2s}
+.tabs button i svg .mh{display:none}
+.tabs button i svg .gl{transform:scale(1.22);transform-origin:36px 43px}
+nav.tabs button.on{background:none;color:var(--gold)}
+body.orn .tabs button.on::before{display:none}
+.tabs button.on i svg{--i1:#2f1f7d;--i2:#4a2fb8;--i3:#ffe3a0;transform:translateY(-7px) scale(1.42);filter:drop-shadow(0 2px 5px rgba(255,190,70,.5))}
+.tabs button.on i svg .mh{display:block}
+.tabs button.on i svg .gl{transform:scale(.98)}
+html.lt .tabs button:not(.on) i svg{--i1:#4a2fb8;--i2:#c08a22;--i3:#fff}
+html.lt nav.tabs button.on{color:#4a2fb8}
+html.lt .tabs button.on i svg{filter:drop-shadow(0 2px 4px rgba(150,100,20,.45))}
 .seg{flex-wrap:wrap;overflow-x:visible}
 .seg button{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:13px}
 .tsc button{flex:1 1 calc(25% - 6px)}
