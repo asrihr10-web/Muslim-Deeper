@@ -20,6 +20,8 @@ body[data-phase=day]{--g1:#0f3d8f;--g2:#2366c9;--g3:#4d93e0}
 body[data-phase=gold]{--g1:#2b2468;--g2:#7c3f78;--g3:#c9784e}
 body[data-phase=dusk]{--g1:#120c2c;--g2:#36205f;--g3:#7d3561}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+/* html ikut diberi overflow: tanpa itu nilai pada body pindah ke jendela, dan di HP hiasan yang lebih lebar dari layar menggeser halaman */
+html{overflow-x:hidden}
 body{margin:0;color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;min-height:100vh;background:linear-gradient(165deg,var(--g1) 0%,var(--g2) 55%,var(--g3) 100%) fixed;transition:background 1.2s}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -133,7 +135,7 @@ html.lt #hdrOrn .hoL{opacity:.5}
 </style>
 <div class="glow"></div>
 <div class="app">
-<div id="hdrOrn" aria-hidden="true"><div class="hoSky"></div><i class="hoSt" style="left:62%;top:14%"></i><i class="hoSt" style="left:78%;top:8%"></i><i class="hoSt" style="left:90%;top:22%"></i><i class="hoSt" style="left:70%;top:30%"></i><div class="hoL"><svg viewBox="0 0 80 260" preserveAspectRatio="xMinYMin slice"><defs><pattern id="hoP" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width=".9"><rect x="6.5" y="6.5" width="11" height="11"/><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/><path d="M0 0L6.5 6.5M24 0L17.5 6.5M0 24L6.5 17.5M24 24L17.5 17.5"/></g></pattern>
+<div id="hdrOrn" aria-hidden="true"><div class="hoSky"></div><i class="hoSt" style="left:62%;top:14%"></i><i class="hoSt" style="left:57%;top:6%"></i><i class="hoSt" style="left:90%;top:43%"></i><i class="hoSt" style="left:70%;top:30%"></i><div class="hoL"><svg viewBox="0 0 80 260" preserveAspectRatio="xMinYMin slice"><defs><pattern id="hoP" width="24" height="24" patternUnits="userSpaceOnUse"><g fill="none" stroke="currentColor" stroke-width=".9"><rect x="6.5" y="6.5" width="11" height="11"/><rect x="6.5" y="6.5" width="11" height="11" transform="rotate(45 12 12)"/><path d="M0 0L6.5 6.5M24 0L17.5 6.5M0 24L6.5 17.5M24 24L17.5 17.5"/></g></pattern>
 <clipPath id="hoC"><path d="M0 0H70C66 22 54 36 38 46C20 58 12 80 12 120V260H0Z"/></clipPath></defs>
 <rect width="150" height="260" fill="url(#hoP)" clip-path="url(#hoC)" opacity=".55"/>
 <path d="M70 0C66 22 54 36 38 46C20 58 12 80 12 120V260" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M78 0C74 28 62 42 46 52C28 64 20 86 20 124V260" fill="none" stroke="currentColor" stroke-width="1" opacity=".7"/></svg></div><div class="hoR"><svg viewBox="0 0 400 200" preserveAspectRatio="xMaxYMax meet"><defs><linearGradient id="hoG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".9"/><stop offset="1" stop-color="currentColor" stop-opacity=".15"/></linearGradient></defs><g fill="url(#hoG)">
@@ -953,7 +955,7 @@ function tick(){
  const now=Date.now(),p=parts(now,L.tz),key=[p.y,p.m,p.d,L.n,st.method,st.asr,st.iht,st.isy,st.iq].join();
  if(key!==lastKey){lastKey=key;build(now)}
  $('clock').innerHTML=`${pad(p.h)}:${pad(p.mi)}<small>${pad(p.s)}</small>`;
- for(const [s,i] of [['A',st.sA],['B',st.sB]]){const c=CITIES[i]||CITIES[0],q=parts(now,c[3]);$('s'+s+'n').textContent=c[0];$('s'+s+'t').textContent=pad(q.h)+':'+pad(q.mi);
+ for(const [s,i] of [['A',st.sA],['B',st.sB]]){const c=CITIES[i]||CITIES[0],q=parts(now,c[3]);$('s'+s+'n').textContent=c[0].replace(/ \(.*\)$/,'');$('s'+s+'t').textContent=pad(q.h)+':'+pad(q.mi);
   const dd=Date.UTC(q.y,q.m-1,q.d)-Date.UTC(p.y,p.m-1,p.d);$('s'+s+'d').textContent=dd>0?'besok':dd<0?'kemarin':diffTz(now,c[3],L.tz)}
  const pr=EV.filter(e=>!e.info),nxt=pr.find(e=>e.t>now),cur=[...pr].reverse().find(e=>e.t<=now&&now<e.end);
  const prev=[...pr].reverse().find(e=>e.t<=now);
@@ -3212,11 +3214,15 @@ const IBIC=(()=>{const f=(d,c='i1')=>`<path fill="var(--${c})" d="${d}"/>`,l=(d,
  haji:f('M36 23L55 31L36 39L17 31Z','i2')+f('M17 33L35 40.6V66L17 57.5Z')+f('M55 33L37 40.6V66L55 57.5Z')+l('M17 39.5L35 47.3M55 39.5L37 47.3',3,'i3')+f('M42 53L48 50.3V60.9L42 63.7Z','i3'),
  fiqih:f('M22 26H49Q51 26 51 28V34.5Q51 36.5 49 36.5H22Q17.5 36.5 17.5 31.2T22 26Z','i2')+f('M25 39H52Q54 39 54 41V48Q54 50 52 50H25Q20.5 50 20.5 44.5T25 39Z')+f('M21 52.5H50Q52 52.5 52 54.5V62Q52 64 50 64H21Q16.5 64 16.5 58.2T21 52.5Z','i2')+l('M24 31.2H51M27 44.5H54M23 58.2H52',2,'i3')}})();
 Object.assign(IBIC,{
+ /* khusus menu bawah, agar tidak kembar dengan ikon kategori di tab Ibadah */
+ sajadah:'<path fill="none" stroke="var(--i2)" stroke-width="2.2" stroke-linecap="round" d="M25 24V28M30.5 24V28M36 24V28M41.5 24V28M47 24V28M25 63V67M30.5 63V67M36 63V67M41.5 63V67M47 63V67"/><rect x="21" y="27" width="30" height="37" rx="2.5" fill="var(--i1)"/><path fill="var(--i3)" d="M25.5 60V44Q25.5 37.5 31 35Q34.8 33.2 36 30.5Q37.2 33.2 41 35Q46.5 37.5 46.5 44V60Z"/><path fill="var(--i2)" d="M36 40L38 45L43 47L38 49L36 54L34 49L29 47L34 45Z"/>',
+ mushaf:'<path fill="var(--i2)" d="M24 56H53V64H24Q19 64 19 60Z"/><path fill="var(--i1)" d="M25 24H50Q53 24 53 27V57H25Q21.5 57 19 60V30Q19 24 25 24Z"/><path fill="none" stroke="var(--i1)" stroke-width="2.4" stroke-linecap="round" d="M53 65H24Q19 65 19 60"/><path fill="var(--i3)" d="M37 29.5L40.1 33.5L45.1 32.9L44.5 37.9L48.5 41L44.5 44.1L45.1 49.1L40.1 48.5L37 52.5L33.9 48.5L28.9 49.1L29.5 44.1L25.5 41L29.5 37.9L28.9 32.9L33.9 33.5Z"/><circle cx="37" cy="41" r="4.6" fill="var(--i2)"/>',
+ kalender:'<path fill="var(--i1)" d="M22 26H50Q54 26 54 30V35H18V30Q18 26 22 26Z"/><path fill="var(--i2)" d="M18 37H54V60Q54 64 50 64H22Q18 64 18 60Z"/><path fill="none" stroke="var(--i2)" stroke-width="3.2" stroke-linecap="round" d="M27 22V29M45 22V29"/><path fill="var(--i3)" d="M23 41H29V47H23ZM33 41H39V47H33ZM43 41H49V47H43ZM23 52H29V58H23ZM33 52H39V58H33Z"/><circle cx="46" cy="55" r="4.4" fill="var(--i1)"/>',
  rumah:'<path fill="var(--i2)" d="M20 40V61Q20 65 24 65H48Q52 65 52 61V40L36 27Z"/><path fill="none" stroke="var(--i1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M16 40L36 23L56 40"/><path fill="var(--i3)" d="M30 65V52Q30 47 36 43Q42 47 42 52V65Z"/>',
  masjid:'<path fill="var(--i1)" d="M36 24Q37 30 43 33.5Q50 38 50 46H22Q22 38 29 33.5Q35 30 36 24Z"/><circle cx="36" cy="21" r="2.4" fill="var(--i1)"/><path fill="var(--i2)" d="M22 48.5H50V65H22ZM13.5 35L16.5 28L19.5 35V65H13.5ZM52.5 35L55.5 28L58.5 35V65H52.5Z"/><path fill="var(--i3)" d="M31 65V57Q31 53 36 50.5Q41 53 41 57V65Z"/>',
  toga:'<path fill="var(--i2)" d="M23 43V55Q23 62 36 62Q49 62 49 55V43L36 49.5Z"/><path fill="var(--i1)" d="M36 25L60 36.5L36 48L12 36.5Z"/><path fill="none" stroke="var(--i1)" stroke-width="2.6" stroke-linecap="round" d="M36 36.5L55.5 41V53"/><circle cx="55.5" cy="55.5" r="3.4" fill="var(--i1)"/>'});
 const MHR='M36 1.5C38.5 6 43 8 49 10.5C61 15.5 69 21 69 34V64Q69 74 59 74H13Q3 74 3 64V34C3 21 11 15.5 23 10.5C29 8 33.5 6 36 1.5Z';
-document.querySelectorAll('.tabs button').forEach(b=>{const k={beranda:'rumah',sholat:'masjid',quran:'yasin',ibadah:'dzikir',belajar:'toga',kalender:'amaliah'}[b.dataset.v],i=b.querySelector('i');if(!k||!i)return;
+document.querySelectorAll('.tabs button').forEach(b=>{const k={beranda:'rumah',sholat:'masjid',quran:'mushaf',ibadah:'sajadah',belajar:'toga',kalender:'kalender'}[b.dataset.v],i=b.querySelector('i');if(!k||!i)return;
  i.innerHTML=`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="nvg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset="1" stop-color="#e9a92c"/></linearGradient></defs><path class="mh" d="${MHR}" fill="url(#nvg-${k})" stroke="#fff3cf" stroke-width="2"/><g class="gl">${IBIC[k]}</g></svg>`});
 const ibLbl=(k,nm)=>`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="ibg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t1)"/><stop offset="1" style="stop-color:var(--t2)"/></linearGradient></defs><path d="${MHR}" fill="url(#ibg-${k})" stroke="var(--rim)" stroke-width="1.8"/><g transform="translate(0 1)">${IBIC[k]}</g></svg><span>${nm}</span>`;
 renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const bac=n=>{const b=BAC.find(x=>x[1]===n);if(!b)return'';const ready=!!BAC2[n]&&b[3]==='Siap';return CARD(ready?`data-bac="${n}"`:`data-soon="${n}"`,b[0],b[1],b[2],ready?'':b[3])};
@@ -4227,7 +4233,9 @@ body.orn .tsph::after{content:'';position:absolute;left:16px;right:16px;bottom:2
 .rc{min-height:40px}.refs{gap:8px}
 .vt{padding:4px 0;margin-bottom:6px}
 /* Beranda ringkas: jam kecil, lima waktu di layar pertama */
-@container (max-width:480px){.clockrow{row-gap:8px;padding:2px 0 0}.clock{font-size:56px}.side{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px;min-height:48px;border-radius:14px}.side span{font-size:12px;flex:0 1 auto}.side b{font-size:16px}.side small{flex:none}}
+@container (max-width:480px){.clockrow{row-gap:8px;padding:2px 0 0}.clock{font-size:56px}.side{display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px;min-height:48px;border-radius:14px}.side span{font-size:12px;flex:0 1 auto;min-width:0}.side b{font-size:16px;flex:none}.side small{flex:none}}
+/* HP sempit: nama kota di baris sendiri, tidak terpotong */
+@container (max-width:370px){.side{flex-wrap:wrap;gap:0 8px}.side span{flex:1 0 100%}}
 @container (min-width:481px){.clock{font-size:min(15cqi,84px)}}
 @container (min-width:290px) and (max-width:360px){.cd{grid-template-columns:auto minmax(0,1fr);text-align:left;justify-items:stretch;gap:12px}.ring{width:76px;height:76px}#ringIc .ik{width:34px;height:34px}}
 @container (min-width:600px){.cd{grid-template-columns:auto minmax(0,1fr) minmax(0,auto)}.cd .go{grid-column:3;padding:0 22px;max-width:340px}.cd .ban{grid-row:2}.clockrow{padding:0}}
