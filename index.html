@@ -1437,12 +1437,12 @@ function groupify(id,key){const box=$(id);if(!box||box.querySelector('.gch'))ret
  for(const el of kids){if(el.classList.contains('sgl')){cur={t:el.textContent.trim(),els:[el]};G.push(cur)}else if(cur)cur.els.push(el)}
  if(G.length<2)return;let sel=LS.get(key,0);if(!(sel<G.length))sel=0;
  const bar=document.createElement('div');bar.className='gch';bar.setAttribute('role','tablist');
- bar.innerHTML=G.map((g,i)=>`<button role="tab" data-gi="${i}" class="${i===sel?'on':''}">${GLBL[g.t]||g.t}</button>`).join('');
+ bar.innerHTML=G.map((g,i)=>`<button role="tab" data-gi="${i}" aria-selected="${i===sel}" class="${i===sel?'on':''}">${GLBL[g.t]||g.t}</button>`).join('');
  box.insertBefore(bar,box.firstChild);
  G.forEach((g,i)=>{const w=document.createElement('div');w.className='gp';w.hidden=i!==sel;box.insertBefore(w,g.els[0]);g.els.forEach(e=>w.appendChild(e))});
  const rest=[...box.children].filter(e=>e!==bar&&!e.classList.contains('gp'));rest.forEach(e=>box.appendChild(e));
  bar.addEventListener('click',e=>{const b=e.target.closest('[data-gi]');if(!b)return;const i=+b.dataset.gi;LS.set(key,i);
-  bar.querySelectorAll('button').forEach((x,j)=>x.classList.toggle('on',j===i));box.querySelectorAll(':scope>.gp').forEach((x,j)=>x.hidden=j!==i);
+  bar.querySelectorAll('button').forEach((x,j)=>{x.classList.toggle('on',j===i);x.setAttribute('aria-selected',j===i)});box.querySelectorAll(':scope>.gp').forEach((x,j)=>x.hidden=j!==i);
   try{b.scrollIntoView({inline:'center',block:'nearest'})}catch(_){}})}
 {const ri=renderIbadah;renderIbadah=function(){ri.apply(this,arguments);groupify('ibadahBody','grp.ibadah')}}
 {const rb=renderBelajar;renderBelajar=function(){rb.apply(this,arguments);groupify('belajarBody','grp.belajar')}}
@@ -3196,6 +3196,19 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .fqn{font-size:14px;line-height:1.55;padding:10px 12px;border-radius:12px;background:rgba(var(--fg),.07);border:1px solid var(--line);margin:8px 0}
 .fqnx{margin-top:10px}
 </style>`);
+/* Ikon kategori Ibadah: ubin mihrab, warna diatur lewat variabel CSS di .icg svg */
+const IBIC=(()=>{const f=(d,c='i1')=>`<path fill="var(--${c})" d="${d}"/>`,l=(d,w=2.4,c='i1')=>`<path fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" d="${d}"/>`,o=(x,y,r,c='i1')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--${c})"/>`;
+ const beads=Array.from({length:13},(_,i)=>{const a=(112+i*316/12)*Math.PI/180;return o((36+13*Math.cos(a)).toFixed(1),(37+13*Math.sin(a)).toFixed(1),2.9,i%6?'i1':'i2')}).join('');
+ const hand='<g>'+l('M33 50L33 31',4)+l('M28.2 49L27.6 28.5',4)+l('M23.4 50L22.2 31',4)+l('M19 51L17 36.5',3.6)+f('M35 46V58Q35 62 31 62H27Q17.2 60 17.2 49Z')+'</g>';
+ return{
+ dzikir:beads+o(36,52.5,3.4,'i2')+l('M36 55V59',2)+l('M33 65L36 59L39 65M36 59V66',1.9),
+ yasin:f('M36 33Q28 27 16 29V48Q28 46 36 51Z')+f('M36 33Q44 27 56 29V48Q44 46 36 51Z','i2')+l('M21 35Q27 34.4 31.5 36.8M21 40.5Q27 39.9 31.5 42.3M51 35Q45 34.4 40.5 36.8M51 40.5Q45 39.9 40.5 42.3',1.6,'i3')+l('M24 52L46 65M48 52L26 65',3),
+ doa:hand+`<g transform="matrix(-1 0 0 1 72 0)">${hand}</g>`+f('M36 17.5L37.4 21L41 22.4L37.4 23.8L36 27.3L34.6 23.8L31 22.4L34.6 21Z','i2'),
+ maulid:`<circle cx="36" cy="22" r="2.6" fill="none" stroke="var(--i1)" stroke-width="2"/>`+f('M27 34Q28 27.5 36 25Q44 27.5 45 34Z')+f('M25 36H47L43.5 57H28.5Z','i2')+f('M36 40Q41.5 46 40 50Q38.7 53.5 36 53.5Q33.3 53.5 32 50Q30.5 46 36 40Z','i3')+f('M26.5 59H45.5L48 65H24Z'),
+ amaliah:f('M22 26H50Q54 26 54 30V35H18V30Q18 26 22 26Z')+f('M18 37H54V60Q54 64 50 64H22Q18 64 18 60Z','i2')+l('M27 22V29M45 22V29',3.2,'i2')+f('M38.5 41.5A9 9 0 1 0 44.6 54.4A7.4 7.4 0 1 1 38.5 41.5Z','i3')+f('M44 43.5L45 46L47.6 46.2L45.6 47.9L46.3 50.5L44 49.1L41.7 50.5L42.4 47.9L40.4 46.2L43 46Z','i3'),
+ haji:f('M36 23L55 31L36 39L17 31Z','i2')+f('M17 33L35 40.6V66L17 57.5Z')+f('M55 33L37 40.6V66L55 57.5Z')+l('M17 39.5L35 47.3M55 39.5L37 47.3',3,'i3')+f('M42 53L48 50.3V60.9L42 63.7Z','i3'),
+ fiqih:f('M22 26H49Q51 26 51 28V34.5Q51 36.5 49 36.5H22Q17.5 36.5 17.5 31.2T22 26Z','i2')+f('M25 39H52Q54 39 54 41V48Q54 50 52 50H25Q20.5 50 20.5 44.5T25 39Z')+f('M21 52.5H50Q52 52.5 52 54.5V62Q52 64 50 64H21Q16.5 64 16.5 58.2T21 52.5Z','i2')+l('M24 31.2H51M27 44.5H54M23 58.2H52',2,'i3')}})();
+const ibLbl=(k,nm)=>`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="ibg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t1)"/><stop offset="1" style="stop-color:var(--t2)"/></linearGradient></defs><path d="M36 1.5C38.5 6 43 8 49 10.5C61 15.5 69 21 69 34V64Q69 74 59 74H13Q3 74 3 64V34C3 21 11 15.5 23 10.5C29 8 33.5 6 36 1.5Z" fill="url(#ibg-${k})" stroke="var(--rim)" stroke-width="1.8"/><g transform="translate(0 1)">${IBIC[k]}</g></svg><span>${nm}</span>`;
 renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const bac=n=>{const b=BAC.find(x=>x[1]===n);if(!b)return'';const ready=!!BAC2[n]&&b[3]==='Siap';return CARD(ready?`data-bac="${n}"`:`data-soon="${n}"`,b[0],b[1],b[2],ready?'':b[3])};
  const rest=BAC.filter(b=>!['Yasin','Asmaul Husna','Doa harian','Tahlil','Ziarah Kubur','Wirid Harian NU','Wirdul Lathif'].includes(b[1]));
  $('ibadahBody').innerHTML=`<div class="sgl">Dzikir & wirid</div><div class="grid">${card('dz-p','🌤️','Dzikir Pagi','Setelah Subuh · al-Adzkar & Wirdul Lathif')}${card('dz-m','🌇','Dzikir Petang','Setelah Ashar')}${card('wirid','📿','Wirid Bakda Sholat','Ringkas / lengkap NU')}${card('wh','🌙','Wirid Harian NU','Sebelum Subuh · tidur · Jumat')}${CARD('data-tsopen="1"','📿','Tasbih','Digital & butiran · atur target')}</div>
@@ -3205,8 +3218,8 @@ renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d)
  <div class="sgl">Amaliah tahunan NU</div><div class="grid">${card('amaliah','🗓️','Amaliah NU','Akhir & awal tahun, Nisfu Sya‘ban, Ramadhan, Id, Dzulhijjah')}${card('amaliah:Daftar','📋','Inventaris','Amaliah yang sudah ada & menyusul')}</div>
  <div class="sgl">Haji & umroh</div><div class="grid">${card('umroh','🕋','Umroh','Rukun, langkah, doa, miqat')}${card('haji','🕋','Haji','Hari demi hari 8–13 Dzulhijjah')}${card('tawaf','🕋','Doa Tawaf','Per putaran · Multazam · zamzam')}${card('sai','⛰️','Doa Sa‘i','Safa–Marwah per perjalanan')}${card('kamus','💬','Kamus Jamaah','Percakapan di hotel, Haram, taksi, toko')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>
  <div class="sgl">Fiqih</div><div class="grid">${fqCards()}</div>`;
- GLBL["Fiqih"]="📚 Fiqih";GLBL["Yasin, tahlil & ziarah"]="📗 Yasin, tahlil & ziarah";GLBL["Doa & asma"]="🤲 Doa & asma";GLBL["Ratib, maulid & istighotsah"]="✨ Ratib & maulid";GLBL["Haji & umroh"]="🕋 Haji & umroh";GLBL["Amaliah tahunan NU"]="🗓️ Amaliah tahunan";
- groupify('ibadahBody','grp.ibadah2')};
+ Object.assign(GLBL,{"Dzikir & wirid":ibLbl('dzikir','Dzikir & wirid'),"Yasin, tahlil & ziarah":ibLbl('yasin','Yasin & tahlil'),"Doa & asma":ibLbl('doa','Doa & asma'),"Ratib, maulid & istighotsah":ibLbl('maulid','Ratib & maulid'),"Amaliah tahunan NU":ibLbl('amaliah','Amaliah'),"Haji & umroh":ibLbl('haji','Haji & umroh'),"Fiqih":ibLbl('fiqih','Fiqih')});
+ groupify('ibadahBody','grp.ibadah2');$('ibadahBody').querySelector('.gch').classList.add('icg')};
 {const ov=view;view=function(v){if(v==='bacaan')v='ibadah';ov(v);if(v==='sholat')renderSholat()}}
 renderIbadah();renderSholat();
 
@@ -3541,6 +3554,18 @@ renderIbadah();
 document.head.insertAdjacentHTML('beforeend',`<style>
 .gch{flex-wrap:wrap;overflow-x:visible;row-gap:6px}
 .gch button{flex:1 1 auto;min-height:36px;padding:0 12px;font-size:12.5px}
+/* Grid ikon kategori (tab Ibadah) */
+.gch.icg{position:static;justify-content:center;gap:10px 0;padding:6px 0 4px;margin:0 0 10px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.icg button{flex:0 0 25%;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:0;padding:0 2px;border-radius:16px;background:none;border:0;white-space:normal;font-size:12.5px;line-height:1.2;font-weight:700;color:var(--ink)}
+.icg button.on{background:none;color:var(--gold)}
+.icg svg{display:block;width:70px;height:74px;overflow:visible;--t1:#5a3fd0;--t2:#1d1458;--rim:#e9bd52;--i1:#ffd985;--i2:#fff5da;--i3:#2a1c72;filter:drop-shadow(0 5px 8px rgba(8,6,36,.38));transition:transform .18s}
+.icg button.on svg{--t1:#ffe6a0;--t2:#e9a92c;--rim:#fff3cf;--i1:#2f1f7d;--i2:#4a2fb8;--i3:#ffe3a0;transform:translateY(-2px) scale(1.07);filter:drop-shadow(0 0 9px rgba(255,200,80,.6))}
+.icg button:active svg{transform:scale(.95)}
+html.lt .icg svg{filter:drop-shadow(0 4px 6px rgba(40,28,100,.28))}
+html.lt .icg button.on{color:#4a2fb8}
+html.lt .icg button.on svg{--rim:#b7841d;filter:drop-shadow(0 4px 8px rgba(190,130,20,.45))}
+.icg~.gp .sgl{display:block}
+@media (min-width:600px){.icg button{flex-basis:14.28%}}
 .seg{flex-wrap:wrap;overflow-x:visible}
 .seg button{flex:1 1 auto;min-height:36px;padding:6px 10px;font-size:13px}
 .tsc button{flex:1 1 calc(25% - 6px)}
