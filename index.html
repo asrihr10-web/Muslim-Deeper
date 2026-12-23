@@ -2431,6 +2431,23 @@ REF.khi_ganti=["Kajian","Kompilasi Hukum Islam Pasal 185","Ahli waris yang wafat
 REF.khi_luar=["Kajian","Kompilasi Hukum Islam Pasal 186","Anak yang lahir di luar perkawinan saling mewarisi dengan ibunya dan keluarga ibunya."];
 REF.khi_wasiat=["Kajian","Kompilasi Hukum Islam Pasal 195","Wasiat dibuat lisan atau tertulis di hadapan dua saksi, atau di hadapan notaris. Batasnya sepertiga, kecuali semua ahli waris menyetujui."];
 REF.khi_angkat=["Kajian","Kompilasi Hukum Islam Pasal 209","Anak angkat atau orang tua angkat yang tidak menerima wasiat diberi wasiat wajibah, paling banyak sepertiga."];
+[["ssumpah","319–320","sumpah yang sah, dan sumpah yang tidak disengaja"],["skafarat","320–321","kafarat sumpah"],["snadzar","321–322","jenis nadzar dan yang wajib dipenuhi"],["ssia","323","nadzar maksiat dan nadzar perkara mubah"]].forEach(a=>fqRef(a[0],a[1],a[2],'Kitab al-Aiman wan-Nudzur'));
+[["swakaf","203–204","syarat wakaf"],["shibah","205–206","hibah dan menarik kembali"]].forEach(a=>fqRef(a[0],a[1],a[2],'Kitab al-Buyu\''));
+[["ssumpah","326","lafal sumpah","kitab sumpah"],["skafarat","327","melanggar sumpah dan kafaratnya","kitab sumpah"],["snadzar","333","jenis nadzar dan yang tidak sah","kitab nadzar"],["spuasa","334","nadzar puasa dan haji","kitab nadzar"],["swakaf","168","syarat dan lafal wakaf","kitab wakaf"],["snazhir","170","kepemilikan, pengelola, dan penjualan harta wakaf","kitab wakaf"],["shibah","171–172","hibah, sedekah, dan hadiah","kitab hibah"]].forEach(a=>mjRef(...a));
+REF.maidah89=["Al-Qur'an","QS. Al-Ma'idah [5]: 89","Sumpah yang tidak disengaja tidak dihukum. Kafarat sumpah: memberi makan atau pakaian sepuluh orang miskin, memerdekakan budak, atau puasa tiga hari."];
+REF.imran92=["Al-Qur'an","QS. Ali 'Imran [3]: 92","Kebaikan yang sempurna dicapai dengan menginfakkan harta yang dicintai."];
+REF.insan7=["Al-Qur'an","QS. Al-Insan [76]: 7","Pujian bagi orang yang memenuhi nadzarnya."];
+REF.b6646=["Hadits","HR. al-Bukhari no. 6646; Muslim no. 1646","Siapa yang bersumpah hendaknya bersumpah dengan nama Allah, atau diam."];
+REF.m1650=["Hadits","HR. Muslim no. 1650","Orang yang bersumpah lalu melihat yang lain lebih baik hendaknya melakukan yang lebih baik dan membayar kafarat."];
+REF.b6696=["Hadits","HR. al-Bukhari no. 6696","Nadzar untuk taat wajib dipenuhi. Nadzar untuk maksiat tidak boleh dilakukan."];
+REF.b6608=["Hadits","HR. al-Bukhari no. 6608; Muslim no. 1639","Nadzar tidak menolak takdir. Dengannya harta dikeluarkan dari orang yang kikir."];
+REF.m1631s=["Hadits","HR. Muslim no. 1631","Amal yang terus mengalir setelah wafat: sedekah jariyah, ilmu yang bermanfaat, dan anak saleh yang mendoakan."];
+REF.b2737=["Hadits","HR. al-Bukhari no. 2737; Muslim no. 1632","Wakaf Umar di Khaibar: pokoknya tidak dijual, dihibahkan, atau diwariskan, dan hasilnya disedekahkan."];
+REF.b2589=["Hadits","HR. al-Bukhari no. 2589; Muslim no. 1622","Celaan bagi orang yang menarik kembali pemberiannya."];
+REF.b7174=["Hadits","HR. al-Bukhari no. 7174; Muslim no. 1832","Nabi ﷺ menegur petugas zakat yang menerima hadiah karena jabatannya."];
+REF.uu_wakaf=["Kajian","UU No. 41 Tahun 2004 tentang Wakaf","Ikrar wakaf diucapkan di hadapan Pejabat Pembuat Akta Ikrar Wakaf dan dua saksi (Pasal 17). Harta wakaf dilarang dijual, dihibahkan, diwariskan, dijaminkan, atau ditukar (Pasal 40), kecuali penukaran untuk kepentingan umum dengan izin Menteri (Pasal 41)."];
+REF.mui_wakaf=["Kajian","Fatwa MUI tentang Wakaf Uang, 11 Mei 2002","Wakaf uang boleh, disalurkan untuk hal yang dibolehkan syariat, dan nilai pokoknya harus dijaga."];
+REF.khi_hibah=["Kajian","Kompilasi Hukum Islam Pasal 210 dan 211","Hibah paling banyak sepertiga harta di hadapan dua saksi. Hibah orang tua kepada anak dapat diperhitungkan sebagai warisan."];
 const NIAT_HAID=ND("Niat mandi haid","نَوَيْتُ الْغُسْلَ لِرَفْعِ حَدَثِ الْحَيْضِ فَرْضًا لِلّٰهِ تَعَالَى","Nawaitul ghusla liraf‘i hadatsil haidli fardlan lillâhi ta‘âlâ.","Aku niat mandi untuk menghilangkan hadats haid, fardhu karena Allah Ta‘ala.",["taqrib"]);
 const NIAT_NIFAS=ND("Niat mandi nifas","نَوَيْتُ الْغُسْلَ لِرَفْعِ حَدَثِ النِّفَاسِ فَرْضًا لِلّٰهِ تَعَالَى","Nawaitul ghusla liraf‘i hadatsin nifâsi fardlan lillâhi ta‘âlâ.","Aku niat mandi untuk menghilangkan hadats nifas, fardhu karena Allah Ta‘ala.",["taqrib"]);
 const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, mandi, tayamum, haid',bab:[
@@ -3118,6 +3135,50 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Mencabut wasiat",j:"Boleh kapan saja selama masih hidup.",x:"Wasiat juga batal bila penerimanya wafat lebih dulu.",r:["mj_rpelaksana","mj_rsakit"]},
   {t:"Pelaksana wasiat",j:"Dianjurkan menunjuk orang untuk membayar utang, menjalankan wasiat, dan mengurus anak kecil.",x:"Syaratnya muslim, baligh, berakal, merdeka, dan dapat dipercaya. Ibu lebih didahulukan untuk mengurus anaknya bila memenuhi syarat.",r:["fq_rpelaksana","mj_rpelaksana"]},
   {t:"Hibah kepada anak semasa hidup",j:"Boleh, dan sebaiknya adil di antara anak-anak.",x:"Hibah yang sudah diserahkan ketika sehat tidak dihitung sebagai warisan. Pemberian ketika sakit parah yang berujung wafat dihitung seperti wasiat, yaitu paling banyak sepertiga.",r:["b2587","mj_rsakit"]}]}
+]},{k:'sumpah',ic:'🤲',nm:'Fiqih Sumpah & Wakaf',d:"Sumpah, kafarat, nadzar, wakaf, hibah, hadiah",bab:[
+ {l:"Sumpah",p:"Sumpah adalah menguatkan ucapan dengan menyebut nama atau sifat Allah.",m:[
+  {t:"Sumpah yang sah",j:"Memakai nama atau sifat Allah, dan memang berniat bersumpah.",x:"Misalnya: demi Allah, wallahi, atau demi kekuasaan Allah. Orang yang bersumpah harus baligh, berakal, dan tidak dipaksa.",r:["fq_ssumpah","mj_ssumpah"]},
+  {t:"Ucapan wallahi yang hanya kebiasaan",j:"Tidak dihitung sebagai sumpah.",x:"Yaitu bila terucap begitu saja tanpa niat bersumpah, misalnya ketika marah atau terburu-buru.",r:["fq_ssumpah","mj_ssumpah","maidah89"]},
+  {t:"Bersumpah dengan selain Allah",j:"Tidak boleh, dan tidak menjadi sumpah.",x:"Misalnya demi ibuku atau demi langit. Tidak ada kafaratnya, tetapi hendaknya beristighfar.",r:["b6646","fq_ssumpah"]},
+  {t:"Hukum bersumpah",j:"Makruh, kecuali untuk ketaatan atau bila diperlukan.",x:"Contoh yang diperlukan adalah sumpah di hadapan hakim.",r:["mj_ssumpah"]},
+  {t:"Sumpah palsu",j:"Dosa besar.",x:"Yaitu sengaja bersumpah tentang sesuatu yang ia tahu tidak benar. Dalam mazhab Syafi'i ia wajib bertobat dan membayar kafarat. Bila merugikan orang, haknya wajib dikembalikan.",r:["mj_ssumpah"]},
+  {t:"Sumpah tentang orang lain",j:"Misalnya: demi Allah, engkau harus makan.",x:"Bila yang berkata memang berniat bersumpah lalu orang itu tidak menurutinya, ia yang membayar kafarat. Bila maksudnya hanya meminta, bukan sumpah.",r:["mj_ssumpah"]}]},
+ {l:"Kafarat sumpah",p:"Kafarat adalah denda karena melanggar sumpah.",m:[
+  {t:"Apa kafaratnya?",j:"Pilih salah satu.",l:["Memberi makan sepuluh orang miskin, masing-masing satu mud makanan pokok","Memberi pakaian sepuluh orang miskin","Memerdekakan budak"],x:"Bila tidak mampu semuanya, puasa tiga hari, dan tidak harus berturut-turut. Jadi puasa bukan pilihan pertama bagi yang mampu.",r:["fq_skafarat","mj_skafarat","maidah89"]},
+  {t:"Ukuran satu mud",j:"Sekitar 0,7 kg beras.",x:"Untuk sepuluh orang, sekitar 7 kg beras. Ini hitungan yang sudah dilebihkan sedikit agar aman.",r:["fq_skafarat"]},
+  {t:"Pakaian yang mencukupi",j:"Satu helai yang biasa dipakai, seperti baju, sarung, atau kerudung.",x:"Tidak harus baru, asal masih layak. Kaus kaki dan sarung tangan tidak mencukupi.",r:["fq_skafarat","mj_skafarat"]},
+  {t:"Bolehkah melanggar sumpah?",j:"Tergantung isi sumpahnya.",l:["Sumpah untuk maksiat: wajib dilanggar","Sumpah meninggalkan yang sunnah: sunnah dilanggar","Sumpah tentang hal yang mubah: lebih baik dijaga"],x:"Semuanya tetap membayar kafarat bila dilanggar.",r:["mj_skafarat","m1650"]},
+  {t:"Membayar kafarat sebelum melanggar",j:"Boleh, kecuali yang berupa puasa.",r:["mj_skafarat"]},
+  {t:"Melanggar karena lupa atau dipaksa",j:"Tidak dianggap melanggar.",x:"Jadi tidak ada kafarat, dan sumpahnya masih berlaku.",r:["maidah89"]}]},
+ {l:"Nadzar",p:"Nadzar adalah mewajibkan diri melakukan ibadah yang asalnya tidak wajib.",m:[
+  {t:"Nadzar yang wajib dipenuhi",j:"Nadzar untuk ibadah, dengan syarat atau tanpa syarat.",x:"Dengan syarat, misalnya: bila aku sembuh, aku wajib puasa tiga hari karena Allah. Kewajibannya berlaku setelah syaratnya terjadi.",r:["fq_snadzar","mj_snadzar","b6696","insan7"]},
+  {t:"Apakah cukup diniatkan dalam hati?",j:"Tidak. Nadzar harus diucapkan.",x:"Ucapannya menunjukkan kewajiban, misalnya: aku bernadzar, atau: aku wajib karena Allah. Sekadar berencana belum menjadi nadzar.",r:["fq_snadzar"]},
+  {t:"Paling sedikit yang harus dilakukan",j:"Bila jumlahnya tidak disebut.",l:["Nadzar shalat: dua rakaat","Nadzar puasa: satu hari","Nadzar sedekah: berapa pun yang bernilai"],r:["fq_snadzar"]},
+  {t:"Nadzar maksiat",j:"Tidak sah dan haram dilakukan.",x:"Dalam mazhab Syafi'i tidak ada kafaratnya.",r:["fq_ssia","mj_snadzar","b6696"]},
+  {t:"Nadzar yang sudah wajib",j:"Tidak sah.",x:"Misalnya nadzar shalat lima waktu, karena sudah wajib sejak awal.",r:["fq_ssia","mj_snadzar"]},
+  {t:"Nadzar hal yang mubah",j:"Tidak wajib dipenuhi.",x:"Misalnya nadzar makan sate atau mencukur rambut. Bila tidak dilakukan, Minhaj mewajibkan kafarat sumpah, sedangkan kitab an-Nawawi yang lain tidak. Membayar kafarat lebih hati-hati.",r:["fq_ssia","mj_snadzar"]},
+  {t:"Nadzar karena marah",j:"Boleh memilih: memenuhinya atau membayar kafarat sumpah.",x:"Misalnya: bila aku bicara dengannya lagi, aku wajib puasa sebulan. Maksudnya menahan diri, bukan beribadah.",r:["fq_snadzar","mj_snadzar"]},
+  {t:"Apakah nadzar bisa mengubah takdir?",j:"Tidak.",x:"Lebih baik langsung beribadah dan berdoa tanpa menunggu keinginan tercapai.",r:["b6608"]},
+  {t:"Nadzar puasa bertepatan dengan hari terlarang",j:"Tidak puasa pada dua hari raya dan hari tasyriq.",x:"Untuk nadzar puasa setahun tertentu, hari-hari itu dan Ramadhan tidak perlu diganti.",r:["mj_snadzar","mj_spuasa"]}]},
+ {l:"Wakaf",p:"Wakaf adalah menahan harta yang tahan lama agar manfaatnya terus mengalir untuk kebaikan.",m:[
+  {t:"Keutamaan wakaf",j:"Pahalanya terus mengalir setelah wafat.",r:["m1631s","imran92"]},
+  {t:"Syarat wakaf",j:"Harta, penerima, dan tujuannya harus memenuhi syarat.",l:["Hartanya milik sendiri dan bisa dimanfaatkan tanpa habis","Penerimanya jelas dan terus ada, misalnya masjid atau orang miskin","Bukan untuk maksiat","Berlaku selamanya, tidak dibatasi waktu","Tidak digantungkan pada kejadian yang belum terjadi"],r:["fq_swakaf","mj_swakaf"]},
+  {t:"Harta yang boleh diwakafkan",j:"Tanah, bangunan, dan barang yang tahan lama.",x:"Contoh barangnya: mushaf, karpet, dan kendaraan. Makanan tidak bisa diwakafkan karena habis dipakai, tetapi bisa disedekahkan.",r:["mj_swakaf","fq_swakaf"]},
+  {t:"Wakaf uang",j:"Boleh menurut fatwa MUI, asal nilai pokoknya dijaga.",x:"Yang disalurkan adalah hasil pengelolaannya. Ulama Syafi'iyah terdahulu umumnya tidak membolehkan, karena uang habis ketika dipakai.",r:["mui_wakaf"]},
+  {t:"Lafal wakaf",j:"Diucapkan dengan jelas, misalnya: aku wakafkan tanah ini untuk masjid.",x:"Di Indonesia, ikrarnya dilakukan di hadapan pejabat di KUA dengan dua saksi, supaya tanahnya terlindungi hukum.",r:["mj_swakaf","uu_wakaf"]},
+  {t:"Siapa pemilik harta wakaf?",j:"Milik Allah. Penerima hanya memiliki manfaatnya.",x:"Karena itu wakaf tidak bisa ditarik kembali, dijual, dihibahkan, atau diwariskan.",r:["mj_snazhir","b2737","uu_wakaf"]},
+  {t:"Mengubah tujuan wakaf",j:"Tidak boleh. Ikuti syarat dari orang yang berwakaf.",r:["fq_swakaf","uu_wakaf"]},
+  {t:"Barang masjid yang rusak",j:"Boleh dijual bila hanya layak dibakar, lalu hasilnya untuk masjid.",x:"Contohnya tikar usang dan kayu patah. Tanah masjid tetap tidak boleh dijual, walaupun bangunannya roboh.",r:["mj_snazhir"]},
+  {t:"Pengelola wakaf",j:"Harus dapat dipercaya dan mampu mengelola.",x:"Tugasnya merawat, mengembangkan, dan menyalurkan hasilnya. Dalam bahasa kitab disebut nazhir.",r:["mj_snazhir"]}]},
+ {l:"Hibah & hadiah",p:"Hibah adalah memberikan harta tanpa imbalan ketika masih hidup.",m:[
+  {t:"Beda hibah, sedekah, dan hadiah",j:"Semuanya pemberian tanpa imbalan. Bedanya pada tujuan.",l:["Sedekah: mengharap pahala akhirat","Hadiah: dikirim untuk menghormati penerimanya","Hibah: pemberian secara umum"],r:["mj_shibah"]},
+  {t:"Syarat sah hibah",j:"Ada ucapan memberi dan menerima, dan hartanya sah dijual.",x:"Hadiah tidak perlu ucapan. Cukup dikirim dan diterima.",r:["fq_shibah","mj_shibah"]},
+  {t:"Kapan menjadi milik penerima?",j:"Setelah diterima dengan izin pemberi.",x:"Sebelum itu, pemberi masih boleh membatalkan.",r:["fq_shibah","mj_shibah"]},
+  {t:"Menarik kembali pemberian",j:"Tidak boleh setelah diterima, kecuali orang tua kepada anaknya.",x:"Kakek dan nenek hukumnya sama dengan orang tua. Syaratnya barang itu masih milik anak.",r:["fq_shibah","mj_shibah","b2589"]},
+  {t:"Adil kepada anak",j:"Sunnah menyamakan pemberian, laki-laki maupun perempuan.",x:"Membedakan tanpa alasan hukumnya makruh. Boleh berbeda bila ada kebutuhan, misalnya anak yang sakit.",r:["mj_shibah","b2587"]},
+  {t:"Hibah rumah dengan syarat kembali",j:"Hibahnya sah, syaratnya tidak berlaku.",x:"Misalnya: rumah ini untukmu selama engkau hidup, lalu kembali kepadaku. Bila sudah diterima, rumah itu menjadi milik penerima dan ahli warisnya.",r:["fq_shibah","mj_shibah"]},
+  {t:"Aturan hibah di Indonesia",j:"Paling banyak sepertiga harta, di hadapan dua saksi.",x:"Hibah orang tua kepada anak dapat diperhitungkan sebagai warisan. Dalam kitab, hibah ketika sehat tidak dibatasi sepertiga.",r:["khi_hibah"]},
+  {t:"Hadiah karena jabatan",j:"Haram bila diberikan karena kedudukannya atau untuk memengaruhi keputusan.",x:"Suap haram bagi pemberi dan penerima.",r:["b7174"]}]}
 ]}];
 const fqGet=k=>FIQ.find(f=>'fiqih-'+f.k===k);
 const fqItem=(m,i)=>`<div class="st fq"><button aria-expanded="false"><span class="no">${i+1}</span><span><span class="tt">${m.t}</span><span class="fqj">${m.j}</span></span><span class="fqc" aria-hidden="true">›</span></button><div class="bd">${m.x?`<p>${m.x}</p>`:''}${m.l?`<ol class="fql">${m.l.map(a=>`<li>${a}</li>`).join('')}</ol>`:''}${m.nt?`<div class="fqn">${m.nt}</div>`:''}${(m.rd?m.rd():[]).map(a=>txHTML(a)).join('')}${rc(m.r)}</div></div>`;
