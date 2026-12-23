@@ -279,7 +279,7 @@ h2{font-size:clamp(26px,4vw,34px);line-height:1.1;margin:4px 0 6px;font-weight:8
 </style>
 <section class="view" id="v-ibadah"><h2>Ibadah</h2><p class="sub">Tata cara sholat wajib, semua sholat sunnah, wirid, dan dzikir — bacaan dengan rujukan hadits dan kitab mazhab Syafi'i.</p><div id="ibadahBody"></div></section>
 <section class="view" id="v-bacaan"><h2>Bacaan</h2><p class="sub">Yasin, tahlil, ziarah kubur, wirid, ratib, maulid, Asmaul Husna, dan doa harian. Al-Qur'an lengkap ada di menu <b>Qur'an</b>.</p><div id="bacaanBody"></div></section>
-<section class="view" id="v-belajar"><h2>Belajar</h2><p class="sub">Belajar bersuci, sholat, dan ngaji dari dasar.</p><div id="belajarBody"></div></section>
+<section class="view" id="v-belajar"><h2>Bacaan</h2><p class="sub">Kitab rujukan fiqih dan pelajaran dasar.</p><div id="belajarBody"></div></section>
 <style>
 .calh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.calh div{flex:1}.calh b{display:block;font-size:20px;font-weight:800}.calh span{font-size:13px;color:var(--soft)}
 .calh button{min-width:44px;height:44px;border-radius:14px;background:var(--card2);font-size:18px;font-weight:800;padding:0 10px}.calh #calToday{font-size:13px}
@@ -383,7 +383,7 @@ select option{color:#000}
   <button data-v="beranda" class="on"><i>🏠</i>Beranda</button>
   <button data-v="ibadah"><i>🕌</i>Ibadah</button>
   <button data-v="bacaan"><i>📖</i>Bacaan</button>
-  <button data-v="belajar"><i>🎓</i>Belajar</button>
+  <button data-v="belajar"><i>📚</i>Bacaan</button>
   <button data-v="kalender"><i>📅</i>Kalender</button>
 </nav>
 
@@ -2521,7 +2521,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Sampai kapan boleh menunda?",j:"Boleh selama waktunya masih cukup untuk mengerjakan shalat.",x:"Menunda sampai sisa waktunya tidak cukup hukumnya haram. Batas waktu pilihan:",l:["Ashar: sampai bayangan dua kali panjang benda. Setelah matahari menguning, makruh.","Isya: sampai sepertiga malam.","Subuh: sampai langit mulai terang. Setelah muncul kemerahan, makruh."],r:["fq_waktu"]},
   {t:"Tertidur atau lupa shalat",j:"Tidak berdosa, tetapi shalatnya tetap diqadha.",x:"Safinatun Najah menyebut dua uzur yang membuat shalat boleh terlewat dari waktunya: tidur dan lupa. Shalat qadha boleh dikerjakan kapan saja, termasuk di waktu yang terlarang untuk shalat sunnah biasa.",r:["sf_uzur","fq_waktularang"]},
   {t:"Waktu yang dilarang untuk shalat",j:"Lima waktu, khusus shalat yang tidak punya sebab.",l:["Setelah shalat Subuh sampai matahari terbit","Saat matahari terbit sampai naik setinggi satu tombak","Saat matahari tepat di tengah sampai tergelincir, kecuali hari Jumat","Setelah shalat Ashar sampai matahari terbenam","Saat matahari menguning sampai terbenam sempurna"],nt:"Tetap boleh: shalat yang sebabnya sudah ada, seperti qadha dan gerhana. Di tanah haram Makkah semua waktu ini boleh.",r:["fq_waktularang","sf_waktularang"]}]},
- {l:"Syarat",les:["syarat","▶ Ringkasan syarat dan rukun di Belajar"],p:"Syarat harus terpenuhi sebelum shalat dan bertahan sampai salam.",m:[
+ {l:"Syarat",les:["syarat","▶ Ringkasan syarat dan rukun di Bacaan"],p:"Syarat harus terpenuhi sebelum shalat dan bertahan sampai salam.",m:[
   {t:"Syarat sah shalat",j:"Delapan menurut Safinatun Najah.",l:["Suci dari hadats kecil dan besar","Suci dari najis pada badan, pakaian, dan tempat","Menutup aurat","Menghadap kiblat","Sudah masuk waktu","Mengetahui bahwa shalat itu fardhu","Tidak menganggap salah satu fardhunya sunnah","Menjauhi hal yang membatalkan"],r:["sf_syaratshalat","fq_syaratshalat"]},
   {t:"Batas aurat dalam shalat",j:"Laki-laki antara pusar dan lutut; perempuan seluruh tubuh kecuali wajah dan telapak tangan.",x:"Aurat wajib ditutup walaupun shalat sendirian atau di tempat gelap. Penutupnya harus suci.",nt:"Orang yang benar-benar tidak punya penutup tetap shalat dengan ruku' dan sujud sempurna, dan tidak perlu mengulang.",r:["fq_syaratshalat","sf_aurat"]},
   {t:"Tersentuh najis saat shalat",j:"Tidak sah bila badan atau pakaian bersentuhan dengan najis.",x:"Berlaku saat berdiri, duduk, ruku', maupun sujud. Yang dikecualikan adalah najis yang dimaafkan, seperti sedikit darah.",r:["fq_syaratshalat","fq_najis"]},
@@ -2557,7 +2557,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Terlewat tasyahud awal",j:"Bila sudah berdiri tegak, jangan kembali. Teruskan, lalu sujud sahwi.",x:"Kembali duduk dengan sengaja padahal tahu larangannya membatalkan shalat. Bila kembali karena lupa atau tidak tahu, shalatnya sah, tetapi ia harus segera berdiri begitu ingat.",nt:"Makmum yang terlanjur berdiri wajib kembali mengikuti imamnya.",r:["fq_sahwi"]},
   {t:"Terlewat rukun",j:"Rukunnya wajib dikerjakan; sujud sahwi saja tidak cukup.",x:"Bila ingat masih di dalam shalat, kerjakan. Bila ingat setelah salam dan jedanya sebentar, kerjakan rukun itu, lanjutkan sisanya, lalu sujud sahwi.",r:["fq_sahwi"]},
   {t:"Sudah salam, baru ingat sujud sahwi",j:"Masih boleh bila jedanya sebentar.",x:"Bila sudah lama menurut kebiasaan, kesempatannya habis. Shalatnya tetap sah karena sujud sahwi sunnah.",r:["fq_sahwi"]}]},
- {l:"Berjamaah",les:["jamaah","▶ Ringkasan shalat berjamaah di Belajar"],p:"Shalat berjamaah lebih utama, dan ada syarat agar makmum sah mengikuti imam.",m:[
+ {l:"Berjamaah",les:["jamaah","▶ Ringkasan shalat berjamaah di Bacaan"],p:"Shalat berjamaah lebih utama, dan ada syarat agar makmum sah mengikuti imam.",m:[
   {t:"Hukum shalat berjamaah",j:"Sunnah muakkadah menurut Taqrib; fardhu kifayah menurut an-Nawawi.",x:"Ini untuk laki-laki dalam shalat lima waktu. Dalam shalat Jumat, berjamaah fardhu ‘ain.",r:["fq_jamaah"]},
   {t:"Syarat sah menjadi makmum",j:"Pokoknya berniat ikut, tahu gerakan imam, dan tidak mendahuluinya.",l:["Berniat makmum atau berjamaah","Tidak berdiri lebih depan daripada imam, diukur dari tumit. Sejajar boleh; sunnahnya mundur sedikit.","Mengetahui gerakan imam, dengan melihatnya, melihat shaf, atau mendengar","Berada satu masjid, atau berjarak tidak lebih dari sekitar 300 hasta tanpa penghalang","Mengikuti gerakan imam","Susunan shalatnya sama","Tidak menyelisihi imam dalam sunnah yang mencolok","Tidak mengetahui bahwa shalat imam batal, dan imam bukan sedang menjadi makmum"],r:["sf_makmum","fq_jamaah"]},
   {t:"Siapa yang boleh menjadi imam?",j:"Laki-laki tidak bermakmum kepada perempuan. Selain itu, bacaan al-Fatihah imam harus benar.",l:["Perempuan boleh bermakmum kepada laki-laki atau perempuan.","Orang dewasa boleh bermakmum kepada anak yang sudah tamyiz.","Orang yang bacaannya benar tidak sah bermakmum kepada orang yang salah huruf atau tasydid al-Fatihahnya."],r:["fq_jamaah","sf_qudwah"]},
@@ -2578,7 +2578,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Saat khatib berkhutbah",j:"Dianjurkan diam menyimak.",x:"Boleh berbicara untuk menyelamatkan orang, misalnya memperingatkan orang yang hampir jatuh. Orang yang baru masuk masjid shalat dua rakaat ringan lalu duduk.",nt:"Yang sudah duduk di masjid tidak memulai shalat sunnah lagi; an-Nawawi menegaskan keharamannya.",r:["fq_sunnahjumat"]},
   {t:"Masbuq dalam shalat Jumat",j:"Mendapat Jumat bila sempat satu rakaat bersama imam.",x:"Orang yang mendapat ruku' rakaat kedua menambah satu rakaat setelah imam salam. Bila datang setelah itu, ia tetap ikut imam, lalu menyempurnakannya menjadi empat rakaat Dzuhur.",r:["fq_jamaah"]}]}
 ]},{k:'wanita',ic:'🌷',nm:'Fiqih Wanita',d:"Haid, istihadhah, nifas, aurat, 'iddah, menyusui",bab:[
- {l:"Haid",les:["haid","▶ Ringkasan haid di Belajar"],p:"Haid ditentukan oleh usia, lamanya, dan jarak sucinya. Catat tanggal dan jam mulai serta berhentinya, karena banyak hukum bergantung padanya.",m:[
+ {l:"Haid",les:["haid","▶ Ringkasan haid di Bacaan"],p:"Haid ditentukan oleh usia, lamanya, dan jarak sucinya. Catat tanggal dan jam mulai serta berhentinya, karena banyak hukum bergantung padanya.",m:[
   {t:"Kapan darah dihukumi haid?",j:"Bila memenuhi batas usia, lama, dan jarak suci.",l:["<b>Usia</b>: sudah sekitar sembilan tahun qamariyah","<b>Lama</b>: sedikitnya sehari semalam, paling lama 15 hari","<b>Jarak</b>: sudah suci sedikitnya 15 hari sejak haid sebelumnya"],nt:"Bila darah berhenti sebelum genap sehari semalam, itu bukan haid. Shalat dan puasa yang ditinggalkan karenanya diqadha.",r:["mj_haid","fq_haid","nh_biasatamyiz"]},
   {t:"Lamanya berbeda dari biasanya",j:"Tetap haid semuanya, selama tidak melewati 15 hari.",x:"Misalnya biasanya 6 hari, bulan ini 10 hari. Sepuluh hari itu haid, baik warnanya sama maupun berubah-ubah. Kebiasaan baru dipakai sebagai patokan bila darah melewati 15 hari.",r:["nh_warna"]},
   {t:"Flek kuning atau keruh",j:"Dihukumi haid bila keluar pada masa yang mungkin haid.",x:"Aisyah radhiyallahu ‘anha menasihati para perempuan agar tidak tergesa-gesa menganggap diri suci sampai melihat cairan putih.",nt:"Ini pendapat yang lebih kuat. Ada pendapat lain yang tidak menganggapnya haid.",r:["mj_haid","nh_warna"]},
@@ -3220,9 +3220,9 @@ Object.assign(IBIC,{
  kalender:'<path fill="var(--i1)" d="M22 26H50Q54 26 54 30V35H18V30Q18 26 22 26Z"/><path fill="var(--i2)" d="M18 37H54V60Q54 64 50 64H22Q18 64 18 60Z"/><path fill="none" stroke="var(--i2)" stroke-width="3.2" stroke-linecap="round" d="M27 22V29M45 22V29"/><path fill="var(--i3)" d="M23 41H29V47H23ZM33 41H39V47H33ZM43 41H49V47H43ZM23 52H29V58H23ZM33 52H39V58H33Z"/><circle cx="46" cy="55" r="4.4" fill="var(--i1)"/>',
  rumah:'<path fill="var(--i2)" d="M20 40V61Q20 65 24 65H48Q52 65 52 61V40L36 27Z"/><path fill="none" stroke="var(--i1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M16 40L36 23L56 40"/><path fill="var(--i3)" d="M30 65V52Q30 47 36 43Q42 47 42 52V65Z"/>',
  masjid:'<path fill="var(--i1)" d="M36 24Q37 30 43 33.5Q50 38 50 46H22Q22 38 29 33.5Q35 30 36 24Z"/><circle cx="36" cy="21" r="2.4" fill="var(--i1)"/><path fill="var(--i2)" d="M22 48.5H50V65H22ZM13.5 35L16.5 28L19.5 35V65H13.5ZM52.5 35L55.5 28L58.5 35V65H52.5Z"/><path fill="var(--i3)" d="M31 65V57Q31 53 36 50.5Q41 53 41 57V65Z"/>',
- toga:'<path fill="var(--i2)" d="M23 43V55Q23 62 36 62Q49 62 49 55V43L36 49.5Z"/><path fill="var(--i1)" d="M36 25L60 36.5L36 48L12 36.5Z"/><path fill="none" stroke="var(--i1)" stroke-width="2.6" stroke-linecap="round" d="M36 36.5L55.5 41V53"/><circle cx="55.5" cy="55.5" r="3.4" fill="var(--i1)"/>'});
+ rehal:'<path fill="var(--i1)" d="M35 31Q27 24 14 26V46Q27 44 35 51Z"/><path fill="var(--i1)" d="M37 31Q45 24 58 26V46Q45 44 37 51Z"/><path fill="none" stroke="var(--i3)" stroke-width="1.8" stroke-linecap="round" d="M19 32Q25 31.6 30.5 35M19 38Q25 37.6 30.5 41M53 32Q47 31.6 41.5 35M53 38Q47 37.6 41.5 41"/><path fill="none" stroke="var(--i2)" stroke-width="4.4" stroke-linecap="round" d="M20 51L48 66M52 51L24 66"/>'});
 const MHR='M36 1.5C38.5 6 43 8 49 10.5C61 15.5 69 21 69 34V64Q69 74 59 74H13Q3 74 3 64V34C3 21 11 15.5 23 10.5C29 8 33.5 6 36 1.5Z';
-document.querySelectorAll('.tabs button').forEach(b=>{const k={beranda:'rumah',sholat:'masjid',quran:'mushaf',ibadah:'sajadah',belajar:'toga',kalender:'kalender'}[b.dataset.v],i=b.querySelector('i');if(!k||!i)return;
+document.querySelectorAll('.tabs button').forEach(b=>{const k={beranda:'rumah',sholat:'masjid',quran:'mushaf',ibadah:'sajadah',belajar:'rehal',kalender:'kalender'}[b.dataset.v],i=b.querySelector('i');if(!k||!i)return;
  i.innerHTML=`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="nvg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a0"/><stop offset="1" stop-color="#e9a92c"/></linearGradient></defs><path class="mh" d="${MHR}" fill="url(#nvg-${k})" stroke="#fff3cf" stroke-width="2"/><g class="gl">${IBIC[k]}</g></svg>`});
 const ibLbl=(k,nm)=>`<svg viewBox="0 0 72 76" aria-hidden="true"><defs><linearGradient id="ibg-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--t1)"/><stop offset="1" style="stop-color:var(--t2)"/></linearGradient></defs><path d="${MHR}" fill="url(#ibg-${k})" stroke="var(--rim)" stroke-width="1.8"/><g transform="translate(0 1)">${IBIC[k]}</g></svg><span>${nm}</span>`;
 renderIbadah=function(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const bac=n=>{const b=BAC.find(x=>x[1]===n);if(!b)return'';const ready=!!BAC2[n]&&b[3]==='Siap';return CARD(ready?`data-bac="${n}"`:`data-soon="${n}"`,b[0],b[1],b[2],ready?'':b[3])};
@@ -3273,6 +3273,7 @@ let tsHist=false;
 function tsPageShow(){const p=$('tsPage');if(p.hidden){p.hidden=false;document.body.style.overflow='hidden';try{history.pushState({ts:1},'');tsHist=true}catch(_){}}}
 function tsPageHide(fromPop){const p=$('tsPage');if(p.hidden)return;p.hidden=true;document.body.style.overflow='';if(!fromPop&&tsHist){tsHist=false;try{history.back()}catch(_){}}tsHist=false}
 $('tsBack').onclick=()=>tsPageHide();
+addEventListener('popstate',e=>{if(ktPop())e.stopImmediatePropagation()});
 addEventListener('popstate',()=>{if(!$('tsPage').hidden)tsPageHide(true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tsPage').hidden)tsPageHide()});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-tsx]');if(!b)return;const k=b.dataset.tsx;if(!['mysave','mydel','mypaste'].includes(k))return;e.stopPropagation();e.stopImmediatePropagation();
@@ -4259,6 +4260,17 @@ html.lt .mtrh h3,html.lt .mtrb button:last-child,html.lt .mtrb [aria-expanded=tr
 .kgt button{flex:none;width:84px;padding:0;display:grid;gap:5px;justify-items:center;font-size:12px;font-weight:700;color:var(--soft);line-height:1.25}.kgt canvas{width:80px;height:100px;border-radius:10px;outline:2px solid transparent;outline-offset:2px;background:rgba(var(--fg),.1)}.kgt .on{color:var(--ink)}.kgt .on canvas{outline-color:var(--gold)}
 #kgPage .fld{margin:0}.kgb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kgb button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--ink)}.kgb .ut{grid-column:1/-1;background:var(--gold);border-color:var(--gold);color:var(--dark)}.kgb .ik{width:20px;height:20px}.kgb .ut .ik{--i1:currentColor;--i2:currentColor;--i3:currentColor}.kgb button:disabled{opacity:.55}
 @media (min-width:700px){.kgw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.kgv canvas{max-height:calc(100dvh - 110px)}.kgt{flex-wrap:wrap;margin:0;padding:4px 0}}
+/* pembaca kitab & menu Bacaan */
+#ktPage{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet,#1b1838);color:var(--ink);padding:0 16px calc(24px + env(safe-area-inset-bottom))}#ktPage[hidden],#ktB [hidden]{display:none}
+#ktB{max-width:720px;margin:0 auto}.ktj{text-align:center;padding:8px 0 14px}.ktj .ar{font-size:32px;color:var(--gold);text-align:center;line-height:1.9}.ktj p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.kti{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;width:100%;min-height:50px;padding:8px 4px;text-align:left;border-bottom:1px solid var(--line);font-size:16px;font-weight:600;color:var(--ink)}.kti i{font-style:normal;font-size:14px;font-weight:800;color:var(--gold);text-align:center}
+.ktf h3{margin:8px 0 6px;font-size:22px;line-height:1.3}.ktf .ar{font-size:27px;line-height:2.15;text-align:right;padding:12px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.ktid{font-size:16px;line-height:1.65;margin-top:16px}.ktid p{margin:0 0 10px}.ktid ol{margin:0 0 14px;padding-left:28px}.ktid li{margin:0 0 7px;padding-left:4px}.ktid li::marker{color:var(--gold);font-weight:800}
+.ktk{padding:12px 14px;border-radius:14px;background:var(--card);font-size:14px;color:var(--soft)}.ktk b{color:var(--gold)}
+.ktn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:20px 0 12px}.ktn button{min-height:48px;padding:4px;border-radius:14px;border:1.5px solid var(--line);font-size:14px;font-weight:700;color:var(--ink)}.ktn button:disabled{opacity:.4}
+.ktg{margin:18px 0 8px;font-size:18px}.ktc{display:grid;gap:10px}.tc.nanti{opacity:.72}.tc.nanti em{font-style:normal;font-size:12px;font-weight:700;color:var(--soft)}.ktanak{margin-top:18px}
+.ktgo{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:10px;border-radius:14px;background:var(--gold);color:var(--dark);font-size:15px;font-weight:800}
+@media (min-width:700px){.ktc{grid-template-columns:1fr 1fr}}
 </style>`);
 /* penunjuk panel mengarah ke menu yang terpilih bila menunya di baris terakhir */
 function panelTunjuk(bar){const on=bar.querySelector('.on'),box=bar.parentElement;if(!on||!bar.offsetWidth)return;const B=[...bar.children],bawah=Math.max(...B.map(b=>b.offsetTop)),kiri=bar.getBoundingClientRect().left-box.getBoundingClientRect().left;
@@ -4441,6 +4453,43 @@ $('kgAr').onchange=e=>{kgSt.ar=e.target.checked;LS.set('kartu',kgSt);kgLukis()};
 $('kgText').onclick=()=>mtrBagi();$('kgSave').onclick=kgSimpan;
 $('kgShare').onclick=async()=>{if(!kgFile)return;let bisa=false;try{bisa=!!(navigator.canShare&&navigator.canShare({files:[kgFile]}))}catch(_){}
  if(bisa)try{await navigator.share({files:[kgFile]});return}catch(e){if(e.name==='AbortError')return}kgSimpan()};
+
+/* ===== Bacaan: kitab rujukan per fasal, dibuka dari menu atau langsung dari rujukan fiqih ===== */
+const KITAB={safinah:{n:'Safinatun Najah',a:'سَفِيْنَةُ النَّجَاةِ',o:'Syekh Salim bin Sumair al-Hadhrami',f:'data/kitab-safinah.json',p:'sf_'}};
+const KT_NANTI=[['Fathul Qarib','Syarah Taqrib, Ibnu Qasim al-Ghazzi'],['Minhajuth Thalibin','Imam an-Nawawi'],['Tafsir Jalalain','Jalaluddin al-Mahalli dan as-Suyuthi']];
+const ktMuatan={};
+function ktMuat(k){return ktMuatan[k]||(ktMuatan[k]=fetch(KITAB[k].f).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete ktMuatan[k];throw e}))}
+{const p=document.createElement('div');p.id='ktPage';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-labelledby','ktT');p.innerHTML='<div class="tsph"><button id="ktBack" aria-label="Kembali">‹</button><div><b id="ktT"></b><small id="ktS"></small></div></div><div id="ktB"></div>';document.body.appendChild(p)}
+let ktK='safinah',ktI=-1,ktDalam=false,ktAbai=false,ktScroll='';
+/* ktI -1 = daftar isi; ktDalam = halaman fasal dibuka dari daftar isi, jadi kembali ke daftar dulu */
+async function ktBuka(k,fasal){ktK=k;const p=$('ktPage'),K=KITAB[k];$('toast').classList.remove('on');
+ if(p.hidden){ktScroll=document.body.style.overflow;document.body.style.overflow='hidden';p.hidden=false;ktDalam=false;try{history.pushState({kt:1},'')}catch(_){}}
+ $('ktT').textContent=K.n;$('ktS').textContent=K.o;$('ktB').innerHTML='<p class="note">Memuat kitab…</p>';
+ let D;try{D=await ktMuat(k)}catch(e){$('ktB').innerHTML=`<p class="note">Kitab belum bisa dimuat. Sambungkan internet sekali, lalu coba lagi.</p><div class="kgb"><button class="ut" data-kt="${k}${fasal?':'+fasal:''}">Coba lagi</button></div>`;return}
+ ktI=fasal?D.fasal.findIndex(f=>f.k===fasal):-1;ktGambar(D)}
+function ktGambar(D){const B=$('ktB'),i=ktI;$('ktPage').scrollTop=0;
+ if(i<0){let g='';$('ktS').textContent=KITAB[ktK].o;B.innerHTML=`<div class="ktj"><div class="ar" lang="ar">${KITAB[ktK].a}</div><p>${D.ket}</p></div><input class="search" id="ktQ" type="search" placeholder="Cari fasal: wudhu, qashar…" aria-label="Cari fasal"><div id="ktL">`+D.fasal.map((f,n)=>{const h=f.g!==g?`<div class="rk">${g=f.g}</div>`:'';return h+`<button class="kti" data-kti="${n}"><i>${n+1}</i><span>${f.j}</span></button>`}).join('')+'</div>';return}
+ const f=D.fasal[i];$('ktS').textContent=`${f.g} · fasal ${i+1} dari ${D.fasal.length}`;
+ B.innerHTML=`<article class="ktf"><h3>${f.j}</h3><div class="ar" lang="ar">${f.ar.replace(/\n/g,'<br>')}</div><div class="ktid">${f.id}</div></article><div class="ktn"><button data-kti="${i-1}"${i?'':' disabled'}>‹ Sebelumnya</button><button data-kti="-1">Daftar isi</button><button data-kti="${i+1}"${i<D.fasal.length-1?'':' disabled'}>Berikutnya ›</button></div>${D.sumber?`<p class="note">${D.sumber}</p>`:''}`}
+function ktTutup(pop){const p=$('ktPage');if(p.hidden)return;p.hidden=true;document.body.style.overflow=ktScroll;if(!pop){ktAbai=true;try{history.back()}catch(_){ktAbai=false}}}
+$('ktBack').onclick=()=>{if(ktDalam&&ktI>=0){ktDalam=false;ktI=-1;ktMuat(ktK).then(ktGambar)}else ktTutup()};
+/* dipanggil pendengar popstate pertama; hasil true berarti kembali sudah ditangani di sini, jadi lembar fiqih di bawahnya tidak ikut tertutup */
+function ktPop(){if(ktAbai){ktAbai=false;return true}if($('ktPage').hidden)return false;
+ if(ktDalam&&ktI>=0){ktDalam=false;ktI=-1;try{history.pushState({kt:1},'')}catch(_){}ktMuat(ktK).then(ktGambar)}else ktTutup(true);return true}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ktPage').hidden){e.stopImmediatePropagation();ktTutup()}},true);
+document.addEventListener('click',e=>{let b;if(b=e.target.closest('[data-kt]')){e.stopPropagation();const[k,f]=b.dataset.kt.split(':');ktBuka(k,f);return}
+ if(b=e.target.closest('[data-kti]')){e.stopPropagation();if(ktI<0)ktDalam=true;ktI=+b.dataset.kti;if(ktI<0)ktDalam=false;ktMuat(ktK).then(ktGambar);return}
+ if(b=e.target.closest('[data-kanak]')){e.stopPropagation();kidOn(true)}},true);
+$('ktB').addEventListener('input',e=>{if(e.target.id!=='ktQ')return;const q=e.target.value.toLowerCase().trim();ktMuat(ktK).then(D=>{document.querySelectorAll('#ktL .kti').forEach(b=>{const f=D.fasal[+b.dataset.kti];b.hidden=!!q&&!(f.j+' '+f.g+' '+f.id.replace(/<[^>]+>/g,' ')).toLowerCase().includes(q)});
+ document.querySelectorAll('#ktL .rk').forEach(r=>{let n=r.nextElementSibling,ada=false;while(n&&!n.classList.contains('rk')){if(!n.hidden)ada=true;n=n.nextElementSibling}r.hidden=!ada})})});
+/* rujukan yang teksnya sudah ada di aplikasi mendapat tombol ke fasalnya */
+{const os=showRef;showRef=function(id){os(id);for(const k in KITAB)if(id.startsWith(KITAB[k].p))$('toast').insertAdjacentHTML('beforeend',`<button class="ktgo" data-kt="${k}:${id.slice(KITAB[k].p.length)}">Buka di kitab ›</button>`)}}
+/* menu Bacaan: kitab dan belajar dasar; pengenalan huruf pindah ke Mode Anak */
+KID.splice(2,0,['harakat','🔡','Harakat & Tanwin','#ffb37a']);
+renderBelajar=function(){const L=[['Bersuci',['air','najis','wc','wudhu','tayamum','mandi','haid']],['Sholat',['syarat','sunnah','sahwi','jamaah','qashar','sakit']],['Ngaji',['tajwid']]];
+ $('belajarBody').innerHTML=`<h3 class="ktg">Kitab rujukan</h3><div class="ktc">${Object.entries(KITAB).map(([k,K])=>`<button class="tc" data-kt="${k}"><span class="ic">📚</span><span><b>${K.n}</b><small>${K.o}</small></span><i>›</i></button>`).join('')}${KT_NANTI.map(x=>`<div class="tc nanti"><span class="ic">📚</span><span><b>${x[0]}</b><small>${x[1]}</small></span><em>Menyusul</em></div>`).join('')}</div>
+ <h3 class="ktg">Belajar dasar</h3>${L.map(([g,a])=>`<div class="rk">${g}</div><div class="rl">${a.map((k,i)=>`<button class="lsn" data-les="${k}"><i>${i+1}</i><span>${LES[k][0]}</span><em style="color:var(--mint)">${LIC[k]||'Baca'}</em></button>`).join('')}</div>`).join('')}
+ <button class="tc ktanak" data-kanak><span class="ic">🧒</span><span><b>Mode Anak</b><small>Huruf hijaiyah, menulis huruf, harakat, dan jilid 1–6</small></span><i>›</i></button>`};
 
 renderBelajar();
 renderBacaan();
