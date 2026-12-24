@@ -1937,6 +1937,7 @@ const THEMES=[
  {k:"onyx",n:"Onyx",d:"Hitam pekat",sw:"linear-gradient(135deg,#0a0a0c,#26262e)"},
  {k:"pink",n:"Pink",d:"Terang · merah muda lembut",sw:"linear-gradient(135deg,#fff3f7,#ffa9c6)",l:1,m:"#ffeaf1"},
  {k:"mutiara",n:"Mutiara",d:"Terang · putih",sw:"linear-gradient(135deg,#ffffff,#e6eaf5)",l:1},
+ {k:"oren",n:"Oren",d:"Terang · oranye tegas ala iPhone 17 Pro Max",sw:"linear-gradient(135deg,#ffb27c,#e8732a)",l:1,m:"#ffe3cd"},
  {k:"topaz",n:"Topaz",d:"Terang · jingga hangat",sw:"linear-gradient(135deg,#fff6ec,#ffcf9e)",l:1},
  {k:"gading",n:"Gading",d:"Terang · krem seperti kertas mushaf",sw:"linear-gradient(135deg,#faf6ee,#e2d3b5)",l:1},
  {k:"aquamarine",n:"Aquamarine",d:"Terang · hijau laut",sw:"linear-gradient(135deg,#f0fcfc,#b6e7ea)",l:1}];
@@ -5187,7 +5188,7 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 @media(prefers-reduced-motion:reduce){.agh i{transition:none}}
 </style>`);
 
-/* ===== Tema Pink dan Burgundi: di akhir agar menang atas warna ungu bawaan ===== */
+/* ===== Tema Pink, Oren, dan Burgundi: di akhir agar menang atas warna ungu bawaan ===== */
 document.body.insertAdjacentHTML('beforeend',`<style>
 html[data-theme=pink]{${LIGHT};--fg:74,18,46;--ink:#3d0f27;--soft:rgba(74,18,46,.86);--faint:rgba(74,18,46,.78);--line:rgba(74,18,46,.15);--card:rgba(255,255,255,.7);--card2:rgba(190,30,98,.08);--bar:rgba(255,250,252,.92);--sheet:linear-gradient(180deg,#fff8fb,#ffe9f1);--gold:#a81555;--mint:#08694f;--rose:#ad2f24}
 html[data-theme=pink] body{--g1:#fff3f7;--g2:#ffe0eb;--g3:#ffc6da}
@@ -5208,6 +5209,26 @@ html[data-theme=pink] .icg button.on svg{--t1:#ffdbe7;--t2:#f78fb5;--rim:#c23a72
 html[data-theme=pink] .tabs button.on i svg{--i1:#7a1244;--i2:#b01a5e;--i3:#ffe3ee;filter:drop-shadow(0 2px 4px rgba(190,50,110,.4))}
 html[data-theme=pink] :is(.bzp .la,.bzs .la,.bzh .la,.kmr .la,.tsla,.tsmy .l,.bzb,.bzh .ar){color:#96205a}
 html[data-theme=pink] .tabs [id^=nvg] stop:first-child{stop-color:#ffdbe7}html[data-theme=pink] .tabs [id^=nvg] stop:last-child{stop-color:#f78fb5}html[data-theme=pink] .tabs .mh{stroke:#fff0f6}
+
+html[data-theme=oren]{${LIGHT};--fg:58,24,6;--ink:#2e1305;--soft:rgba(58,24,6,.86);--faint:rgba(58,24,6,.78);--line:rgba(58,24,6,.15);--card:rgba(255,255,255,.78);--card2:rgba(200,84,20,.1);--bar:rgba(255,251,247,.94);--sheet:linear-gradient(180deg,#fffaf6,#ffe6d3);--gold:#7a2900;--mint:#08694f;--rose:#a3261c}
+html[data-theme=oren] body{--g1:#ffe3cd;--g2:#ffba8a;--g3:#f8924e}
+html[data-theme=oren] body.orn{--ornC:#c65a17}
+html[data-theme=oren] body.orn :is(.box,.card,.intro,.tc,.st.op,.dtsum,.it){box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(150,66,14,.16),0 0 0 1px color-mix(in srgb,var(--ornC) 14%,transparent),0 5px 14px -6px rgba(130,50,5,.24)}
+html[data-theme=oren] :is(.it.nw,.it.s.nw,.gch:not(.icg) button.on,.seg button.on,.wt button.on,.lw .nw,.fb,.go,.cell.sel,.anb button.pri,.kk.R,.ctr .big),html[data-theme=oren] #crC .on{background:linear-gradient(180deg,#ff9d5c,#ee7429);color:#2b1003;border-color:#c95812}
+html[data-theme=oren] .it.nw :is(.d,.t small),html[data-theme=oren] .cell.sel :is(b,small),html[data-theme=oren] .cell.sel.fr b,html[data-theme=oren] .lw .nw b,html[data-theme=oren] .it.nw .ch span{color:#2b1003}
+html[data-theme=oren] .it.nw{box-shadow:0 10px 26px rgba(232,115,42,.3)}
+html[data-theme=oren] .it.nw::before{background:#5e2203}
+html[data-theme=oren] .it.nw :is(.k,.st){background:#5e2203;color:#fff}
+html[data-theme=oren] .ik,html[data-theme=oren] .tabs button:not(.on) i svg{--i1:#c04a06;--i2:#f08a45;--i3:#fff}
+html[data-theme=oren] :is(.on>.ik,.fb .ik,.go .ik,.pri .ik){--i1:currentColor;--i2:#7a2900;--i3:#fff4ec}
+html[data-theme=oren] .it.nw .ic{background:#5e2203}
+html[data-theme=oren] .it.nw .ic .ik{--i1:#ffcda8;--i2:#fff4ec;--i3:#5e2203}
+html[data-theme=oren] :is(.icg button.on,nav.tabs button.on){color:#7a2900}
+html[data-theme=oren] .icg svg{--t1:#f2803a;--t2:#b5470a;--rim:#ffcda8;--i1:#fff0e4;--i2:#fff;--i3:#b5470a;filter:drop-shadow(0 4px 6px rgba(130,50,5,.28))}
+html[data-theme=oren] .icg button.on svg{--t1:#fff3ea;--t2:#ffcfa8;--rim:#b04a0c;--i1:#b5470a;--i2:#c04a06;--i3:#fff;filter:drop-shadow(0 4px 8px rgba(232,115,42,.4))}
+html[data-theme=oren] .tabs button.on i svg{--i1:#5e2203;--i2:#c04a06;--i3:#ffeadb;filter:drop-shadow(0 2px 4px rgba(190,80,20,.4))}
+html[data-theme=oren] :is(.bzp .la,.bzs .la,.bzh .la,.kmr .la,.tsla,.tsmy .l,.bzb,.bzh .ar){color:#8a3608}
+html[data-theme=oren] .tabs [id^=nvg] stop:first-child{stop-color:#ffe6d4}html[data-theme=oren] .tabs [id^=nvg] stop:last-child{stop-color:#ee7429}html[data-theme=oren] .tabs .mh{stroke:#fff4ec}
 
 html[data-theme=burgundi]{--sheet:linear-gradient(180deg,#4a1022,#260710);--pop:#5e172d;--pop2:#4a1022;--bar:rgba(40,8,18,.86);--gold:#f3c877;--mint:#8fe0c0;--rose:#ff9d8f;--dark:#3a0815}
 html[data-theme=burgundi] body{--g1:#2a0610;--g2:#4e0d21;--g3:#701931}
