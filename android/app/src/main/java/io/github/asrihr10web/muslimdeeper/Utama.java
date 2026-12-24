@@ -57,6 +57,7 @@ public class Utama extends Activity {
     private String lokasiAsal;
     private ValueCallback<Uri[]> pilihan;
     private boolean terang;
+    private static long matiTerakhir;
 
     @SuppressLint({"SetJavaScriptEnabled", "AddJavascriptInterface"})
     @Override
@@ -135,9 +136,12 @@ public class Utama extends Activity {
         @Override
         public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
             /* halaman ditutup sistem karena memori penuh: buka ulang, jangan ikut mati */
-            akar.removeView(web);
-            web.destroy();
-            recreate();
+            long kini = System.currentTimeMillis();
+            boolean beruntun = kini - matiTerakhir < 60_000L;
+            matiTerakhir = kini;
+            /* gagal dua kali dalam semenit: berhenti, supaya tidak membuka ulang tanpa henti */
+            if (beruntun) finish();
+            else recreate();
             return true;
         }
     }
