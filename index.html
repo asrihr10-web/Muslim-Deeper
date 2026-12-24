@@ -5243,6 +5243,17 @@ html[data-theme=burgundi] .it.nw .ic .ik{--i3:#4a0d1e}
 html[data-theme=burgundi] .icg svg{--t1:#a32a4a;--t2:#4a0d1e;--i3:#4a0d1e;filter:drop-shadow(0 5px 8px rgba(24,2,8,.45))}
 html[data-theme=burgundi] .icg button.on svg{--t1:#ffe6a0;--t2:#e9a92c;--i1:#5c1026;--i2:#8a1f3d;--i3:#ffe3a0;filter:drop-shadow(0 0 9px rgba(255,200,80,.5))}
 html[data-theme=burgundi] .tabs button.on i svg{--i1:#5c1026;--i2:#8a1f3d;--i3:#ffe3a0}
+
+/* judul bagian yang terbuka: warna tab terpilih, supaya beda dari isinya */
+.ag.op>.agh{background:var(--gold);color:var(--dark);border-radius:0}
+.ag.op>.agh :is(small,i){color:inherit}
+html.lt .ag.op{border-color:#c98f22}html.lt .ag.op>.agh{background:linear-gradient(180deg,#ffe08f,#efb440);color:#2a1c72}
+.ag.op>.agh .ic{background:var(--dark)}.ag.op>.agh .ik{--i1:#ffd985;--i2:#fff5da;--i3:var(--dark)}
+html.lt .ag.op>.agh .ic{background:#2a1c72}html.lt .ag.op>.agh .ik{--i1:#ffd985;--i2:#fff5da;--i3:#2a1c72}
+html[data-theme=pink] .ag.op{border-color:#d9648f}html[data-theme=pink] .ag.op>.agh{background:linear-gradient(180deg,#ffc9dc,#f78fb5);color:#5c0a32}
+html[data-theme=pink] .ag.op>.agh .ic{background:#7a1244}html[data-theme=pink] .ag.op>.agh .ik{--i1:#ffc4d9;--i2:#fff0f6;--i3:#7a1244}
+html[data-theme=oren] .ag.op{border-color:#5a260c}html[data-theme=oren] .ag.op>.agh{background:linear-gradient(180deg,#8f4519,#6c3013);color:#fff4ec}
+html[data-theme=oren] .ag.op>.agh .ic{background:#fff4ec}html[data-theme=oren] .ag.op>.agh .ik{--i1:#8f4519;--i2:#df7d3f;--i3:#fff}
 </style>`);
 
 renderBelajar();
