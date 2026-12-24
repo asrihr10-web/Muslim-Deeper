@@ -4564,7 +4564,7 @@ function crHalaman(k,l,kunci,jaga){const lama={};for(const a in jaga||{}){lama[a
 /* mode per ayat: ayatnya ditunjuk; mode mushaf sudah menandai ayatnya sendiri */
 const crAyat=(s,a)=>{openQuran([s,a]);setTimeout(()=>{const e=$('ay'+a);if(e)crTunjuk($('shB'),e)},120)};
 const crKlik=(a,v)=>{const b=document.createElement('button');b.hidden=true;b.dataset[a]=v;document.body.appendChild(b);b.click();b.remove()};
-const crKe=(v,sel)=>{cariTutup();view(v);scrollTo(0,0);if(sel)setTimeout(()=>{const e=typeof sel==='string'?document.querySelector(sel):sel;if(e){const f=e.closest('.fld')||e;f.scrollIntoView({block:'center'});f.classList.add('crhl');setTimeout(()=>f.classList.remove('crhl'),2600)}},60)};
+const crKe=(v,sel)=>{cariTutup();view(v);scrollTo(0,0);if(sel)setTimeout(()=>{const e=typeof sel==='string'?document.querySelector(sel):sel;if(e){const g=e.closest('.ag'),f=e.closest('.fld')||g||e;agBuka(g);f.scrollIntoView({block:f===g?'start':'center'});f.classList.add('crhl');setTimeout(()=>f.classList.remove('crhl'),2600)}},60)};
 const crToast=(b,t)=>{$('toast').innerHTML=`<b>${esc(b)}</b>${t}`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),9000)};
 function crHariBesar(n){for(let i=0;i<400;i++){const u=todayUTC+i*864e5,h=hijriOf(u);if(h&&h.m===HEV[n][0]&&h.d===HEV[n][1])return u}return 0}
 /* daftar pekerjaan pengindeksan, dijalankan sedikit demi sedikit agar layar tidak tersendat */
@@ -4591,7 +4591,7 @@ function crTugas(){const J=[],G=new Map();
    crMasuk(LES[k][1](),k==='tajwid'||k==='harakat'?'lain':'fiqih','kitab',LES[k][0],'',x=>{openLesson(k);crSorot($('shB'),x)})});
   J.push(()=>{HEV.forEach((e,n)=>{if(e[2]==='Hari Tasyrik'&&e[1]!==11)return;crTambah({c:'lain',i:'kalender',t:e[2],p:`Kalender › ${e[1]} ${HM[e[0]-1]}`,x:e[3],w:3,go:()=>{const u=crHariBesar(n);if(!u)return crKe('kalender');const d=new Date(u);crKe('kalender');selDay=u;calY=d.getUTCFullYear();calM=d.getUTCMonth();renderCal();setTimeout(()=>$('calD').scrollIntoView({block:'center'}),60)}})});
    document.querySelectorAll('#v-atur .fld').forEach(f=>{const l=f.querySelector('label'),s=f.querySelector('select,input');if(!l||!s||!s.id)return;const m=l.querySelector('small');crTambah({c:'lain',i:'atur',t:crBersih(l.firstChild.textContent),p:'Pengaturan',x:m?m.textContent:'',w:2,go:()=>crKe('atur','#'+s.id)})});
-   document.querySelectorAll('#v-atur .sgl').forEach(g=>{const n=g.textContent.trim();if(/^(Tema|Halaman mushaf)$/.test(n))crTambah({c:'lain',i:'atur',t:n==='Tema'?'Tema tampilan':'Tema halaman mushaf',p:'Pengaturan',x:'terang gelap warna '+(n==='Tema'?[...document.querySelectorAll('#v-atur .thb')].map(b=>b.querySelector('b')?b.querySelector('b').textContent:'').join(', '):''),w:3,go:()=>crKe('atur',g)})});
+   document.querySelectorAll('#v-atur .agh b').forEach(g=>{const n=g.textContent.trim();if(/^(Tema|Halaman mushaf)$/.test(n))crTambah({c:'lain',i:'atur',t:n==='Tema'?'Tema tampilan':'Tema halaman mushaf',p:'Pengaturan',x:'terang gelap warna '+(n==='Tema'?[...document.querySelectorAll('#v-atur .thb')].map(b=>b.querySelector('b')?b.querySelector('b').textContent:'').join(', '):''),w:3,go:()=>crKe('atur',g)})});
    crTambah({c:'lain',i:'pin',t:'Lokasi saat ini (GPS)',p:'Pengaturan',x:'kota koordinat',w:2,go:()=>crKe('atur','#gpsBtn')});
    MTR.forEach(m=>crTambah({c:'lain',i:'bunga',t:MTRJ[m[0]]+' pilihan',p:'Mutiara Hari Ini › '+m[3],x:m[2],r:m[1],go:()=>crToast(m[3],esc(m[2]))}))});
   J.push(()=>{for(const k in REF){const r=REF[k];crTambah({c:'lain',i:'gulungan',t:r[1],p:'Rujukan › '+r[0],x:r[2],w:-3,go:()=>showRef(k)})}});
@@ -4787,7 +4787,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!
  if(a==='hapus'){const x=X.u[+v];if(x&&confirm(`Hapus utang Ramadhan ${x.th} H, ${x.n} hari?`)){X.u.splice(+v,1);qdW(X);shUlang()}return}
  if(a==='batal'){X.b=X.b.filter(u=>u!==+v);qdW(X);shUlang();return}
  if(a==='qada'){if(qdCatat(todayUTC)){try{navigator.vibrate?.(15)}catch(_){}shUlang();kabar('Tercatat',`Sisa utang puasa ${qdSisa()} hari.`)}return}
- if(a==='kota'){closeGuide();view('atur');setTimeout(()=>$('sCity').closest('.fld').scrollIntoView({block:'center'}),80);return}
+ if(a==='kota'){closeGuide();view('atur');setTimeout(()=>{agBuka($('sCity').closest('.ag'));$('sCity').closest('.fld').scrollIntoView({block:'center'})},80);return}
  if(a==='bagi'){if(rmFile)berkasBagi(rmFile,['Gambar disimpan','Peramban ini belum bisa berbagi gambar. Kirim dari folder Unduhan atau Galeri.']);return}
  if(a==='unduh'){if(rmFile)berkasSimpan(rmFile,['Gambar disimpan','Lihat di folder Unduhan atau Galeri.']);return}
  if(a==='khsimpan'){const r=rmd(),t=$('khT').value,h=Math.max(1,Math.min(604,+$('khH').value||1)),k={t,x:+$('khX').value,h,m:todayUTC,s:todayUTC+29*HRI};if(r&&t==='r'){k.m=r.s;k.s=r.e;k.y=r.y}if(r&&t==='p')k.s=r.s-HRI;LS.set('kh',k);khF=null;shUlang();$('shB').scrollTop=0;return}
@@ -5105,6 +5105,30 @@ if(APP){
 /* unduhan aplikasi Android; berkasnya di folder unduh/, naikkan APKV bersama versionName. Di dalam aplikasi dipakai alamat github.com supaya dibuka di peramban yang bisa mengunduh */
 const APKV='1.0',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/main':'asrihr10-web.github.io/Muslim-Deeper'}/unduh/Muslim-Deeper-${APKV}.apk`,apkBaru=()=>{try{return JSON.parse(APP.izin()).versi!==APKV}catch(e){return false}},IOS=/iPhone|iPad|iPod/.test(navigator.userAgent);
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
+
+/* ===== Pengaturan per bagian: ditutup semua, satu yang diketuk saja yang terbuka =====
+   Harus sesudah semua modul yang menambah .sgl + .set ke #v-atur. Bagian baru otomatis ikut; ikon dan keterangannya di AGK. */
+const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, atau ikut tema'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
+function agBuka(g){document.querySelectorAll('#v-atur .ag').forEach(x=>{const b=x===g;x.classList.toggle('op',b);x.firstElementChild.setAttribute('aria-expanded',b);x.lastElementChild.hidden=!b})}
+{const at=$('v-atur');
+ $('sA1').closest('.set').insertAdjacentHTML('afterend','<div class="sgl">Adzan awal, imsak & alarm bangun</div><div class="set"></div>');
+ {const s=$('sA1').closest('.set').nextElementSibling.nextElementSibling;['sA1','sA1m','sIm','sImm','sWk','sWkm','sWkL'].forEach(i=>s.append($(i).closest('.fld')))}
+ [...at.querySelectorAll(':scope>.sgl')].forEach((h,i)=>{const s=h.nextElementSibling,n=h.textContent.trim(),[k,d]=AGK[n]||['atur',''],g=document.createElement('div');g.className='ag';
+  g.innerHTML=`<button class="agh" type="button" aria-expanded="false" aria-controls="agb${i}"><span class="ic">${ikon(k)}</span><span><b>${esc(n)}</b><small>${d}</small></span><i aria-hidden="true">›</i></button><div class="agb" id="agb${i}" hidden></div>`;
+  h.replaceWith(g);g.lastElementChild.append(s)});
+ at.querySelector('.note').before(at.querySelector('[data-go="rujukan"]'));
+ at.addEventListener('click',e=>{const b=e.target.closest('.agh');if(!b)return;const g=b.parentElement,y=b.getBoundingClientRect().top;agBuka(g.classList.contains('op')?null:g);
+  /* baris yang diketuk tetap di tempatnya walau bagian di atasnya menutup, lalu digeser naik bila isinya belum terlihat */
+  scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});
+  if(g.classList.contains('op')){const r=g.getBoundingClientRect(),l=Math.min(r.bottom-(innerHeight-100),r.top-12);if(l>0)scrollBy({top:l,behavior:'smooth'})}});
+ const ov=view;view=function(v){if(v==='atur')agBuka(null);return ov.apply(this,arguments)}}
+document.body.insertAdjacentHTML('beforeend',`<style>
+.ag{border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;overflow:hidden;scroll-margin-top:12px}html.lt .ag{box-shadow:0 2px 10px rgba(24,28,52,.06)}.ag.op{border-color:var(--gold)}
+.agh{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:62px;padding:10px 16px 10px 14px;text-align:left}.agh .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card2)}.agh .ik{width:28px;height:28px;display:block}
+.agh b{display:block;font-size:15px}.agh small{display:block;font-size:12px;color:var(--soft);line-height:1.4}.agh i{font-style:normal;color:var(--soft);font-size:20px;transition:transform .2s}.ag.op .agh i{transform:rotate(90deg)}
+.agb[hidden]{display:none}.agb .gpsb{padding:12px 16px;border-top:1px solid var(--line)}.agb .gpsb .fb{margin-bottom:8px}.agb{border-top:1px solid var(--line)}.agb>.set{margin:0;border:0;border-radius:0;background:none;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.agh i{transition:none}}
+</style>`);
 
 renderBelajar();
 renderBacaan();
