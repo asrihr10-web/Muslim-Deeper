@@ -4208,8 +4208,10 @@ html.lt :is(.on>.ik,.fb .ik,.go .ik,.pri .ik){--i2:#6a4fc4;--i3:#ffe3a0}
 /* panel isi: membedakan isi dari menunya */
 .gp{position:relative;margin-top:14px;padding:14px 12px;border-radius:24px;background:linear-gradient(180deg,rgba(255,209,102,.17),rgba(255,209,102,.09));border:1.5px solid rgba(255,209,102,.5)}
 html.lt .gp{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42));border-color:color-mix(in srgb,var(--ornC,var(--gold)) 55%,transparent)}
-.gp.nt::before{content:'';position:absolute;top:-9px;left:var(--nx);width:16px;height:16px;transform:translateX(-50%) rotate(45deg);border:1.5px solid;border-color:inherit;border-right:0;border-bottom:0;border-radius:5px 0 0 0;background:color-mix(in srgb,var(--gold) 34%,var(--g2));clip-path:polygon(-10% -10%,100% -10%,-10% 100%)}
-html.lt .gp.nt::before{background:color-mix(in srgb,#fff 82%,var(--g2))}
+/* penunjuk: segitiga dari border saja, tanpa clip-path/rotate/color-mix; di HP Samsung panel berpenunjuk pernah tidak tampil (belum terulang di uji) */
+.gp.nt::before,.gp.nt::after{content:'';position:absolute;left:calc(var(--nx) - 10px);top:-10px;border:solid transparent;border-width:0 10px 10px;border-bottom-color:var(--ornC,var(--gold));pointer-events:none}
+.gp.nt::after{left:calc(var(--nx) - 8px);top:-8px;border-width:0 8px 8px;border-bottom-color:var(--g3)}
+html.lt .gp.nt::after{border-bottom-color:#fff}
 #v-ibadah .gp .sgl{display:flex;align-items:center;gap:8px;margin:0 4px 12px;font-size:16px;font-weight:800;color:var(--ink)}
 #v-ibadah .gp .sgl::after{content:'';flex:1;height:1px;background:rgba(var(--fg),.18)}
 .gp .rl{margin:0}
