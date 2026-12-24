@@ -464,14 +464,15 @@ body.no-id .qt,body.no-id .as .id,body.no-la .as .la{display:none}
 </div>
 
 <style>
-.focus{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(165deg,var(--g1),var(--g2) 60%,var(--g3));max-width:100%}
+.focus{position:fixed;inset:0;z-index:55;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 16px);background:linear-gradient(165deg,var(--g1),var(--g2) 60%,var(--g3));max-width:100%}
 .focus.on{display:flex}
+html.lt .fc .nt{background:rgba(0,0,0,.05)}
 .fh{display:flex;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}.fh div{flex:1;font-weight:800}.fh small{display:block;color:var(--soft);font-weight:500;font-size:12px}
 .fp{max-width:760px;width:100%;margin:10px auto 0}
 .fc{flex:1;overflow-y:auto;margin:14px auto;padding:20px;max-width:760px;width:100%;border-radius:24px;background:var(--card);border:1px solid var(--line)}
 .fc h4{margin:8px 0 4px;font-size:24px}.fc .ar{font-size:32px}
 .fn{display:flex;gap:10px;max-width:760px;width:100%;margin:0 auto}.fn button{flex:1;min-height:58px;border-radius:18px;font-weight:800;font-size:16px;background:var(--card2)}.fn .nx{background:var(--gold);color:var(--dark)}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,30px);width:min(520px,calc(100% - 24px));z-index:30;padding:14px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;background:var(--pop);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,30px);width:min(520px,calc(100% - 24px));z-index:58;padding:14px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;background:var(--pop);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast b{display:block;color:var(--gold);margin-bottom:4px}.toast a{color:var(--mint);font-weight:800;display:inline-block;margin-top:6px}
 </style>
@@ -3342,7 +3343,12 @@ document.head.insertAdjacentHTML('beforeend',`<style>
  new MutationObserver(()=>{const on=$('sheet').classList.contains('on');if(on===was)return;was=on;
   if(on){if(!shHist){try{history.pushState({sh:1},'');shHist=true}catch(_){}}}
   else if(shHist){shHist=false;ign=true;try{history.back()}catch(_){ign=false}}}).observe($('sheet'),{attributes:true,attributeFilter:['class']});
- addEventListener('popstate',()=>{if(ign){ign=false;return}if($('sheet').classList.contains('on')&&shHist){if(!$('mcr').hidden){mCari(false);try{history.pushState({sh:1},'')}catch(_){}return}shHist=false;closeGuide()}})}
+ /* mode langkah punya riwayat sendiri: kembali HP menutupnya dulu, daftar langkah di bawahnya tetap terbuka */
+ let foHist=false,foWas=false;
+ new MutationObserver(()=>{const on=$('focus').classList.contains('on');if(on===foWas)return;foWas=on;
+  if(on){try{history.pushState({fo:1},'');foHist=true}catch(_){}}
+  else if(foHist){foHist=false;ign=true;try{history.back()}catch(_){ign=false}}}).observe($('focus'),{attributes:true,attributeFilter:['class']});
+ addEventListener('popstate',()=>{if(ign){ign=false;return}if($('focus').classList.contains('on')&&foHist){foHist=false;$('focus').classList.remove('on');return}if($('sheet').classList.contains('on')&&shHist){if(!$('mcr').hidden){mCari(false);try{history.pushState({sh:1},'')}catch(_){}return}shHist=false;closeGuide()}})}
 
 /* ================= AMALIAH NU SEPANJANG TAHUN ================= */
 Object.assign(REF,{
