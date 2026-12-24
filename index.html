@@ -2735,7 +2735,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Keluar dari masjid",j:"Boleh untuk keperluan seperti buang hajat, tanpa mengulang niat.",x:"Bila keluar untuk keperluan lain, niatnya diperbarui saat kembali. Untuk i'tikaf nadzar yang berurutan, keluar tanpa uzur memutus i'tikafnya.",r:["mj_itikaf@itikafniat","fq_itikaf"]},
   {t:"Yang membatalkan i'tikaf",j:"Bersetubuh, keluar mani karena bersentuhan, murtad, dan mabuk.",x:"Memakai wewangian dan berhias tidak membatalkan.",r:["fq_itikaf","mj_itikaf@itikafbatal"]}]}
 ]},{k:'zakat',ic:'🌾',nm:'Fiqih Zakat',d:"Emas, uang, dagang, tani, ternak, zakat fitrah, penerima zakat, sedekah",bab:[
- {l:"Kewajiban",p:"Zakat adalah kadar tertentu dari harta tertentu yang diberikan kepada golongan tertentu. Dua istilah yang sering muncul: nishab, yaitu batas minimal harta, dan haul, yaitu genap satu tahun hijriah.",m:[
+ {l:"Kewajiban",p:"Zakat adalah kadar tertentu dari harta tertentu yang diberikan kepada golongan tertentu. Dua istilah yang sering muncul: nishab, yaitu batas minimal harta, dan haul, yaitu genap satu tahun hijriah.",op:["hzakat","Buka kalkulator zakat"],m:[
   {t:"Siapa yang wajib zakat?",j:"Muslim yang merdeka dan memiliki penuh harta yang mencapai nishab.",x:"Untuk emas, perak, uang, barang dagangan, dan ternak, harta itu juga harus dimiliki selama satu haul.",r:["fq_zsyarat","mj_zwajib"]},
   {t:"Harta apa saja yang dizakati?",j:"Fathul Qarib menyebut lima.",l:["Hewan ternak: unta, sapi atau kerbau, kambing atau domba","Emas dan perak","Hasil tanaman makanan pokok","Buah: kurma dan anggur","Barang dagangan"],nt:"Rumah, kendaraan, dan perabot yang dipakai sendiri tidak termasuk.",r:["fq_zharta"]},
   {t:"Harta yang tidak memerlukan haul",j:"Hasil tani, hasil tambang, dan rikaz.",x:"Hasil tani wajib dizakati tiap panen, sedangkan tambang dan rikaz ketika didapat.",r:["fq_ztani","mj_ztambang"]},
@@ -3115,7 +3115,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Hanya ada seorang penerima sisa",j:"Ia mengambil seluruh harta.",x:"Bila bagian tetap sudah menghabiskan harta, penerima sisa tidak mendapat apa-apa. Anak laki-laki dan ayah tidak mengalami hal ini.",r:["mj_rsaudara","mj_rtutup"]},
   {t:"Jumlah bagian melebihi harta",j:"Semua bagian dikurangi secara seimbang.",x:"Ini disebut 'aul. Contohnya ada di bab Contoh hitungan.",r:["mj_rhitung"]},
   {t:"Harta tersisa dan tidak ada penerima sisa",j:"Sisanya dikembalikan kepada penerima bagian tetap, selain suami dan istri.",x:"Ini pendapat ulama Syafi'iyah belakangan ketika baitul mal tidak berjalan. Pendapat asal mazhab menyerahkannya ke baitul mal.",r:["mj_rawal@warisrahim"]}]},
- {l:"Contoh hitungan",p:"Semua contoh memakai harta yang siap dibagi, setelah biaya jenazah, utang, dan wasiat.",m:[
+ {l:"Contoh hitungan",p:"Semua contoh memakai harta yang siap dibagi, setelah biaya jenazah, utang, dan wasiat.",op:["hwaris","Buka kalkulator waris"],m:[
   {t:"Istri, 1 anak laki-laki, 2 anak perempuan",j:"Harta Rp96 juta.",l:["Istri 1/8: Rp12 juta","Sisa Rp84 juta dibagi 4 bagian, masing-masing Rp21 juta","Anak laki-laki 2 bagian: Rp42 juta","Setiap anak perempuan 1 bagian: Rp21 juta"],r:["nisa11","nisa12"]},
   {t:"Suami, ibu, 1 anak laki-laki, 1 anak perempuan",j:"Harta Rp360 juta.",l:["Suami 1/4: Rp90 juta","Ibu 1/6: Rp60 juta","Sisa Rp210 juta dibagi 3 bagian, masing-masing Rp70 juta","Anak laki-laki 2 bagian: Rp140 juta","Anak perempuan 1 bagian: Rp70 juta"],r:["nisa11","nisa12"]},
   {t:"Istri, ibu, ayah, 1 anak perempuan",j:"Harta Rp240 juta.",l:["Istri 1/8: Rp30 juta","Ibu 1/6: Rp40 juta","Anak perempuan 1/2: Rp120 juta","Ayah 1/6 dan sisanya: Rp40 juta + Rp10 juta = Rp50 juta"],r:["nisa11","mj_rortu"]},
@@ -3189,7 +3189,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
 const fqGet=k=>FIQ.find(f=>'fiqih-'+f.k===k);
 const fqItem=(m,i)=>`<div class="st fq"><button aria-expanded="false"><span class="no">${i+1}</span><span><span class="tt">${m.t}</span><span class="fqj">${m.j}</span></span><span class="fqc" aria-hidden="true">›</span></button><div class="bd">${m.x?`<p>${m.x}</p>`:''}${m.l?`<ol class="fql">${m.l.map(a=>`<li>${a}</li>`).join('')}</ol>`:''}${m.nt?`<div class="fqn">${m.nt}</div>`:''}${(m.rd?m.rd():[]).map(a=>txHTML(a)).join('')}${rc(m.r)}</div></div>`;
 const fqParts=f=>f.bab.map((b,i)=>({l:b.l,html:intro(`<p>${b.p}</p>`)+b.m.map(fqItem).join('')+(b.les?`<button class="fb" data-les="${b.les[0]}">${b.les[1]}</button>`:'')+(b.op?`<button class="fb" data-open="${b.op[0]}">${b.op[1]}</button>`:'')+(f.bab[i+1]?`<button class="fb fqnx" data-fqn="${i+1}">Bab berikutnya: ${f.bab[i+1].l} ›</button>`:'')}));
-const fqCards=()=>FIQ.map(f=>CARD(`data-open="fiqih-${f.k}"`,f.ic,f.nm,f.d)).join('');
+const fqCards=()=>CARD('data-open="hzakat"','🔢','Kalkulator Zakat','Emas, uang, dagang, penghasilan, fitrah')+CARD('data-open="hwaris"','🔢','Kalkulator Waris','Hitung bagian setiap ahli waris')+FIQ.map(f=>CARD(`data-open="fiqih-${f.k}"`,f.ic,f.nm,f.d)).join('');
 {const og=openGuide;openGuide=function(k,part){const f=fqGet(k);if(!f)return og(k,part);openKey=k;SH={nm:f.nm,wk:'subuh',build:()=>fqParts(f)};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
  $('shT').textContent=f.nm;$('shS').textContent="Ringkas per masalah · mazhab Syafi'i";renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fqn]');if(!b)return;curPart=+b.dataset.fqn;renderPart();$('shB').scrollTop=0});
@@ -4174,7 +4174,7 @@ const IK=(()=>{
 /* emoji -> ikon */
 const IK_E={'📍':'pin','⚙':'atur','🕌':'masjid','📖':'mushaf','📚':'kitab','📅':'kalender','🗓':'kalender','🌙':'bulan','🌄':'subuh','🌅':'terbit','🌤':'isyraq','☀':'dhuha','🌞':'dzuhur','🌇':'ashar','🌆':'maghrib','🌃':'isya','💧':'air','🧭':'kompas','🤲':'doa','💚':'hati','📿':'beads','🎉':'ketupat','🐑':'domba','🌑':'gerhana','🌕':'purnama','🌧':'hujan','🤍':'keranda','⚱':'keranda','🍽':'makan','✨':'barzanji','📢':'suara','🔔':'lonceng','⏸':'jeda','ℹ':'info','▶':'putarv','🌌':'menara','🛏':'tidur','🔢':'hitung','🕋':'kakbah','📊':'pelacak','📗':'mushaf','🕯':'lilin','🌹':'mawar','💠':'asma','📝':'daftar','🔖':'pembatas','⬇':'unduh','🔊':'suara','✅':'centang','🎬':'video','✍':'pena','📋':'salin','📤':'bagi','✏':'pena','📜':'gulungan','📄':'halaman','🎨':'tajwid','🪦':'ziarah','🔁':'otomatis','🔍':'cari','🏨':'hotel','👮':'petugas','🚕':'taksi','🛍':'belanja','🚑':'ambulans','✈':'pesawat','💾':'simpan','🗑':'hapus','📳':'getar','🌷':'bunga','🌾':'gandum','💍':'cincin','🤝':'salaman','📦':'paket','⛰':'sai','💬':'percakapan','⏳':'pasir','🧍':'qiyam','🌍':'dunia','👨':'keluarga','🛡':'perisai','💊':'obat','🧳':'koper','⛔':'larang','⏰':'alarm','🔥':'api','👥':'tahlil','🧒':'anak','👋':'salam'};
 /* menu yang emojinya sama mendapat gambar sendiri menurut namanya */
-const IK_N={'Umroh':'umroh','Haji':'haji','Fiqih Haji & Umrah':'haji','Doa Tawaf':'tawaf','Doa Sa‘i':'sai','Tasbih digital':'hitung','Wirid Bakda Sholat':'beads','Dzikir Pagi':'pagi','Dzikir Petang':'petang','Waktunya dzikir pagi':'pagi','Waktunya dzikir petang':'petang','Wirid Harian NU':'harian','Tahlil':'tahlil','Ratib al-Haddad':'lentera','Ratib al-Attas':'lilin','Maulid Barzanji':'barzanji',"Maulid Diba'":'rebana','Istighotsah':'jamaah','Doa harian':'doa','Kumpulan Doa':'doa','Inventaris':'daftar','Tahajud & Witir':'tahajud','Tahajud':'tahajud','Witir':'bulan','Tarawih':'tahajud','Awwabin':'bulan','Tahiyatul Masjid':'masjid','Jumat':'bakda','Istikharah':'istikharah','Hajat':'hajat','Taubat':'taubat','Imsak & Puasa':'sahur','Imsak':'sahur','Sahur':'sahur','Fiqih Shalat':'bakda','Fiqih Puasa':'kurma','Fiqih Jenazah':'keranda','Fiqih Muamalah':'timbang','Fiqih Sumpah & Wakaf':'janji','Doa usai shalat':'bakda','Ampunan & taubat':'taubat','Istighfar & doa':'taubat','Ayyamul Bidh':'purnama','Yasin':'mushaf','Gerhana Matahari':'gerhana','Gerhana Bulan':'purnama'};
+const IK_N={'Kalkulator Zakat':'hitung','Kalkulator Waris':'timbang','Umroh':'umroh','Haji':'haji','Fiqih Haji & Umrah':'haji','Doa Tawaf':'tawaf','Doa Sa‘i':'sai','Tasbih digital':'hitung','Wirid Bakda Sholat':'beads','Dzikir Pagi':'pagi','Dzikir Petang':'petang','Waktunya dzikir pagi':'pagi','Waktunya dzikir petang':'petang','Wirid Harian NU':'harian','Tahlil':'tahlil','Ratib al-Haddad':'lentera','Ratib al-Attas':'lilin','Maulid Barzanji':'barzanji',"Maulid Diba'":'rebana','Istighotsah':'jamaah','Doa harian':'doa','Kumpulan Doa':'doa','Inventaris':'daftar','Tahajud & Witir':'tahajud','Tahajud':'tahajud','Witir':'bulan','Tarawih':'tahajud','Awwabin':'bulan','Tahiyatul Masjid':'masjid','Jumat':'bakda','Istikharah':'istikharah','Hajat':'hajat','Taubat':'taubat','Imsak & Puasa':'sahur','Imsak':'sahur','Sahur':'sahur','Fiqih Shalat':'bakda','Fiqih Puasa':'kurma','Fiqih Jenazah':'keranda','Fiqih Muamalah':'timbang','Fiqih Sumpah & Wakaf':'janji','Doa usai shalat':'bakda','Ampunan & taubat':'taubat','Istighfar & doa':'taubat','Ayyamul Bidh':'purnama','Yasin':'mushaf','Gerhana Matahari':'gerhana','Gerhana Bulan':'purnama'};
 const IK_RE=/(?:👨‍👩‍👧|[📍⚙🕌📖📚📅🗓🌙🌄🌅🌤☀🌞🌇🌆🌃💧🧭🤲💚📿🎉🐑🌑🌕🌧🤍⚱🍽✨📢🔔⏸ℹ▶🌌🛏🔢🕋📊📗🕯🌹💠📝🔖⬇🔊✅🎬✍📋📤✏📜📄🎨🪦🔁🔍🏨👮🚕🛍🚑✈💾🗑📳🌷🌾💍🤝📦⛰💬⏳🧍🌍🛡💊🧳⛔⏰🔥👥🧒👋])[\uFE0E\uFE0F]?/gu;
 const ikon=k=>`<svg class="ik" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${IK[k]}</svg>`;
 function ikonTeks(n){const p=n.parentElement;if(!p||p.closest('svg,style,script,select,textarea,#v-anak,.ar,[lang=ar]'))return;const t=n.data;IK_RE.lastIndex=0;if(!IK_RE.test(t))return;
@@ -4572,7 +4572,7 @@ function crTugas(){const J=[],G=new Map();
  J.push(()=>{const M=(t,p,i,go,x)=>crTambah({c:'menu',i,t,p,x,w:9,go});
   M('Jadwal sholat','Beranda','masjid',()=>crKe('beranda','#sched'),'waktu sholat hari ini imsak subuh dzuhur ashar maghrib isya');M("Al-Qur'an",'Menu bawah','mushaf',()=>crKe('quran'),'mushaf surat juz tajwid terjemah');M('Kalender','Menu bawah','kalender',()=>crKe('kalender'),'hijriah tanggal hari besar');M('Pengaturan','Ikon roda gigi','atur',()=>crKe('atur'),'atur setelan');M('Rujukan','Pengaturan','kitab',()=>crKe('rujukan'),'sumber hadits kitab');M('Mode Anak','Bacaan','anak',()=>{cariTutup();kidOn(true)},'hijaiyah menulis huruf jilid');M('Utang puasa','Persiapan Ramadhan','kurma',()=>openGuide('ramadhan'),'qadha hutang puasa ramadhan');M('Jadwal imsakiyah','Persiapan Ramadhan','sahur',()=>openGuide('ramadhan','Imsakiyah'),'imsak ramadhan sebulan bagikan gambar');M('Target khatam','Persiapan Ramadhan','mushaf',()=>openGuide('ramadhan','Khatam'),'khatam quran tilawah halaman juz');M('Cadangan data','Pengaturan','simpan',()=>crKe('atur','#cdSet'),'backup simpan pulihkan pindah ganti hp');M('Mutiara Hari Ini','Beranda','bagi',()=>crKe('beranda','#mtr'),'kutipan kartu gambar');
   const lihat=new Set();for(const[v,nm]of[['v-sholat','Sholat'],['v-ibadah','Ibadah'],['v-belajar','Bacaan']])for(const b of $(v).querySelectorAll('.card:not(.soon),.tc[data-kt],.lsn[data-les]')){const a=['open','bac','qibla','tsopen','kt','les'].find(a=>b.dataset[a]!=null);if(!a)continue;const val=b.dataset[a],id=a+val;
-   if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus|ramadhan)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
+   if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus|ramadhan|hzakat|hwaris)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
    if(lihat.has(id))continue;lihat.add(id);const g=b.closest('.gp'),t=b.querySelector('b,span:not(.ic)').textContent,s=b.querySelector('span:not(.ic),small');
    M(crBersih(t),nm+(g?' › '+crBersih(g.querySelector('.sgl').textContent):''),a==='kt'?'kitab':a==='qibla'?'kompas':v==='v-sholat'?'masjid':a==='les'?'kitab':'doa',()=>crKlik(a,val),b.matches('.lsn')?'pelajaran':crBersih(s?s.textContent:''))}
   /* halaman per halaman */
@@ -4867,6 +4867,143 @@ html.lt .fb.ghost{background:var(--card)!important;border:1.5px solid var(--line
 .dti.lbr{opacity:.62;border-style:dashed}
 .cdb{padding:14px 16px;display:grid;gap:10px}.cdb p{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}.cdb .fb{margin:0}.cdb small{font-size:13px;color:var(--soft)}#cdK{display:grid;gap:10px}#cdK:empty{display:none}#cdK b{font-size:15px}
 @media (min-width:700px){.rmtb{font-size:15px}.rmg{grid-template-columns:repeat(3,1fr)}}
+</style>`);
+
+/* ===== Kalkulator zakat ===== */
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),dsm=(n,k=2)=>n.toLocaleString('id-ID',{maximumFractionDigits:k});
+/* angka ketikan Indonesia: titik pemisah ribuan, koma desimal */
+const angka=(s,des)=>{s=String(s==null?'':s).trim();const n=des?parseFloat(s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')):parseInt(s.replace(/\D/g,''),10);return isFinite(n)&&n>0?n:0};
+const ZK=()=>Object.assign({emas:'',hEmas:'',perak:'',hPerak:'',uang:'',dBrg:'',dKas:'',dUtang:'',dPot:false,tKg:'',tJen:'gabah',tAir:'10',pBln:'',pLain:'',nK:'',nS:'',nU:'',jiwa:'',hBeras:''},LS.get('zk',{}));
+const ZN={emas:85,perak:595,gabah:653,beras:524,sha:2.5,ltr:3.5};
+const zkIsi=(k,l,s,o={})=>`<div class="fld"><label for="zk_${k}">${l}${s?`<small>${s}</small>`:''}</label><input id="zk_${k}" data-zk="${k}" type="text" inputmode="${o.des?'decimal':'numeric'}" autocomplete="off" value="${esc(ZK()[k])}" placeholder="0"${o.des?' data-des="1"':''}></div>`;
+const hasil=(j,b,p)=>`<div class="rmb"><small>${j}</small><b>${b}</b>${p.filter(Boolean).map(x=>`<p>${x}</p>`).join('')}</div>`;
+const zkHaul='Zakatnya wajib bila harta itu sudah dimiliki satu tahun hijriah penuh.';
+const zkNis=z=>angka(z.hEmas)*ZN.emas;
+const ZH={
+emas(z){const h=angka(z.hEmas),m=angka(z.emas,1),u=angka(z.uang),n=h*ZN.emas,t=m*h+u,gp=angka(z.perak,1),hp=angka(z.hPerak);let o='';
+ if(!h&&(m||u))o+=m>=ZN.emas?hasil('Zakat emas',`${dsm(m*.025)} gram`,['Isi harga emas untuk menghitung nilainya dan menggabungkan tabungan.',zkHaul]):hasil('Belum bisa dihitung','Isi harga emas',['Nishab uang mengikuti nilai 85 gram emas hari ini.']);
+ else if(t)o+=t>=n?hasil('Zakat emas dan uang',rp(t*.025),[`2,5% dari ${rp(t)}. Nishabnya ${rp(n)}.`,zkHaul]):hasil('Zakat emas dan uang','Belum wajib',[`Jumlahnya ${rp(t)}, kurang ${rp(n-t)} dari nishab ${rp(n)}.`]);
+ if(gp)o+=gp>=ZN.perak?hasil('Zakat perak',hp?rp(gp*hp*.025):`${dsm(gp*.025)} gram`,[`2,5% dari ${dsm(gp)} gram. Nishabnya ${ZN.perak} gram.`,zkHaul]):hasil('Zakat perak','Belum wajib',[`Nishabnya ${ZN.perak} gram, kurang ${dsm(ZN.perak-gp)} gram.`]);
+ return o||hasil('Zakat emas dan uang','Belum diisi',['Isi harga emas hari ini dan harta yang dimiliki.'])},
+dagang(z){const n=zkNis(z),k=angka(z.dBrg)+angka(z.dKas),u=z.dPot?angka(z.dUtang):0,t=Math.max(0,k-u);
+ if(!k)return hasil('Zakat dagang','Belum diisi',['Nilai barang dihitung di akhir haul dengan harga jual saat itu.']);if(!n)return hasil('Belum bisa dihitung','Isi harga emas',['Nishab dagang mengikuti nilai 85 gram emas hari ini.']);
+ return t>=n?hasil('Zakat dagang',rp(t*.025),[`2,5% dari ${rp(t)}. Nishabnya ${rp(n)}.`,'Dihitung di akhir haul. Modal awalnya tidak harus mencapai nishab.']):hasil('Zakat dagang','Belum wajib',[`Nilainya ${rp(t)}, kurang ${rp(n-t)} dari nishab ${rp(n)}.`])},
+tani(z){const k=angka(z.tKg,1),n=ZN[z.tJen],p=+z.tAir;if(!k)return hasil('Zakat tani','Belum diisi',['Dikeluarkan setiap panen, tanpa menunggu satu tahun.']);
+ return k>=n?hasil('Zakat tani',`${dsm(k*p/100)} kg ${z.tJen}`,[`${dsm(p,1)}% dari ${dsm(k)} kg. Nishabnya ${n} kg ${z.tJen}.`]):hasil('Zakat tani','Belum wajib',[`Nishabnya ${n} kg ${z.tJen}, kurang ${dsm(n-k)} kg. Panen lain dari jenis yang sama dalam tahun ini ikut digabung.`])},
+hasil(z){const n=zkNis(z),b=angka(z.pBln),t=b*12+angka(z.pLain);if(!t)return hasil('Zakat penghasilan','Belum diisi',['Isi penghasilan bersih yang diterima.']);if(!n)return hasil('Belum bisa dihitung','Isi harga emas',['Nishabnya senilai 85 gram emas dalam setahun.']);
+ return t>=n?hasil('Zakat penghasilan',`${rp(t*.025)} setahun`,[b?`Dari penghasilan bulanan: ${rp(b*.025)} setiap bulan.`:'',`Penghasilan setahun ${rp(t)}, nishabnya ${rp(n)}.`]):hasil('Zakat penghasilan','Belum wajib',[`Penghasilan setahun ${rp(t)}, kurang ${rp(n-t)} dari nishab ${rp(n)}.`])},
+ternak(z){const K=angka(z.nK),S=angka(z.nS),U=angka(z.nU);let o='';if(K)o+=hasil('Kambing atau domba',zkKambing(K),K<40?['Nishabnya 40 ekor.']:['Domba berumur satu tahun atau kambing berumur dua tahun.']);
+ if(S)o+=hasil('Sapi atau kerbau',zkSapi(S)[0],S<30?['Nishabnya 30 ekor.']:zkSapi(S).slice(1).map(x=>'Atau '+x+'.'));if(U)o+=hasil('Unta',zkUnta(U)[0],U<5?['Nishabnya 5 ekor.']:zkUnta(U).slice(1).map(x=>'Atau '+x+'.'));
+ return o?o+'<p class="note">Berlaku untuk ternak yang digembalakan dan sudah dimiliki satu tahun hijriah.</p>':hasil('Zakat ternak','Belum diisi',['Berlaku untuk ternak yang digembalakan, bukan yang diberi pakan.'])},
+fitrah(z){const j=angka(z.jiwa),h=angka(z.hBeras);return j?hasil('Zakat fitrah',`${dsm(j*ZN.sha,1)} kg beras`,[`Atau ${dsm(j*ZN.ltr,1)} liter, untuk ${j} jiwa.`,h?`Untuk membeli berasnya: ${rp(j*ZN.sha*h)}.`:'']):hasil('Zakat fitrah','Belum diisi',['Setiap jiwa 2,5 kg atau 3,5 liter beras.'])}};
+const zkKambing=n=>n<40?'Belum wajib':`${n<=120?1:n<=200?2:n<400?3:Math.floor(n/100)} ekor`;
+/* semua susunan kelipatan a dan b yang jumlahnya tepat m */
+const zkSusun=(m,a,b)=>{const o=[];for(let y=0;y*b<=m;y++)if((m-y*b)%a===0)o.push([(m-y*b)/a,y]);return o};
+function zkSapi(n){if(n<30)return['Belum wajib'];for(let m=Math.floor(n/10)*10;;m-=10){const S=zkSusun(m,30,40);if(S.length)return S.reverse().map(([a,b])=>[b&&`${b} ekor betina umur dua tahun`,a&&`${a} ekor umur satu tahun`].filter(Boolean).join(' dan '))}}
+function zkUnta(n){if(n<5)return['Belum wajib'];if(n<25)return[`${Math.floor(n/5)} ekor kambing`];const T=[[25,'1 unta betina umur satu tahun'],[36,'1 unta betina umur dua tahun'],[46,'1 unta betina umur tiga tahun'],[61,'1 unta betina umur empat tahun'],[76,'2 unta betina umur dua tahun'],[91,'2 unta betina umur tiga tahun'],[121,'3 unta betina umur dua tahun']];
+ if(n<130)return[T.filter(t=>n>=t[0]).pop()[1]];return zkSusun(Math.floor(n/10)*10,40,50).reverse().map(([a,b])=>[b&&`${b} unta betina umur tiga tahun`,a&&`${a} unta betina umur dua tahun`].filter(Boolean).join(' dan '))}
+const zkEmas=()=>zkIsi('hEmas','Harga emas murni per gram','Harga hari ini, dalam rupiah');
+const zkPilih=(k,l,O)=>`<div class="fld"><label for="zk_${k}">${l}</label><select id="zk_${k}" data-zk="${k}">${O.map(([a,b])=>`<option value="${a}"${ZK()[k]===a?' selected':''}>${b}</option>`).join('')}</select></div>`;
+const zkBag=(k,isi,ref,bab)=>`<div class="set">${isi}</div><div data-zh="${k}" aria-live="polite">${ZH[k](ZK())}</div>${rc(ref)}<button class="fb ghost" style="margin-top:14px" data-open="fiqih-zakat:${bab}">Penjelasan fiqihnya</button>`;
+const zkParts=()=>[
+ {l:'Emas & uang',html:zkBag('emas',zkEmas()+zkIsi('emas','Emas murni','Gram. Perhiasan yang dipakai sewajarnya tidak dihitung',{des:1})+zkIsi('uang','Uang dan tabungan','Rupiah')+zkIsi('perak','Perak murni','Gram',{des:1})+zkIsi('hPerak','Harga perak per gram','Boleh dikosongkan'),["fq_zemas","pma_zakat"],'Emas & uang')},
+ {l:'Dagang',html:zkBag('dagang',zkEmas()+zkIsi('dBrg','Nilai barang dagangan','Harga jual di akhir haul')+zkIsi('dKas','Uang hasil dagang','Yang masih ada')+`<div class="fld"><label for="zk_dPot">Kurangi utang jangka pendek<small>Menurut aturan pemerintah. Mazhab Syafi'i tidak mengurangi</small></label><input id="zk_dPot" data-zk="dPot" class="tog" type="checkbox"${ZK().dPot?' checked':''}></div>`+zkIsi('dUtang','Utang jangka pendek','Dipakai bila pilihan di atas aktif'),["fq_zdagang","mj_zwajib@zutang","pma_zakat"],'Dagang')},
+ {l:'Penghasilan',html:zkBag('hasil',zkEmas()+zkIsi('pBln','Penghasilan bersih sebulan','Rupiah')+zkIsi('pLain','Penghasilan lain setahun','Bonus, THR, dan sejenisnya'),["mui_hasil","pma_zakat"],'Emas & uang')},
+ {l:'Fitrah',html:zkBag('fitrah',zkIsi('jiwa','Jumlah jiwa','Diri sendiri dan orang yang dinafkahi')+zkIsi('hBeras','Harga beras per kg','Boleh dikosongkan'),["fq_zfitrah","pma_zakat"],'Fitrah')},
+ {l:'Tani',html:zkBag('tani',zkIsi('tKg','Hasil panen','Kilogram',{des:1})+zkPilih('tJen','Ditimbang sebagai',[['gabah','Gabah'],['beras','Beras']])+zkPilih('tAir','Pengairan',[['10','Hujan atau alami, 10%'],['5','Alat atau dibeli, 5%'],['7.5','Keduanya seimbang, 7,5%']]),["fq_zpanen","pma_zakat"],'Tani')},
+ {l:'Ternak',html:zkBag('ternak',zkIsi('nK','Kambing atau domba','Ekor')+zkIsi('nS','Sapi atau kerbau','Ekor')+zkIsi('nU','Unta','Ekor'),["fq_zkambing","fq_zsapi","fq_zunta"],'Ternak')}];
+/* ketikan disimpan dan hasilnya diperbarui tanpa menggambar ulang kolom isian */
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.zk&&!t.dataset.wr)return;const uang=t.type==='text'&&!t.dataset.des;
+ if(uang){const n=t.value.replace(/\D/g,'').slice(0,15),k=t.value.length-t.selectionEnd;t.value=n?Number(n).toLocaleString('id-ID'):'';try{const p=Math.max(0,t.value.length-k);t.setSelectionRange(p,p)}catch(_){}}
+ const v=t.type==='checkbox'?t.checked:t.value;
+ if(t.dataset.zk){const z=ZK();z[t.dataset.zk]=v;LS.set('zk',z);document.querySelectorAll('[data-zh]').forEach(b=>b.innerHTML=ZH[b.dataset.zh](z));if(t.dataset.zk==='hEmas')PARTS=SH.build()}
+ else{const w=WR();w[t.dataset.wr]=v;LS.set('wr',w);if(t.dataset.wr==='jk'||t.dataset.wr==='bersama')shUlang();else wrLukis()}});
+
+/* ===== Kalkulator waris (mazhab Syafi'i) ===== */
+const fpb=(a,b)=>b?fpb(b,a%b):a,PC=(a,b)=>{const g=fpb(a,b)||1;return[a/g,b/g]},pcT=(x,y)=>PC(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),pcK=(x,y)=>pcT(x,[-y[0],y[1]]),pcX=(x,y)=>PC(x[0]*y[0],x[1]*y[1]),pcB=(x,y)=>PC(x[0]*y[1],x[1]*y[0]),pcN=x=>x[0]/x[1];
+const WRA={suami:'Suami',istri:'Istri',al:'Anak laki-laki',ap:'Anak perempuan',cl:'Cucu laki-laki',cp:'Cucu perempuan',ayah:'Ayah',ibu:'Ibu',kakek:'Kakek',ni:'Nenek dari ibu',na:'Nenek dari ayah',skl:'Saudara laki-laki sekandung',skp:'Saudara perempuan sekandung',syl:'Saudara laki-laki seayah',syp:'Saudara perempuan seayah',sb:'Saudara seibu',kkl:'Keponakan laki-laki sekandung',kyl:'Keponakan laki-laki seayah',pk:'Paman sekandung',py:'Paman seayah',spk:'Anak laki-laki paman sekandung',spy:'Anak laki-laki paman seayah'};
+/* H = jumlah tiap ahli waris. Hasil: {b:{kunci:[pecahan kelompok, alasan]}, t:{kunci:alasan tertutup}, sisa, aul, radd} atau {ahli:pesan} */
+function wrHitung(H){const h=k=>+H[k]||0,B={},T={},F=(k,p,w)=>{B[k]=[p,w]},tutup=(k,w)=>{if(h(k)&&!T[k])T[k]=w};
+ const lk=h('al')||h('cl'),anak=lk||h('ap')||h('cp'),sdr=h('skl')+h('skp')+h('syl')+h('syp')+h('sb'),ps=h('suami')||h('istri');
+ /* yang tertutup */
+ if(h('al')){tutup('cl','anak laki-laki');tutup('cp','anak laki-laki')}
+ if(!h('cl')&&h('ap')>=2)tutup('cp','dua anak perempuan atau lebih');
+ if(h('ayah')){tutup('kakek','ayah');tutup('na','ayah')}
+ if(h('ibu')){tutup('ni','ibu');tutup('na','ibu')}
+ const A=k=>h(k)&&!T[k]?h(k):0,pr=A('ap')||A('cp');
+ const ats=h('al')?'anak laki-laki':h('cl')?'cucu laki-laki':h('ayah')?'ayah':'';
+ if(ats)for(const k of['skl','skp','syl','syp'])tutup(k,ats);
+ if(anak||h('ayah')||h('kakek'))tutup('sb',anak?'anak atau cucu':h('ayah')?'ayah':'kakek');
+ if(A('skl')){tutup('syl','saudara laki-laki sekandung');tutup('syp','saudara laki-laki sekandung')}
+ if(A('skp')&&!A('skl')&&pr){tutup('syl','saudara perempuan sekandung yang menerima sisa bersama anak perempuan');tutup('syp','saudara perempuan sekandung yang menerima sisa bersama anak perempuan')}
+ if(A('skp')>=2&&!A('syl'))tutup('syp','dua saudara perempuan sekandung atau lebih');
+ if(A('kakek')&&(A('skl')||A('skp')||A('syl')||A('syp')))return{ahli:'Kakek bersama saudara sekandung atau seayah punya hitungan khusus yang belum disediakan di sini. Tanyakan kepada ustadz ahli waris.'};
+ const skA=!A('skl')&&A('skp')&&pr,syA=!A('syl')&&A('syp')&&pr;
+ let tt=ats||(h('kakek')?'kakek':A('skl')?'saudara laki-laki sekandung':skA?'saudara perempuan sekandung':A('syl')?'saudara laki-laki seayah':syA?'saudara perempuan seayah':'');
+ for(const k of['kkl','kyl','pk','py','spk','spy']){if(tt)tutup(k,tt);else if(h(k))tt=WRA[k][0].toLowerCase()+WRA[k].slice(1)}
+ /* bagian tetap */
+ if(h('suami'))F('suami',anak?[1,4]:[1,2],anak?'1/4 karena ada anak atau cucu':'1/2 karena tidak ada anak');
+ if(h('istri'))F('istri',anak?[1,8]:[1,4],anak?'1/8 karena ada anak atau cucu':'1/4 karena tidak ada anak');
+ const dua=(k,x)=>F(k,A(k)>1?[2,3]:[1,2],(A(k)>1?'2/3 karena dua orang atau lebih':'1/2 karena sendirian')+(x||''));
+ if(A('ap')&&!h('al'))dua('ap');
+ if(A('cp')&&!A('cl'))A('ap')?F('cp',[1,6],'1/6 bersama satu anak perempuan'):dua('cp');
+ if(h('ibu')){if(anak||sdr>=2)F('ibu',[1,6],anak?'1/6 karena ada anak atau cucu':'1/6 karena ada dua saudara atau lebih');
+  else if(ps&&h('ayah'))F('ibu',pcX([1,3],pcK([1,1],B[h('suami')?'suami':'istri'][0])),`1/3 dari sisa setelah bagian ${h('suami')?'suami':'istri'}`);else F('ibu',[1,3],'1/3 karena tidak ada anak dan tidak ada dua saudara')}
+ for(const k of['ayah','kakek'])if(A(k)&&anak)F(k,[1,6],'1/6 karena ada anak atau cucu');
+ const nk=['ni','na'].filter(A);nk.forEach(k=>F(k,[1,6*nk.length],nk.length>1?'1/6 dibagi dua nenek':'1/6'));
+ if(A('sb'))F('sb',A('sb')>1?[1,3]:[1,6],A('sb')>1?'1/3 dibagi rata':'1/6 karena sendirian');
+ if(A('skp')&&!A('skl')&&!skA)dua('skp');
+ if(A('syp')&&!A('syl')&&!syA)A('skp')?F('syp',[1,6],'1/6 bersama satu saudara perempuan sekandung'):dua('syp');
+ let jml=Object.values(B).reduce((a,x)=>pcT(a,x[0]),[0,1]),aul=null,radd=false;
+ /* penerima sisa: kelompok pertama yang ada */
+ const G=[['al','ap'],['cl','cp'],['ayah'],['kakek'],['skl','skp'],skA?['skp']:[],['syl','syp'],syA?['syp']:[],['kkl'],['kyl'],['pk'],['py'],['spk'],['spy']].find(g=>g.length&&A(g[0]));
+ /* musyarrakah: suami, ibu atau nenek, dua saudara seibu, dan saudara laki-laki sekandung */
+ if(G&&G[0]==='skl'&&h('suami')&&A('sb')>1&&pcN(jml)>=1){const n=A('sb')+A('skl')+A('skp'),w='ikut berbagi rata dalam 1/3 bersama saudara seibu (musyarrakah)';for(const k of['sb','skl','skp'])if(A(k))F(k,[A(k),3*n],k==='sb'?'1/3 dibagi rata bersama saudara sekandung (musyarrakah)':w)}
+ else{
+  if(pcN(jml)>1){aul=jml;for(const k in B)B[k][0]=pcB(B[k][0],jml);jml=[1,1]}
+  const s=pcK([1,1],jml);
+  if(G){if(s[0]>0){const L=G[0],P=G[1]&&A(G[1])?G[1]:null;if(P){const u=2*A(L)+A(P);F(L,pcX(s,[2*A(L),u]),'sisa, laki-laki dua kali bagian perempuan');F(P,pcX(s,[A(P),u]),'sisa, laki-laki dua kali bagian perempuan')}
+     else if(B[L])F(L,pcT(B[L][0],s),'1/6 ditambah sisa');else F(L,s,jml[0]?'mengambil sisa':'mengambil semua')}
+    else for(const k of G)if(A(k)&&!B[k])T[k]='harta sudah habis oleh bagian tetap';jml=[1,1]}
+  else if(s[0]>0){const R=Object.keys(B).filter(k=>k!=='suami'&&k!=='istri');if(R.length){radd=true;const r=R.reduce((a,k)=>pcT(a,B[k][0]),[0,1]);for(const k of R)B[k][0]=pcT(B[k][0],pcX(s,pcB(B[k][0],r)));jml=[1,1]}}}
+ return{b:B,t:T,sisa:pcK([1,1],Object.values(B).reduce((a,x)=>pcT(a,x[0]),[0,1])),aul,radd}}
+const WR=()=>Object.assign({jk:'l',bersama:false,harta:'',hb:'',jnz:'',utang:'',wasiat:''},LS.get('wr',{}));
+const wrJml=(k,l,s,mx)=>{const n=+WR()[k]||0;return `<div class="fld"><label>${l}${s?`<small>${s}</small>`:''}</label>${mx===1?`<input class="tog" type="checkbox" data-wo="${k}" aria-label="${l}"${n?' checked':''}>`:`<div class="dtn"><button data-wn="${k}:-1:${mx}" aria-label="Kurangi ${l}">−</button><b id="wn_${k}">${n}</b><button data-wn="${k}:1:${mx}" aria-label="Tambah ${l}">+</button></div>`}</div>`};
+const wrIsi=(k,l,s)=>`<div class="fld"><label for="wr_${k}">${l}${s?`<small>${s}</small>`:''}</label><input id="wr_${k}" data-wr="${k}" type="text" inputmode="numeric" autocomplete="off" value="${esc(WR()[k])}" placeholder="0"></div>`;
+const wrAda=w=>{const H={};for(const k in WRA)if((k!=='suami'||w.jk==='p')&&(k!=='istri'||w.jk==='l'))H[k]=+w[k]||0;return H};
+function wrHarta(w){const p=angka(w.harta),b=w.bersama?angka(w.hb):0,j=angka(w.jnz),u=angka(w.utang),t=p+b/2-j-u,mx=Math.max(0,t)/3,ws=Math.min(angka(w.wasiat),mx);return{t,b,ws,lebih:angka(w.wasiat)>mx,n:Math.max(0,t-ws),kurang:t<0}}
+const pcS=x=>x[1]===1?String(x[0]):x[0]+'/'+x[1];
+function wrHasil(){const w=WR(),H=wrAda(w),D=wrHarta(w);if(!Object.values(H).some(Boolean))return hasil('Pembagian','Belum diisi',['Isi ahli waris yang masih hidup ketika pewaris wafat.']);
+ const R=wrHitung(H);if(R.ahli)return hasil('Perlu ditanyakan','Belum bisa dihitung di sini',[R.ahli]);
+ const ada=angka(w.harta)||(w.bersama&&angka(w.hb)),r=Object.keys(WRA).filter(k=>R.b[k]).map(k=>{const[p,s]=R.b[k],n=H[k],org=n>1?`${n} orang`:'';return `<div class="wrr"><span><b>${WRA[k]}${org?` (${org})`:''}</b><small>${s[0].toUpperCase()+s.slice(1)}</small></span><em>${ada?rp(D.n*pcN(p)):pcS(p)}<small>${ada?`${pcS(p)} bagian`:''}${n>1?`${ada?'<br>':''}@ ${ada?rp(D.n*pcN(p)/n):pcS(PC(p[0],p[1]*n))}`:''}</small></em></div>`}).join('');
+ const t=Object.entries(R.t).map(([k,s])=>`<li><b>${WRA[k]}</b>: ${s.startsWith('harta')?s:'tertutup oleh '+s}</li>`).join('');
+ return (ada?hasil('Harta yang dibagi',rp(D.n),[D.kurang?'Harta tidak cukup untuk biaya jenazah dan utang, jadi tidak ada yang diwariskan.':'',D.b?`Separuh harta bersama, ${rp(D.b/2)}, milik ${w.jk==='l'?'istri':'suami'} dan tidak ikut dibagi.`:'',D.lebih?`Wasiat dibatasi sepertiga, yaitu ${rp(D.ws)}. Kelebihannya perlu persetujuan semua ahli waris.`:'']):'')+
+ `<div class="rk">Bagian ahli waris</div><div class="rl">${r}</div>`+
+ (R.aul?`<p class="note">Jumlah bagian tetap ${pcS(R.aul)}, melebihi harta, jadi semuanya dikurangi secara seimbang ('aul).</p>`:'')+
+ (R.radd?`<p class="note">Tidak ada penerima sisa. Sisanya dikembalikan kepada penerima bagian tetap selain suami dan istri (radd), menurut ulama Syafi'iyah belakangan.</p>`:'')+
+ (R.sisa[0]>0?`<p class="note">Masih ada sisa ${pcS(R.sisa)}${ada?`, yaitu ${rp(D.n*pcN(R.sisa))}`:''}. Suami atau istri tidak menerima pengembalian sisa. Tanyakan kepada ustadz atau Pengadilan Agama tentang penyalurannya.</p>`:'')+
+ (t?`<div class="rk">Tidak mendapat bagian</div><ul class="wrt">${t}</ul>`:'')}
+const wrPesan='<div class="wrp"><b>Gambaran awal, belum diperiksa ustadz.</b> Pastikan kepada ustadz ahli waris atau Pengadilan Agama sebelum harta dibagi.</div>';
+const wrParts=()=>{const w=WR();return[
+ {l:'Ahli waris',html:`<div class="set"><div class="fld"><label for="wr_jk">Yang wafat</label><select id="wr_jk" data-wr="jk"><option value="l"${w.jk==='l'?' selected':''}>Laki-laki</option><option value="p"${w.jk==='p'?' selected':''}>Perempuan</option></select></div>${w.jk==='l'?wrJml('istri','Istri','',4):wrJml('suami','Suami','',1)}${wrJml('al','Anak laki-laki','',30)}${wrJml('ap','Anak perempuan','',30)}${wrJml('ayah','Ayah','',1)}${wrJml('ibu','Ibu','',1)}</div>
+ <details class="ktar wrd"${['cl','cp','kakek','ni','na'].some(k=>+w[k])?' open':''}><summary>Cucu, kakek, dan nenek</summary><div class="set">${wrJml('cl','Cucu laki-laki','Dari anak laki-laki',30)}${wrJml('cp','Cucu perempuan','Dari anak laki-laki',30)}${wrJml('kakek','Kakek','Ayah dari ayah',1)}${wrJml('ni','Nenek dari ibu','',1)}${wrJml('na','Nenek dari ayah','',1)}</div></details>
+ <details class="ktar wrd"${['skl','skp','syl','syp','sb'].some(k=>+w[k])?' open':''}><summary>Saudara</summary><div class="set">${wrJml('skl','Saudara laki-laki sekandung','',30)}${wrJml('skp','Saudara perempuan sekandung','',30)}${wrJml('syl','Saudara laki-laki seayah','',30)}${wrJml('syp','Saudara perempuan seayah','',30)}${wrJml('sb','Saudara seibu','Laki-laki dan perempuan',30)}</div></details>
+ <details class="ktar wrd"${['kkl','kyl','pk','py','spk','spy'].some(k=>+w[k])?' open':''}><summary>Keponakan dan paman</summary><div class="set">${wrJml('kkl','Keponakan laki-laki','Anak saudara laki-laki sekandung',30)}${wrJml('kyl','Keponakan laki-laki','Anak saudara laki-laki seayah',30)}${wrJml('pk','Paman','Saudara sekandung ayah',30)}${wrJml('py','Paman','Saudara seayah dengan ayah',30)}${wrJml('spk','Anak laki-laki paman sekandung','',30)}${wrJml('spy','Anak laki-laki paman seayah','',30)}</div></details>
+ <button class="fb ghost" data-wx="kosong">Kosongkan</button><button class="fb" data-wx="1">Berikutnya: harta</button>`},
+ {l:'Harta',html:`<div class="set">${wrIsi('harta','Harta milik pewaris','Rupiah, di luar harta bersama')}<div class="fld"><label for="wr_b">Ada harta bersama<small>Diperoleh selama pernikahan. Separuhnya milik pasangan</small></label><input id="wr_b" data-wr="bersama" class="tog" type="checkbox"${w.bersama?' checked':''}></div>${w.bersama?wrIsi('hb','Jumlah harta bersama','Rupiah'):''}${wrIsi('jnz','Biaya jenazah')}${wrIsi('utang','Utang','Termasuk zakat yang belum dibayar')}${wrIsi('wasiat','Wasiat','Untuk selain ahli waris, paling banyak sepertiga')}</div><p class="note">Bila harta dikosongkan, hasilnya ditampilkan sebagai pecahan.</p><button class="fb" data-wx="2">Lihat pembagian</button>`},
+ {l:'Pembagian',html:wrPesan+`<div id="wrH">${wrHasil()}</div><button class="fb ghost" style="margin-top:14px" data-open="fiqih-waris:Bagian tetap">Penjelasan fiqihnya</button>${rc(["nisa11","nisa12","nisa176","mj_rbagian","mj_rtutup"])}`}]};
+function wrLukis(){const e=$('wrH');if(e)e.innerHTML=wrHasil();PARTS=SH.build()}
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-wn]')){e.stopPropagation();const[k,d,mx]=b.dataset.wn.split(':'),w=WR();w[k]=Math.max(0,Math.min(+mx,(+w[k]||0)+ +d));LS.set('wr',w);$('wn_'+k).textContent=w[k];PARTS=SH.build();return}
+ if(b=t.closest('[data-wx]')){e.stopPropagation();if(b.dataset.wx==='kosong'){const w=WR();for(const k in WRA)delete w[k];LS.set('wr',w);shUlang()}else{PARTS=SH.build();curPart=+b.dataset.wx;renderPart()}$('shB').scrollTop=0}},true);
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.wo;if(!k)return;const w=WR();w[k]=e.target.checked?1:0;LS.set('wr',w);PARTS=SH.build()});
+{const og=openGuide,D={hzakat:['Kalkulator Zakat','Mazhab Syafi\'i dan aturan zakat di Indonesia',zkParts],hwaris:['Kalkulator Waris','Mazhab Syafi\'i',wrParts]};openGuide=function(k,part){const d=D[k];if(!d)return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;SH={nm:d[0],wk:'subuh',build:d[2]};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
+ $('shT').textContent=d[0];$('shS').textContent=d[1];renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
+document.body.insertAdjacentHTML('beforeend',`<style>
+#shB .set input[type=text]{min-height:44px;width:150px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--fg),.08);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:right;padding:6px 10px}#shB .set select{max-width:190px}
+.wrd{margin:0 0 12px}#shB .wrd .dtn b{color:var(--ink)}.wrd .set{border:0;border-top:1px solid var(--line);border-radius:0;background:none;margin:0}
+.wrr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}.wrr:first-child{border-top:0}.wrr b{display:block;font-size:15px}.wrr small{display:block;font-size:13px;font-weight:500;color:var(--soft);line-height:1.4}.wrr em{font-style:normal;font-weight:800;font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.wrp{padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold);font-size:14px;line-height:1.5;margin-bottom:12px}.wrt{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
 </style>`);
 
 renderBelajar();
