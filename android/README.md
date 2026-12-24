@@ -5,6 +5,8 @@ Isi aplikasi selalu mengikuti situs, jadi APK hanya perlu dibuat ulang bila berk
 
 - `Utama.java`: layar situs dan jembatan `window.MDApp` (alarm, simpan berkas, bagikan)
 - `Jadwal.java`, `Penerima.java`: memasang alarm dan menampilkan pengingat, juga sesudah HP dinyalakan ulang
+- `Adzan.java`: memutar adzan sampai selesai saat waktu shalat masuk
+- `Suara.java`: daftar suara adzan bawaan dan rekaman pilihan dari HP; sumber dan izinnya di `SUARA-ADZAN.md`
 - `Berkas.java`: akses baca berkas untuk menu Bagikan
 - Di `index.html`, bagian "Aplikasi Android" menghitung jadwal 30 hari
 
