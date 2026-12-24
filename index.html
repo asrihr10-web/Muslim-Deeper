@@ -1933,7 +1933,9 @@ const THEMES=[
  {k:"safir",n:"Safir",d:"Biru tua",sw:"linear-gradient(135deg,#061238,#1f4fb8)"},
  {k:"zamrud",n:"Zamrud",d:"Hijau tua",sw:"linear-gradient(135deg,#04201a,#127a5c)"},
  {k:"ametis",n:"Ametis",d:"Ungu",sw:"linear-gradient(135deg,#1a0b2e,#6a2a8a)"},
+ {k:"burgundi",n:"Burgundi",d:"Merah anggur tua, aksen emas",sw:"linear-gradient(135deg,#2a0610,#8a1f3d)"},
  {k:"onyx",n:"Onyx",d:"Hitam pekat",sw:"linear-gradient(135deg,#0a0a0c,#26262e)"},
+ {k:"pink",n:"Pink",d:"Terang · merah muda lembut",sw:"linear-gradient(135deg,#fff3f7,#ffa9c6)",l:1,m:"#ffeaf1"},
  {k:"mutiara",n:"Mutiara",d:"Terang · putih",sw:"linear-gradient(135deg,#ffffff,#e6eaf5)",l:1},
  {k:"topaz",n:"Topaz",d:"Terang · jingga hangat",sw:"linear-gradient(135deg,#fff6ec,#ffcf9e)",l:1},
  {k:"gading",n:"Gading",d:"Terang · krem seperti kertas mushaf",sw:"linear-gradient(135deg,#faf6ee,#e2d3b5)",l:1},
@@ -1962,7 +1964,7 @@ html.lt .kc{color:#1b1640}
 </style>`);
 function applyTheme(){const k0=st.theme||'langit',k=k0==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'langitd':'langit'):k0,t=THEMES.find(x=>x.k===k)||THEMES[0],H=document.documentElement;
  if(k==='langitd')delete H.dataset.theme;else H.dataset.theme=k;H.classList.toggle('lt',!!t.l);
- const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.l?'#f4f5fa':getComputedStyle(document.body).getPropertyValue('--g1').trim()||'#0b1026';
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.m||t.l&&'#f4f5fa'||getComputedStyle(document.body).getPropertyValue('--g1').trim()||'#0b1026';
  document.querySelectorAll('.thb').forEach(b=>b.classList.toggle('on',b.dataset.th===k0));try{mThCls()}catch(_){}}
 {const at=$('v-atur'),h=at&&at.querySelector('h2');if(h)h.insertAdjacentHTML('afterend',`<div class="sgl">Tema</div><div class="set thg">${THEMES.map(t=>`<button class="thb" data-th="${t.k}"><i style="background:${t.sw}"></i><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>`)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;st.theme=b.dataset.th;save();applyTheme()});
@@ -5183,6 +5185,40 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 .agb[hidden]{display:none}.agb .gpsb{padding:12px 16px;border-top:1px solid var(--line)}.agb .gpsb .fb{margin-bottom:8px}.agb{border-top:1px solid var(--line)}.agb>.set{margin:0;border:0;border-radius:0;background:none;box-shadow:none}
 .agb>.rl{border:0;border-radius:0;background:none;box-shadow:none}#belajarBody .bkitab>i{background:none}#belajarBody .bkitab .ik{width:26px;height:26px;display:block}#belajarBody .bkitab>em{font-size:20px;color:var(--soft)}
 @media(prefers-reduced-motion:reduce){.agh i{transition:none}}
+</style>`);
+
+/* ===== Tema Pink dan Burgundi: di akhir agar menang atas warna ungu bawaan ===== */
+document.body.insertAdjacentHTML('beforeend',`<style>
+html[data-theme=pink]{${LIGHT};--fg:74,18,46;--ink:#3d0f27;--soft:rgba(74,18,46,.86);--faint:rgba(74,18,46,.78);--line:rgba(74,18,46,.15);--card:rgba(255,255,255,.7);--card2:rgba(190,30,98,.08);--bar:rgba(255,250,252,.92);--sheet:linear-gradient(180deg,#fff8fb,#ffe9f1);--gold:#a81555;--mint:#08694f;--rose:#ad2f24}
+html[data-theme=pink] body{--g1:#fff3f7;--g2:#ffe0eb;--g3:#ffc6da}
+html[data-theme=pink] body.orn{--ornC:#c9557f}
+html[data-theme=pink] body.orn :is(.box,.card,.intro,.tc,.st.op,.dtsum,.it){box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(170,50,100,.16),0 0 0 1px color-mix(in srgb,var(--ornC) 14%,transparent),0 5px 14px -6px rgba(150,30,85,.24)}
+html[data-theme=pink] :is(.it.nw,.it.s.nw,.gch:not(.icg) button.on,.seg button.on,.wt button.on,.lw .nw,.fb,.go,.cell.sel,.anb button.pri,.kk.R,.ctr .big),html[data-theme=pink] #crC .on{background:linear-gradient(180deg,#ffc9dc,#f78fb5);color:#5c0a32;border-color:#d9648f}
+html[data-theme=pink] .it.nw :is(.d,.t small),html[data-theme=pink] .cell.sel :is(b,small),html[data-theme=pink] .cell.sel.fr b,html[data-theme=pink] .lw .nw b,html[data-theme=pink] .it.nw .ch span{color:#5c0a32}
+html[data-theme=pink] .it.nw{box-shadow:0 10px 26px rgba(225,80,140,.3)}
+html[data-theme=pink] .it.nw::before{background:#7a1244}
+html[data-theme=pink] .it.nw :is(.k,.st){background:#7a1244;color:#fff}
+html[data-theme=pink] .ik,html[data-theme=pink] .tabs button:not(.on) i svg{--i1:#b01a5e;--i2:#e0799f;--i3:#fff}
+html[data-theme=pink] :is(.on>.ik,.fb .ik,.go .ik,.pri .ik){--i1:currentColor;--i2:#a81555;--i3:#fff0f6}
+html[data-theme=pink] .it.nw .ic{background:#7a1244}
+html[data-theme=pink] .it.nw .ic .ik{--i1:#ffc4d9;--i2:#fff0f6;--i3:#7a1244}
+html[data-theme=pink] :is(.icg button.on,nav.tabs button.on){color:#a81555}
+html[data-theme=pink] .icg svg{--t1:#d63f80;--t2:#8f1550;--rim:#ffc4d9;--i1:#ffd3e2;--i2:#fff;--i3:#8f1550;filter:drop-shadow(0 4px 6px rgba(150,30,85,.28))}
+html[data-theme=pink] .icg button.on svg{--t1:#ffdbe7;--t2:#f78fb5;--rim:#c23a72;--i1:#8f1550;--i2:#b01a5e;--i3:#fff;filter:drop-shadow(0 4px 8px rgba(225,80,140,.4))}
+html[data-theme=pink] .tabs button.on i svg{--i1:#7a1244;--i2:#b01a5e;--i3:#ffe3ee;filter:drop-shadow(0 2px 4px rgba(190,50,110,.4))}
+html[data-theme=pink] :is(.bzp .la,.bzs .la,.bzh .la,.kmr .la,.tsla,.tsmy .l,.bzb,.bzh .ar){color:#96205a}
+html[data-theme=pink] .tabs [id^=nvg] stop:first-child{stop-color:#ffdbe7}html[data-theme=pink] .tabs [id^=nvg] stop:last-child{stop-color:#f78fb5}html[data-theme=pink] .tabs .mh{stroke:#fff0f6}
+
+html[data-theme=burgundi]{--sheet:linear-gradient(180deg,#4a1022,#260710);--pop:#5e172d;--pop2:#4a1022;--bar:rgba(40,8,18,.86);--gold:#f3c877;--mint:#8fe0c0;--rose:#ff9d8f;--dark:#3a0815}
+html[data-theme=burgundi] body{--g1:#2a0610;--g2:#4e0d21;--g3:#701931}
+html[data-theme=burgundi] body.orn{--ornC:#e3b565}
+html[data-theme=burgundi] .ik,html[data-theme=burgundi] .tabs button:not(.on) i svg{--i3:#4a0d1e}
+html[data-theme=burgundi] :is(.on>.ik,.fb .ik,.go .ik,.pri .ik){--i3:var(--gold)}
+html[data-theme=burgundi] .it.nw .ic{background:#4a0d1e}
+html[data-theme=burgundi] .it.nw .ic .ik{--i3:#4a0d1e}
+html[data-theme=burgundi] .icg svg{--t1:#a32a4a;--t2:#4a0d1e;--i3:#4a0d1e;filter:drop-shadow(0 5px 8px rgba(24,2,8,.45))}
+html[data-theme=burgundi] .icg button.on svg{--t1:#ffe6a0;--t2:#e9a92c;--i1:#5c1026;--i2:#8a1f3d;--i3:#ffe3a0;filter:drop-shadow(0 0 9px rgba(255,200,80,.5))}
+html[data-theme=burgundi] .tabs button.on i svg{--i1:#5c1026;--i2:#8a1f3d;--i3:#ffe3a0}
 </style>`);
 
 renderBelajar();
