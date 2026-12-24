@@ -4478,7 +4478,7 @@ $('kgShare').onclick=async()=>{if(!kgFile)return;let bisa=false;try{bisa=!!(navi
  if(bisa)try{await navigator.share({files:[kgFile]});return}catch(e){if(e.name==='AbortError')return}kgSimpan()};
 
 /* ===== Bacaan: kitab rujukan per fasal, dibuka dari menu atau langsung dari rujukan fiqih ===== */
-const KITAB={jalalain:{n:'Tafsir Jalalain',a:'تَفْسِيْرُ الْجَلَالَيْنِ',o:'Jalaluddin al-Mahalli dan as-Suyuthi',f:'data/kitab-jalalain.json',p:'jl_',q:'Cari surah: ikhlas, sabar…'},
+const KITAB={jalalain:{n:'Tafsir Jalalain',a:'تَفْسِيْرُ الْجَلَالَيْنِ',o:'Jalaluddin al-Mahalli dan as-Suyuthi',f:'data/kitab-jalalain.json',p:'jl_',q:'Cari surah: ikhlas, sabar…',h:['Terjemah','Penjelasan','Teks Arab Jalalain']},
  ibnukatsir:{n:'Tafsir Ibnu Katsir',a:'تَفْسِيْرُ ابْنِ كَثِيْرٍ',o:'Al-Hafizh Ibnu Katsir, ringkasan Indonesia',f:'data/kitab-ibnukatsir.json',p:'ik_',q:'Cari surah atau isi: sabar, syafaat…',h:['Ringkasan','Pelajaran dan catatan','Teks Arab Ibnu Katsir']},
  safinah:{n:'Safinatun Najah',a:'سَفِيْنَةُ النَّجَاةِ',o:'Syekh Salim bin Sumair al-Hadhrami',f:'data/kitab-safinah.json',p:'sf_'},
  fathulqarib:{n:'Fathul Qarib',a:'فَتْحُ الْقَرِيْبِ',o:'Syarah Taqrib, Ibnu Qasim al-Ghazzi',f:'data/kitab-fathulqarib.json',p:'fq_',m:{}},
