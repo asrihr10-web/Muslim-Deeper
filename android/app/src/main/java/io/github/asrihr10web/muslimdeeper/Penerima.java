@@ -21,6 +21,7 @@ public class Penerima extends BroadcastReceiver {
                 if (x != null && x.length == 2) Jadwal.tunda(c, x[0], x[1]);
                 break;
             case Jadwal.MATIKAN:
+                c.stopService(new Intent(c, Adzan.class));
                 c.getSystemService(NotificationManager.class).cancel(Jadwal.NOMOR);
                 break;
             default:
