@@ -4570,7 +4570,7 @@ function crHariBesar(n){for(let i=0;i<400;i++){const u=todayUTC+i*864e5,h=hijriO
 /* daftar pekerjaan pengindeksan, dijalankan sedikit demi sedikit agar layar tidak tersendat */
 function crTugas(){const J=[],G=new Map();
  J.push(()=>{const M=(t,p,i,go,x)=>crTambah({c:'menu',i,t,p,x,w:9,go});
-  M('Jadwal sholat','Beranda','masjid',()=>crKe('beranda','#sched'),'waktu sholat hari ini imsak subuh dzuhur ashar maghrib isya');M("Al-Qur'an",'Menu bawah','mushaf',()=>crKe('quran'),'mushaf surat juz tajwid terjemah');M('Kalender','Menu bawah','kalender',()=>crKe('kalender'),'hijriah tanggal hari besar');M('Pengaturan','Ikon roda gigi','atur',()=>crKe('atur'),'atur setelan');M('Rujukan','Pengaturan','kitab',()=>crKe('rujukan'),'sumber hadits kitab');M('Mode Anak','Bacaan','anak',()=>{cariTutup();kidOn(true)},'hijaiyah menulis huruf jilid');M('Utang puasa','Persiapan Ramadhan','kurma',()=>openGuide('ramadhan'),'qadha hutang puasa ramadhan');M('Jadwal imsakiyah','Persiapan Ramadhan','sahur',()=>openGuide('ramadhan','Imsakiyah'),'imsak ramadhan sebulan bagikan gambar');M('Target khatam','Persiapan Ramadhan','mushaf',()=>openGuide('ramadhan','Khatam'),'khatam quran tilawah halaman juz');M('Murottal','Al-Qur\'an','suara',()=>{cariTutup();openQuran(st.qLast||[1,1])},'audio suara mengaji qari dengarkan hafalan ulang ayat');M('Cadangan data','Pengaturan','simpan',()=>crKe('atur','#cdSet'),'backup simpan pulihkan pindah ganti hp');M('Mutiara Hari Ini','Beranda','bagi',()=>crKe('beranda','#mtr'),'kutipan kartu gambar');
+  M('Jadwal sholat','Beranda','masjid',()=>crKe('beranda','#sched'),'waktu sholat hari ini imsak subuh dzuhur ashar maghrib isya');M("Al-Qur'an",'Menu bawah','mushaf',()=>crKe('quran'),'mushaf surat juz tajwid terjemah');M('Kalender','Menu bawah','kalender',()=>crKe('kalender'),'hijriah tanggal hari besar');M('Pengaturan','Ikon roda gigi','atur',()=>crKe('atur'),'atur setelan');M('Rujukan','Pengaturan','kitab',()=>crKe('rujukan'),'sumber hadits kitab');M('Mode Anak','Bacaan','anak',()=>{cariTutup();kidOn(true)},'hijaiyah menulis huruf jilid');M('Utang puasa','Persiapan Ramadhan','kurma',()=>openGuide('ramadhan'),'qadha hutang puasa ramadhan');M('Jadwal imsakiyah','Persiapan Ramadhan','sahur',()=>openGuide('ramadhan','Imsakiyah'),'imsak ramadhan sebulan bagikan gambar');M('Target khatam','Persiapan Ramadhan','mushaf',()=>openGuide('ramadhan','Khatam'),'khatam quran tilawah halaman juz');M('Murottal','Al-Qur\'an','suara',()=>{cariTutup();openQuran(st.qLast||[1,1])},'audio suara mengaji qari dengarkan hafalan ulang ayat');if(APP)M('Pengingat shalat','Pengaturan','lonceng',()=>crKe('atur','#alSet'),'notifikasi alarm adzan bangun tahajud');M('Cadangan data','Pengaturan','simpan',()=>crKe('atur','#cdSet'),'backup simpan pulihkan pindah ganti hp');M('Mutiara Hari Ini','Beranda','bagi',()=>crKe('beranda','#mtr'),'kutipan kartu gambar');
   const lihat=new Set();for(const[v,nm]of[['v-sholat','Sholat'],['v-ibadah','Ibadah'],['v-belajar','Bacaan']])for(const b of $(v).querySelectorAll('.card:not(.soon),.tc[data-kt],.lsn[data-les]')){const a=['open','bac','qibla','tsopen','kt','les'].find(a=>b.dataset[a]!=null);if(!a)continue;const val=b.dataset[a],id=a+val;
    if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus|ramadhan|hzakat|hwaris)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
    if(lihat.has(id))continue;lihat.add(id);const g=b.closest('.gp'),t=b.querySelector('b,span:not(.ic)').textContent,s=b.querySelector('span:not(.ic),small');
@@ -5057,6 +5057,50 @@ body.mrt #sheet #shB{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}bod
 #shB .ay.mrn,.pa.mrn,.mw.mrn{background:rgba(255,209,102,.26)}html.lt #shB .ay.mrn,html.lt .pa.mrn,html.lt .mw.mrn{background:rgba(240,180,60,.3)}
 .fb.mrg{margin:10px 0 4px}#shB .qctl{flex-wrap:wrap}@media(max-width:560px){#shB .qctl:has([data-mrd]) .qm{flex:1 0 100%}#shB .qctl:has([data-mrd]) .qtjb{flex:1;justify-content:center}}
 </style>`);
+
+/* ===== Aplikasi Android: pengingat shalat walau aplikasi tertutup =====
+   window.MDApp hanya ada di aplikasi Android (folder android/). Halaman menghitung 30 hari ke depan, aplikasinya yang memasang alarm. */
+const APP=window.MDApp||null;
+const ALK=[['subuh','Subuh','n'],['dzuhur','Dzuhur','n'],['ashar','Ashar','n'],['maghrib','Maghrib','n'],['isya','Isya','n'],['bangun','Alarm bangun','-'],['a1','Adzan awal','-'],['imsak','Imsak','-'],['tahajud','Tahajud','-'],['dhuha','Dhuha','-']];
+const alSet=()=>({on:false,pra:0,m:{},...st.al}),alMode=k=>alSet().m[k]||ALK.find(x=>x[0]===k)[2];
+/* [waktu, judul, isi, bunyi]; bunyi: n pemberitahuan, a alarm, b alarm bangun */
+function alHitung(now,hari=30){const X=alSet();if(!X.on)return[];const p=parts(now,L.tz),A=[],pra=+X.pra||0,
+ T=(t,j,i,m)=>{if(t>now-6e4)A.push([t,j,i,m])};
+ for(let d=0;d<hari;d++){const h=shift(p.y,p.m,p.d,d),jum=new Date(Date.UTC(...[h[0],h[1]-1,h[2]])).getUTCDay()===5,E=events(...h,L),sb=E.find(e=>e.k==='subuh');
+  for(const[k,nm]of ALK){const m=alMode(k);if(m==='-')continue;
+   if(k==='bangun'||k==='a1'||k==='imsak'){const ta=sb.t-a1Min()*MIN,t=k==='bangun'?wkTime(sb):k==='a1'?ta:sb.t-imMin()*MIN;T(t,k==='bangun'?'Waktunya bangun':`${nm} · ${hm(t,L.tz)}`,k==='bangun'?`Adzan awal ${hm(ta,L.tz)}, Subuh ${hm(sb.t,L.tz)}. Waktunya tahajud dan sahur.`:k==='a1'?`Subuh ${hm(sb.t,L.tz)}. Waktunya tahajud, sahur, dan istighfar.`:`Subuh ${hm(sb.t,L.tz)}. Segera akhiri sahur dan pastikan sudah berniat.`,k==='bangun'?'b':m);continue}
+   const e=E.find(e=>e.k===k),j=k==='dzuhur'&&jum?'Dzuhur / Jumat':nm,s=k==='tahajud'||k==='dhuha';
+   if(pra&&!s)T(e.t-pra*MIN,`${j} ${pra} menit lagi`,`Masuk pukul ${hm(e.t,L.tz)}, ${L.n}.`,'n');
+   T(e.t,`${j} · ${hm(e.t,L.tz)}`,s?(k==='dhuha'?'Waktu utama shalat Dhuha.':'Sepertiga malam terakhir sudah masuk.'):`Waktu ${j} untuk ${L.n} sudah masuk.`,m)}}
+ A.sort((a,b)=>a[0]-b[0]);if(A.length)A.push([A[A.length-1][0]+30*MIN,'Buka Muslim Deeper sebentar','Jadwal pengingat perlu diperbarui agar shalat berikutnya tetap diingatkan.','n']);return A}
+let alKirimT=0,alAkhir='';
+function alKirim(){if(!APP)return;clearTimeout(alKirimT);alKirimT=setTimeout(()=>{try{const s=JSON.stringify(alHitung(Date.now()));if(s!==alAkhir&&APP.jadwal(s))alAkhir=s}catch(e){console.error(e)}},400)}
+if(APP){
+ const b64=async F=>{const B=new Uint8Array(await F.arrayBuffer());let s='';for(let i=0;i<B.length;i+=32768)s+=String.fromCharCode(...B.subarray(i,i+32768));return btoa(s)};
+ /* tampilan web di aplikasi Android tidak punya menu Bagikan dan unduhan, jadi disambungkan ke milik HP */
+ if(!navigator.share)Object.defineProperties(navigator,{canShare:{value:o=>!o||!o.files||o.files.length===1,configurable:true},share:{value:async o=>{const F=o.files&&o.files[0];if(!APP.bagi([o.title,o.text,o.url].filter(Boolean).join('\n'),F?F.name:'',F?F.type||'application/octet-stream':'',F?await b64(F):''))throw new Error('gagal membagikan')},configurable:true}});
+ const kl=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.download&&/^(blob|data):/.test(this.href)){const n=this.download;fetch(this.href).then(r=>r.blob()).then(async b=>{if(!APP.simpan(n,b.type||'application/octet-stream',await b64(b)))kabar('Belum tersimpan','Penyimpanan HP menolak. Coba lagi.')});return}kl.call(this)};
+ const ls=LS.set;LS.set=function(k){const r=ls.apply(this,arguments);if(k==='st')alKirim();return r};
+ const bd=build;build=function(n){bd(n);alKirim()};
+ const wr=()=>{const m=document.querySelector('meta[name=theme-color]'),h=(m&&m.content||'').trim();if(/^#[0-9a-f]{6}$/i.test(h))APP.warna(h,document.documentElement.classList.contains('lt'))};
+ const at=applyTheme;applyTheme=function(){const r=at.apply(this,arguments);wr();return r};wr();
+ const izin=()=>{try{return JSON.parse(APP.izin())}catch(e){return{}}};
+ const gb=()=>{const X=alSet(),I=izin(),O=(k,v)=>[...(k==='bangun'?[['-','Mati'],['b','Berbunyi']]:[['-','Mati'],['n','Pemberitahuan'],['a','Alarm']])].map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('');
+  $('alSet').innerHTML=`<div class="fld"><label for="alOn">Pengingat waktu shalat<small>Tetap muncul walau aplikasi tertutup</small></label><input id="alOn" class="tog" type="checkbox"${X.on?' checked':''}></div>`+(X.on?
+  (I.kabar?'':`<div class="alw"><b>Izin pemberitahuan belum aktif</b><span>Tanpa izin ini pengingat tidak akan muncul.</span><button class="fb" data-al="kabar" type="button">Aktifkan izin</button></div>`)+
+  (I.tepat?'':`<div class="alw"><b>Izin alarm belum aktif</b><span>Tanpa izin ini pengingat bisa terlambat beberapa menit.</span><button class="fb" data-al="tepat" type="button">Buka izin alarm</button></div>`)+
+  ALK.map(([k,n])=>`<div class="fld"><label for="al_${k}">${n}${k==='bangun'?`<small>${wkMin()} menit sebelum adzan awal, bisa ditunda</small>`:''}</label><select id="al_${k}" data-alm="${k}">${O(k,alMode(k))}</select></div>`).join('')+
+  `<div class="fld"><label for="alPra">Pengingat sebelum waktunya<small>Untuk lima shalat wajib</small></label><select id="alPra">${[0,5,10,15,20,30].map(v=>`<option value="${v}"${v===+X.pra?' selected':''}>${v?v+' menit':'Tidak'}</option>`).join('')}</select></div>`+
+  `<div class="cdb"><button class="fb ghost" data-al="uji" type="button">Coba, muncul 10 detik lagi</button>${I.baterai?'':`<p>Bila pengingat terlambat atau tidak muncul, buka info aplikasi, pilih Baterai, lalu pilih "Tidak dibatasi".</p><button class="fb ghost" data-al="info" type="button">Buka info aplikasi</button>`}<p>Jadwal dipasang untuk 30 hari dan diperbarui setiap aplikasi dibuka. Bila pindah kota, buka aplikasi sekali agar waktunya menyesuaikan.</p></div>`:'')};
+ $('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin','<div class="sgl">Pengingat saat aplikasi tertutup</div><div class="set" id="alSet"></div>');
+ document.body.insertAdjacentHTML('beforeend','<style>.alw{padding:14px 16px;border-bottom:1px solid var(--line);display:grid;gap:4px}.alw span{color:var(--soft);font-size:14px}.alw .fb{margin-top:8px}</style>');
+ const nf=$('sNot').closest('.fld');if(nf)nf.hidden=true,nf.style.display='none';
+ const tulis=f=>{const X=alSet();f(X);st.al=X;save();gb()};
+ $('alSet').addEventListener('change',e=>{const t=e.target;if(t.id==='alOn'){tulis(X=>X.on=t.checked);if(t.checked&&!izin().kabar)APP.mintaKabar()}else if(t.id==='alPra')tulis(X=>X.pra=+t.value);else if(t.dataset.alm)tulis(X=>X.m={...X.m,[t.dataset.alm]:t.value})});
+ $('alSet').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;const a=b.dataset.al;if(a==='kabar')APP.mintaKabar();else if(a==='tepat')APP.mintaTepat();else if(a==='info')APP.bukaInfo();else{APP.uji(ALK.some(x=>alMode(x[0])==='a')?'a':'n');kabar('Percobaan dipasang','Tutup aplikasinya sekarang. Pengingat muncul sekitar 10 detik lagi.')}});
+ addEventListener('mdapp',e=>{if(e.detail.n==='kabar')kabar('Belum bisa dibuka',e.detail.v);else{gb();alKirim()}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)alKirim()});
+ gb();alKirim()}
 
 renderBelajar();
 renderBacaan();

@@ -1,0 +1,29 @@
+plugins { id 'com.android.application' }
+// Kunci penanda tangan TIDAK disimpan di repo: isi lewat -Pkunci=<berkas> -Psandi=<sandi>
+android {
+    namespace 'io.github.asrihr10web.muslimdeeper'
+    compileSdk 35
+    buildToolsVersion '35.0.0'
+    defaultConfig {
+        applicationId 'io.github.asrihr10web.muslimdeeper'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+        buildConfigField 'String', 'SITUS', "\"${project.findProperty('situs') ?: 'https://asrihr10-web.github.io/Muslim-Deeper/'}\""
+    }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        rilis {
+            if (project.hasProperty('kunci')) {
+                storeFile file(project.property('kunci'))
+                storePassword project.property('sandi')
+                keyAlias 'muslimdeeper'
+                keyPassword project.property('sandi')
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.rilis } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true; checkReleaseBuilds false }
+}
