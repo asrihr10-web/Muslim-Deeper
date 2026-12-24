@@ -13,6 +13,7 @@ import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.media.MediaPlayer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -46,7 +47,7 @@ import java.io.OutputStream;
 
 /** Satu layar berisi situs Muslim Deeper, ditambah jembatan "MDApp" untuk alarm, simpan berkas, dan bagikan. */
 public class Utama extends Activity {
-    private static final int MINTA_LOKASI = 1, MINTA_KABAR = 2, PILIH_BERKAS = 3;
+    private static final int MINTA_LOKASI = 1, MINTA_KABAR = 2, PILIH_BERKAS = 3, PILIH_ADZAN = 4, PILIH_ADZAN_SUBUH = 5;
     private static final Uri SITUS = Uri.parse(BuildConfig.SITUS);
 
     private FrameLayout akar;
@@ -56,6 +57,8 @@ public class Utama extends Activity {
     private GeolocationPermissions.Callback lokasi;
     private String lokasiAsal;
     private ValueCallback<Uri[]> pilihan;
+    private MediaPlayer contoh;
+    private String contohId = "";
     private boolean terang;
     private static long matiTerakhir;
 
@@ -235,10 +238,27 @@ public class Utama extends Activity {
 
     @Override
     protected void onActivityResult(int kode, int hasil, Intent d) {
-        if (kode != PILIH_BERKAS || pilihan == null) return;
         Uri u = hasil == RESULT_OK && d != null ? d.getData() : null;
+        if (kode == PILIH_ADZAN || kode == PILIH_ADZAN_SUBUH) {
+            boolean subuh = kode == PILIH_ADZAN_SUBUH;
+            if (u == null) return;
+            new Thread(() -> {
+                String gagal = Suara.simpan(getApplicationContext(), u, subuh);
+                if (gagal.isEmpty()) kirimKeWeb("adzan", Suara.idHp(subuh));
+                else kirimKeWeb("adzangagal", gagal);
+            }).start();
+            return;
+        }
+        if (kode != PILIH_BERKAS || pilihan == null) return;
         pilihan.onReceiveValue(u == null ? null : new Uri[]{u});
         pilihan = null;
+    }
+
+    private void hentiContoh() {
+        if (contoh == null) return;
+        contoh.release();
+        contoh = null;
+        kirimKeWeb("contohhenti", contohId);
     }
 
     private void bukaIzinKabar() {
@@ -257,6 +277,12 @@ public class Utama extends Activity {
     protected void onResume() {
         super.onResume();
         kirimKeWeb("izin", "");
+    }
+
+    @Override
+    protected void onPause() {
+        hentiContoh();
+        super.onPause();
     }
 
     @Override
@@ -318,6 +344,39 @@ public class Utama extends Activity {
         }
 
         @JavascriptInterface public void uji(String bunyi) { Jadwal.uji(getApplicationContext(), bunyi); }
+
+        /** Daftar suara adzan yang ada di versi aplikasi ini, ditambah rekaman pilihan dari HP. */
+        @JavascriptInterface public String suaraAdzan() { return Suara.daftar(getApplicationContext()); }
+
+        /** Memperdengarkan satu suara dengan kekerasan alarm, sama seperti saat adzan nanti. Id kosong menghentikan. */
+        @JavascriptInterface
+        public void contohAdzan(String id) {
+            runOnUiThread(() -> {
+                hentiContoh();
+                if (id.isEmpty()) return;
+                contohId = id;
+                try {
+                    contoh = Suara.pemutar(Utama.this, id, Adzan.JENIS);
+                    contoh.setOnCompletionListener(p -> hentiContoh());
+                    contoh.start();
+                } catch (IOException e) {
+                    contoh = null;
+                    kirimKeWeb("contohhenti", id);
+                    kirimKeWeb("adzangagal", "Rekaman itu tidak bisa diputar.");
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void pilihAdzan(boolean subuh) {
+            runOnUiThread(() -> {
+                try {
+                    startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*"), subuh ? PILIH_ADZAN_SUBUH : PILIH_ADZAN);
+                } catch (ActivityNotFoundException e) {
+                    kirimKeWeb("adzangagal", "Tidak ada aplikasi untuk memilih berkas.");
+                }
+            });
+        }
 
         @JavascriptInterface
         public void warna(String hex, boolean t) {

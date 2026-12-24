@@ -19,7 +19,7 @@ import org.json.JSONException;
 /**
  * Jadwal pengingat dihitung oleh halaman web (30 hari ke depan) lalu disimpan di sini.
  * Hanya satu alarm yang dipasang pada satu waktu; alarm berikutnya dipasang saat alarm itu berbunyi.
- * Bentuk butir: [waktu ms, judul, isi, bunyi], bunyi: n pemberitahuan, a alarm, b alarm bangun.
+ * Bentuk butir: [waktu ms, judul, isi, bunyi], bunyi: n pemberitahuan, a alarm, b alarm bangun, z:<suara> adzan (z:<suara>:s ikut diam saat HP senyap).
  */
 final class Jadwal {
     static final String BUNYI = "io.github.asrihr10web.muslimdeeper.BUNYI";
@@ -29,6 +29,8 @@ final class Jadwal {
     private static final int KODE_TUNDA = 2, KODE_UJI = 3;
     /** Pengingat yang terlambat lebih dari ini (HP mati, misalnya) tidak dibunyikan lagi. */
     private static final long BATAS_TELAT = 15 * 60_000L;
+    /** Adzan yang terlambat lebih dari ini tinggal pemberitahuan, supaya tidak disangka baru masuk waktu. */
+    private static final long BATAS_ADZAN = 3 * 60_000L;
 
     private Jadwal() {}
 
@@ -89,7 +91,10 @@ final class Jadwal {
             if (t > kini) break;
             if (t > sudah && t > kini - BATAS_TELAT) jatuh = b;
         }
-        if (jatuh != null) tampil(c, jatuh.optString(1), jatuh.optString(2), jatuh.optString(3));
+        if (jatuh != null) {
+            String bunyi = jatuh.optString(3);
+            tampil(c, jatuh.optString(1), jatuh.optString(2), bunyi.startsWith("z:") && jatuh.optLong(0) < kini - BATAS_ADZAN ? "n" : bunyi);
+        }
         simpanan(c).edit().putLong("sudah", kini).apply();
         pasang(c);
     }
@@ -115,6 +120,11 @@ final class Jadwal {
         NotificationChannel n = new NotificationChannel("n", "Pemberitahuan waktu shalat", NotificationManager.IMPORTANCE_HIGH);
         n.enableVibration(true);
         nm.createNotificationChannel(n);
+        /* suaranya diputar oleh Adzan, jadi pemberitahuannya sendiri tanpa bunyi */
+        NotificationChannel z = new NotificationChannel("z", "Adzan", NotificationManager.IMPORTANCE_HIGH);
+        z.setSound(null, null);
+        z.enableVibration(true);
+        nm.createNotificationChannel(z);
         for (String[] s : new String[][]{{"a", "Alarm waktu shalat"}, {"b", "Alarm bangun"}}) {
             NotificationChannel k = new NotificationChannel(s[0], s[1], NotificationManager.IMPORTANCE_HIGH);
             k.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) == null ? Settings.System.DEFAULT_NOTIFICATION_URI
@@ -126,17 +136,37 @@ final class Jadwal {
         }
     }
 
-    static void tampil(Context c, String judul, String isi, String bunyi) {
-        saluran(c);
-        boolean alarm = "a".equals(bunyi) || "b".equals(bunyi);
+    private static Notification.Builder dasar(Context c, String saluran, String judul, String isi) {
         PendingIntent buka = PendingIntent.getActivity(c, 0,
                 new Intent(c, Utama.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE);
-        Notification.Builder b = new Notification.Builder(c, alarm ? bunyi : "n")
+        return new Notification.Builder(c, saluran)
                 .setSmallIcon(R.drawable.tanda).setColor(0xFF5B3FA8)
                 .setContentTitle(judul).setContentText(isi).setStyle(new Notification.BigTextStyle().bigText(isi))
                 .setContentIntent(buka).setAutoCancel(true).setShowWhen(true)
-                .setCategory(alarm ? Notification.CATEGORY_ALARM : Notification.CATEGORY_REMINDER)
                 .setVisibility(Notification.VISIBILITY_PUBLIC);
+    }
+
+    /** Pemberitahuan selama adzan diputar (dengan tombol berhenti) dan sesudahnya. */
+    static Notification kabarAdzan(Context c, String judul, String isi, boolean putar) {
+        Notification.Builder b = dasar(c, "z", judul, isi).setCategory(Notification.CATEGORY_ALARM).setOnlyAlertOnce(true);
+        if (putar) {
+            PendingIntent henti = kirim(c, MATIKAN, 0, null);
+            b.setAutoCancel(false).setDeleteIntent(henti).addAction(new Notification.Action.Builder(null, "Hentikan adzan", henti).build());
+            if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
+        }
+        return b.build();
+    }
+
+    static void tampil(Context c, String judul, String isi, String bunyi) {
+        saluran(c);
+        if (bunyi.startsWith("z:")) {
+            c.getSystemService(NotificationManager.class).cancel(NOMOR);
+            bunyi = Adzan.mulai(c, judul, isi, bunyi);
+            if (bunyi.isEmpty()) return;
+        }
+        boolean alarm = "a".equals(bunyi) || "b".equals(bunyi);
+        Notification.Builder b = dasar(c, alarm ? bunyi : "n", judul, isi)
+                .setCategory(alarm ? Notification.CATEGORY_ALARM : Notification.CATEGORY_REMINDER);
         if (alarm) {
             /* bunyi diulang sampai disentuh, dan berhenti sendiri supaya tidak mengganggu orang lain */
             b.setTimeoutAfter("b".equals(bunyi) ? 180_000L : 60_000L);
