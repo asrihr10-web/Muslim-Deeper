@@ -1138,7 +1138,7 @@ function renderIbadah(){
  const grp=g=>SUN.filter(s=>s.g===g).map(s=>card(s.k,s.ic,s.nm,s.d)).join('');
  $('ibadahBody').innerHTML=`<div class="sgl">Dzikir & wirid</div><div class="grid">${card('dz-p','🌤️','Dzikir Pagi','Setelah Subuh')}${card('dz-m','🌇','Dzikir Petang','Setelah Ashar')}${card('wirid','📿','Wirid Bakda Sholat','Ringkas / lengkap NU')}${card('wh','🌙','Wirid Harian NU','Sebelum Subuh · tidur · Jumat')}<button class="card" id="tsbCard"><span class="ic">🔢</span><b>Tasbih digital</b><span>Ketuk untuk menghitung: <b id="tsbN">0</b></span></button></div><div class="sgl">Haji & Umroh</div><div class="grid">${card('umroh','🕋','Umroh','Rukun, langkah, doa, miqat')}${card('haji','🕋','Haji','Hari demi hari 8–13 Dzulhijjah')}</div>
  <div class="sgl">Sholat wajib & rawatib</div><div class="grid">${Object.entries(P).filter(([k,p])=>p.kind==='Wajib').map(([k,p])=>card(k,p.ic,p.nm,`${p.fard} rakaat · ${(p.chips||[]).slice(0,2).join(' · ')}`)).join('')}</div>
- <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${card('tracker','📊','Pelacak Muslim Deeper','MDT · amalan harian & riwayat')}${grp('Harian')}</div>
+ <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${card('ramadhan','🌙','Persiapan Ramadhan','Utang puasa · imsakiyah · khatam')}${card('tracker','📊','Pelacak Muslim Deeper','MDT · amalan harian & riwayat')}${grp('Harian')}</div>
  <div class="sgl">Karena kebutuhan</div><div class="grid">${grp('Karena kebutuhan')}</div>
  <div class="sgl">Musiman · diingatkan lewat kalender</div><div class="grid">${grp('Musiman')}</div>
  <div class="sgl">Fardlu kifayah</div><div class="grid">${grp('Fardlu kifayah')}</div>
@@ -2319,7 +2319,7 @@ const CARD=(attr,ic,nm,d,soon)=>`<button class="card${soon?' soon':''}" ${attr}>
 function renderSholat(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const grp=g=>SUN.filter(s=>s.g===g).map(s=>card(s.k,s.ic,s.nm,s.d)).join('');
  $('v-sholat').innerHTML=`<h2>Sholat</h2><p class="sub">Tata cara sholat wajib dan sunnah dari niat sampai doa, dengan rujukan hadits dan kitab mazhab Syafi'i.</p><div id="sholatBody">
  <div class="sgl">Wajib & rawatib</div><div class="grid">${Object.entries(P).filter(([k,p])=>p.kind==='Wajib').map(([k,p])=>card(k,p.ic,p.nm,`${p.fard} rakaat · ${(p.chips||[]).slice(0,2).join(' · ')}`)).join('')}${card('jumat','🕌','Jumat','2 rakaat · khutbah · bilal NU')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>
- <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${card('tracker','📊','Pelacak Muslim Deeper','MDT · amalan harian & riwayat')}${grp('Harian')}</div>
+ <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${card('ramadhan','🌙','Persiapan Ramadhan','Utang puasa · imsakiyah · khatam')}${card('tracker','📊','Pelacak Muslim Deeper','MDT · amalan harian & riwayat')}${grp('Harian')}</div>
  <div class="sgl">Karena kebutuhan</div><div class="grid">${grp('Karena kebutuhan')}</div>
  <div class="sgl">Hari raya & musiman</div><div class="grid">${grp('Musiman')}</div>
  <div class="sgl">Jenazah</div><div class="grid">${grp('Fardlu kifayah')}</div></div>`;
@@ -3910,6 +3910,20 @@ const notS=()=>{const p=window.Notification?Notification.permission:'unsupported
 $('sNot').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}notS()};
 wkLockSet();
 
+/* ================= HAID & NIFAS (untuk Pelacak dan utang puasa) ================= */
+/* catatan: [mulai, hari terakhir | null, 'h' | 'n'] dalam hari UTC; null = masih berlangsung */
+const HRI=864e5,hdSemua=()=>LS.get('hd',[]);
+function hdPada(u){return !!st.hdOn&&hdSemua().some(([a,b])=>u>=a&&(b==null?u<=todayUTC:u<=b))}
+const uIso=u=>new Date(u).toISOString().slice(0,10),isoU=s=>/^\d{4}-\d\d-\d\d$/.test(s)?Date.parse(s+'T00:00:00Z'):NaN;
+const tglU=(u,o)=>new Intl.DateTimeFormat('id-ID',Object.assign({day:'numeric',month:'short',timeZone:'UTC'},o)).format(u);
+function hdKartu(off){if(!st.hdOn)return'';const A=hdSemua(),i=A.findIndex(x=>x[1]==null),x=A[i];let h='';
+ if(x){const n=Math.round((todayUTC-x[0])/HRI)+1,mx=x[2]==='n'?60:15;h=`<b>${x[2]==='n'?'Nifas':'Haid'} hari ke-${n}</b><small>Sejak ${tglU(x[0])}. Shalat, puasa, dan tilawah tidak dihitung.</small>${n>mx?`<small class="hdw">Sudah lewat ${mx} hari. Darah sesudahnya dihukumi istihadhah; shalat dan puasa kembali wajib. Lihat fiqihnya.</small>`:''}<div class="hdb"><button data-hd="henti">Hari terakhir: hari ini</button>${n>1?'<button data-hd="kemarin">Hari terakhir: kemarin</button>':''}</div>`}
+ else h=`<b>Mode haid</b><small>Saat aktif, hari beruntun tidak putus.</small><div class="hdb"><button data-hd="h">Mulai haid</button><button data-hd="n">Mulai nifas</button></div>`;
+ return `<div class="hdk">${h}<button class="hdl" data-hd="riwayat">Riwayat dan ubah tanggal</button></div>`}
+function hdRiwayat(){const A=hdSemua();return intro(`<p><b>Catatan haid dan nifas.</b> Hanya tersimpan di perangkat ini. Hari terakhir adalah hari terakhir Anda belum suci saat fajar.</p>`,[])+
+ (A.length?A.map((x,i)=>[x,i]).sort((a,b)=>b[0][0]-a[0][0]).map(([x,i])=>`<div class="hdr"><select data-hdj="${i}" aria-label="Jenis"><option value="h"${x[2]!=='n'?' selected':''}>Haid</option><option value="n"${x[2]==='n'?' selected':''}>Nifas</option></select><button data-hd="hapus:${i}" aria-label="Hapus catatan">🗑️</button><label>Mulai<input type="date" data-hdt="${i}:0" value="${uIso(x[0])}" max="${uIso(todayUTC)}"></label><label>Hari terakhir<input type="date" data-hdt="${i}:1" value="${x[1]==null?'':uIso(x[1])}" max="${uIso(todayUTC)}"></label></div>`).join(''):'<p class="note">Belum ada catatan.</p>')+
+ `<button class="fb" data-hd="lama">Tambah catatan lama</button><button class="fb ghost" data-open="fiqih-thaharah:Haid & Nifas">Fiqih haid dan nifas</button>`}
+
 /* ================= DAILY TRACKER ================= */
 const TRK=[
  ["🕌","Sholat wajib",[["subuh","Subuh"],["dzuhur","Dzuhur"],["ashar","Ashar"],["maghrib","Maghrib"],["isya","Isya"]],'sh'],
@@ -3920,28 +3934,31 @@ const TRK_ALL=TRK.flatMap(g=>g[2].map(i=>i[0]));
 const dtKey=off=>{const d=new Date(todayUTC+off*864e5);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()].join()};
 const dtGet=k=>LS.get('dt.'+k,{}),dtSet=(k,id,v)=>{const o=dtGet(k);if(v)o[id]=v;else delete o[id];LS.set('dt.'+k,o)};
 const dtScore=o=>TRK_ALL.filter(i=>o[i]>0).length,dtSh=o=>["subuh","dzuhur","ashar","maghrib","isya"].filter(i=>o[i]>0).length;
-function dtStreak(){let n=0;for(let i=dtSh(dtGet(dtKey(0)))===5?0:-1;i>-400;i--){if(dtSh(dtGet(dtKey(i)))===5)n++;else break}return n}
+function dtStreak(){let n=0;for(let i=dtSh(dtGet(dtKey(0)))===5?0:-1;i>-400;i--){if(dtSh(dtGet(dtKey(i)))===5)n++;else if(hdPada(todayUTC+i*864e5))continue;else break}return n}
+/* amalan yang dihitung pada hari itu: saat haid atau nifas, shalat, puasa, dan tilawah tidak ikut dihitung */
+const HD_LIBUR=new Set(['subuh','dzuhur','ashar','maghrib','isya','tahajud','witir','qabsubuh','rawatib','dhuha','wirid','tilawah','puasa']);
+const dtTot=(off,o)=>hdPada(todayUTC+off*864e5)?TRK_ALL.filter(i=>!HD_LIBUR.has(i)||o[i]>0).length:TRK_ALL.length;
 const dtLbl=off=>off===0?'Hari ini':off===-1?'Kemarin':new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).format(todayUTC+off*864e5);
 const DTGO={subuh:'subuh',dzuhur:'dzuhur',ashar:'ashar',maghrib:'maghrib',isya:'isya',bangun:'adzan1',tahajud:'adzan1:Tahajud',witir:'adzan1:Witir',qabsubuh:'subuh:Qabliyah',rawatib:'dzuhur:Qabliyah',dhuha:'dhuha',dzp:'dz-p',dzm:'dz-m',wirid:'wirid',istighfar:'@ts:4',shalawat:'@ts:5',puasa:'imsak',birr:'doak:Keluarga'};
 function dtQuran(){let h='';const Lq=st.qLast;try{if(typeof Q!=='undefined'&&Q&&Q.length){if(Lq)h+=`<button class="dtq hot" data-dtq="${Lq[0]}:${Lq[1]}"><span>📖</span><b>Lanjutkan</b><small>${Q[Lq[0]-1][1]} · ayat ${Lq[1]}</small></button>`;
  for(const b of bmGet().filter(b=>b.s))h+=`<button class="dtq" data-dtq="${b.s}:${b.a}" style="--bc:${b.col}"><span class="rb"></span><b>${esc(b.nm)}</b><small>${Q[b.s-1][1]} · ${b.a}</small></button>`}}catch(e){}
  if(!h)h=`<button class="dtq hot" data-dtq="0"><span>📖</span><b>${Lq?'Lanjutkan membaca':'Buka Al-Qur\'an'}</b><small>${Lq?`surat ${Lq[0]} · ayat ${Lq[1]}`:'Pilih surat atau halaman'}</small></button>`;
  return `<div class="dtqs">${h}</div>`}
-function dtToday(){const off=+(st.dtOff||0),k=dtKey(off),o=dtGet(k),sc=dtScore(o),pc=Math.round(sc/TRK_ALL.length*100);
+function dtToday(){const off=+(st.dtOff||0),k=dtKey(off),o=dtGet(k),sc=dtScore(o),tot=dtTot(off,o),pc=Math.round(sc/tot*100),hd=hdPada(todayUTC+off*864e5);
  const go=(id,v)=>DTGO[id]?`<button class="dtgo${v?'':' hot'}" data-dtgo2="${DTGO[id]}" aria-label="Buka">›</button>`:'';
  return `<div class="dtnav"><button data-dto="-1" ${off<=-30?'disabled':''}>‹</button><b>${dtLbl(off)}</b><button data-dto="1" ${off>=0?'disabled':''}>›</button></div>
- <div class="dtsum"><div class="dtring" style="--p:${pc}"><span>${pc}%</span></div><div><b>${sc} dari ${TRK_ALL.length} amalan</b><small>Sholat wajib ${dtSh(o)}/5 · 🔥 ${dtStreak()} hari beruntun sholat lengkap</small></div></div>`+
+ <div class="dtsum"><div class="dtring" style="--p:${pc}"><span>${pc}%</span></div><div><b>${sc} dari ${tot} amalan</b><small>${hd?'Masa libur shalat':`Sholat wajib ${dtSh(o)}/5`} · 🔥 ${dtStreak()} hari beruntun sholat lengkap</small></div></div>`+hdKartu(off)+
  TRK.map(([ic,g,items,ty])=>`<div class="rk">${ic} ${g}</div><div class="dtg${ty==='sh'?' sh':''}">${items.map(([id,nm,t])=>{const v=o[id]||0;
-  if(t==='n')return `<div class="dti n${v?' on':''}"><div class="dtnr"><span>📖 ${nm}</span><div class="dtn"><button data-dtn="${id}:-1">−</button><b>${v}</b><button data-dtn="${id}:1">+</button></div></div>${dtQuran()}</div>`;
-  if(ty==='sh')return `<div class="dti s${v?' on':''}${v===2?' jm':''}"><button class="dtck" data-dts="${id}"><i>${v===2?'👥':v?'✓':''}</i><span>${nm}</span><small>${v===2?'Berjamaah':v?'Sendiri':'Belum'}</small></button><button class="dtgo s" data-dtgo2="${DTGO[id]}" aria-label="Tata cara ${nm}">📖</button></div>`;
-  return `<div class="dti${v?' on':''}"><button class="dtck" data-dt="${id}"><i>${v?'✓':''}</i><span>${nm}</span></button>${go(id,v)}</div>`}).join('')}</div>`).join('')+
+  if(t==='n')return `<div class="dti n${v?' on':''}${hd&&!v?' lbr':''}"><div class="dtnr"><span>📖 ${nm}</span><div class="dtn"><button data-dtn="${id}:-1">−</button><b>${v}</b><button data-dtn="${id}:1">+</button></div></div>${dtQuran()}</div>`;
+  if(ty==='sh')return `<div class="dti s${v?' on':''}${v===2?' jm':''}${hd&&!v?' lbr':''}"><button class="dtck" data-dts="${id}"><i>${v===2?'👥':v?'✓':''}</i><span>${nm}</span><small>${v===2?'Berjamaah':v?'Sendiri':hd?'Libur':'Belum'}</small></button><button class="dtgo s" data-dtgo2="${DTGO[id]}" aria-label="Tata cara ${nm}">📖</button></div>`;
+  return `<div class="dti${v?' on':''}${hd&&!v&&HD_LIBUR.has(id)?' lbr':''}"><button class="dtck" data-dt="${id}"><i>${v?'✓':''}</i><span>${nm}</span></button>${go(id,v)}</div>`}).join('')}</div>`).join('')+
  `<p class="note">Ketuk kotak untuk mencentang. Tombol <b>›</b> langsung membawa ke bacaan atau tata caranya. Sholat wajib: sekali = sendiri, dua kali = berjamaah, tiga kali = kosongkan. 📖 = tata cara sholat. Data tersimpan di perangkat ini saja.</p>`}
-function dtHist(){const D=[...Array(30)].map((_,i)=>-29+i).map(off=>{const o=dtGet(dtKey(off));return{off,sc:dtScore(o),sh:dtSh(o),jm:["subuh","dzuhur","ashar","maghrib","isya"].filter(i=>o[i]===2).length,til:o.tilawah||0}});
- const w=D.slice(-7),avg=Math.round(w.reduce((a,x)=>a+x.sc,0)/7/TRK_ALL.length*100),til=D.reduce((a,x)=>a+x.til,0),full=D.filter(x=>x.sh===5).length,jm=w.reduce((a,x)=>a+x.jm,0);
+function dtHist(){const D=[...Array(30)].map((_,i)=>-29+i).map(off=>{const o=dtGet(dtKey(off));return{off,sc:dtScore(o),tot:dtTot(off,o),sh:dtSh(o),jm:["subuh","dzuhur","ashar","maghrib","isya"].filter(i=>o[i]===2).length,til:o.tilawah||0}});
+ const w=D.slice(-7),avg=Math.round(w.reduce((a,x)=>a+x.sc/x.tot,0)/7*100),til=D.reduce((a,x)=>a+x.til,0),full=D.filter(x=>x.sh===5).length,jm=w.reduce((a,x)=>a+x.jm,0);
  return intro(`<p><b>Ringkasan</b></p><div class="dtst"><div><b>🔥 ${dtStreak()}</b><small>hari beruntun sholat lengkap</small></div><div><b>${avg}%</b><small>rata-rata 7 hari</small></div><div><b>${full}/30</b><small>hari sholat 5 waktu lengkap</small></div><div><b>${jm}</b><small>sholat berjamaah 7 hari</small></div><div><b>${til}</b><small>halaman tilawah 30 hari</small></div></div>`,[])+
- `<div class="rk">7 hari terakhir</div><div class="dtbars">${w.map(x=>{const p=Math.round(x.sc/TRK_ALL.length*100);return `<button data-dtgo="${x.off}"><span style="height:${Math.max(4,p)}%"></span><b>${p}%</b><small>${new Intl.DateTimeFormat('id-ID',{weekday:'short',timeZone:'UTC'}).format(todayUTC+x.off*864e5)}</small><em>${'●'.repeat(x.sh)}${'○'.repeat(5-x.sh)}</em></button>`}).join('')}</div>
- <div class="rk">30 hari</div><div class="dtheat">${D.map(x=>{const p=x.sc/TRK_ALL.length;return `<button data-dtgo="${x.off}" title="${dtLbl(x.off)}" style="--a:${p?(.18+p*.82).toFixed(2):0}"><small>${new Date(todayUTC+x.off*864e5).getUTCDate()}</small></button>`}).join('')}</div><p class="note">Warna makin pekat = makin banyak amalan. Ketuk tanggal untuk mengisi atau melihat hari itu.</p>`}
-{const og=openGuide;openGuide=function(k,part){$('sheet').classList.toggle('dtmode',k==='tracker');if(k!=='tracker')return og(k,part);$('sheet').classList.remove('dkmode');SH={nm:'Pelacak Muslim Deeper',wk:'subuh',build:()=>[{l:'Catatan harian',html:dtToday()},{l:'Riwayat',html:dtHist()}]};PARTS=SH.build();curPart=part==='Riwayat'?1:0;
+ `<div class="rk">7 hari terakhir</div><div class="dtbars">${w.map(x=>{const p=Math.round(x.sc/x.tot*100);return `<button data-dtgo="${x.off}"><span style="height:${Math.max(4,p)}%"></span><b>${p}%</b><small>${new Intl.DateTimeFormat('id-ID',{weekday:'short',timeZone:'UTC'}).format(todayUTC+x.off*864e5)}</small><em>${'●'.repeat(x.sh)}${'○'.repeat(5-x.sh)}</em></button>`}).join('')}</div>
+ <div class="rk">30 hari</div><div class="dtheat">${D.map(x=>{const p=x.sc/x.tot;return `<button data-dtgo="${x.off}" title="${dtLbl(x.off)}" style="--a:${p?(.18+p*.82).toFixed(2):0}"><small>${new Date(todayUTC+x.off*864e5).getUTCDate()}</small></button>`}).join('')}</div><p class="note">Warna makin pekat = makin banyak amalan. Ketuk tanggal untuk mengisi atau melihat hari itu.</p>`}
+{const og=openGuide;openGuide=function(k,part){$('sheet').classList.toggle('dtmode',k==='tracker');if(k!=='tracker')return og(k,part);$('sheet').classList.remove('dkmode');SH={nm:'Pelacak Muslim Deeper',wk:'subuh',build:()=>[{l:'Catatan harian',html:dtToday()},{l:'Riwayat',html:dtHist()},...(st.hdOn?[{l:'Haid',html:hdRiwayat()}]:[])]};PARTS=SH.build();curPart=part==='Riwayat'?1:part==='Haid'&&st.hdOn?2:0;
  try{if(st.qLast&&(typeof Q==='undefined'||!Q||!Q.length))loadQ().then(()=>{if($('sheet').classList.contains('dtmode')&&curPart===0)dtRe()}).catch(()=>{})}catch(e){}$('shT').textContent='Pelacak Muslim Deeper';$('shS').textContent='MDT · catatan amalan harian · tersimpan di perangkat';renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 {const oi=tsbInc;tsbInc=function(bead){oi(bead);try{const x=tsbS();if(x.n>=100&&(x.dz===4||x.dz===5)){const id=x.dz===4?'istighfar':'shalawat';if(!dtGet(dtKey(0))[id]){dtSet(dtKey(0),id,1);dtCard()}}}catch(e){}}}
 const dtRe=()=>{const y=$('shB').scrollTop;PARTS=SH.build();renderPart();$('shB').scrollTop=y;dtCard()};
@@ -3954,7 +3971,7 @@ document.addEventListener('click',e=>{let b;const t=e.target;const k=()=>dtKey(+
  if(b=t.closest('[data-dto]')){e.stopPropagation();st.dtOff=Math.min(0,Math.max(-30,(+st.dtOff||0)+ +b.dataset.dto));save();dtRe();return}
  if(b=t.closest('[data-dtgo]')){e.stopPropagation();st.dtOff=+b.dataset.dtgo;save();curPart=0;dtRe();$('shB').scrollTop=0;return}},true);
 $('a1c').insertAdjacentHTML('afterend',`<section class="box dtc"><button class="dtcb" data-open="tracker"><div class="dtring sm" id="dtR" style="--p:0"><span id="dtP">0%</span></div><span class="a1t"><small>Pelacak Muslim Deeper · MDT</small><b id="dtB" style="font-size:18px">—</b><em id="dtE"></em></span><i>›</i></button></section>`);
-function dtCard(){if(!todayUTC)return;const o=dtGet(dtKey(0)),sc=dtScore(o),pc=Math.round(sc/TRK_ALL.length*100);$('dtR').style.setProperty('--p',pc);$('dtP').textContent=pc+'%';$('dtB').textContent=`${sc}/${TRK_ALL.length} amalan hari ini`;$('dtE').textContent=`Sholat wajib ${dtSh(o)}/5 · 🔥 ${dtStreak()} hari beruntun`}
+function dtCard(){if(!todayUTC)return;const o=dtGet(dtKey(0)),sc=dtScore(o),tot=dtTot(0,o),pc=Math.round(sc/tot*100);$('dtR').style.setProperty('--p',pc);$('dtP').textContent=pc+'%';$('dtB').textContent=`${sc}/${tot} amalan hari ini`;$('dtE').textContent=`${hdPada(todayUTC)?'Masa libur shalat':`Sholat wajib ${dtSh(o)}/5`} · 🔥 ${dtStreak()} hari beruntun`}
 setInterval(dtCard,30000);setTimeout(dtCard,500);
 document.head.insertAdjacentHTML('beforeend',`<style>
 #sheet.dtmode #vt{display:none!important}.dtc{padding:0}.dtcb{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left}.dtcb>i{font-style:normal;font-size:22px;color:var(--soft)}
@@ -4553,9 +4570,9 @@ function crHariBesar(n){for(let i=0;i<400;i++){const u=todayUTC+i*864e5,h=hijriO
 /* daftar pekerjaan pengindeksan, dijalankan sedikit demi sedikit agar layar tidak tersendat */
 function crTugas(){const J=[],G=new Map();
  J.push(()=>{const M=(t,p,i,go,x)=>crTambah({c:'menu',i,t,p,x,w:9,go});
-  M('Jadwal sholat','Beranda','masjid',()=>crKe('beranda','#sched'),'waktu sholat hari ini imsak subuh dzuhur ashar maghrib isya');M("Al-Qur'an",'Menu bawah','mushaf',()=>crKe('quran'),'mushaf surat juz tajwid terjemah');M('Kalender','Menu bawah','kalender',()=>crKe('kalender'),'hijriah tanggal hari besar');M('Pengaturan','Ikon roda gigi','atur',()=>crKe('atur'),'atur setelan');M('Rujukan','Pengaturan','kitab',()=>crKe('rujukan'),'sumber hadits kitab');M('Mode Anak','Bacaan','anak',()=>{cariTutup();kidOn(true)},'hijaiyah menulis huruf jilid');M('Mutiara Hari Ini','Beranda','bagi',()=>crKe('beranda','#mtr'),'kutipan kartu gambar');
+  M('Jadwal sholat','Beranda','masjid',()=>crKe('beranda','#sched'),'waktu sholat hari ini imsak subuh dzuhur ashar maghrib isya');M("Al-Qur'an",'Menu bawah','mushaf',()=>crKe('quran'),'mushaf surat juz tajwid terjemah');M('Kalender','Menu bawah','kalender',()=>crKe('kalender'),'hijriah tanggal hari besar');M('Pengaturan','Ikon roda gigi','atur',()=>crKe('atur'),'atur setelan');M('Rujukan','Pengaturan','kitab',()=>crKe('rujukan'),'sumber hadits kitab');M('Mode Anak','Bacaan','anak',()=>{cariTutup();kidOn(true)},'hijaiyah menulis huruf jilid');M('Utang puasa','Persiapan Ramadhan','kurma',()=>openGuide('ramadhan'),'qadha hutang puasa ramadhan');M('Jadwal imsakiyah','Persiapan Ramadhan','sahur',()=>openGuide('ramadhan','Imsakiyah'),'imsak ramadhan sebulan bagikan gambar');M('Target khatam','Persiapan Ramadhan','mushaf',()=>openGuide('ramadhan','Khatam'),'khatam quran tilawah halaman juz');M('Cadangan data','Pengaturan','simpan',()=>crKe('atur','#cdSet'),'backup simpan pulihkan pindah ganti hp');M('Mutiara Hari Ini','Beranda','bagi',()=>crKe('beranda','#mtr'),'kutipan kartu gambar');
   const lihat=new Set();for(const[v,nm]of[['v-sholat','Sholat'],['v-ibadah','Ibadah'],['v-belajar','Bacaan']])for(const b of $(v).querySelectorAll('.card:not(.soon),.tc[data-kt],.lsn[data-les]')){const a=['open','bac','qibla','tsopen','kt','les'].find(a=>b.dataset[a]!=null);if(!a)continue;const val=b.dataset[a],id=a+val;
-   if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
+   if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus|ramadhan)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
    if(lihat.has(id))continue;lihat.add(id);const g=b.closest('.gp'),t=b.querySelector('b,span:not(.ic)').textContent,s=b.querySelector('span:not(.ic),small');
    M(crBersih(t),nm+(g?' › '+crBersih(g.querySelector('.sgl').textContent):''),a==='kt'?'kitab':a==='qibla'?'kompas':v==='v-sholat'?'masjid':a==='les'?'kitab':'doa',()=>crKlik(a,val),b.matches('.lsn')?'pelajaran':crBersih(s?s.textContent:''))}
   /* halaman per halaman */
@@ -4687,6 +4704,169 @@ body.crb{overflow:hidden!important}
 .crn{padding:36px 8px;text-align:center}.crn b{font-size:17px}.crn p{color:var(--soft);font-size:14px;margin:6px 0 0}
 ::highlight(cari){background-color:rgba(255,209,102,.38)}
 .crhl{animation:crhl 2.4s ease-out}@keyframes crhl{0%,60%{outline:2px solid var(--gold);outline-offset:3px;border-radius:14px}100%{outline:2px solid transparent;outline-offset:3px;border-radius:14px}}
+</style>`);
+
+/* ===== Persiapan Ramadhan: utang puasa, imsakiyah, target khatam ===== */
+/* Ramadhan yang sedang berjalan atau berikutnya: hari pertama, jumlah hari, tahun Hijriah */
+let rmS=null,rmK='';
+function rmCari(u){let h=hijriOf(u),i=0;while(h&&h.m!==9&&i<400){u+=HRI;i++;h=hijriOf(u)}if(!h)return null;const s=u-(h.d-1)*HRI;let n=29;const x=hijriOf(s+29*HRI);if(x&&x.m===9)n=30;return{s,n,y:h.y,e:s+(n-1)*HRI}}
+function rmd(){const k=todayUTC+'|'+(+st.hOff||0);if(k!==rmK){rmK=k;rmS=rmCari(todayUTC)}return rmS}
+/* utang: u = [{id, th, al, n}], b = hari qadha yang sudah dikerjakan */
+const qdS=()=>Object.assign({u:[],b:[]},LS.get('qd',{})),qdW=x=>LS.set('qd',x);
+const QDA={haid:'Haid atau nifas',sakit:'Sakit',safar:'Perjalanan',hamil:'Hamil atau menyusui',lain:'Lainnya'};
+const qdTot=(x=qdS())=>x.u.reduce((a,b)=>a+b.n,0),qdSisa=(x=qdS())=>Math.max(0,qdTot(x)-x.b.length);
+const qdLarang=h=>h&&(h.m===9||h.m===10&&h.d===1||h.m===12&&h.d>=10&&h.d<=13);
+/* hari yang bisa dipakai qadha mulai hari ini sampai sebelum Ramadhan */
+function qdHari(r){let n=0,sk=0;for(let u=todayUTC;u<r.s;u+=HRI){if(qdLarang(hijriOf(u)))continue;n++;const w=new Date(u).getUTCDay();if(w===1||w===4)sk++}return{n,sk}}
+/* haid yang tercatat di Pelacak dan jatuh di bulan Ramadhan, per tahun Hijriah */
+function qdDariHaid(){if(!st.hdOn)return[];const G=new Map();for(const[a,b]of hdSemua())for(let u=a;u<=Math.min(b==null?todayUTC:b,todayUTC);u+=HRI){const h=hijriOf(u);if(h&&h.m===9){if(!G.has(h.y))G.set(h.y,new Set());G.get(h.y).add(u)}}
+ const X=qdS();return[...G].map(([y,s])=>({y,n:s.size,ada:(X.u.find(e=>e.id==='hd'+y)||{n:0}).n})).filter(e=>e.n>e.ada)}
+let qdF=null;
+function qdHTML(){const X=qdS(),t=qdTot(X),s=qdSisa(X),r=rmd(),H=r?qdHari(r):{n:0,sk:0},jr=r?Math.round((r.s-todayUTC)/HRI):0,sdh=X.b.includes(todayUTC),lr=qdLarang(hijriOf(todayUTC));
+ const saran=!s?(t?'Alhamdulillah, semua utang puasa sudah diqadha.':'Isi jumlah hari yang belum diganti. Setiap selesai qadha, catat di sini.'):jr<=0?'Ramadhan sedang berjalan. Qadha dilanjutkan setelah Idul Fitri.':s>H.n?`Tersisa ${H.n} hari sebelum Ramadhan, lebih sedikit dari utangnya. Sisanya tetap wajib diqadha setelah Ramadhan.`:s<=H.sk?`Cukup dengan puasa di hari Senin atau Kamis: ada ${H.sk} hari Senin dan Kamis sebelum Ramadhan.`:`Ada ${H.n} hari sebelum Ramadhan. Rata-rata ${Math.ceil(s/Math.max(1,H.n/7))} hari puasa setiap pekan.`;
+ const F=qdF||{th:r?r.y-1:0,al:'haid',n:1};
+ return `<div class="rmb"><small>Sisa utang puasa</small><b>${s} hari</b>${t?`<div class="rmp" style="--p:${Math.round((t-s)/t*100)}"><i></i></div><small>${t-s} dari ${t} hari sudah diqadha</small>`:''}<p>${saran}</p>${s&&jr>0&&!lr?`<button class="fb" data-rm="qada"${sdh?' disabled':''}>${sdh?'Qadha hari ini sudah tercatat':'Hari ini saya puasa qadha'}</button>`:''}${s?`<label class="rmt">Catat qadha di tanggal lain<input type="date" id="qdTgl" max="${uIso(todayUTC-HRI)}"></label>`:''}</div>`+
+ qdDariHaid().map(e=>`<div class="hdk"><b>Haid di Ramadhan ${e.y} H: ${e.n} hari</b><small>Diambil dari catatan di Pelacak.</small><div class="hdb"><button data-rm="hd:${e.y}:${e.n}">Masukkan ke utang puasa</button></div></div>`).join('')+
+ `<div class="rk">Tambah utang</div><div class="set"><div class="fld"><label for="qdTh">Ramadhan tahun</label><select id="qdTh">${r?[...Array(10)].map((_,i)=>{const y=r.y-(jr>0?1:0)-i;return `<option value="${y}"${y===F.th?' selected':''}>${y} H</option>`}).join(''):''}</select></div><div class="fld"><label for="qdAl">Sebab</label><select id="qdAl">${Object.entries(QDA).map(([k,v])=>`<option value="${k}"${k===F.al?' selected':''}>${v}</option>`).join('')}</select></div><div class="fld"><label>Jumlah hari</label><div class="dtn"><button data-rm="n:-1" aria-label="Kurangi">−</button><b id="qdN">${F.n}</b><button data-rm="n:1" aria-label="Tambah">+</button></div></div></div><button class="fb${s?' ghost':''}" data-rm="simpan">Simpan utang</button>`+
+ (X.u.length?`<div class="rk">Rincian utang</div><div class="rl">${X.u.map((e,i)=>`<div class="rmr"><span><b>Ramadhan ${esc(e.th)} H</b><small>${QDA[e.al]||QDA.lain}</small></span><em>${+e.n} hari</em><button data-rm="hapus:${i}" aria-label="Hapus utang Ramadhan ${esc(e.th)} H">🗑️</button></div>`).join('')}</div>`:'')+
+ (X.b.length?`<div class="rk">Sudah diqadha</div><div class="rmc">${[...X.b].sort((a,b)=>b-a).map(u=>`<button data-rm="batal:${u}" aria-label="Hapus catatan ${tglU(u)}">${tglU(u,{year:'2-digit'})} <span aria-hidden="true">✕</span></button>`).join('')}</div>`:'')+
+ `<div class="rk">Hukumnya</div><div class="rmg"><button class="fb ghost" data-open="fiqih-puasa:Uzur & qadha">Uzur dan qadha</button><button class="fb ghost" data-open="fiqih-puasa:Fidyah & kafarat">Fidyah dan kafarat</button><button class="fb ghost" data-open="imsak:Niat">Niat puasa qadha</button></div>`}
+/* imsakiyah */
+function rmJadwal(){const r=rmd();if(!r)return[];return[...Array(r.n)].map((_,i)=>{const u=r.s+i*HRI,d=new Date(u),t=dayTimes(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),L);return{u,i:i+1,j:[t.fajr-imMin()*MIN,t.fajr,t.dhuhr,t.asr,t.maghrib,t.isha].map(x=>hm(x,L.tz))}})}
+const RMJ=['Imsak','Subuh','Dzuhur','Ashar','Maghrib','Isya'];
+const rmKet=()=>`${METHODS[st.method].n}, imsak ${imMin()} menit sebelum Subuh`;
+function rmImsHTML(){const r=rmd();if(!r)return'<p class="note">Tanggal Ramadhan belum bisa dihitung di perangkat ini.</p>';
+ return `<div class="rmh"><b>Imsakiyah Ramadhan ${r.y} H</b><small>${esc(L.n)} dan sekitarnya. ${tglU(r.s,{month:'long'})} sampai ${tglU(r.e,{month:'long',year:'numeric'})}</small></div><div class="rmw"><table class="rmtb"><thead><tr><th>Rmd</th><th>Tgl</th>${RMJ.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rmJadwal().map(x=>`<tr${x.u===todayUTC?' class="kini"':''}><td>${x.i}</td><td>${tglU(x.u)}</td>${x.j.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="kgb rmk"><button class="ut" data-rm="bagi" disabled>${ikon('bagi')}Bagikan gambar</button><button data-rm="unduh" disabled>${ikon('unduh')}Simpan</button><button data-rm="kota">${ikon('pin')}Ganti kota</button></div><p class="note">Awal Ramadhan menunggu ikhbar PBNU atau sidang isbat. Bila tanggalnya bergeser, ubah di Pengaturan, Koreksi tanggal. Perhitungan: ${esc(rmKet())}.</p>`}
+let rmFile=null,rmNo=0;
+async function rmGambar(){const r=rmd(),no=++rmNo;rmFile=null;if(!r)return;await kgMuat();await Promise.all(['600','700','800'].map(w=>document.fonts.load(w+' 40px "Plus Jakarta Sans"','Imsakiyah 0123456789')));if(no!==rmNo)return;
+ const J=rmJadwal(),W=1080,bh=46,y0=356,H=y0+58+J.length*bh+150,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W;cv.height=H;const f=(b,s)=>c.font=`${b} ${s}px "Plus Jakarta Sans",sans-serif`;
+ c.fillStyle=kgGrad(c,0,0,0,H,'#2a1f73','#120e3d','#0b0a26');c.fillRect(0,0,W,H);kgKisi(c,0,0,W,H,120,'rgba(227,180,72,.16)');kgBulan(c,W/2-8,74,36,'#ffd98a');
+ c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle='#ffe3a1';f(800,58);c.fillText(`Imsakiyah Ramadhan ${r.y} H`,W/2,190);c.fillStyle='#fff7e6';let k=38;do f(700,k--);while(c.measureText(L.n+' dan sekitarnya').width>W-160);c.fillText(L.n+' dan sekitarnya',W/2,246);c.fillStyle='#d9d2fa';f(600,28);c.fillText(`${tglU(r.s,{month:'long'})} sampai ${tglU(r.e,{month:'long',year:'numeric'})}`,W/2,292);
+ const x0=50,w=W-100,X=[95,205,340,466,592,718,848,976];c.fillStyle='#fffaf0';c.beginPath();c.roundRect(x0,y0-26,w,58+J.length*bh+36,26);c.fill();
+ c.fillStyle='#3b2a9c';c.beginPath();c.roundRect(x0,y0-26,w,72,[26,26,0,0]);c.fill();c.fillStyle='#ffe3a1';f(800,25);['Rmd','Tanggal',...RMJ].forEach((t,i)=>c.fillText(t,X[i],y0+20));
+ J.forEach((x,i)=>{const y=y0+46+i*bh;if(i%2){c.fillStyle='rgba(59,42,156,.08)';c.fillRect(x0,y,w,bh)}[x.i,tglU(x.u),...x.j].forEach((t,n)=>{const p=n===2||n===6;c.fillStyle=p?'#7a3e00':'#1a1f3c';f(p||n===0?800:600,26);c.fillText(t,X[n],y+33)})});
+ const yb=y0+58+J.length*bh+52;c.fillStyle='#d9d2fa';f(600,23);c.fillText('Awal Ramadhan menunggu ikhbar PBNU atau sidang isbat',W/2,yb+8);c.fillText(rmKet(),W/2,yb+40);c.fillStyle='#ffe3a1';f(800,26);c.fillText('Muslim Deeper',W/2,yb+78);
+ cv.toBlob(b=>{if(no!==rmNo||!b)return;rmFile=new File([b],`imsakiyah-${r.y}-${L.n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'')||'lokasi'}.png`,{type:'image/png'});document.querySelectorAll('[data-rm=bagi],[data-rm=unduh]').forEach(x=>x.disabled=false)},'image/png')}
+const kabar=(j,t)=>{const T=$('toast');T.innerHTML=`<b>${j}</b>${t}`;T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),4500)};
+async function berkasSimpan(F,ok){let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(_){}
+ if(d){try{await d.save({filename:F.name,data:new Uint8Array(await F.arrayBuffer())});return true}catch(e){kabar('Belum tersimpan','Izin mengunduh belum diberikan.');return false}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(F);a.download=F.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);kabar(...ok);return true}
+async function berkasBagi(F,ok){let bisa=false;try{bisa=!!(navigator.canShare&&navigator.canShare({files:[F]}))}catch(_){}
+ if(bisa)try{await navigator.share({files:[F]});return true}catch(e){if(e.name==='AbortError')return false}
+ return berkasSimpan(F,ok)}
+/* target khatam: kemajuan dihitung dari halaman tilawah di Pelacak, jadi hanya diisi sekali */
+const KHR={r:'Selama Ramadhan',p:'Hari ini sampai Ramadhan',b:'30 hari mulai hari ini'};
+function khS(){const k=LS.get('kh',null);if(!k)return null;if(k.t==='r'){const r=rmd();if(r&&r.y===k.y){k.m=r.s;k.s=r.e}}return k}
+const khTil=k=>{let n=0;for(let u=k.m;u<=Math.min(todayUTC,k.s);u+=HRI)n+=dtGet(dtKey(Math.round((u-todayUTC)/HRI))).tilawah||0;return n};
+let khF=null;
+function khHTML(){const k=khS(),r=rmd();
+ if(!k||khF){const F=khF||{t:'r',x:1,h:1},jr=r?Math.round((r.s-todayUTC)/HRI):0,hr=F.t==='r'?(r?r.n-Math.max(0,-jr):30):F.t==='p'?Math.max(1,jr):30,ph=Math.ceil(F.x*604/hr);
+  return `<p class="note" style="margin-top:0">Pilih target, lalu aplikasi menghitung berapa halaman yang perlu dibaca setiap hari. Mushaf ini 604 halaman.</p>`+`<div class="set"><div class="fld"><label for="khT">Waktu</label><select id="khT">${Object.entries(KHR).filter(([a])=>a!=='p'||jr>0).map(([a,b])=>`<option value="${a}"${a===F.t?' selected':''}>${b}</option>`).join('')}</select></div><div class="fld"><label for="khX">Khatam</label><select id="khX">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===F.x?' selected':''}>${n} kali</option>`).join('')}</select></div><div class="fld"><label for="khH">Mulai dari halaman</label><input id="khH" type="number" inputmode="numeric" min="1" max="604" value="${F.h}"></div></div><div class="rmb"><small>Yang perlu dibaca</small><b>${ph} halaman sehari</b><p>Sekitar ${Math.ceil(ph/5)} halaman setiap selesai shalat fardhu.</p></div><button class="fb" data-rm="khsimpan">Mulai target ini</button>${k?'<button class="fb ghost" data-rm="khbatal">Batal</button>':''}`}
+ const T=k.x*604,n=Math.min(T,khTil(k)),sisa=T-n,hr=Math.round((k.s-k.m)/HRI)+1,ke=Math.round((todayUTC-k.m)/HRI)+1,hal=(k.h-1+n)%604+1,nt=dtGet(dtKey(0)).tilawah||0;let ket,atas;
+ if(!sisa){atas='Khatam';ket='Alhamdulillah, target khatam selesai.'}
+ else if(ke<1){atas=`${Math.ceil(T/hr)} halaman sehari`;ket=`Dimulai ${tglU(k.m,{month:'long'})}, ${1-ke} hari lagi.`}
+ else if(ke>hr){atas=`Tersisa ${sisa} halaman`;ket='Waktunya sudah lewat. Bacaan boleh diteruskan dengan target baru.'}
+ else{const sbl=n-nt,pr=Math.ceil((T-Math.min(T,sbl))/(hr-ke+1)),sl=n-Math.round(T*ke/hr);atas=nt>=pr?'Target hari ini tercapai':`${pr-nt} halaman lagi hari ini`;ket=`Hari ke-${ke} dari ${hr}. Target hari ini ${pr} halaman, sudah dibaca ${nt}. ${sl>0?`Lebih cepat ${sl} halaman dari rencana.`:sl<0?`Tertinggal ${-sl} halaman, sudah dibagi ke hari yang tersisa.`:'Sesuai rencana.'}`}
+ return `<div class="rmb"><small>Khatam ${k.x} kali, ${KHR[k.t][0].toLowerCase()+KHR[k.t].slice(1)}</small><b>${atas}</b><div class="rmp" style="--p:${(n/T*100).toFixed(1)}"><i></i></div><small>${n} dari ${T} halaman</small><p>${ket}</p></div>`+
+ (ke>=1&&ke<=hr&&sisa?`<div class="rk">Bacaan hari ini</div><div class="kht"><button data-rm="til:-1" aria-label="Kurangi satu halaman"${nt?'':' disabled'}>−1</button><b>${nt}<small>halaman</small></b><button data-rm="til:1">+1</button><button data-rm="til:5">+5</button><button data-rm="til:20">+1 juz</button></div>`:'')+
+ (sisa?`<button class="fb" data-rm="baca:${hal}">Baca dari halaman ${hal}</button>`:'')+`<button class="fb ghost" data-rm="khubah">Ubah target</button><button class="fb ghost" data-rm="khhapus">Hapus target</button><p class="note">Halaman yang dibaca juga tercatat di Pelacak, begitu pula sebaliknya. Menghapus target tidak menghapus catatan tilawah.</p>`}
+const rmParts=()=>[{l:'Utang puasa',html:qdHTML()},{l:'Imsakiyah',html:rmImsHTML()},{l:'Khatam',html:khHTML()}];
+const rmSub=()=>{const r=rmd();if(!r)return'';const n=Math.round((r.s-todayUTC)/HRI);return n>0?`${n} hari lagi, sekitar ${tglU(r.s,{month:'long',year:'numeric'})}`:`Hari ke-${1-n} Ramadhan ${r.y} H`};
+{const og=openGuide;openGuide=function(k,part){if(k!=='ramadhan')return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;qdF=khF=null;SH={nm:'Persiapan Ramadhan',wk:'subuh',build:rmParts};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
+ $('shT').textContent='Persiapan Ramadhan';$('shS').textContent=rmSub();renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
+/* gambar disiapkan saat tab dibuka supaya menu berbagi langsung terbuka ketika diketuk */
+{const rp=renderPart;renderPart=function(){rp();if(SH.build===rmParts&&PARTS[curPart].l==='Imsakiyah'&&$('sheet').classList.contains('on'))rmGambar()}}
+{const og=openGuide;openGuide=function(k,part){og(k,part);if(k==='ramadhan'&&curPart===1&&!rmFile)rmGambar()}}
+const shUlang=()=>{const y=$('shB').scrollTop;PARTS=SH.build();curPart=Math.min(curPart,PARTS.length-1);renderPart();$('shB').scrollTop=y;try{dtCard()}catch(_){}lastSched=''};
+const qdCatat=u=>{const X=qdS();if(X.b.includes(u)||!qdSisa(X))return false;X.b.push(u);qdW(X);dtSet(dtKey(Math.round((u-todayUTC)/HRI)),'puasa',1);return true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b||b.disabled)return;e.stopPropagation();const[a,v,w]=b.dataset.rm.split(':'),X=qdS();
+ const bentuk=()=>({th:+$('qdTh').value,al:$('qdAl').value,n:+$('qdN').textContent});
+ if(a==='n'){$('qdN').textContent=Math.max(1,Math.min(60,+$('qdN').textContent+ +v));qdF=bentuk();return}
+ if(a==='simpan'){const F=bentuk(),ada=X.u.find(x=>x.th===F.th&&x.al===F.al&&!String(x.id).startsWith('hd'));if(ada)ada.n=Math.min(60,ada.n+F.n);else X.u.push({id:'q'+Date.now().toString(36),...F});X.u.sort((p,q)=>p.th-q.th);qdW(X);qdF=null;shUlang();$('shB').scrollTop=0;kabar('Tersimpan',`Sisa utang puasa ${qdSisa()} hari.`);return}
+ if(a==='hd'){const id='hd'+v,ada=X.u.find(x=>x.id===id);if(ada)ada.n=+w;else X.u.push({id,th:+v,al:'haid',n:+w});X.u.sort((p,q)=>p.th-q.th);qdW(X);shUlang();return}
+ if(a==='hapus'){const x=X.u[+v];if(x&&confirm(`Hapus utang Ramadhan ${x.th} H, ${x.n} hari?`)){X.u.splice(+v,1);qdW(X);shUlang()}return}
+ if(a==='batal'){X.b=X.b.filter(u=>u!==+v);qdW(X);shUlang();return}
+ if(a==='qada'){if(qdCatat(todayUTC)){try{navigator.vibrate?.(15)}catch(_){}shUlang();kabar('Tercatat',`Sisa utang puasa ${qdSisa()} hari.`)}return}
+ if(a==='kota'){closeGuide();view('atur');setTimeout(()=>$('sCity').closest('.fld').scrollIntoView({block:'center'}),80);return}
+ if(a==='bagi'){if(rmFile)berkasBagi(rmFile,['Gambar disimpan','Peramban ini belum bisa berbagi gambar. Kirim dari folder Unduhan atau Galeri.']);return}
+ if(a==='unduh'){if(rmFile)berkasSimpan(rmFile,['Gambar disimpan','Lihat di folder Unduhan atau Galeri.']);return}
+ if(a==='khsimpan'){const r=rmd(),t=$('khT').value,h=Math.max(1,Math.min(604,+$('khH').value||1)),k={t,x:+$('khX').value,h,m:todayUTC,s:todayUTC+29*HRI};if(r&&t==='r'){k.m=r.s;k.s=r.e;k.y=r.y}if(r&&t==='p')k.s=r.s-HRI;LS.set('kh',k);khF=null;shUlang();$('shB').scrollTop=0;return}
+ if(a==='khubah'){const k=khS();khF={t:k.t,x:k.x,h:k.h};shUlang();return}
+ if(a==='khbatal'){khF=null;shUlang();return}
+ if(a==='khhapus'){if(confirm('Hapus target khatam ini?')){LS.set('kh',null);khF=null;shUlang()}return}
+ if(a==='til'){const k=dtKey(0);dtSet(k,'tilawah',Math.max(0,(dtGet(k).tilawah||0)+ +v));shUlang();return}
+ if(a==='baca'){const q=QMETA.p[+v-1];openQuran([q[0],q[1]]);return}},true);
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='qdTgl'){const u=isoU(t.value);if(!(u<todayUTC))return;if(qdLarang(hijriOf(u))){kabar('Tidak bisa dicatat','Tanggal itu bukan hari yang sah untuk puasa qadha.');t.value='';return}if(qdCatat(u)){shUlang();kabar('Tercatat',`Sisa utang puasa ${qdSisa()} hari.`)}else kabar('Sudah ada','Tanggal itu sudah tercatat.');return}
+ if(/^(qdTh|qdAl)$/.test(t.id)){qdF={th:+$('qdTh').value,al:$('qdAl').value,n:+$('qdN').textContent};return}
+ if(/^(khT|khX|khH)$/.test(t.id)){khF={t:$('khT').value,x:+$('khX').value,h:Math.max(1,Math.min(604,+$('khH').value||1))};shUlang();return}
+ if(t.dataset.hdj!=null){const A=hdSemua();A[+t.dataset.hdj][2]=t.value;LS.set('hd',A);shUlang();return}
+ if(t.dataset.hdt){const[i,j]=t.dataset.hdt.split(':').map(Number),A=hdSemua(),x=A[i],u=isoU(t.value);if(!x)return;const m=j?x[0]:u,s=j?(isNaN(u)?null:u):x[1];
+  if(isNaN(m)||m>todayUTC||s!=null&&(s<m||s>todayUTC)||s==null&&A.some((y,n)=>n!==i&&y[1]==null)){kabar('Tanggal belum sesuai','Hari terakhir tidak boleh sebelum tanggal mulai atau setelah hari ini.');shUlang();return}x[0]=m;x[1]=s;LS.set('hd',A);shUlang()}});
+/* Mode haid */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-hd]');if(!b)return;e.stopPropagation();const[a,v]=b.dataset.hd.split(':'),A=hdSemua(),i=A.findIndex(x=>x[1]==null);
+ if(a==='h'||a==='n'){if(i<0)A.push([todayUTC,null,a])}
+ else if(a==='henti'||a==='kemarin'){if(i>=0)A[i][1]=Math.max(A[i][0],todayUTC-(a==='kemarin'?HRI:0))}
+ else if(a==='riwayat'){curPart=PARTS.findIndex(p=>p.l==='Haid');renderPart();$('shB').scrollTop=0;return}
+ else if(a==='lama')A.push([todayUTC-HRI,todayUTC-HRI,'h']);
+ else if(a==='hapus'){if(!confirm('Hapus catatan ini?'))return;A.splice(+v,1)}
+ LS.set('hd',A);shUlang()},true);
+$('sTest').closest('.fld').insertAdjacentHTML('beforebegin',`<div class="fld"><label for="sHd">Mode haid di Pelacak<small>Hari haid dan nifas tidak memutus hari beruntun</small></label><input id="sHd" class="tog" type="checkbox"></div>`);
+$('sHd').checked=!!st.hdOn;$('sHd').onchange=e=>{st.hdOn=e.target.checked;save();dtCard()};
+/* pengingat di Beranda: 60 hari sebelum dan selama Ramadhan */
+{const ot=renderToday;renderToday=function(now){ot(now);const r=rmd();if(!r)return;const n=Math.round((r.s-todayUTC)/HRI),s=qdSisa();if(n>60)return;
+ const d=n>0?(s?`Utang puasa ${s} hari. Ketuk untuk mencatat qadha`:'Utang puasa, jadwal imsakiyah, dan target khatam'):'Jadwal imsakiyah dan target khatam';
+ $('today').insertAdjacentHTML('beforeend',`<button class="tc${s&&n>0?' hot':''}" data-open="ramadhan${n>0?'':':Khatam'}"><span class="ic">🌙</span><span><b>${n>0?`Ramadhan ${n} hari lagi`:`Ramadhan hari ke-${1-n}`}</b><small>${d}</small></span><i>›</i></button>`)}}
+
+/* ===== Cadangan data: simpan ke berkas dan pulihkan ===== */
+const CDP='jsw.',cdKunci=()=>Object.keys(localStorage).filter(k=>k.startsWith(CDP)&&k!=='jsw.sblm');
+const cdIsi=()=>{const o={};for(const k of cdKunci())o[k.slice(4)]=JSON.parse(localStorage.getItem(k));return o};
+const cdHitung=o=>({p:Object.keys(o).filter(k=>k.startsWith('dt.')).length,d:((o.st||{}).pk||[]).length,b:Object.keys((o.st||{}).qBm||{}).length});
+const cdRing=o=>{const h=cdHitung(o);return `${h.p} hari catatan Pelacak, ${h.d} paket doa, ${h.b} pembatas Al-Qur'an`};
+function cdBerkas(txt){const d=new Date(),n=`muslim-deeper-cadangan-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;return new File([JSON.stringify({app:'muslim-deeper',versi:1,dibuat:d.toISOString(),data:cdIsi()})],n+(txt?'.txt':'.json'),{type:txt?'text/plain':'application/json'})}
+/* isi berkas dari luar ditampilkan sebagai teks doa, jadi tag dan atribut yang bisa menjalankan kode ditolak */
+const cdBahaya=v=>typeof v==='string'?/<\s*\/?\s*(?!\/?(?:b|i|u|em|strong|small|br|p|ul|ol|li|span)\b)[a-z!]|<[^>]*[\s\/"']on[a-z]+\s*=|<[^>]*(?:style|href|src)\s*=|["'\s]on[a-z]+\s*=|javascript:/i.test(v):v&&typeof v==='object'?Object.entries(v).some(([k,x])=>k==='__proto__'||cdBahaya(k)||cdBahaya(x)):false;
+function cdBaca(t){let j;try{j=JSON.parse(t)}catch(e){throw new Error('Berkas ini bukan cadangan Muslim Deeper.')}
+ if(!j||j.app!=='muslim-deeper'||!j.data||typeof j.data!=='object'||Array.isArray(j.data))throw new Error('Berkas ini bukan cadangan Muslim Deeper.');
+ if(j.versi>1)throw new Error('Cadangan ini dibuat oleh versi aplikasi yang lebih baru. Perbarui aplikasi dulu.');
+ if(!j.data.st||typeof j.data.st!=='object'||!Object.keys(j.data).every(k=>/^[\w.,-]{1,60}$/.test(k))||cdBahaya(j.data))throw new Error('Isi berkas rusak atau sudah diubah, jadi tidak dipulihkan.');return j}
+function cdTulis(o){const lama=cdKunci().map(k=>[k,localStorage.getItem(k)]);try{lama.forEach(([k])=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(CDP+k,JSON.stringify(o[k]))}
+ catch(e){cdKunci().forEach(k=>localStorage.removeItem(k));lama.forEach(([k,v])=>localStorage.setItem(k,v));throw new Error('Penyimpanan perangkat penuh. Data lama tetap utuh.')}}
+document.querySelector('#v-atur .note').insertAdjacentHTML('beforebegin',`<div class="sgl">Cadangan data</div><div class="set" id="cdSet"><div class="cdb"><p>Pelacak, pembatas Al-Qur'an, paket doa, utang puasa, dan pengaturan hanya tersimpan di perangkat ini. Simpan cadangannya sebelum ganti HP atau menghapus data peramban.</p><button class="fb" data-cd="simpan">Simpan cadangan</button><button class="fb ghost" data-cd="kirim">Kirim cadangan ke HP lain</button><button class="fb ghost" data-cd="pilih">Pulihkan dari berkas</button><input type="file" id="cdF" accept=".json,.txt,application/json,text/plain" hidden><small id="cdT"></small><div id="cdK" role="status"></div></div></div>`);
+let cdJ=null;
+function cdKet(){const t=LS.get('cdT',0);$('cdT').textContent=t?`Cadangan terakhir ${new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeStyle:'short'}).format(t)}.`:'Belum pernah dicadangkan.';
+ $('cdK').innerHTML=cdJ?`<b>Pulihkan cadangan ${new Intl.DateTimeFormat('id-ID',{dateStyle:'long'}).format(new Date(cdJ.dibuat)||0)}?</b><p>Isinya ${cdRing(cdJ.data)}.</p><p>Data di perangkat ini akan diganti: ${cdRing(cdIsi())}.</p><button class="fb" data-cd="ya">Ganti dengan cadangan ini</button><button class="fb ghost" data-cd="tidak">Batal</button>`:localStorage.getItem('jsw.sblm')?'<button class="fb ghost" data-cd="urung">Kembalikan data sebelum pemulihan</button>':''}
+$('cdSet').addEventListener('click',async e=>{const b=e.target.closest('[data-cd]');if(!b)return;const a=b.dataset.cd;
+ try{
+  if(a==='simpan'||a==='kirim'){const ok=['Cadangan disimpan','Berkasnya ada di folder Unduhan. Simpan juga di Google Drive atau kirim ke HP lain.'];if(await(a==='simpan'?berkasSimpan(cdBerkas(),ok):berkasBagi(cdBerkas(true),ok))){LS.set('cdT',Date.now());cdKet()}}
+  else if(a==='pilih'){$('cdF').value='';$('cdF').click()}
+  else if(a==='tidak'){cdJ=null;cdKet()}
+  else if(a==='ya'){const lama=JSON.stringify(cdIsi());cdTulis(cdJ.data);try{localStorage.setItem('jsw.sblm',lama)}catch(_){}location.reload()}
+  else if(a==='urung'){if(!confirm('Kembalikan data sebelum pemulihan? Data yang sekarang akan diganti.'))return;cdTulis(JSON.parse(localStorage.getItem('jsw.sblm')));localStorage.removeItem('jsw.sblm');location.reload()}
+ }catch(x){kabar('Belum berhasil',esc(x.message))}});
+$('cdF').onchange=async()=>{const f=$('cdF').files[0];if(!f)return;try{if(f.size>8e6)throw new Error('Berkas ini terlalu besar untuk sebuah cadangan.');cdJ=cdBaca(await f.text());if(isNaN(new Date(cdJ.dibuat)))cdJ.dibuat=new Date().toISOString()}catch(x){cdJ=null;kabar('Tidak bisa dipulihkan',esc(x.message))}cdKet();if(cdJ)$('cdK').scrollIntoView({block:'center'})};
+cdKet();
+/* minta peramban tidak menghapus data saat ruang HP menipis */
+try{navigator.storage?.persist?.().catch?.(()=>{})}catch(_){}
+document.body.insertAdjacentHTML('beforeend',`<style>
+.rmb{padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}.rmb>small{display:block;color:var(--soft);font-size:13px}.rmb>b{display:block;font-size:26px;line-height:1.25;margin:2px 0 4px}.rmb p{margin:8px 0 12px;font-size:15px;line-height:1.5}.rmb p:last-child{margin-bottom:0}.rmb .fb{margin:0}.fb:disabled{opacity:.55}
+.rmp{height:10px;border-radius:99px;background:rgba(var(--fg),.16);overflow:hidden;margin:8px 0 6px}.rmp i{display:block;height:100%;width:calc(var(--p)*1%);background:var(--mint);border-radius:99px}
+.rmt{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:14px;font-weight:600}
+#shB input[type=date],#shB .set select,#shB .set input[type=number],.hdr select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--fg),.08);color:var(--ink);font:inherit;font-size:16px;padding:6px 10px}html:not(.lt) #shB input[type=date]{color-scheme:dark}
+#shB .set .dtn button{width:44px;height:44px}#shB .set input[type=number]{width:96px}
+.rmr{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:8px 8px 8px 16px;border-top:1px solid var(--line)}.rmr:first-child{border-top:0}.rmr b{display:block;font-size:15px}.rmr small{font-size:13px;color:var(--soft)}.rmr em{font-style:normal;font-weight:800}.rmr button,.hdr button{width:44px;height:44px}.rmr .ik,.hdr button .ik{width:22px;height:22px}
+.rmc{display:flex;flex-wrap:wrap;gap:8px}.rmc button{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--ink)}.rmc span{color:var(--soft)}
+.rmg{display:grid;gap:8px}.rmg .fb{margin:0}
+.rmh{text-align:center;margin:4px 0 10px}.rmh b{display:block;font-size:18px}.rmh small{font-size:13px;color:var(--soft)}
+.rmw{border-radius:16px;border:1px solid var(--line);overflow-x:auto;background:var(--card);margin:0 -8px}.rmtb{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}.rmtb th{padding:10px 2px;font-size:12px;background:rgba(var(--fg),.1)}.rmtb td{padding:8px 2px;border-top:1px solid var(--line)}.rmtb td:nth-child(3),.rmtb td:nth-child(7){font-weight:800;color:var(--gold)}.rmtb .kini td{background:var(--gold);color:var(--dark);font-weight:800}
+.rmk{margin:14px 0}
+.kht{display:grid;grid-template-columns:1fr 1.3fr 1fr 1fr 1.3fr;gap:8px;align-items:center;margin-bottom:14px}.kht b{text-align:center;font-size:24px;line-height:1.1}.kht small{display:block;font-size:12px;font-weight:600;color:var(--soft)}.kht button{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:800;color:var(--ink)}.kht button:disabled{opacity:.4}
+.hdk{padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin:0 0 10px}.hdk>b{display:block;font-size:15px}.hdk>small{display:block;font-size:13px;color:var(--soft);margin-top:2px}.hdk .hdw{color:var(--ink);font-weight:700;margin-top:6px}.hdb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hdb button{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:rgba(var(--fg),.08);font-size:14px;font-weight:700;color:var(--ink)}.hdl{min-height:44px;padding:0;font-size:14px;font-weight:700;color:var(--gold)}
+.hdr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}.hdr button{justify-self:end}.hdr label{font-size:13px;font-weight:700;min-width:0}.hdr input{display:block;width:100%;margin-top:4px}
+html.lt .fb.ghost{background:var(--card)!important;border:1.5px solid var(--line)!important;color:var(--ink)!important;box-shadow:none!important}html.lt .tog:not(:checked){background:rgba(24,28,52,.34)!important}
+.dti.lbr{opacity:.62;border-style:dashed}
+.cdb{padding:14px 16px;display:grid;gap:10px}.cdb p{margin:0;font-size:14px;line-height:1.5;color:var(--soft)}.cdb .fb{margin:0}.cdb small{font-size:13px;color:var(--soft)}#cdK{display:grid;gap:10px}#cdK:empty{display:none}#cdK b{font-size:15px}
+@media (min-width:700px){.rmtb{font-size:15px}.rmg{grid-template-columns:repeat(3,1fr)}}
 </style>`);
 
 renderBelajar();
