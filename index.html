@@ -5155,7 +5155,41 @@ function alHitung(now,hari=30){const X=alSet();if(!X.on)return[];const p=parts(n
    const e=E.find(e=>e.k===k),j=k==='dzuhur'&&jum?'Dzuhur / Jumat':nm,s=k==='tahajud'||k==='dhuha';
    if(pra&&!s)T(e.t-pra*MIN,`${j} ${pra} menit lagi`,`Masuk pukul ${hm(e.t,L.tz)}, ${L.n}.`,'n');
    T(e.t,`${j} · ${hm(e.t,L.tz)}`,s?(k==='dhuha'?'Waktu utama shalat Dhuha.':'Sepertiga malam terakhir sudah masuk.'):`Waktu ${j} untuk ${L.n} sudah masuk.`,m)}}
+ for(const u of kfJumat(now,hari)){if(!kfOn()||kfSelesai(u))continue;let t=kfWaktu(u);
+  /* pemberitahuan baru menggantikan yang lama di HP, jadi beri jarak dari pengingat shalat agar adzan tidak tertimpa */
+  for(let b=1;b;){b=0;for(const x of A)if(Math.abs(x[0]-t)<10*MIN){t=x[0]+10*MIN;b=1}}
+  T(t,...kfTeks(u),'n')}
  A.sort((a,b)=>a[0]-b[0]);if(A.length)A.push([A[A.length-1][0]+30*MIN,'Buka Muslim Deeper sebentar','Jadwal pengingat perlu diperbarui agar shalat berikutnya tetap diingatkan.','n']);return A}
+
+/* ===== Al-Kahfi hari Jumat: kartu di Beranda dan pemberitahuan =====
+   st.kfOff mati, st.kfJ jam ('m' = malam Jumat); LS kf = Jumat yang sudah selesai dibaca, kfK = Jumat yang sudah dikabarkan. u = hari Jumat (UTC). */
+const kfOn=()=>!st.kfOff,kfJam=()=>st.kfJ||'8',kfSelesai=u=>LS.get('kf',0)===u,kfTgl=u=>{const d=new Date(u);return[d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
+const kfMagrib=u=>events(...kfTgl(u),L).find(e=>e.k==='maghrib').t;
+function kfJumat(now,hari){const p=parts(now,L.tz),u=Date.UTC(p.y,p.m-1,p.d),A=[];for(let d=0;d<hari;d++)if(new Date(u+d*HRI).getUTCDay()===5)A.push(u+d*HRI);return A}
+function kfWaktu(u){if(kfJam()==='m')return kfMagrib(u-HRI)+15*MIN;const s=events(...kfTgl(u),L).find(e=>e.k==='subuh').t,p=parts(s,L.tz);return s-((p.h*60+p.mi)*60+p.s)*1000-s%1000+kfJam()*60*MIN}
+/* saat haid atau nifas yang masih berlangsung, yang diingatkan shalawat, bukan tilawah */
+const kfHaid=u=>hdPada(u)||!!st.hdOn&&u<todayUTC+7*HRI&&hdSemua().some(x=>x[1]==null);
+const kfTeks=u=>kfHaid(u)?['Hari Jumat, perbanyak shalawat','Sedang libur tilawah, jadi isi hari ini dengan shalawat dan dzikir.']:['Waktunya membaca Al-Kahfi',`Sunnah dibaca pada malam atau hari Jumat, sampai Maghrib ${hm(kfMagrib(u),L.tz)}.`];
+/* Jumat yang sedang berjalan: sejak Maghrib hari Kamis sampai Maghrib hari Jumat */
+function kfKini(now){const u=kfJumat(now,2)[0];return u&&now>=kfMagrib(u-HRI)&&now<kfMagrib(u)?u:0}
+{const ot=renderToday;renderToday=function(now){ot(now);const u=kfOn()&&kfKini(now);if(!u)return;const hd=kfHaid(u),s=!hd&&kfSelesai(u),sp=hm(kfMagrib(u),L.tz);
+ $('today').insertAdjacentHTML('afterbegin',hd?`<button class="tc hot" data-dtgo2="@ts:5"><span class="ic">📿</span><span><b>Perbanyak shalawat</b><small>Amalan Jumat saat libur tilawah, sampai Maghrib ${sp}</small></span><i>›</i></button>`:
+ `<div class="tc kfc${s?'':' hot'}"><span class="ic">📖</span><button data-qgo="18:1"><b>${s?'Al-Kahfi sudah dibaca':'Baca Surat Al-Kahfi'}</b><small>${s?'Ketuk untuk membuka lagi':`Amalan Jumat, sampai Maghrib ${sp}`}</small></button><button class="kfs" data-kf="${u}" aria-pressed="${s}">${s?'Batalkan':'Selesai'}</button></div>`)}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kf]');if(!b)return;const u=+b.dataset.kf;LS.set('kf',kfSelesai(u)?0:u);renderToday(Date.now());alKirim()});
+/* tanpa aplikasi Android, pemberitahuan hanya bisa muncul selama halaman terbuka: tepat waktunya, atau saat pertama dibuka sesudahnya */
+function kfCek(){const now=Date.now(),u=kfOn()&&kfKini(now);if(!u||kfSelesai(u)||LS.get('kfK',0)===u||APP&&alSet().on)return;const t=kfWaktu(u);if(now<t)return;LS.set('kfK',u);const[j,i]=kfTeks(u);
+ if(st.snd&&now-t<MIN)beep();kabar(j,i);
+ try{if(!APP&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(j,{body:i,tag:'kf',icon:'icons/icon-192-v2.png'}))}catch(e){}}
+setTimeout(kfCek,2500);setInterval(kfCek,20e3);
+$('sSnd').closest('.set').insertAdjacentHTML('afterend',`<div class="sgl">Al-Kahfi hari Jumat</div><div class="set" id="kfSet"><div class="fld"><label for="kfOn">Pengingat membaca Al-Kahfi<small>Kartu di Beranda dan pemberitahuan tiap Jumat</small></label><input id="kfOn" class="tog" type="checkbox"></div><div class="fld"><label for="kfJ">Waktu pemberitahuan<small>Digeser sedikit bila bersamaan dengan waktu shalat</small></label><select id="kfJ"><option value="m">Malam Jumat, usai Maghrib</option>${[6,8,10,14,16].map(j=>`<option value="${j}">Jumat ${pad(j)}.00</option>`).join('')}</select></div><div class="cdb" id="kfKet"></div></div>`);
+function kfAtur(){$('kfOn').checked=kfOn();$('kfJ').value=kfJam();$('kfJ').disabled=!kfOn();const z=!APP&&window.Notification&&Notification.permission==='default';
+ $('kfKet').innerHTML=APP?(alSet().on?'<p>Pemberitahuan tetap muncul walau aplikasi tertutup.</p>':'<p>Supaya muncul juga saat aplikasi tertutup, nyalakan "Pengingat waktu shalat" di bagian Pengingat saat aplikasi tertutup.</p>'):
+ `<p>Di peramban, pemberitahuan muncul saat Muslim Deeper sedang terbuka. Supaya muncul juga saat tertutup, pakai aplikasi Android.</p>${z?'<button class="fb" id="kfIz" type="button">Izinkan notifikasi</button>':''}`;$('kfKet').hidden=!kfOn()}
+$('kfSet').addEventListener('change',()=>{st.kfOff=!$('kfOn').checked;st.kfJ=$('kfJ').value;save();kfAtur();renderToday(Date.now())});
+$('kfSet').addEventListener('click',async e=>{if(e.target.id!=='kfIz')return;try{await Notification.requestPermission()}catch(_){}notS();kfAtur()});
+{const ov=view;view=function(v){if(v==='atur')kfAtur();return ov.apply(this,arguments)}}
+document.addEventListener('change',e=>{if(e.target.id==='alOn')kfAtur()});kfAtur();
+document.body.insertAdjacentHTML('beforeend','<style>.kfc>button{text-align:left;min-width:0;min-height:44px}.kfc>.kfs{padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:13px;font-weight:700;text-align:center}#kfJ{max-width:190px}</style>');
 let alKirimT=0,alAkhir='';
 function alKirim(){if(!APP)return;clearTimeout(alKirimT);alKirimT=setTimeout(()=>{try{const s=JSON.stringify(alHitung(Date.now()));if(s!==alAkhir&&APP.jadwal(s))alAkhir=s}catch(e){console.error(e)}},400)}
 if(APP){
@@ -5220,7 +5254,7 @@ document.body.insertAdjacentHTML('beforeend',`<style>.skb h3{margin:0 0 6px;font
 
 /* ===== Pengaturan per bagian: ditutup semua, satu yang diketuk saja yang terbuka =====
    Harus sesudah semua modul yang menambah .sgl + .set ke #v-atur. Bagian baru otomatis ikut; ikon dan keterangannya di AGK. */
-const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, atau ikut tema'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
+const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, atau ikut tema'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
 const agHTML=(id,n,ik,d,isi)=>`<div class="ag"><button class="agh" type="button" aria-expanded="false" aria-controls="${id}"><span class="ic">${ikon(ik)}</span><span><b>${n}</b><small>${d}</small></span><i aria-hidden="true">›</i></button><div class="agb" id="${id}" hidden>${isi}</div></div>`;
 /* membuka satu bagian dan menutup yang lain di halaman yang sama; g kosong = tutup semua di halaman v */
 function agBuka(g,v){(g?g.closest('.view'):$(v||'v-atur')).querySelectorAll('.ag').forEach(x=>{const b=x===g;x.classList.toggle('op',b);x.firstElementChild.setAttribute('aria-expanded',b);x.lastElementChild.hidden=!b})}
