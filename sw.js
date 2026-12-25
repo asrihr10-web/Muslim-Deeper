@@ -1,5 +1,5 @@
 /* Muslim Deeper — cache untuk pemakaian offline */
-const V='md-v179',CORE=['./','index.html','manifest.webmanifest','icons/logo.png','icons/icon-192-v2.png','icons/icon-512-v2.png','icons/apple-touch-icon-v2.png','data/quran-v2.json','data/mushaf-v4.json','data/mushaf-id.json','data/kitab-jalalain.json','data/kitab-ibnukatsir.json','data/kitab-safinah.json','data/kitab-fathulqarib.json','data/kitab-fathulmuin.json','data/kitab-minhaj.json','data/kitab-tuhfah.json','fonts/lpmq.woff2','fonts/sch-400.woff2','fonts/sch-700.woff2','fonts/amiri-quran.woff2','fonts/pjs-latin.woff2','fonts/pjs-latinext.woff2'];
+const V='md-v180',CORE=['./','index.html','manifest.webmanifest','icons/logo.png','icons/icon-192-v2.png','icons/icon-512-v2.png','icons/apple-touch-icon-v2.png','data/quran-v2.json','data/mushaf-v4.json','data/mushaf-id.json','data/kitab-jalalain.json','data/kitab-ibnukatsir.json','data/kitab-safinah.json','data/kitab-fathulqarib.json','data/kitab-fathulmuin.json','data/kitab-minhaj.json','data/kitab-tuhfah.json','fonts/lpmq.woff2','fonts/sch-400.woff2','fonts/sch-700.woff2','fonts/amiri-quran.woff2','fonts/pjs-latin.woff2','fonts/pjs-latinext.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>Promise.allSettled(CORE.map(u=>c.add(new Request(u,{cache:'no-cache'}))))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('md-v')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
@@ -10,3 +10,5 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  e.respondWith(static_?caches.match(r).then(m=>m||fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(r,c));return res})):
   /* halaman selalu dicek ke server, tidak memakai simpanan browser (GitHub Pages: 10 menit) */
   fetch(r.url,{cache:'no-cache',credentials:'same-origin'}).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(r,c));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
+/* mengetuk pemberitahuan membuka aplikasi */
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(c=>c.length?c[0].focus():self.clients.openWindow('./')))});
