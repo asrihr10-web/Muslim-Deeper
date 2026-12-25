@@ -559,6 +559,7 @@ const REF={
  ad1271:["Sunnah rawatib","HR. Abu Dawud no. 1271; at-Tirmidzi no. 430","«Semoga Allah merahmati orang yang shalat 4 rakaat sebelum Ashar.»"],
  b1183:["Sunnah rawatib","HR. al-Bukhari no. 1183","«Shalatlah sebelum Maghrib… bagi siapa yang mau.»"],
  t431:["Sunnah rawatib","HR. at-Tirmidzi no. 431","Al-Kafirun dan al-Ikhlas pada dua rakaat sesudah Maghrib."],
+ b912:["Adzan Jumat","HR. al-Bukhari no. 912","as-Sa'ib bin Yazid: pada masa Nabi ﷺ, Abu Bakar, dan Umar, adzan Jumat dikumandangkan saat imam duduk di atas mimbar. Ketika jamaah makin banyak, Utsman menambah adzan sebelumnya."],
  jumat:["Sunnah rawatib","HR. Muslim no. 881; al-Bukhari no. 937","Ba'diyah Jumat 4 rakaat (Muslim) atau 2 rakaat di rumah (Bukhari)."],
  t586:["Dhuha","HR. at-Tirmidzi no. 586","Subuh berjamaah, berdzikir hingga matahari terbit, lalu shalat dua rakaat: pahala seperti haji dan umrah yang sempurna."],
  m720:["Dhuha","HR. Muslim no. 720","Sedekah setiap persendian tercukupi dengan dua rakaat Dhuha."],
@@ -2271,7 +2272,7 @@ const BIL=[
 const NIAT_JUM={h:"Lafal niat (makmum)",ar:"أُصَلِّيْ فَرْضَ الْجُمُعَةِ رَكْعَتَيْنِ مَأْمُوْمًا لِلّٰهِ تَعَالَى",la:"Ushallî fardlal jumu‘ati rak‘ataini ma’mûman lillâhi ta‘âlâ.",id:"Saya niat sholat fardhu Jumat dua rakaat sebagai makmum karena Allah Ta‘ala. (Imam mengganti «ma’mûman» dengan «imâman».)"};
 function jumatParts(){return [
  {l:'Ringkasan',html:intro(`<p><b>Sholat Jumat</b> wajib bagi laki-laki muslim, baligh, berakal, merdeka, sehat, dan mukim. Menggantikan Dzuhur, dua rakaat berjamaah, didahului dua khutbah.</p><p><b>Syarat sah</b> (mazhab Syafi'i): dikerjakan di waktu Dzuhur, di wilayah pemukiman, berjamaah minimal 40 orang yang wajib Jumat, dan didahului dua khutbah.</p><p><b>Rukun khutbah</b>: memuji Allah, shalawat kepada Nabi ﷺ, wasiat takwa (di kedua khutbah), membaca ayat Al-Qur'an (di salah satunya), dan doa untuk kaum mukminin (di khutbah kedua).</p>`,["q629","safinah","taqrib"])},
- {l:'Adab',html:intro(`<p><b>Sunnah hari Jumat</b>: mandi Jumat, memotong kuku, memakai pakaian terbaik (utama putih) dan wewangian, datang lebih awal, sholat tahiyyatul masjid, memperbanyak shalawat dan membaca Surat al-Kahfi.</p><p><b>Saat khutbah</b>: diam dan mendengarkan; tidak berbicara, termasuk menegur orang lain.</p>`,["b934","jumat"])+`<button class="fb" data-qgo="18:1">📖 Baca Surat al-Kahfi</button>`},
+ {l:'Adab',html:intro(`<p><b>Sunnah hari Jumat</b>: mandi Jumat, memotong kuku, memakai pakaian terbaik (utama putih) dan wewangian, datang lebih awal, sholat tahiyyatul masjid, memperbanyak shalawat dan membaca Surat al-Kahfi.</p><p><b>Saat khutbah</b>: diam dan mendengarkan; tidak berbicara, termasuk menegur orang lain.</p>`,["b934","jumat"])+intro(`<p><b>Dua adzan Jumat</b>: di Indonesia umumnya adzan pertama dikumandangkan saat masuk waktu Dzuhur, dan adzan kedua setelah khatib naik mimbar. Di Masjidil Haram adzan pertama lebih awal, sekitar 30 menit sebelum masuk waktu.</p>`,["b912"])+`<button class="fb" data-qgo="18:1">📖 Baca Surat al-Kahfi</button>`},
  {l:'Bilal',html:intro(`<p><b>Bacaan bilal (muraqqi)</b> sebagaimana umum di masjid-masjid NU, berurutan dari sebelum khatib naik mimbar hingga iqamah.</p>`,["bilalNU"])+readList(BIL,'x')},
  {l:'Sholat',steps:steps({n:2,niat:NIAT_JUM,fard:1}),pre:intro(`<p><b>2 rakaat berjamaah.</b> Sunnah bagi imam membaca al-Jumu'ah & al-Munafiqun, atau al-A'la & al-Ghasyiyah.</p>`,["m877"])},
  {l:'Setelah',html:intro(`<p>Bacalah wirid setelah Jumat (al-Fatihah, al-Ikhlas, al-Mu'awwidzatain masing-masing 7×), lalu sholat ba'diyah Jumat 4 rakaat (dua kali salam) atau 2 rakaat di rumah.</p>`,["jumat"])+`<button class="fb" data-open="wh:Setelah Jumat">🌙 Wirid setelah Jumat</button>`}]}
@@ -5181,8 +5182,9 @@ function alHitung(now,hari=30){const X=alSet();if(!X.on)return[];const p=parts(n
   for(const[k,nm]of ALK){let m=alMode(k);if(m==='-')continue;if(m==='z')m=adz(k);
    if(k==='bangun'||k==='a1'||k==='imsak'){const ta=sb.t-a1Min()*MIN,t=k==='bangun'?wkTime(sb):k==='a1'?ta:sb.t-imMin()*MIN;T(t,k==='bangun'?'Waktunya bangun':`${nm} · ${hm(t,L.tz)}`,k==='bangun'?`Adzan awal ${hm(ta,L.tz)}, Subuh ${hm(sb.t,L.tz)}. Waktunya tahajud dan sahur.`:k==='a1'?`Subuh ${hm(sb.t,L.tz)}. Waktunya tahajud, sahur, dan istighfar.`:`Subuh ${hm(sb.t,L.tz)}. Segera akhiri sahur dan pastikan sudah berniat.`,k==='bangun'?'b':m);continue}
    const e=E.find(e=>e.k===k),j=k==='dzuhur'&&jum?'Dzuhur / Jumat':nm,s=k==='tahajud'||k==='dhuha';
-   if(pra&&!s)T(e.t-pra*MIN,`${j} ${pra} menit lagi`,`Masuk pukul ${hm(e.t,L.tz)}, ${L.n}.`,'n');
-   T(e.t,`${j} · ${hm(e.t,L.tz)}`,s?(k==='dhuha'?'Waktu utama shalat Dhuha.':'Sepertiga malam terakhir sudah masuk.'):`Waktu ${j} untuk ${L.n} sudah masuk.`,m)}}
+   if(pra&&!s&&!(jum&&k==='dzuhur'&&j1Min()&&Math.abs(pra-j1Min())<10))T(e.t-pra*MIN,`${j} ${pra} menit lagi`,`Masuk pukul ${hm(e.t,L.tz)}, ${L.n}.`,'n');
+   T(e.t,`${j} · ${hm(e.t,L.tz)}`,s?(k==='dhuha'?'Waktu utama shalat Dhuha.':'Sepertiga malam terakhir sudah masuk.'):`Waktu ${j} untuk ${L.n} sudah masuk.`+(k==='dzuhur'&&jum&&!j1Min()?' Adzan kedua setelah khatib naik mimbar.':''),m)}
+  if(jum&&j1Min()&&!kfHaid(Date.UTC(h[0],h[1]-1,h[2]))){const z=E.find(e=>e.k==='dzuhur'),m=j1Mode();T(j1Waktu(z),...j1Teks(z),m==='z'?adz('dzuhur'):m)}}
  for(const u of kfJumat(now,hari)){if(!kfOn()||kfSelesai(u))continue;let t=kfWaktu(u);
   /* pemberitahuan baru menggantikan yang lama di HP, jadi beri jarak dari pengingat shalat agar adzan tidak tertimpa */
   for(let b=1;b;){b=0;for(const x of A)if(Math.abs(x[0]-t)<10*MIN){t=x[0]+10*MIN;b=1}}
@@ -5218,6 +5220,32 @@ $('kfSet').addEventListener('click',async e=>{if(e.target.id!=='kfIz')return;try
 {const ov=view;view=function(v){if(v==='atur')kfAtur();return ov.apply(this,arguments)}}
 document.addEventListener('change',e=>{if(e.target.id==='alOn')kfAtur()});kfAtur();
 document.body.insertAdjacentHTML('beforeend','<style>.kfc>button{text-align:left;min-width:0;min-height:44px}.kfc>.kfs{padding:0 14px;border-radius:999px;border:1px solid currentColor;font-size:13px;font-weight:700;text-align:center}#kfJ{max-width:190px}</style>');
+
+/* ===== Adzan pertama Jumat =====
+   st.j1 menit sebelum Dzuhur, 0 = saat masuk Dzuhur, kosong = kebiasaan setempat: di Indonesia saat masuk Dzuhur, di Makkah dan Madinah sekitar 30 menit sebelumnya (perkiraan, bukan jadwal resmi).
+   st.j1b bunyi di aplikasi Android. Bila 0, cukup pengingat Dzuhur / Jumat yang biasa. */
+const j1Haram=()=>[[21.4225,39.8262],[24.4672,39.6111]].some(([a,b])=>Math.abs(L.lat-a)<.25&&Math.abs(L.lng-b)<.25),j1Min=()=>st.j1==null?(j1Haram()?30:0):+st.j1,j1Mode=()=>st.j1b==='z'&&!adBisa()?'a':st.j1b||'n',
+ j1Waktu=z=>z.t-j1Min()*MIN,j1Teks=z=>[`Adzan pertama Jumat · ${hm(j1Waktu(z),L.tz)}`,`Dzuhur masuk ${hm(z.t,L.tz)}, ${j1Min()} menit lagi. Waktunya bersiap dan berangkat ke masjid.`],
+ j1Dz=()=>fri&&j1Min()?EV.find(e=>e.k==='dzuhur'&&e.ymd===todayK):null;
+{const os=schedHTML;schedHTML=function(now,cur,nxt){const h=os(now,cur,nxt),z=j1Dz(),i=z?h.indexOf('data-k="dzuhur"'):-1;if(i<0)return h;const j=h.lastIndexOf('<button',i);
+ return h.slice(0,j)+`<button class="it i" data-k="jumat"><span class="st"></span><span class="ic">🕌</span><span><span class="n">Adzan pertama Jumat</span><span class="k">Jumat</span></span><span class="t">${hm(j1Waktu(z),L.tz)}<small>${j1Min()} mnt sblm Dzuhur</small></span><span class="d">Bersiap dan berangkat ke masjid</span></button>`+h.slice(j)}}
+{const ot=renderToday;renderToday=function(now){ot(now);const z=j1Dz();if(!z||now<j1Waktu(z)||now>=z.t||kfHaid(todayUTC))return;
+ $('today').insertAdjacentHTML('afterbegin',`<button class="tc hot" data-open="jumat:Adab"><span class="ic">🕌</span><span><b>Adzan pertama Jumat sudah masuk</b><small>Bersiap ke masjid, Dzuhur masuk ${hm(z.t,L.tz)}</small></span><i>›</i></button>`)}}
+let j1Bunyi=0;
+/* tanpa aplikasi Android, hanya saat halaman terbuka */
+function j1Cek(){const now=Date.now(),z=j1Dz();if(!z||APP&&alSet().on||kfHaid(todayUTC))return;const t=j1Waktu(z);if(now<t||now-t>=MIN||j1Bunyi===t)return;j1Bunyi=t;const[j,i]=j1Teks(z);
+ if(st.snd)beep();kabar(j,i);
+ try{if(!APP&&window.Notification&&Notification.permission==='granted'&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(j,{body:i,tag:'j1',icon:'icons/icon-192-v2.png'}))}catch(e){}}
+setInterval(j1Cek,10e3);
+$('kfSet').insertAdjacentHTML('afterend',`<div class="sgl">Adzan pertama Jumat</div><div class="set" id="j1Set"><div class="fld"><label for="j1">Waktu adzan pertama</label><select id="j1"><option value="">Ikuti lokasi</option><option value="0">Saat masuk Dzuhur</option>${[10,15,20,30,45,60].map(v=>`<option value="${v}">${v} menit sebelumnya</option>`).join('')}</select></div>${APP?`<div class="fld" id="j1Bf"><label for="j1b">Bunyi<small>Saat adzan pertama lebih awal dari Dzuhur</small></label><select id="j1b"><option value="n">Pemberitahuan</option><option value="a">Alarm</option>${adBisa()?'<option value="z">Adzan</option>':''}</select></div>`:''}<div class="cdb" id="j1Ket"></div></div>`);
+function j1Atur(){const m=j1Min(),u=kfJumat(Date.now(),7)[0],z=events(...kfTgl(u),L).find(e=>e.k==='dzuhur');$('j1').value=st.j1==null?'':st.j1;if(APP){$('j1b').value=j1Mode();$('j1Bf').hidden=!m;$('j1Bf').style.display=m?'':'none'}
+ $('j1Ket').innerHTML=(m?`<p>Jumat ini di ${esc(L.n)}: adzan pertama ${hm(j1Waktu(z),L.tz)}, Dzuhur ${hm(z.t,L.tz)}.</p>${st.j1==null?'<p>Jarak 30 menit adalah perkiraan. Pengurus masjid bisa mengubahnya, misalnya saat cuaca panas.</p>':''}`:`<p>Jumat ini di ${esc(L.n)}: adzan pertama ${hm(z.t,L.tz)}, saat masuk Dzuhur. Adzan kedua setelah khatib naik mimbar.</p>`)+
+ (m?APP?(alSet().on?'':'<p>Supaya muncul juga saat aplikasi tertutup, nyalakan "Pengingat waktu shalat" di bagian Pengingat saat aplikasi tertutup.</p>'):'<p>Di peramban, pengingat muncul saat Muslim Deeper sedang terbuka.</p>':'')}
+$('j1Set').addEventListener('change',()=>{const v=$('j1').value;if(v==='')delete st.j1;else st.j1=+v;if(APP)st.j1b=$('j1b').value;save();lastSched='';j1Atur();renderToday(Date.now())});
+{const ov=view;view=function(v){if(v==='atur')j1Atur();return ov.apply(this,arguments)}}
+{const bd=build;build=function(n){bd(n);j1Atur()}}
+document.addEventListener('change',e=>{if(e.target.id==='alOn')j1Atur()});j1Atur();
+document.body.insertAdjacentHTML('beforeend','<style>#j1,#j1b{max-width:190px}</style>');
 let alKirimT=0,alAkhir='';
 function alKirim(){if(!APP)return;clearTimeout(alKirimT);alKirimT=setTimeout(()=>{try{const s=JSON.stringify(alHitung(Date.now()));if(s!==alAkhir&&APP.jadwal(s))alAkhir=s}catch(e){console.error(e)}},400)}
 if(APP){
@@ -5282,7 +5310,7 @@ document.body.insertAdjacentHTML('beforeend',`<style>.skb h3{margin:0 0 6px;font
 
 /* ===== Pengaturan per bagian: ditutup semua, satu yang diketuk saja yang terbuka =====
    Harus sesudah semua modul yang menambah .sgl + .set ke #v-atur. Bagian baru otomatis ikut; ikon dan keterangannya di AGK. */
-const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, getar dan bunyi ganti halaman'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
+const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, getar dan bunyi ganti halaman'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Adzan pertama Jumat':['masjid','Saat masuk Dzuhur atau lebih awal'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
 const agHTML=(id,n,ik,d,isi)=>`<div class="ag"><button class="agh" type="button" aria-expanded="false" aria-controls="${id}"><span class="ic">${ikon(ik)}</span><span><b>${n}</b><small>${d}</small></span><i aria-hidden="true">›</i></button><div class="agb" id="${id}" hidden>${isi}</div></div>`;
 /* membuka satu bagian dan menutup yang lain di halaman yang sama; g kosong = tutup semua di halaman v */
 function agBuka(g,v){(g?g.closest('.view'):$(v||'v-atur')).querySelectorAll('.ag').forEach(x=>{const b=x===g;x.classList.toggle('op',b);x.firstElementChild.setAttribute('aria-expanded',b);x.lastElementChild.hidden=!b})}
