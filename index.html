@@ -4473,7 +4473,7 @@ html.lt .mtrh h3,html.lt .mtrb button:last-child,html.lt .mtrb [aria-expanded=tr
 .kgw{max-width:920px;margin:0 auto;display:grid;gap:14px}.kgv{display:grid;place-items:center;min-width:0}.kgv canvas{display:block;max-width:100%;max-height:40vh;max-height:40dvh;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .kgo{min-width:0;display:grid;gap:12px}.kgt{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:4px 16px;scrollbar-width:none;position:relative}.kgt::-webkit-scrollbar{display:none}
 .kgt button{flex:none;width:84px;padding:0;display:grid;gap:5px;justify-items:center;font-size:12px;font-weight:700;color:var(--soft);line-height:1.25}.kgt canvas{width:80px;height:100px;border-radius:10px;outline:2px solid transparent;outline-offset:2px;background:rgba(var(--fg),.1)}.kgt .on{color:var(--ink)}.kgt .on canvas{outline-color:var(--gold)}
-#kgPage .fld{margin:0}.kgb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kgb button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--ink)}.kgb .ut{grid-column:1/-1;background:var(--gold);border-color:var(--gold);color:var(--dark)}.kgb .ik{width:20px;height:20px}.kgb .ut .ik{--i1:currentColor;--i2:currentColor;--i3:currentColor}.kgb button:disabled{opacity:.55}
+#kgPage .fld{margin:0;padding-block:8px}.kgb{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kgb button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);font-size:15px;font-weight:700;color:var(--ink)}.kgb .ut{grid-column:1/-1;background:var(--gold);border-color:var(--gold);color:var(--dark)}.kgb .ik{width:20px;height:20px}.kgb .ut .ik{--i1:currentColor;--i2:currentColor;--i3:currentColor}.kgb button:disabled{opacity:.55}
 @media (min-width:700px){.kgw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.kgv canvas{max-height:calc(100dvh - 110px)}.kgt{flex-wrap:wrap;margin:0;padding:4px 0}}
 /* pembaca kitab & menu Bacaan */
 #ktPage{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet,#1b1838);color:var(--ink);padding:0 16px calc(24px + env(safe-area-inset-bottom))}#ktPage[hidden],#ktB [hidden]{display:none}
@@ -4541,6 +4541,90 @@ const MTR=[
  ["q", "اُجِيْبُ دَعْوَةَ الدَّاعِ اِذَا دَعَانِ", "Aku kabulkan permohonan orang yang berdoa apabila dia berdoa kepada-Ku.", "QS. al-Baqarah: 186", "2:186"],
  ["h", "تَبَسُّمُكَ فِيْ وَجْهِ أَخِيْكَ لَكَ صَدَقَةٌ", "Senyummu di hadapan saudaramu bernilai sedekah bagimu.", "HR. at-Tirmidzi no. 1956"],
  ["u", "اِبْنَ آدَمَ، إِنَّمَا أَنْتَ أَيَّامٌ، كُلَّمَا ذَهَبَ يَوْمٌ ذَهَبَ بَعْضُكَ", "Wahai anak Adam, engkau hanyalah kumpulan hari. Setiap satu hari pergi, pergi pula sebagian dirimu.", "Hasan al-Bashri, Hilyatul Auliya’ 2/148"],
+ ["q", "وَعَسٰٓى اَنْ تَكْرَهُوْا شَيْـًٔا وَّهُوَ خَيْرٌ لَّكُمْۚ وَعَسٰٓى اَنْ تُحِبُّوْا شَيْـًٔا وَّهُوَ شَرٌّ لَّكُمْ", "Boleh jadi kamu tidak menyenangi sesuatu, padahal itu baik bagimu, dan boleh jadi kamu menyukai sesuatu, padahal itu tidak baik bagimu.", "QS. al-Baqarah: 216", "2:216"],
+ ["h", "اَلدِّيْنُ النَّصِيْحَةُ", "Agama adalah nasihat (ketulusan).", "HR. Muslim no. 55"],
+ ["u", "اَلْعِلْمُ خَيْرٌ مِنَ الْمَالِ، الْعِلْمُ يَحْرُسُكَ وَأَنْتَ تَحْرُسُ الْمَالَ", "Ilmu lebih baik daripada harta. Ilmu menjagamu, sedangkan harta engkaulah yang menjaganya.", "Sayyidina Ali bin Abi Thalib, Hilyatul Auliya’ 1/80"],
+ ["q", "وَلَا تَهِنُوْا وَلَا تَحْزَنُوْا وَاَنْتُمُ الْاَعْلَوْنَ اِنْ كُنْتُمْ مُّؤْمِنِيْنَ", "Janganlah kamu (merasa) lemah, dan jangan (pula) bersedih hati, sebab kamu paling tinggi (derajatnya), jika kamu orang beriman.", "QS. Ali ‘Imran: 139", "3:139"],
+ ["h", "اَلطُّهُوْرُ شَطْرُ الْإِيْمَانِ", "Bersuci adalah separuh dari iman.", "HR. Muslim no. 223"],
+ ["u", "رُبَّمَا أَعْطَاكَ فَمَنَعَكَ، وَرُبَّمَا مَنَعَكَ فَأَعْطَاكَ", "Boleh jadi Allah memberimu, padahal dengan itu Dia menahan (kebaikan) darimu. Dan boleh jadi Dia menahan sesuatu darimu, padahal dengan itu Dia memberimu.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "فَاِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى اللّٰهِ", "Apabila engkau telah membulatkan tekad, maka bertawakallah kepada Allah.", "QS. Ali ‘Imran: 159", "3:159"],
+ ["h", "وَالْكَلِمَةُ الطَّيِّبَةُ صَدَقَةٌ", "Perkataan yang baik adalah sedekah.", "HR. al-Bukhari no. 2989; Muslim no. 1009"],
+ ["u", "تَفَكُّرُ سَاعَةٍ خَيْرٌ مِنْ قِيَامِ لَيْلَةٍ", "Merenung sesaat lebih baik daripada shalat semalam.", "Abu ad-Darda’, Hilyatul Auliya’ 1/209"],
+ ["q", "وَاِذَا حُيِّيْتُمْ بِتَحِيَّةٍ فَحَيُّوْا بِاَحْسَنَ مِنْهَآ اَوْ رُدُّوْهَا", "Apabila kamu dihormati dengan suatu (salam) penghormatan, maka balaslah penghormatan itu dengan yang lebih baik, atau balaslah (penghormatan itu, yang sepadan) dengannya.", "QS. an-Nisa’: 86", "4:86"],
+ ["h", "يَسِّرُوْا وَلَا تُعَسِّرُوْا، وَبَشِّرُوْا وَلَا تُنَفِّرُوْا", "Permudahlah dan jangan mempersulit. Berilah kabar gembira dan jangan membuat orang lari.", "HR. al-Bukhari no. 69"],
+ ["u", "لَيْسَ الْعِلْمُ مَا حُفِظَ، الْعِلْمُ مَا نَفَعَ", "Ilmu bukanlah yang sekadar dihafal. Ilmu adalah yang memberi manfaat.", "Imam asy-Syafi‘i, Hilyatul Auliya’ 9/123"],
+ ["q", "اِنَّ رَحْمَتَ اللّٰهِ قَرِيْبٌ مِّنَ الْمُحْسِنِيْنَ", "Sesungguhnya rahmat Allah sangat dekat kepada orang yang berbuat kebaikan.", "QS. al-A‘raf: 56", "7:56"],
+ ["h", "اَلْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُوْنَ مِنْ لِسَانِهِ وَيَدِهِ", "Seorang muslim adalah orang yang kaum muslimin selamat dari gangguan lisan dan tangannya.", "HR. al-Bukhari no. 10; Muslim no. 41"],
+ ["u", "لَا تَصْحَبْ مَنْ لَا يُنْهِضُكَ حَالُهُ، وَلَا يَدُلُّكَ عَلَى اللّٰهِ مَقَالُهُ", "Jangan bersahabat dengan orang yang keadaannya tidak membangkitkan semangatmu dan ucapannya tidak menunjukkanmu kepada Allah.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَاَعْرِضْ عَنِ الْجَاهِلِيْنَ", "Jadilah pemaaf dan suruhlah orang mengerjakan yang makruf, serta jangan pedulikan orang-orang yang bodoh.", "QS. al-A‘raf: 199", "7:199"],
+ ["h", "اِتَّقِ اللّٰهَ حَيْثُمَا كُنْتَ، وَأَتْبِعِ السَّيِّئَةَ الْحَسَنَةَ تَمْحُهَا، وَخَالِقِ النَّاسَ بِخُلُقٍ حَسَنٍ", "Bertakwalah kepada Allah di mana pun engkau berada. Ikutilah keburukan dengan kebaikan, niscaya kebaikan itu menghapusnya. Dan bergaullah dengan manusia dengan akhlak yang baik.", "HR. at-Tirmidzi no. 1987"],
+ ["u", "وَأَوْقَاتُكَ عُمْرُكَ، وَعُمْرُكَ رَأْسُ مَالِكَ", "Waktumu adalah umurmu, dan umurmu adalah modal utamamu.", "Imam al-Ghazali, Bidayatul Hidayah"],
+ ["q", "وَمَا مِنْ دَاۤبَّةٍ فِى الْاَرْضِ اِلَّا عَلَى اللّٰهِ رِزْقُهَا", "Tidak satu pun makhluk bergerak (bernyawa) di bumi melainkan semuanya dijamin Allah rezekinya.", "QS. Hud: 6", "11:6"],
+ ["h", "اَلدُّعَاءُ هُوَ الْعِبَادَةُ", "Doa itulah ibadah.", "HR. at-Tirmidzi no. 2969"],
+ ["u", "اَلصَّبْرُ مِنَ الْإِيْمَانِ بِمَنْزِلَةِ الرَّأْسِ مِنَ الْجَسَدِ", "Kedudukan sabar dalam iman seperti kedudukan kepala pada tubuh.", "Sayyidina Ali bin Abi Thalib, Hilyatul Auliya’ 1/75"],
+ ["q", "وَاصْبِرْ فَاِنَّ اللّٰهَ لَا يُضِيْعُ اَجْرَ الْمُحْسِنِيْنَ", "Bersabarlah, karena sesungguhnya Allah tidak menyia-nyiakan pahala orang yang berbuat kebaikan.", "QS. Hud: 115", "11:115"],
+ ["h", "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ، وَأَنَا خَيْرُكُمْ لِأَهْلِيْ", "Sebaik-baik kalian adalah yang paling baik kepada keluarganya, dan aku adalah yang paling baik kepada keluargaku.", "HR. at-Tirmidzi no. 3895"],
+ ["u", "اَلرَّجَاءُ مَا قَارَنَهُ عَمَلٌ، وَإِلَّا فَهُوَ أُمْنِيَّةٌ", "Harapan adalah yang disertai amal. Jika tidak, ia hanyalah angan-angan.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "اِنَّ الْحَسَنٰتِ يُذْهِبْنَ السَّيِّاٰتِ", "Perbuatan-perbuatan baik itu menghapus kesalahan-kesalahan.", "QS. Hud: 114", "11:114"],
+ ["h", "أَقْرَبُ مَا يَكُوْنُ الْعَبْدُ مِنْ رَبِّهِ وَهُوَ سَاجِدٌ، فَأَكْثِرُوا الدُّعَاءَ", "Saat paling dekat seorang hamba dengan Tuhannya adalah ketika ia sujud, maka perbanyaklah doa.", "HR. Muslim no. 482"],
+ ["u", "تَعَلَّمُوا النِّيَّةَ، فَإِنَّهَا أَبْلَغُ مِنَ الْعَمَلِ", "Pelajarilah niat, karena niat lebih sampai (nilainya) daripada amal.", "Yahya bin Abi Katsir, Hilyatul Auliya’ 3/70"],
+ ["q", "اِنَّ اللّٰهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتّٰى يُغَيِّرُوْا مَا بِاَنْفُسِهِمْ", "Sesungguhnya Allah tidak mengubah keadaan suatu kaum sebelum mereka mengubah keadaan diri mereka sendiri.", "QS. ar-Ra‘d: 11", "13:11"],
+ ["h", "اَلْبِرُّ حُسْنُ الْخُلُقِ", "Kebajikan adalah akhlak yang baik.", "HR. Muslim no. 2553"],
+ ["u", "اَلشُّكْرُ أَنْ لَا تَرَى نَفْسَكَ أَهْلًا لِلنِّعْمَةِ", "Syukur adalah engkau tidak memandang dirimu pantas menerima nikmat.", "Imam al-Junaid, ar-Risalah al-Qusyairiyyah 1/313"],
+ ["q", "رَبِّ اجْعَلْنِيْ مُقِيْمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّتِيْۖ رَبَّنَا وَتَقَبَّلْ دُعَاۤءِ", "Ya Tuhanku, jadikanlah aku dan anak cucuku orang yang tetap melaksanakan salat, ya Tuhan kami, perkenankanlah doaku.", "QS. Ibrahim: 40", "14:40"],
+ ["h", "مَنْ لَا يَشْكُرِ النَّاسَ لَا يَشْكُرِ اللّٰهَ", "Siapa tidak berterima kasih kepada manusia, ia tidak bersyukur kepada Allah.", "HR. at-Tirmidzi no. 1954"],
+ ["u", "تَشَوُّفُكَ إِلَى مَا بَطَنَ فِيْكَ مِنَ الْعُيُوْبِ خَيْرٌ مِنْ تَشَوُّفِكَ إِلَى مَا حُجِبَ عَنْكَ مِنَ الْغُيُوْبِ", "Usahamu mengetahui aib yang tersembunyi dalam dirimu lebih baik daripada usahamu mengetahui perkara gaib yang tertutup darimu.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "رَبَّنَا اغْفِرْ لِيْ وَلِوَالِدَيَّ وَلِلْمُؤْمِنِيْنَ يَوْمَ يَقُوْمُ الْحِسَابُ", "Ya Tuhan kami, ampunilah aku dan kedua ibu bapakku dan semua orang yang beriman pada hari diadakan perhitungan (hari Kiamat).", "QS. Ibrahim: 41", "14:41"],
+ ["h", "مَثَلُ الَّذِيْ يَذْكُرُ رَبَّهُ وَالَّذِيْ لَا يَذْكُرُ مَثَلُ الْحَيِّ وَالْمَيِّتِ", "Perumpamaan orang yang mengingat Tuhannya dan yang tidak mengingat-Nya seperti orang yang hidup dan orang yang mati.", "HR. al-Bukhari no. 6407"],
+ ["u", "مَنْ أَصْلَحَ مَا بَيْنَهُ وَبَيْنَ اللّٰهِ أَصْلَحَ اللّٰهُ مَا بَيْنَهُ وَبَيْنَ النَّاسِ", "Siapa memperbaiki hubungannya dengan Allah, Allah akan memperbaiki hubungannya dengan manusia.", "‘Aun bin Abdillah, Hilyatul Auliya’ 4/247"],
+ ["q", "نَبِّئْ عِبَادِيْٓ اَنِّيْٓ اَنَا الْغَفُوْرُ الرَّحِيْمُ", "Kabarkanlah kepada hamba-hamba-Ku, bahwa Akulah Yang Maha Pengampun, Maha Penyayang.", "QS. al-Hijr: 49", "15:49"],
+ ["h", "كَلِمَتَانِ خَفِيْفَتَانِ عَلَى اللِّسَانِ، ثَقِيْلَتَانِ فِي الْمِيْزَانِ، حَبِيْبَتَانِ إِلَى الرَّحْمٰنِ: سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ، سُبْحَانَ اللّٰهِ الْعَظِيْمِ", "Dua kalimat yang ringan di lisan, berat di timbangan, dan dicintai Yang Maha Pengasih: Subhânallâhi wa bihamdih, subhânallâhil ‘azhîm.", "HR. al-Bukhari no. 6682; Muslim no. 2694"],
+ ["u", "لَيْسَ الْعِلْمُ بِكَثْرَةِ الرِّوَايَةِ، وَلٰكِنَّ الْعِلْمَ الْخَشْيَةُ", "Ilmu bukanlah karena banyaknya riwayat. Ilmu adalah rasa takut kepada Allah.", "Abdullah bin Mas‘ud, Hilyatul Auliya’ 1/131"],
+ ["q", "اِنَّ اللّٰهَ مَعَ الَّذِيْنَ اتَّقَوْا وَّالَّذِيْنَ هُمْ مُّحْسِنُوْنَ", "Sungguh, Allah beserta orang-orang yang bertakwa dan orang-orang yang berbuat kebaikan.", "QS. an-Nahl: 128", "16:128"],
+ ["h", "اِحْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللّٰهِ وَلَا تَعْجِزْ", "Bersemangatlah untuk hal yang bermanfaat bagimu, mohonlah pertolongan kepada Allah, dan jangan lemah.", "HR. Muslim no. 2664"],
+ ["u", "إِذَا أَرَدْتَ أَنْ تَعْرِفَ قَدْرَكَ عِنْدَهُ فَانْظُرْ فِيْمَا ذَا يُقِيْمُكَ", "Jika engkau ingin mengetahui kedudukanmu di sisi-Nya, perhatikanlah dalam hal apa Dia menempatkanmu.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيٰنِيْ صَغِيْرًا", "Wahai Tuhanku! Sayangilah keduanya sebagaimana mereka berdua telah mendidik aku pada waktu kecil.", "QS. al-Isra’: 24", "17:24"],
+ ["h", "كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيْبٌ أَوْ عَابِرُ سَبِيْلٍ", "Jadilah di dunia seakan-akan engkau orang asing atau orang yang sekadar melintas di jalan.", "HR. al-Bukhari no. 6416"],
+ ["u", "مَنْ لَمْ تُعِزَّهُ التَّقْوَى فَلَا عِزَّ لَهُ", "Siapa tidak dimuliakan oleh takwa, tidak ada kemuliaan baginya.", "Imam asy-Syafi‘i, Siyar A‘lam an-Nubala’ 10/97"],
+ ["q", "رَبَّنَآ اٰتِنَا مِنْ لَّدُنْكَ رَحْمَةً وَّهَيِّئْ لَنَا مِنْ اَمْرِنَا رَشَدًا", "Ya Tuhan kami. Berikanlah rahmat kepada kami dari sisi-Mu dan sempurnakanlah petunjuk yang lurus bagi kami dalam urusan kami.", "QS. al-Kahfi: 10", "18:10"],
+ ["h", "مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ", "Siapa menunjukkan kebaikan, ia mendapat pahala seperti orang yang mengerjakannya.", "HR. Muslim no. 1893"],
+ ["u", "تَرْكُ الْعَمَلِ مِنْ أَجْلِ النَّاسِ رِيَاءٌ، وَالْعَمَلُ مِنْ أَجْلِ النَّاسِ شِرْكٌ، وَالْإِخْلَاصُ أَنْ يُعَافِيَكَ اللّٰهُ عَنْهُمَا", "Meninggalkan amal karena manusia adalah riya, dan beramal karena manusia adalah syirik. Ikhlas adalah ketika Allah menyelamatkanmu dari keduanya.", "Fudhail bin ‘Iyadh, Siyar A‘lam an-Nubala’ 8/427"],
+ ["q", "وَاَقِمِ الصَّلٰوةَ لِذِكْرِيْ", "Laksanakanlah salat untuk mengingat Aku.", "QS. Thaha: 14", "20:14"],
+ ["h", "اَلْمُؤْمِنُ لِلْمُؤْمِنِ كَالْبُنْيَانِ يَشُدُّ بَعْضُهُ بَعْضًا", "Seorang mukmin bagi mukmin lainnya bagaikan bangunan yang bagian-bagiannya saling menguatkan.", "HR. al-Bukhari no. 2446; Muslim no. 2585"],
+ ["u", "مَتَى أَطْلَقَ لِسَانَكَ بِالطَّلَبِ فَاعْلَمْ أَنَّهُ يُرِيْدُ أَنْ يُعْطِيَكَ", "Ketika Allah menggerakkan lisanmu untuk meminta, ketahuilah bahwa Dia hendak memberimu.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "لَّآ اِلٰهَ اِلَّآ اَنْتَ سُبْحٰنَكَ اِنِّيْ كُنْتُ مِنَ الظّٰلِمِيْنَ", "Tidak ada tuhan selain Engkau, Mahasuci Engkau. Sungguh, aku termasuk orang-orang yang zalim.", "QS. al-Anbiya’: 87", "21:87"],
+ ["h", "اِتَّقُوا النَّارَ وَلَوْ بِشِقِّ تَمْرَةٍ", "Lindungilah diri dari api neraka, walaupun dengan (bersedekah) separuh kurma.", "HR. al-Bukhari no. 1417"],
+ ["u", "قِيْمَةُ كُلِّ امْرِئٍ مَا يُحْسِنُ", "Nilai setiap orang terletak pada kebaikan yang ia kuasai.", "Sayyidina Ali bin Abi Thalib, Adabud Dunya wad Din"],
+ ["q", "وَمَآ اَرْسَلْنٰكَ اِلَّا رَحْمَةً لِّلْعٰلَمِيْنَ", "Kami tidak mengutus engkau (Muhammad) melainkan untuk (menjadi) rahmat bagi seluruh alam.", "QS. al-Anbiya’: 107", "21:107"],
+ ["h", "رَكْعَتَا الْفَجْرِ خَيْرٌ مِنَ الدُّنْيَا وَمَا فِيْهَا", "Dua rakaat (sunnah) fajar lebih baik daripada dunia dan seisinya.", "HR. Muslim no. 725"],
+ ["u", "إِنَّ الْعَالِمَ إِذَا لَمْ يَعْمَلْ بِعِلْمِهِ زَلَّتْ مَوْعِظَتُهُ عَنِ الْقُلُوْبِ كَمَا تَزِلُّ الْقَطْرَةُ عَنِ الصَّفَا", "Orang berilmu yang tidak mengamalkan ilmunya, nasihatnya tergelincir dari hati seperti tetes air tergelincir dari batu licin.", "Malik bin Dinar, Hilyatul Auliya’ 6/288"],
+ ["q", "رَبَّنَا هَبْ لَنَا مِنْ اَزْوَاجِنَا وَذُرِّيّٰتِنَا قُرَّةَ اَعْيُنٍ وَّاجْعَلْنَا لِلْمُتَّقِيْنَ اِمَامًا", "Ya Tuhan kami, anugerahkanlah kepada kami pasangan kami dan keturunan kami sebagai penyenang hati (kami), dan jadikanlah kami pemimpin bagi orang-orang yang bertakwa.", "QS. al-Furqan: 74", "25:74"],
+ ["h", "إِنَّ اللّٰهَ رَفِيْقٌ يُحِبُّ الرِّفْقَ فِي الْأَمْرِ كُلِّهِ", "Sesungguhnya Allah Mahalembut dan mencintai kelembutan dalam segala urusan.", "HR. al-Bukhari no. 6927"],
+ ["u", "مَعْصِيَةٌ أَوْرَثَتْ ذُلًّا وَافْتِقَارًا خَيْرٌ مِنْ طَاعَةٍ أَوْرَثَتْ عِزًّا وَاسْتِكْبَارًا", "Maksiat yang melahirkan rasa hina dan butuh (kepada Allah) lebih baik daripada ketaatan yang melahirkan rasa mulia dan sombong.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "وَالَّذِيْنَ جَاهَدُوْا فِيْنَا لَنَهْدِيَنَّهُمْ سُبُلَنَا", "Orang-orang yang berjihad untuk (mencari keridaan) Kami, Kami akan tunjukkan kepada mereka jalan-jalan Kami.", "QS. al-‘Ankabut: 69", "29:69"],
+ ["h", "اَلْحَيَاءُ لَا يَأْتِيْ إِلَّا بِخَيْرٍ", "Rasa malu tidak mendatangkan selain kebaikan.", "HR. al-Bukhari no. 6117; Muslim no. 37"],
+ ["u", "لَا يُسْتَطَاعُ الْعِلْمُ بِرَاحَةِ الْجِسْمِ", "Ilmu tidak dapat diraih dengan badan yang bersantai.", "Yahya bin Abi Katsir, Shahih Muslim no. 612"],
+ ["q", "يٰٓاَيُّهَا الَّذِيْنَ اٰمَنُوا اذْكُرُوا اللّٰهَ ذِكْرًا كَثِيْرًا", "Wahai orang-orang yang beriman! Ingatlah kepada Allah, dengan mengingat (nama-Nya) sebanyak-banyaknya.", "QS. al-Ahzab: 41", "33:41"],
+ ["h", "لَيْسَ الْغِنَى عَنْ كَثْرَةِ الْعَرَضِ، وَلٰكِنَّ الْغِنَى غِنَى النَّفْسِ", "Kaya bukanlah karena banyak harta benda. Kaya yang sebenarnya adalah kaya hati.", "HR. al-Bukhari no. 6446; Muslim no. 1051"],
+ ["u", "مَا عَالَجْتُ شَيْئًا أَشَدَّ عَلَيَّ مِنْ نَفْسِيْ، مَرَّةً عَلَيَّ وَمَرَّةً لِيْ", "Tidak ada yang lebih berat kuhadapi daripada diriku sendiri. Kadang ia melawanku, kadang ia memihakku.", "Sufyan ats-Tsauri, Siyar A‘lam an-Nubala’ 7/258"],
+ ["q", "هَلْ يَسْتَوِى الَّذِيْنَ يَعْلَمُوْنَ وَالَّذِيْنَ لَا يَعْلَمُوْنَ", "Apakah sama orang-orang yang mengetahui dengan orang-orang yang tidak mengetahui?", "QS. az-Zumar: 9", "39:9"],
+ ["h", "مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ", "Siapa mengerjakan shalat pada dua waktu sejuk (Subuh dan Ashar), ia masuk surga.", "HR. al-Bukhari no. 574; Muslim no. 635"],
+ ["u", "مَنْ أَشْرَقَتْ بِدَايَتُهُ أَشْرَقَتْ نِهَايَتُهُ", "Siapa yang bercahaya permulaannya, bercahaya pula penghujungnya.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "ادْعُوْنِيْٓ اَسْتَجِبْ لَكُمْ", "Berdoalah kepada-Ku, niscaya akan Aku perkenankan bagimu.", "QS. Ghafir: 60", "40:60"],
+ ["h", "إِذَا مَاتَ الْإِنْسَانُ انْقَطَعَ عَنْهُ عَمَلُهُ إِلَّا مِنْ ثَلَاثَةٍ: إِلَّا مِنْ صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُوْ لَهُ", "Apabila manusia meninggal, terputuslah amalnya kecuali dari tiga hal: sedekah jariyah, ilmu yang dimanfaatkan, atau anak saleh yang mendoakannya.", "HR. Muslim no. 1631"],
+ ["u", "وَاعْلَمُوْا أَنَّ قَلِيْلًا يُغْنِيْكُمْ خَيْرٌ مِنْ كَثِيْرٍ يُلْهِيْكُمْ", "Ketahuilah, sedikit yang mencukupi kalian lebih baik daripada banyak yang melalaikan kalian.", "Abu ad-Darda’, Hilyatul Auliya’ 1/212"],
+ ["q", "اِنَّ اَكْرَمَكُمْ عِنْدَ اللّٰهِ اَتْقٰىكُمْ", "Sungguh, yang paling mulia di antara kamu di sisi Allah ialah orang yang paling bertakwa.", "QS. al-Hujurat: 13", "49:13"],
+ ["h", "مَنْ قَرَأَ حَرْفًا مِنْ كِتَابِ اللّٰهِ فَلَهُ بِهِ حَسَنَةٌ، وَالْحَسَنَةُ بِعَشْرِ أَمْثَالِهَا", "Siapa membaca satu huruf dari Kitab Allah, baginya satu kebaikan, dan satu kebaikan dilipatkan sepuluh kali.", "HR. at-Tirmidzi no. 2910"],
+ ["u", "مَا نَفَعَ الْقَلْبَ شَيْءٌ مِثْلُ عُزْلَةٍ يَدْخُلُ بِهَا مَيْدَانَ فِكْرَةٍ", "Tidak ada yang lebih bermanfaat bagi hati daripada menyendiri untuk memasuki medan perenungan.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "وَنَحْنُ اَقْرَبُ اِلَيْهِ مِنْ حَبْلِ الْوَرِيْدِ", "Kami lebih dekat kepadanya daripada urat lehernya.", "QS. Qaf: 16", "50:16"],
+ ["h", "مَنْ أَحَبَّ أَنْ يُبْسَطَ لَهُ فِيْ رِزْقِهِ، وَيُنْسَأَ لَهُ فِيْ أَثَرِهِ، فَلْيَصِلْ رَحِمَهُ", "Siapa ingin dilapangkan rezekinya dan dipanjangkan umurnya, hendaklah ia menyambung silaturahim.", "HR. al-Bukhari no. 5986; Muslim no. 2557"],
+ ["u", "إِنَّ الْمُؤْمِنَ قَوَّامٌ عَلَى نَفْسِهِ، يُحَاسِبُ نَفْسَهُ لِلّٰهِ", "Seorang mukmin adalah pengawas bagi dirinya. Ia menghisab dirinya karena Allah.", "Hasan al-Bashri, az-Zuhd Ibnu al-Mubarak"],
+ ["q", "هَلْ جَزَاۤءُ الْاِحْسَانِ اِلَّا الْاِحْسَانُ", "Tidak ada balasan untuk kebaikan selain kebaikan (pula).", "QS. ar-Rahman: 60", "55:60"],
+ ["h", "رِضَا الرَّبِّ فِيْ رِضَا الْوَالِدِ، وَسَخَطُ الرَّبِّ فِيْ سَخَطِ الْوَالِدِ", "Ridha Tuhan terletak pada ridha orang tua, dan murka Tuhan terletak pada murka orang tua.", "HR. at-Tirmidzi no. 1899"],
+ ["u", "مَا قَلَّ عَمَلٌ بَرَزَ مِنْ قَلْبٍ زَاهِدٍ", "Tidaklah sedikit amal yang lahir dari hati yang zuhud.", "Ibnu ‘Athaillah, al-Hikam"],
+ ["q", "وَلَسَوْفَ يُعْطِيْكَ رَبُّكَ فَتَرْضٰى", "Dan sungguh, kelak Tuhanmu pasti memberikan karunia-Nya kepadamu, sehingga engkau menjadi puas.", "QS. adh-Dhuha: 5", "93:5"],
+ ["h", "مِنْ حُسْنِ إِسْلَامِ الْمَرْءِ تَرْكُهُ مَا لَا يَعْنِيْهِ", "Di antara tanda baiknya Islam seseorang adalah meninggalkan apa yang tidak berguna baginya.", "HR. at-Tirmidzi no. 2317"],
+ ["u", "تَجَرُّعُ الْمَرَارَةِ مِنْ غَيْرِ تَعْبِيْسٍ", "(Sabar adalah) menelan kepahitan tanpa bermuka masam.", "Imam al-Junaid, ar-Risalah al-Qusyairiyyah 1/322"],
  ["q", "اِنَّمَا الْمُؤْمِنُوْنَ اِخْوَةٌ فَاَصْلِحُوْا بَيْنَ اَخَوَيْكُمْ", "Sesungguhnya orang-orang mukmin itu bersaudara, karena itu damaikanlah antara kedua saudaramu (yang berselisih).", "QS. al-Hujurat: 10", "49:10"],
  ["h", "وَمَنْ سَلَكَ طَرِيْقًا يَلْتَمِسُ فِيْهِ عِلْمًا سَهَّلَ اللّٰهُ لَهُ بِهِ طَرِيْقًا إِلَى الْجَنَّةِ", "Siapa menempuh jalan untuk mencari ilmu, Allah mudahkan baginya dengan itu jalan menuju surga.", "HR. Muslim no. 2699"],
  ["u", "حَاسِبُوْا أَنْفُسَكُمْ قَبْلَ أَنْ تُحَاسَبُوْا", "Hisablah diri kalian sebelum kalian dihisab.", "Sayyidina Umar bin al-Khaththab, az-Zuhd Imam Ahmad no. 633"],
@@ -4573,7 +4657,7 @@ $('mtr').onclick=e=>{const b=e.target.closest('[data-mtr]');if(!b)return;if(b.da
  const a=$('mtrA');a.hidden=!a.hidden;b.setAttribute('aria-expanded',String(!a.hidden))};
 {const ot=tick;tick=function(){ot();mutiara()}}
 
-/* ===== Kartu gambar Mutiara Hari Ini: digambar di canvas, enam tema, dua ukuran ===== */
+/* ===== Kartu gambar Mutiara Hari Ini: digambar di canvas, delapan belas tema, dua ukuran ===== */
 const KG={W:1080,H:{post:1350,status:1920}};
 /* bentuk dasar */
 const kgBintang=(cx,cy,R,r=.765,n=8,a=0)=>{const p=new Path2D();for(let i=0;i<n*2;i++){const t=a+i*Math.PI/n,q=i%2?R*r:R;p[i?'lineTo':'moveTo'](cx+q*Math.sin(t),cy-q*Math.cos(t))}p.closePath();return p};
@@ -4632,12 +4716,103 @@ const KGT=[
  const k=['#1b9aa3','#17479e','#f2b134','#ffffff','#0e2f73'];c.fillStyle='#0e2f73';c.fillRect(0,0,W,H);kgZellij(c,0,0,W,H,W/8,k);
  const y=150,L=kgGapura(68,y,W-136,H-y+20,H*.2);c.save();c.shadowColor='rgba(5,20,60,.5)';c.shadowBlur=40;c.fillStyle='#fdfcf7';c.fill(L);c.restore();c.strokeStyle='#17479e';c.lineWidth=12;c.stroke(L);c.strokeStyle='#f2b134';c.lineWidth=4;c.stroke(kgGapura(92,y+30,W-184,H-y,H*.2-6));
  c.fillStyle='#17479e';c.fill(kgBintang(W/2,y+H*.12,40));c.fillStyle='#fdfcf7';c.fill(kgBintang(W/2,y+H*.12,26));c.fillStyle='#1b9aa3';c.fill(kgBintang(W/2,y+H*.12,13));return{x:155,y:y+H*.12+70,w:W-310,h:H-y-H*.12-110}}}];
-let kgSt=Object.assign({t:'mihrab',u:'post',ar:true},LS.get('kartu',{})),kgLogo=null,kgSiap=null;
+/* tambahan bentuk untuk tema berikutnya */
+const kgAcak=a=>()=>(a=(a*16807)%2147483647)/2147483647;
+const kgElips=(x,y,a,b,r=0)=>{const p=new Path2D();p.ellipse(x,y,a,b,r,0,7);return p};
+/* kubah hijau: tiga kubah dan dua menara berbalkon */
+function kgKubahHijau(c,cx,y,k){c.save();c.translate(cx,y);c.scale(k,k);
+ const kubah=(x,b,w,h,k1,k2)=>{c.fillStyle=kgGrad(c,x-w/2,0,x+w/2,0,k1,k2,k1);c.beginPath();c.moveTo(x-w*.5,b);c.bezierCurveTo(x-w*.58,b-h*.5,x-w*.34,b-h*.86,x,b-h);c.bezierCurveTo(x+w*.34,b-h*.86,x+w*.58,b-h*.5,x+w*.5,b);c.closePath();c.fill();
+  c.strokeStyle='rgba(255,255,255,.16)';c.lineWidth=3;for(const d of[-.3,-.1,.1,.3]){c.beginPath();c.moveTo(x+d*w*1.1,b);c.quadraticCurveTo(x+d*w*1.25,b-h*.55,x,b-h);c.stroke()}
+  c.fillStyle='#c99a35';c.fillRect(x-2.500,b-h-40,5,44);c.fill(kgBulat(x,b-h-14,8));c.fill(kgBulat(x,b-h-28,5));kgBulan(c,x-3,b-h-52,11,'#c99a35')};
+ const menara=(x,h)=>{const g=kgGrad(c,x-24,0,x+24,0,'#cdb98f','#f7edd3','#c2ab7d');c.fillStyle=g;c.fillRect(x-22,-h*.55,44,h*.55);c.fillRect(x-16,-h*.82,32,h*.3);c.fillRect(x-10,-h,20,h*.2);c.fillStyle='#b49a63';for(const[t,w]of[[.55,64],[.82,50],[.97,34]]){c.fillRect(x-w/2,-h*t-8,w,12);c.fillRect(x-w/2+5,-h*t+4,w-10,7)}
+  c.fillStyle='#c99a35';c.beginPath();c.moveTo(x-10,-h);c.lineTo(x,-h-46);c.lineTo(x+10,-h);c.fill();kgBulan(c,x-2,-h-58,10,'#c99a35');c.fillStyle='rgba(90,66,24,.55)';for(const t of[.2,.38,.66])c.fill(kgGapura(x-7,-h*t-20,14,34,12))};
+ menara(-395,500);menara(395,500);
+ c.fillStyle=kgGrad(c,0,-300,0,0,'#efe2c0','#d8c597');c.fillRect(-560,-150,1120,150);c.fillStyle='#b49a63';c.fillRect(-560,-158,1120,10);for(let x=-552;x<560;x+=32)c.fill(kgGapura(x,-180,18,24,12));
+ c.fillStyle=kgGrad(c,-150,0,150,0,'#0c5a3c','#1d8a5d','#0c5a3c');c.fillRect(-138,-268,276,92);c.fillStyle='#e7d6a6';for(let x=-122;x<120;x+=35)c.fill(kgGapura(x,-250,20,56,18));c.fillStyle='#c99a35';c.fillRect(-146,-276,292,10);c.fillRect(-150,-184,300,10);
+ kubah(0,-274,286,212,'#0a5236','#2aa872');kubah(-250,-158,150,96,'#a9b4b0','#e4ebe6');kubah(250,-158,150,96,'#a9b4b0','#e4ebe6');
+ for(let x=-528;x<=528;x+=88){c.fillStyle='#a48a55';c.fill(kgGapura(x-28,-118,56,118,40));c.fillStyle='#5d4720';c.fill(kgGapura(x-20,-104,40,104,32))}c.restore()}
+/* lampion gantung */
+function kgLentera(c,x,y,k,w1,w2){c.save();c.strokeStyle='rgba(243,205,120,.75)';c.lineWidth=3;c.beginPath();c.moveTo(x,0);c.lineTo(x,y);c.stroke();const g=c.createRadialGradient(x,y+120*k,8,x,y+120*k,230*k);g.addColorStop(0,'rgba(255,214,120,.6)');g.addColorStop(1,'rgba(255,190,90,0)');c.fillStyle=g;c.fillRect(x-230*k,y-110*k,460*k,460*k);
+ c.translate(x,y);c.scale(k,k);const e=kgGrad(c,-60,0,60,0,'#a8741c','#f9e09a','#a8741c');c.strokeStyle=e;c.lineWidth=5;c.beginPath();c.arc(0,-2,13,0,7);c.stroke();c.fillStyle=e;c.beginPath();c.moveTo(0,8);c.quadraticCurveTo(10,34,46,46);c.lineTo(-46,46);c.quadraticCurveTo(-10,34,0,8);c.fill();c.fillRect(-52,46,104,10);
+ const b=new Path2D('M-46 56 L46 56 L66 122 L46 194 L-46 194 L-66 122 Z');c.fillStyle=kgGrad(c,0,56,0,194,w1,'#fff1bd',w2);c.fill(b);c.lineWidth=5;c.stroke(b);c.lineWidth=3;for(const q of['M-16 56 L-23 122 L-16 194','M16 56 L23 122 L16 194','M-66 122 L66 122'])c.stroke(new Path2D(q));c.fillStyle=e;c.fill(kgBintang(0,122,24));c.fillStyle='#fff6d8';c.fill(kgBintang(0,122,12));
+ c.fillStyle=e;c.fillRect(-52,194,104,10);c.beginPath();c.moveTo(-40,204);c.lineTo(40,204);c.lineTo(20,224);c.lineTo(-20,224);c.fill();c.fill(kgBulat(0,234,9));c.fillRect(-2,240,4,34);c.restore()}
+/* awan megamendung: gugus lingkaran yang mengecil jadi garis tingkat */
+function kgMega(c,x,y,k,arah,warna){const B=[[-150,20,58],[-86,-14,72],[0,-44,92],[92,-8,74],[158,24,54],[-40,30,70],[52,34,70]];warna.forEach((w,i)=>{c.fillStyle=w;const d=i*13;for(const[a,b,r]of B)if(r-d>4)c.fill(kgBulat(x+a*k,y+b*k*arah,(r-d)*k));if(i<4){c.beginPath();c.roundRect(x-(200-d)*k,arah>0?y+(38+d*.35)*k:y-(82-d*.65)*k,(400-d*2)*k,(44-d)*k,20*k);c.fill()}})}
+/* tulip dan daun gaya Iznik */
+function kgTulip(c,x,y,k,r,w1,w2){c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);c.fillStyle=w1;c.fill(new Path2D('M0 0C-46 -14 -50 -70 -34 -122C-22 -96 -12 -84 0 -134C12 -84 22 -96 34 -122C50 -70 46 -14 0 0Z'));c.fillStyle=w2;c.fill(new Path2D('M0 -10C-16 -34 -14 -72 0 -108C14 -72 16 -34 0 -10Z'));c.fillStyle='#fff';for(const[a,b]of[[-25,-52],[25,-52],[-27,-80],[27,-80]])c.fill(kgBulat(a,b,4));c.restore()}
+function kgDaun(c,x,y,l,r,w){c.save();c.translate(x,y);c.rotate(r);c.fillStyle=w;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-l*.32,-l*.3,-l*.22,-l*.8,l*.12,-l);c.bezierCurveTo(l*.1,-l*.6,l*.2,-l*.3,0,0);c.fill();c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2.500;c.beginPath();c.moveTo(0,-l*.1);c.quadraticCurveTo(-l*.08,-l*.5,l*.07,-l*.85);c.stroke();c.restore()}
+function kgAnyelir(c,x,y,r,w1,w2){c.fillStyle=w1;c.fill(kgBintang(x,y,r,.84,12));c.fillStyle='#fff';c.fill(kgBintang(x,y,r*.68,.8,10));c.fillStyle=w2;c.fill(kgBintang(x,y,r*.56,.72,8));c.fillStyle='#f0b93c';c.fill(kgBulat(x,y,r*.2))}
+KGT.push(
+{k:'kubah',n:'Kubah hijau',ar:'#0b5238',t:'#1f3a30',s:'#5a7466',g:'#95670f',gb(c,W,H){
+ c.fillStyle=kgGrad(c,0,0,0,H,'#cfeae4','#eaf6ee','#fdf3d9','#f8dba6');c.fillRect(0,0,W,H);kgKisi(c,0,0,W,H-420,120,'rgba(20,120,90,.075)',2.500);
+ const g=c.createRadialGradient(W/2,H-300,20,W/2,H-300,560);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,H-900,W,900);
+ kgKubahHijau(c,W/2,H-96,.8);c.fillStyle='#0b5238';c.fillRect(0,H-98,W,98);c.fillStyle='#c99a35';c.fillRect(0,H-98,W,5);return{x:110,y:80,w:W-220,h:H-80-585,kaki:H-26}}},
+{k:'lentera',n:'Lentera malam',ar:'#ffdf94',t:'#fffaf0',s:'#e3c9ea',g:'#ffc861',gb(c,W,H){
+ c.fillStyle=kgGrad(c,0,0,W*.4,H,'#2b0f45','#4c1a5e','#2a1147');c.fillRect(0,0,W,H);const r=kgAcak(23);for(let i=0;i<34;i++){const x=r()*W,y=r()*H,R=18+r()*58,g=c.createRadialGradient(x,y,1,x,y,R);g.addColorStop(0,`rgba(255,196,96,${.1+r()*.22})`);g.addColorStop(.75,'rgba(255,170,90,.07)');g.addColorStop(1,'rgba(255,170,90,0)');c.fillStyle=g;c.fillRect(x-R,y-R,R*2,R*2)}
+ kgLentera(c,135,130,1.05,'#ff9d3c','#e2662c');kgLentera(c,330,40,.74,'#4fd0c2','#1e8f95');kgLentera(c,W-135,130,1.05,'#ff9d3c','#e2662c');kgLentera(c,W-330,40,.74,'#4fd0c2','#1e8f95');kgBulan(c,W/2-12,150,54,'#ffdf94');
+ c.fillStyle='#1b0a2f';c.beginPath();c.moveTo(0,H);c.lineTo(0,H-70);for(let i=0;i<12;i++){const s=W/12;c.quadraticCurveTo(i*s+s/2,H-130,(i+1)*s,H-70)}c.lineTo(W,H);c.fill();c.fillStyle='#ffc861';for(let i=0;i<12;i++)c.fill(kgBintang((i+.5)*W/12,H-60,13));return{x:115,y:440,w:W-230,h:H-440-125}}},
+{k:'mega',n:'Megamendung',ar:'#ffffff',t:'#f4f9ff',s:'#bcd3f0',g:'#ffc94d',gb(c,W,H){
+ c.fillStyle='#0c2350';c.fillRect(0,0,W,H);const b=['#f5f9ff','#a9c8ee','#5f93d6','#2f63b4','#173f86','#0f2c63'],m=['#fff4ef','#f3b9a8','#df7763','#bd3a34','#8e1f28','#6b1420'];
+ kgMega(c,W/2+20,20,1.25,-1,b);kgMega(c,120,70,1.12,-1,m);kgMega(c,W-90,86,1.2,-1,b);kgMega(c,W/2+300,-26,.95,-1,m);
+ kgMega(c,W/2-60,H-20,1.25,1,b);kgMega(c,W-120,H-66,1.15,1,m);kgMega(c,80,H-78,1.2,1,b);kgMega(c,W/2-320,H+22,.95,1,m);
+ return{x:115,y:275,w:W-230,h:H-275-265}}},
+{k:'kawung',n:'Batik kawung',ar:'#4a230d',t:'#3a2113',s:'#80604a',g:'#97560f',serif:1,gb(c,W,H){
+ c.fillStyle='#3a1a0c';c.fillRect(0,0,W,H);const s=108,oy=(H%s)/2;for(let y=oy-s;y<H+s;y+=s)for(let x=0;x<=W+s;x+=s)for(const[a,b]of[[0,0],[s/2,s/2]]){const X=x+a,Y=y+b;for(let q=0;q<4;q++){const t=Math.PI/4+q*Math.PI/2,ex=X+Math.cos(t)*s*.35,ey=Y+Math.sin(t)*s*.35;if(a)continue;c.fillStyle='#e9c98c';c.fill(kgElips(ex,ey,s*.27,s*.17,t));c.fillStyle='#a8621f';c.fill(kgElips(ex,ey,s*.18,s*.09,t));c.fillStyle='#3a1a0c';c.fill(kgElips(ex,ey,s*.1,s*.025,t))}c.fillStyle='#e9c98c';c.fill(kgBintang(X,Y,8,.4,4))}
+ const p=(m,r)=>{const q=new Path2D();q.roundRect(m,m,W-2*m,H-2*m,r);return q};c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=46;c.fillStyle='#fbf0d6';c.fill(p(112,54));c.restore();c.strokeStyle='#6b3412';c.lineWidth=14;c.stroke(p(112,54));c.strokeStyle='#d79a3c';c.lineWidth=5;c.stroke(p(112,54));c.lineWidth=2.500;c.stroke(p(138,36));
+ kgPita(c,W/2-150,186,300,5,'#b0701f');return{x:185,y:225,w:W-370,h:H-225-175}}},
+{k:'gurun',n:'Malam gurun',ar:'#ffe7b5',t:'#ffffff',s:'#c9d3f2',g:'#ffcf7a',gb(c,W,H){
+ c.fillStyle=kgGrad(c,0,0,0,H-200,'#070d2b','#13245a','#35488c','#8a6f9a');c.fillRect(0,0,W,H);const r=kgAcak(41);c.save();c.translate(W/2,H*.38);c.rotate(-.7);for(let i=0;i<380;i++){const y=(r()+r()+r()-1.5)*300;c.globalAlpha=.12+r()*.4;c.fillStyle='#dfe6ff';c.fill(kgBulat((r()-.5)*2200,y,.8+r()*1.5))}c.restore();for(let i=0;i<120;i++){c.globalAlpha=.3+r()*.7;c.fillStyle='#fff';c.fill(kgBulat(r()*W,r()*(H-420),1+r()*2.200))}c.globalAlpha=1;
+ kgBulan(c,150,150,52,'#ffe7b5');
+ const D=[[H-430,'#7a5a7c','#4a3c70',90,.6],[H-330,'#b57a5c','#5a3a5a',110,2.400],[H-215,'#d99a5c','#6d3f45',80,4.300],[H-110,'#8d4f35','#38203a',50,.2]];for(const[y,a,b,t,f]of D){const Y=x=>y-Math.sin(x/W*Math.PI*1.6+f)*t;c.fillStyle=kgGrad(c,0,y-t,0,y+260,a,b);c.beginPath();c.moveTo(0,H);for(let x=0;x<=W;x+=12)c.lineTo(x,Y(x));c.lineTo(W,H);c.fill();c.strokeStyle='rgba(255,220,170,.35)';c.lineWidth=3;c.beginPath();for(let x=0;x<=W;x+=12)c[x?'lineTo':'moveTo'](x,Y(x));c.stroke()}
+ kgMasjid(c,W-215,H-285,.24,'#2d1d45','#ffce7d');return{x:110,y:110,w:W-220,h:H-110-560,kaki:H-34}}},
+{k:'iznik',n:'Bunga Utsmani',ar:'#14387f',t:'#1c2f57',s:'#5c6d92',g:'#b3261e',serif:1,gb(c,W,H){
+ c.fillStyle='#fdfdfb';c.fillRect(0,0,W,H);c.strokeStyle='#14387f';c.lineWidth=16;c.strokeRect(34,34,W-68,H-68);c.strokeStyle='#17898c';c.lineWidth=5;c.strokeRect(54,54,W-108,H-108);
+ const bt='#1f6f5c',pojok=()=>{c.strokeStyle=bt;c.lineWidth=6;c.lineCap='round';for(const q of['M70 70 C150 120 250 110 330 150','M70 70 C120 150 110 260 150 345','M70 70 C140 140 190 180 225 232','M70 70 C220 80 360 70 500 96'])c.stroke(new Path2D(q));
+  kgDaun(c,120,92,150,1.850,'#17898c');kgDaun(c,92,130,150,2.700,'#17898c');kgDaun(c,330,82,110,1.300,'#1f6f5c');kgDaun(c,250,120,90,2.500,'#1f6f5c');kgDaun(c,118,240,95,2.150,'#1f6f5c');
+  kgTulip(c,318,146,.8,1.900,'#c62a20','#14387f');kgTulip(c,146,332,.8,2.850,'#c62a20','#14387f');kgAnyelir(c,232,240,50,'#14387f','#c62a20');kgAnyelir(c,120,122,40,'#c62a20','#17898c');kgTulip(c,494,96,.55,1.700,'#14387f','#17898c')};
+ for(const[a,b]of[[1,1],[-1,1],[1,-1],[-1,-1]]){c.save();c.translate(a<0?W:0,b<0?H:0);c.scale(a,b);pojok();c.restore()}
+ c.lineCap='butt';return{x:195,y:300,w:W-390,h:H-300-345}}},
+{k:'sajadah',n:'Sajadah merah',ar:'#ffe2a6',t:'#fff6e6',s:'#efc3a8',g:'#f0b94c',gb(c,W,H){
+ c.fillStyle='#e9d9b8';c.fillRect(0,0,W,H);c.strokeStyle='#f8edd3';c.lineWidth=5;for(let x=30;x<W-20;x+=13)for(const y of[0,H-46]){c.beginPath();c.moveTo(x,y);c.lineTo(x+(x%3-1)*2,y+46);c.stroke()}
+ const k=(m,w)=>{c.fillStyle=w;c.fillRect(m,m+22,W-2*m,H-2*m-44)};k(22,'#3d0a12');k(36,'#e2b35a');k(42,'#7d1420');
+ const n=11,s=(W-184)/n,ny=Math.round((H-228)/s),sy=(H-228)/ny,mt=(x,y,i)=>{c.fillStyle=i%2?'#e2b35a':'#f4e3bd';c.fill(kgBintang(x,y,31));c.fillStyle=i%2?'#17335e':'#7d1420';c.fill(kgBintang(x,y,20));c.fillStyle='#f4e3bd';c.fill(kgBintang(x,y,9))};for(let i=0;i<=n;i++){mt(92+i*s,114,i);mt(92+i*s,H-114,i)}for(let j=1;j<ny;j++){mt(92,114+j*sy,j);mt(W-92,114+j*sy,j)}
+ k(138,'#e2b35a');k(144,'#17335e');k(160,'#e2b35a');k(165,'#17335e');kgKisi(c,165,187,W-330,H-374,90,'rgba(226,179,90,.3)',2);
+ const L=kgGapura(180,205,W-360,H-405,H*.17);c.fillStyle=kgGrad(c,0,200,0,H-200,'#a81f2b','#7c1320');c.fill(L);c.strokeStyle='#e2b35a';c.lineWidth=8;c.stroke(L);
+ c.strokeStyle='#e2b35a';c.lineWidth=3;c.beginPath();c.moveTo(W/2,212);c.lineTo(W/2,262);c.stroke();c.fillStyle='#ffd98a';c.fill(kgBintang(W/2,300,38));c.fillStyle='#a81f2b';c.fill(kgBintang(W/2,300,24));c.fillStyle='#ffd98a';c.fill(kgBintang(W/2,300,11));return{x:215,y:365,w:W-430,h:H-365-225}}},
+{k:'kaca',n:'Kaca patri',ar:'#7a1f57',t:'#3b1f3d',s:'#7c5d7c',g:'#a8451c',gb(c,W,H){
+ c.fillStyle='#1c1322';c.fillRect(0,0,W,H);const L=kgGapura(40,40,W-80,H-80,H*.2),C=['#e23b5a','#f28c28','#f7c844','#2fae8f','#2b7de0','#7a44c9','#e85fa6','#33c1d6'],r=kgAcak(17);c.save();c.clip(L);const s=(W-80)/9;for(let j=-1;j*s/2<H;j++)for(let i=-1;i<11;i++){const x=40+i*s+(j%2?s/2:0),y=40+j*s/2,p=new Path2D(`M${x} ${y-s/2}L${x+s/2} ${y}L${x} ${y+s/2}L${x-s/2} ${y}Z`);c.fillStyle=C[Math.floor(r()*8)];c.fill(p);c.fillStyle=`rgba(255,255,255,${r()*.38})`;c.fill(p);c.strokeStyle='#1c1322';c.lineWidth=8;c.stroke(p)}
+ const g=c.createRadialGradient(W/2,H*.4,60,W/2,H*.4,H*.75);g.addColorStop(0,'rgba(255,250,225,.4)');g.addColorStop(1,'rgba(20,8,30,.35)');c.fillStyle=g;c.fillRect(0,0,W,H);c.restore();c.strokeStyle='#d9a441';c.lineWidth=12;c.stroke(L);
+ c.fillStyle='#d9a441';for(const x of[78,W-78]){c.fill(kgBintang(x,78,40));}c.fillStyle='#1c1322';for(const x of[78,W-78])c.fill(kgBintang(x,78,24));
+ const y=H*.19,P=kgGapura(130,y,W-260,H-y-130,H*.1);c.save();c.shadowColor='rgba(0,0,0,.6)';c.shadowBlur=40;c.fillStyle='#fffaf0';c.fill(P);c.restore();c.strokeStyle='#1c1322';c.lineWidth=12;c.stroke(P);c.strokeStyle='#d9a441';c.lineWidth=5;c.stroke(P);return{x:185,y:y+H*.075+20,w:W-370,h:H-y-H*.075-20-165}}},
+{k:'gunung',n:'Pagi di gunung',ar:'#143f4a',t:'#1c3b44',s:'#54737a',g:'#a3530f',gb(c,W,H){
+ c.fillStyle=kgGrad(c,0,0,0,H,'#bfe3ea','#e6f3ee','#fdeccb','#f9d3a0');c.fillRect(0,0,W,H);const sx=W*.7,sy=H-560,g=c.createRadialGradient(sx,sy,20,sx,sy,420);g.addColorStop(0,'rgba(255,246,214,1)');g.addColorStop(.16,'rgba(255,232,170,.95)');g.addColorStop(1,'rgba(255,225,160,0)');c.fillStyle=g;c.fillRect(0,sy-420,W,840);
+ const G=(y,t,f,w1,w2)=>{const r=kgAcak(f);c.fillStyle=kgGrad(c,0,y-t,0,y+230,w1,w2);c.beginPath();c.moveTo(0,H);let P=[];for(let i=0;i<=6;i++)P.push([i*W/6,y-(i%2?t*(.55+r()*.45):t*r()*.3)]);c.lineTo(P[0][0],P[0][1]);for(let i=1;i<P.length;i++){const m=(P[i-1][0]+P[i][0])/2;c.bezierCurveTo(m,P[i-1][1],m,P[i][1],P[i][0],P[i][1])}c.lineTo(W,H);c.fill()};
+ G(H-400,190,5,'#9cc7c6','#e8efdd');G(H-320,150,9,'#6fa8a4','#cfe2cb');G(H-235,110,14,'#3f8579','#93bf9d');
+ kgMasjid(c,W*.3,H-205,.3,'#1d5a52','#ffe2a0');G(H-165,60,21,'#256a55','#174a3d');c.strokeStyle='rgba(190,224,150,.45)';c.lineWidth=5;for(let i=0;i<5;i++){c.beginPath();c.moveTo(0,H-118+i*24);c.bezierCurveTo(W*.3,H-150+i*27,W*.6,H-80+i*22,W,H-126+i*26);c.stroke()}
+ c.strokeStyle='#2c5a63';c.lineWidth=4;for(const[x,y,k]of[[170,H-560,1],[235,H-590,.7],[290,H-548,.8]]){c.beginPath();c.moveTo(x-24*k,y-9*k);c.quadraticCurveTo(x-10*k,y-16*k,x,y);c.quadraticCurveTo(x+10*k,y-16*k,x+24*k,y-9*k);c.stroke()}
+ return{x:110,y:80,w:W-220,h:H-80-625,kaki:H-34}}},
+{k:'marmer',n:'Marmer emas',ar:'#2b2b33',t:'#33333c',s:'#74747f',g:'#94691a',serif:1,gb(c,W,H){
+ c.fillStyle=kgGrad(c,0,0,W,H,'#ffffff','#f1f1f3','#fbfbfc','#e9eaee');c.fillRect(0,0,W,H);const r=kgAcak(77);c.lineCap='round';for(let i=0;i<26;i++){let x=r()*W*1.4-W*.3,y=-40;const e=i%6==0,w=e?3:2+r()*16,m=.35+r()*.9;c.beginPath();c.moveTo(x,y);while(y<H+60){const X=x+(r()*2-.55)*90*m,Y=y+40+r()*110;c.quadraticCurveTo(x+(r()-.5)*90,(y+Y)/2,X,Y);x=X;y=Y}c.strokeStyle=e?'rgba(196,148,56,.6)':`rgba(110,115,130,${.035+r()*.09})`;c.lineWidth=w;c.stroke()}c.lineCap='butt';
+ const e=kgGrad(c,0,0,W,H,'#a8741c','#f0d080','#b07d24','#f3d88f','#a8741c'),K=(m,p)=>{const q=new Path2D();q.moveTo(m+p,m);q.lineTo(W-m-p,m);q.lineTo(W-m,m+p);q.lineTo(W-m,H-m-p);q.lineTo(W-m-p,H-m);q.lineTo(m+p,H-m);q.lineTo(m,H-m-p);q.lineTo(m,m+p);q.closePath();return q};
+ c.fillStyle='rgba(255,255,255,.66)';c.fill(K(84,90));c.strokeStyle=e;c.lineWidth=8;c.stroke(K(84,90));c.lineWidth=2.500;c.stroke(K(108,84));c.fillStyle=e;for(const x of[110,W-110])for(const y of[110,H-110])c.fill(kgBintang(x,y,30));for(const y of[84,H-84]){c.fill(kgBintang(W/2,y,34));c.fillStyle='#fff';c.fill(kgBintang(W/2,y,20));c.fillStyle=e;c.fill(kgBintang(W/2,y,9))}return{x:165,y:165,w:W-330,h:H-330}}},
+{k:'polos',n:'Hijau teduh',ar:'#f3e6c4',t:'#ffffff',s:'#c4d6c6',g:'#efc873',gb(c,W,H){
+ c.fillStyle='#2f5d4a';c.fillRect(0,0,W,H);c.fillStyle='#366853';c.fill(kgBulat(W+40,-20,330));c.fillStyle='#2a5442';c.fill(kgBulat(-60,H+30,340));c.strokeStyle='rgba(239,200,115,.5)';c.lineWidth=2.500;for(const R of[352,376])c.stroke(kgBulat(W+40,-20,R));for(const R of[362,386])c.stroke(kgBulat(-60,H+30,R));
+ kgBulan(c,W-165,150,58,'#efc873');c.fillStyle='rgba(239,200,115,.9)';c.fillRect(W/2-40,H-70,80,5);return{x:120,y:210,w:W-240,h:H-210-120}}},
+{k:'laut',n:'Purnama di laut',ar:'#fff0c2',t:'#ffffff',s:'#b9dfe4',g:'#ffd27a',gb(c,W,H){
+ const y=H-300;c.fillStyle=kgGrad(c,0,0,0,y,'#04212f','#0a4153','#17707c');c.fillRect(0,0,W,y);const r=kgAcak(63);for(let i=0;i<90;i++){c.globalAlpha=.25+r()*.6;c.fillStyle='#fff';c.fill(kgBulat(r()*W,r()*(y-160),1+r()*2))}c.globalAlpha=1;
+ const g=c.createRadialGradient(W/2,y-60,60,W/2,y-60,560);g.addColorStop(0,'rgba(255,240,190,.6)');g.addColorStop(1,'rgba(255,240,190,0)');c.fillStyle=g;c.fillRect(0,y-620,W,620);c.fillStyle='#fff3cf';c.fill(kgBulat(W/2,y-62,205));c.fillStyle='rgba(214,186,120,.3)';for(const[a,b,R]of[[-90,-110,34],[70,-150,26],[110,-60,42],[-40,-40,24]])c.fill(kgBulat(W/2+a,y-62+b,R));
+ kgMasjid(c,W/2,y+4,.52,'#052631','#ffd27a');c.fillStyle='#052631';c.fillRect(0,y-10,W,12);
+ c.fillStyle=kgGrad(c,0,y,0,H,'#1b7682','#0a3f50','#042430');c.fillRect(0,y,W,H-y);
+ for(let i=0;i<60;i++){const t=i/60,Y=y+8+t*(H-y-105),w=60+t*330*(.4+r()*.7);c.fillStyle=`rgba(255,238,190,${.55*(1-t)+.08})`;c.beginPath();c.roundRect(W/2-w/2+(r()-.5)*70*(1+t),Y,w*(.4+r()*.6),3+t*3,3);c.fill()}
+ return{x:110,y:95,w:W-220,h:y-95-330,kaki:H-34}}});
+let kgSt=Object.assign({t:'mihrab',u:'post',ar:true,auto:true},LS.get('kartu',{})),kgLogo=null,kgSiap=null;
 const kgMuat=()=>kgSiap||(kgSiap=(async()=>{const d=MTR.map(m=>m[1]).join('')+' ',b=MTR.map(m=>m[2]+m[3]).join('');await Promise.all([document.fonts.load('60px LPMQ',d),document.fonts.load('700 40px "Scheherazade New"',b),document.fonts.load('600 40px "Plus Jakarta Sans"',b),document.fonts.load('800 40px "Plus Jakarta Sans"',b)]);
  kgLogo=await new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src='icons/icon-192-v2.png'})})());
 function kgBaris(c,t,w){const o=[];let b='';for(const k of t.split(' ')){const n=b?b+' '+k:k;if(b&&c.measureText(n).width>w){o.push(b);b=k}else b=n}o.push(b);
  /* baris terakhir jangan satu kata sendirian */
  if(o.length>1&&!o[o.length-1].includes(' ')){const p=o[o.length-2].split(' ');if(p.length>2){const x=p.pop();if(c.measureText(x+' '+o[o.length-1]).width<=w){o[o.length-2]=p.join(' ');o[o.length-1]=x+' '+o[o.length-1]}}}return o}
+/* desain hari ini: berputar otomatis; pilihan tangan berlaku untuk hari itu saja, kecuali putarannya dimatikan */
+const kgTema=()=>kgSt.auto&&kgSt.hari!==todayUTC?KGT[Math.floor(todayUTC/864e5)*7%KGT.length].k:kgSt.t;
 /* gambar satu kartu; q = [jenis, arab, terjemah, sumber] */
 function kgGambar(cv,q,tema,ukuran,arab){const W=KG.W,H=KG.H[ukuran],T=KGT.find(x=>x.k===tema)||KGT[0],c=cv.getContext('2d');cv.width=W;cv.height=H;const K=T.gb(c,W,H),cx=K.x+K.w/2,J='"Plus Jakarta Sans",sans-serif',F=T.serif?'"Scheherazade New",serif':J;
  c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round';
@@ -4659,23 +4834,26 @@ function kgGambar(cv,q,tema,ukuran,arab){const W=KG.W,H=KG.H[ukuran],T=KGT.find(
  p.innerHTML=`<div class="tsph"><button id="kgBack" aria-label="Kembali">‹</button><div><b>Bagikan kartu</b><small>Pilih tema, lalu bagikan sebagai gambar</small></div></div><div class="kgw"><div class="kgv"><canvas id="kgC" role="img"></canvas></div><div class="kgo"><div class="kgt" role="group" aria-label="Tema kartu">${KGT.map(t=>`<button data-kgt="${t.k}"><canvas></canvas><span>${t.n}</span></button>`).join('')}</div>
  <div class="seg kgs" role="group" aria-label="Ukuran"><button data-kgu="post">Kartu 4:5</button><button data-kgu="status">Status 9:16</button></div>
  <div class="fld"><label for="kgAr">Teks Arab</label><input id="kgAr" class="tog" type="checkbox"></div>
+ <div class="fld"><label for="kgAuto">Ganti desain tiap hari</label><input id="kgAuto" class="tog" type="checkbox"></div>
  <div class="kgb"><button id="kgShare" class="ut">${ikon('bagi')}Bagikan gambar</button><button id="kgSave">${ikon('unduh')}Simpan</button><button id="kgText">${ikon('salin')}Teks saja</button></div></div></div>`;document.body.appendChild(p)}
 let kgHist=false,kgFile=null,kgNo=0;
 function kgToast(b,t){const T=$('toast');T.innerHTML=`<b>${b}</b>${t}`;T.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>T.classList.remove('on'),4000)}
-async function kgLukis(){const no=++kgNo;kgFile=null;$('kgShare').disabled=$('kgSave').disabled=true;await kgMuat();if(no!==kgNo)return;const q=mtrIni(),cv=$('kgC');kgGambar(cv,q,kgSt.t,kgSt.u,kgSt.ar);cv.setAttribute('aria-label',`Kartu: ${q[2]} (${q[3]})`);
- document.querySelectorAll('[data-kgt]').forEach(b=>{const on=b.dataset.kgt===kgSt.t;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('[data-kgu]').forEach(b=>{const on=b.dataset.kgu===kgSt.u;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('kgAr').checked=kgSt.ar;
+async function kgLukis(){const no=++kgNo;kgFile=null;$('kgShare').disabled=$('kgSave').disabled=true;await kgMuat();if(no!==kgNo)return;const q=mtrIni(),cv=$('kgC'),tema=kgTema();kgGambar(cv,q,tema,kgSt.u,kgSt.ar);cv.setAttribute('aria-label',`Kartu: ${q[2]} (${q[3]})`);
+ document.querySelectorAll('[data-kgt]').forEach(b=>{const on=b.dataset.kgt===tema;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('[data-kgu]').forEach(b=>{const on=b.dataset.kgu===kgSt.u;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('kgAr').checked=kgSt.ar;$('kgAuto').checked=kgSt.auto;
  /* berkas disiapkan lebih dulu: menu berbagi HP menolak bila jeda setelah ketukan terlalu lama */
- cv.toBlob(b=>{if(no!==kgNo)return;if(!b){kgToast('Gambar gagal dibuat','Coba tema lain, atau bagikan teksnya saja.');return}kgFile=new File([b],`mutiara-${kgSt.t}.png`,{type:'image/png'});$('kgShare').disabled=$('kgSave').disabled=false},'image/png')}
+ cv.toBlob(b=>{if(no!==kgNo)return;if(!b){kgToast('Gambar gagal dibuat','Coba tema lain, atau bagikan teksnya saja.');return}kgFile=new File([b],`mutiara-${tema}.png`,{type:'image/png'});$('kgShare').disabled=$('kgSave').disabled=false},'image/png')}
 async function kgBuka(){const p=$('kgPage');if(p.hidden){p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';try{history.pushState({kg:1},'');kgHist=true}catch(_){}}
- await kgLukis();const q=mtrIni(),x=document.createElement('canvas');for(const b of document.querySelectorAll('[data-kgt]')){kgGambar(x,q,b.dataset.kgt,'post',true);const v=b.querySelector('canvas');v.width=216;v.height=270;const c=v.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(x,0,0,216,270);await new Promise(r=>setTimeout(r))}
- const on=document.querySelector('[data-kgt].on');if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.clientWidth/2+on.offsetWidth/2}
+ await kgLukis();kgGeser();const q=mtrIni(),x=document.createElement('canvas');for(const b of document.querySelectorAll('[data-kgt]')){kgGambar(x,q,b.dataset.kgt,'post',true);const v=b.querySelector('canvas');v.width=216;v.height=270;const c=v.getContext('2d');c.imageSmoothingQuality='high';c.drawImage(x,0,0,216,270);await new Promise(r=>setTimeout(r))}
+}
+function kgGeser(){const on=document.querySelector('[data-kgt].on');if(on)on.parentElement.scrollLeft=on.offsetLeft-on.parentElement.clientWidth/2+on.offsetWidth/2}
 function kgTutup(pop){const p=$('kgPage');if(p.hidden)return;p.hidden=true;document.body.style.overflow='';if(!pop&&kgHist)try{history.back()}catch(_){}kgHist=false;const b=$('mtr').querySelector('[data-mtr=bagi]');if(b)b.focus({preventScroll:true})}
 async function kgSimpan(){if(!kgFile)return;let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(_){}
  if(d){try{await d.save({filename:kgFile.name,data:kgFile})}catch(e){try{await d.save({filename:kgFile.name,data:new Uint8Array(await kgFile.arrayBuffer())})}catch(_){kgToast('Belum tersimpan','Tekan lama pada gambar untuk menyimpannya.')}}return}
  const a=document.createElement('a');a.href=URL.createObjectURL(kgFile);a.download=kgFile.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);kgToast('Gambar disimpan','Lihat di folder Unduhan atau Galeri.')}
 $('kgBack').onclick=()=>kgTutup();addEventListener('popstate',()=>kgTutup(true));document.addEventListener('keydown',e=>{if(e.key==='Escape')kgTutup()});
-$('kgPage').addEventListener('click',e=>{const b=e.target.closest('[data-kgt],[data-kgu]');if(!b)return;if(b.dataset.kgt)kgSt.t=b.dataset.kgt;else kgSt.u=b.dataset.kgu;LS.set('kartu',kgSt);kgLukis()});
+$('kgPage').addEventListener('click',e=>{const b=e.target.closest('[data-kgt],[data-kgu]');if(!b)return;if(b.dataset.kgt){kgSt.t=b.dataset.kgt;kgSt.hari=todayUTC}else kgSt.u=b.dataset.kgu;LS.set('kartu',kgSt);kgLukis()});
 $('kgAr').onchange=e=>{kgSt.ar=e.target.checked;LS.set('kartu',kgSt);kgLukis()};
+$('kgAuto').onchange=async e=>{if(!e.target.checked)kgSt.t=kgTema();kgSt.auto=e.target.checked;kgSt.hari=0;LS.set('kartu',kgSt);await kgLukis();kgGeser()};
 $('kgText').onclick=()=>mtrBagi();$('kgSave').onclick=kgSimpan;
 $('kgShare').onclick=async()=>{if(!kgFile)return;let bisa=false;try{bisa=!!(navigator.canShare&&navigator.canShare({files:[kgFile]}))}catch(_){}
  if(bisa)try{await navigator.share({files:[kgFile]});return}catch(e){if(e.name==='AbortError')return}kgSimpan()};
