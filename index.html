@@ -2392,7 +2392,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-qibla]'))openQi
 const CARD=(attr,ic,nm,d,soon)=>`<button class="card${soon?' soon':''}" ${attr}><span class="ic">${ic}</span><b>${nm}</b><span>${d}</span>${soon?`<em>${soon}</em>`:''}</button>`;
 function renderSholat(){const card=(k,ic,nm,d)=>CARD(`data-open="${k}"`,ic,nm,d);const grp=g=>SUN.filter(s=>s.g===g).map(s=>card(s.k,s.ic,s.nm,s.d)).join('');
  $('v-sholat').innerHTML=`<h2>Sholat</h2><p class="sub">Tata cara sholat wajib dan sunnah dari niat sampai doa, dengan rujukan hadits dan kitab mazhab Syafi'i.</p><div id="sholatBody">
- <div class="sgl">Wajib & rawatib</div><div class="grid">${Object.entries(P).filter(([k,p])=>p.kind==='Wajib').map(([k,p])=>card(k,p.ic,p.nm,`${p.fard} rakaat · ${(p.chips||[]).slice(0,2).join(' · ')}`)).join('')}${card('jumat','🕌','Jumat','2 rakaat · khutbah · bilal NU')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>
+ <div class="sgl">Wajib & rawatib</div><div class="grid">${Object.entries(P).filter(([k,p])=>p.kind==='Wajib').map(([k,p])=>card(k,p.ic,p.nm,`${p.fard} rakaat · ${(p.chips||[]).slice(0,2).join(' · ')}`)).join('')}${card('jumat','🕌','Jumat','2 rakaat · khutbah · bilal NU')}${card('safar','🧳','Mode Safar','Jamak qashar · niat · doa safar')}${CARD('data-qibla="1"','🧭','Arah Kiblat','Kompas & sudut kiblat')}</div>
  <div class="sgl">Sunnah berwaktu</div><div class="grid">${card('isyraq','🌤️','Isyraq','2 rakaat · matahari setinggi tombak')}${card('dhuha','☀️','Dhuha','2–12 rakaat · utama ¼ siang')}${card('tahajud','🌙','Tahajud & Witir','Sepertiga malam terakhir')}${card('adzan1','🌌','Adzan Awal & Sahur','Sebelum Subuh · amalan & doa')}${card('imsak','🍽️','Imsak & Puasa','Niat wajib & sunnah · doa')}${card('ramadhan','🌙','Persiapan Ramadhan','Utang puasa · imsakiyah · khatam')}${card('tracker','📊','Pelacak Muslim Deeper','MDT · amalan harian & riwayat')}${grp('Harian')}</div>
  <div class="sgl">Karena kebutuhan</div><div class="grid">${grp('Karena kebutuhan')}</div>
  <div class="sgl">Hari raya & musiman</div><div class="grid">${grp('Musiman')}</div>
@@ -5639,7 +5639,7 @@ const APKV='1.4',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget lebih rapat, dengan waktu Terbit, pengingat, dan tombol pintas. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=196;
+const VISI=197;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
@@ -5667,9 +5667,10 @@ skParts=()=>[{l:'Ketentuan',html:
 document.querySelector('#v-atur [data-go="rujukan"]').insertAdjacentHTML('afterend',`<button class="tc" data-open="syarat" style="margin-bottom:14px"><span class="ic">${ikon('gulungan')}</span><span><b>Syarat & Ketentuan</b><small>Status aplikasi, lapor kesalahan, data dan izin</small></span><i>›</i></button>`);
 document.body.insertAdjacentHTML('beforeend',`<style>.skb h3{margin:0 0 6px;font-size:16px;line-height:1.35}.skb ul{margin:0 0 8px;padding-left:20px}.skb ul:last-child{margin-bottom:0}.skb li{margin:4px 0}.skb .igf{margin:12px 0 2px}.skl{display:block;min-height:44px;margin:8px auto 0;padding:0 14px;color:var(--soft);font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px}</style>`);
 
+$('sCity').closest('.set').insertAdjacentHTML('afterend',`<div class="sgl">Mode safar</div><div class="set" id="sfSet"><div class="fld"><label for="sfOn">Kartu safar di Beranda<small>Muncul saat lokasi Anda jauh dari kota asal</small></label><input id="sfOn" class="tog" type="checkbox"></div><div class="cdb"><p>Kota asal: <b id="sfN"></b></p><button class="fb" type="button" data-sf="kota">Ganti kota asal</button></div></div>`);
 /* ===== Pengaturan per bagian: ditutup semua, satu yang diketuk saja yang terbuka =====
    Harus sesudah semua modul yang menambah .sgl + .set ke #v-atur. Bagian baru otomatis ikut; ikon dan keterangannya di AGK. */
-const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, getar dan bunyi ganti halaman'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Adzan pertama Jumat':['masjid','Saat masuk Dzuhur atau lebih awal'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Widget & layar kunci':['kalender','Jadwal di layar utama, panel, screensaver'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
+const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, getar dan bunyi ganti halaman'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Mode safar':['koper','Kota asal dan kartu jamak qashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Adzan pertama Jumat':['masjid','Saat masuk Dzuhur atau lebih awal'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Widget & layar kunci':['kalender','Jadwal di layar utama, panel, screensaver'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
 const agHTML=(id,n,ik,d,isi)=>`<div class="ag"><button class="agh" type="button" aria-expanded="false" aria-controls="${id}"><span class="ic">${ikon(ik)}</span><span><b>${n}</b><small>${d}</small></span><i aria-hidden="true">›</i></button><div class="agb" id="${id}" hidden>${isi}</div></div>`;
 /* membuka satu bagian dan menutup yang lain di halaman yang sama; g kosong = tutup semua di halaman v */
 function agBuka(g,v){(g?g.closest('.view'):$(v||'v-atur')).querySelectorAll('.ag').forEach(x=>{const b=x===g;x.classList.toggle('op',b);x.firstElementChild.setAttribute('aria-expanded',b);x.lastElementChild.hidden=!b})}
@@ -6034,7 +6035,7 @@ function kcCari(t){const q0=kcNorm(t),q=KCS[q0]||q0;if(!q)return[];const A=[[],[
  for(const k of[...K,...kcBawaan,...(kcData||[]).filter(k=>!K.some(x=>kcSama(x,k)))]){const j=k.q===q?0:k.q.startsWith(q)?1:k.q.includes(q)?2:q.length>3&&(k.qw||'').startsWith(q)?3:-1;if(j>=0)A[j].push(k)}
  /* pada kecocokan yang setara, kota Indonesia didahulukan */
  return A.flatMap(B=>[...B.filter(k=>k.m==='kemenag'),...B.filter(k=>k.m!=='kemenag')]).slice(0,40)}
-const kcPakai=k=>k.i!=null?st.city===String(k.i):st.city==='c'&&st.locName===k.n&&Math.abs(st.lat-k.la)<.01&&Math.abs(st.lng-k.ln)<.01;
+const kcPakai=k=>kcAsal?!!st.sfA&&st.sfA.n===k.n&&kmTo(st.sfA.la,st.sfA.ln,k.la,k.ln)<3:k.i!=null?st.city===String(k.i):st.city==='c'&&st.locName===k.n&&Math.abs(st.lat-k.la)<.01&&Math.abs(st.lng-k.ln)<.01;
 function kcBaris(L,hapus){return `<div class="kcg">${L.map(k=>{const i=kcHasil.push(k)-1,on=kcPakai(k);return `<div class="kcr${on?' on':''}"><button type="button" data-kc="${i}"${on?' aria-current="true"':''}><b>${esc(k.n)}</b>${k.w?`<small>${esc(k.w)}</small>`:''}</button>${on?'<em>Dipakai</em>':''}${hapus?`<button type="button" class="kcd" data-kcd="${i}" aria-label="Hapus ${esc(k.n)} dari daftar">✕</button>`:''}</div>`}).join('')}</div>`}
 function kcLukis(){const t=$('kcI').value.trim(),K=st.kota||[];kcHasil=[];$('kcX').hidden=!t;let h='';
  if(!t){h=(K.length?'<h3>Kota tambahan Anda</h3>'+kcBaris(K,true):'')+'<h3>Kota pilihan</h3>'+kcBaris(kcBawaan)+'<button class="fb ghost" type="button" data-kck="1">Isi koordinat sendiri</button>'}
@@ -6087,6 +6088,82 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 #kcBtn{display:flex;align-items:center;gap:8px;min-width:0;max-width:200px;min-height:44px;padding:6px 12px 6px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--fg),.08);color:var(--ink);font-size:16px;font-weight:700}#kcBtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kcBtn i{font-style:normal;color:var(--soft)}
 </style>`);
 /* --- akhir pilih kota --- */
+/* ===== Mode safar: kartu saat jauh dari kota asal, panduan jamak qashar, niat, dan doa safar =====
+   st.sfA kota asal {n,la,ln}; st.sfOff kartu mati; st.sfP jawaban pengguna {m:'safar'|'mukim',la,ln,t}, t = dinyalakan sendiri walau jaraknya belum terbaca jauh.
+   Jarak dihitung garis lurus. 81 km = taksiran terendah dua marhalah di kitab-minhaj; 60-81 km belum pasti karena jarak jalan biasanya lebih panjang. */
+const SF_JAUH=81,SF_DEKAT=60;let kcAsal=false;
+Object.assign(REF,{sfRiyadh:["Kitab","an-Nawawi, Riyadhus Shalihin, Kitab Adab as-Safar no. 972, 977, 982, 987, 988","Doa berangkat, singgah, dan pulang dari safar."],
+ sfAdzkar:["Kitab","an-Nawawi, al-Adzkar, Kitab Adzkar al-Musafir","Shalat dua rakaat sebelum berangkat, surat yang dibaca, dan ucapan pamit."],
+ sfPamit:["Hadits","HR. Ahmad no. 9230; Ibnu Majah no. 2825","Ucapan orang yang berangkat kepada yang ditinggalkan."],
+ sfLepas:["Hadits","HR. at-Tirmidzi no. 3443","Doa orang yang ditinggalkan untuk musafir."],
+ sfNaik:["Hadits","HR. Muslim no. 1342","Doa Nabi ﷺ ketika naik kendaraan untuk safar, dan tambahannya ketika pulang."],
+ sfSinggah:["Hadits","HR. Muslim no. 2708","Doa ketika singgah di suatu tempat."],
+ sfMasjid:["Hadits","HR. al-Bukhari no. 3088; Muslim no. 716","Nabi ﷺ ketika tiba dari safar memulai dengan masjid dan shalat dua rakaat."]});
+const SFD={
+ pamit:{src:'h',h:"Pamit kepada yang ditinggalkan",ar:"أَسْتَوْدِعُكُمُ اللّٰهَ الَّذِي لَا تَضِيعُ وَدَائِعُهُ",la:"Astaudi‘ukumullâhal ladzî lâ tadlî‘u wadâ’i‘uh.",id:"Aku titipkan kalian kepada Allah yang tidak akan hilang titipan-Nya.",r:["sfPamit"]},
+ lepas:{src:'h',h:"Melepas orang yang bepergian",ar:"أَسْتَوْدِعُ اللّٰهَ دِينَكَ وَأَمَانَتَكَ وَخَوَاتِيمَ عَمَلِكَ",la:"Astaudi‘ullâha dînaka wa amânataka wa khawâtîma ‘amalik.",id:"Aku titipkan kepada Allah agamamu, amanahmu, dan akhir amalmu.",r:["sfLepas"]},
+ naik:{src:'h',h:"Doa safar ketika kendaraan berangkat",ar:"اللّٰهُ أَكْبَرُ، اللّٰهُ أَكْبَرُ، اللّٰهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ. اللّٰهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هٰذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللّٰهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هٰذَا وَاطْوِ عَنَّا بُعْدَهُ، اللّٰهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللّٰهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ وَالْوَلَدِ",la:"Allâhu akbar, Allâhu akbar, Allâhu akbar. Subhânal ladzî sakhkhara lanâ hâdzâ wa mâ kunnâ lahû muqrinîn, wa innâ ilâ rabbinâ lamunqalibûn. Allâhumma innâ nas’aluka fî safarinâ hâdzal birra wat taqwâ, wa minal ‘amali mâ tardlâ. Allâhumma hawwin ‘alainâ safaranâ hâdzâ wathwi ‘annâ bu‘dah. Allâhumma antash shâhibu fis safar, wal khalîfatu fil ahl. Allâhumma innî a‘ûdzu bika min wa‘tsâ’is safar, wa ka’âbatil manzhar, wa sû’il munqalabi fil mâli wal ahli wal walad.",id:"Allah Mahabesar (3×). Mahasuci Allah yang menundukkan kendaraan ini bagi kami, padahal kami tidak mampu menguasainya, dan sungguh kami akan kembali kepada Tuhan kami. Ya Allah, kami memohon kepada-Mu dalam perjalanan ini kebaikan dan takwa, serta amal yang Engkau ridhai. Ya Allah, mudahkanlah perjalanan kami ini dan dekatkanlah jauhnya. Ya Allah, Engkaulah teman dalam perjalanan dan penjaga keluarga yang ditinggalkan. Ya Allah, aku berlindung kepada-Mu dari beratnya perjalanan, pemandangan yang menyedihkan, dan kepulangan yang buruk pada harta, keluarga, dan anak.",r:["sfNaik"]},
+ singgah:{src:'h',h:"Tiba di penginapan atau tempat singgah",ar:"أَعُوذُ بِكَلِمَاتِ اللّٰهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",la:"A‘ûdzu bikalimâtillâhit tâmmâti min syarri mâ khalaq.",id:"Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang Dia ciptakan.",r:["sfSinggah"]},
+ pulang:{src:'h',h:"Tambahan ketika pulang",ar:"آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",la:"Âyibûna tâ’ibûna ‘âbidûna lirabbinâ hâmidûn.",id:"Kami kembali, bertobat, beribadah, dan memuji Tuhan kami.",r:["sfNaik"]}};
+{const d=DK.find(x=>x[1]==='Perjalanan & cuaca'),of=d[2];d[2]=()=>[...of(),...Object.values(SFD)]}
+/* pengguna lama belum punya kota asal: pakai lokasi yang sedang dipilih; bisa diganti di halaman Mode Safar */
+function sfAsal(){if(!st.sfA&&st.locSet){st.sfA={n:L.n,la:L.lat,ln:L.lng,o:1};save()}return st.sfA}
+/* 'kosong' belum ada kota asal, 'rumah', 'ragu' 60-81 km, 'jauh' belum dijawab, 'safar', 'mukim', 'mati' diakhiri sendiri di lokasi ini */
+function sfKini(){const a=sfAsal(),P=st.sfP;if(!a)return{s:P&&P.m==='safar'?'safar':'kosong',a:null,km:0};const km=kmTo(a.la,a.ln,L.lat,L.lng),j=km>=SF_JAUH;
+ if(P){if(P.m!=='safar'){if(kmTo(P.la,P.ln,L.lat,L.lng)<25&&km>=SF_DEKAT)return{s:P.m,a,km}}
+  else if(P.t||km>=SF_DEKAT){if(P.t&&j){delete P.t;save()}return{s:'safar',a,km}}
+  delete st.sfP;save()}
+ return{s:j?'jauh':km>=SF_DEKAT?'ragu':'rumah',a,km}}
+const sfKm=x=>Math.round(x).toLocaleString('id-ID')+' km';
+/* pasangan jamak yang sedang berjalan atau berikutnya */
+function sfPasang(now){return[['dzuhur','ashar','maghrib',1],['maghrib','isya','subuh',3]].map(([x,y,z,i])=>{for(const A of EV){if(A.k!==x)continue;const B=EV.find(e=>e.k===y&&e.t>A.t),C=B&&EV.find(e=>e.k===z&&e.t>B.t);if(C&&now<C.t)return{A,B,C,i,x:P[x].nm,y:P[y].nm}}}).filter(Boolean).sort((a,b)=>a.A.t-b.A.t)}
+function sfRingkas(now){const p=sfPasang(now)[0];if(!p)return'';const t=e=>hm(e.t,L.tz);
+ return now<p.A.t?`${p.x} ${t(p.A)}, bisa dijamak dengan ${p.y}`:now<p.B.t?`Sekarang bisa jamak ${p.x} dan ${p.y}`:`Waktu ${p.y} sampai ${t(p.C)}`}
+function sfWaktu(now){const t=e=>hm(e.t,L.tz);return sfPasang(now).map(p=>{const s=now<p.A.t?0:now<p.B.t?1:2;
+ const b=(j,w,k,i,on)=>`<div class="sfw${on?' on':''}"><b>${j}${on?' <em>Sekarang</em>':''}</b><span>${w}</span><small>${k}</small><button type="button" data-sfn="${i}">Lihat niat</button></div>`;
+ return `<div class="rk">${p.x} dan ${p.y}</div>`+(s<2?b('Jamak taqdim',`${t(p.A)} sampai ${t(p.B)}`,`Keduanya dikerjakan di waktu ${p.x}, ${p.x} dahulu lalu langsung ${p.y}.`,p.i,s===1):'')+
+ b("Jamak ta'khir",`${t(p.B)} sampai ${t(p.C)}`,s===2?`Untuk yang tadi sudah berniat menunda ${p.x}. Bila belum, ${p.x} menjadi qadha.`:`Niatkan menunda ${p.x} sebelum pukul ${t(p.B)}, selagi waktunya masih cukup untuk shalat.`,p.i+4,s===2)}).join('')}
+function sfStatus(){const k=sfKini(),n=k.a?esc(k.a.n):'',d=`Lokasi: ${esc(L.n)}${k.a?`, sekitar ${sfKm(k.km)} dari ${n} (garis lurus)`:''}`;
+ const T={kosong:['Kota asal belum diisi','Pilih kota tempat tinggal Anda supaya jaraknya bisa dihitung.'],rumah:['Anda di sekitar kota asal','Kartu safar muncul di Beranda bila lokasi Anda sudah jauh dari kota asal.'],
+  ragu:['Jaraknya mungkin sudah cukup','Yang dihitung jarak jalan, sekitar 81 km atau lebih sekali jalan. Periksa jarak jalannya di peta.'],
+  jauh:['Anda jauh dari kota asal','Boleh jamak dan qashar bila tidak berniat tinggal di satu tempat 4 hari penuh atau lebih. Hari datang dan hari pergi tidak dihitung.'],
+  safar:['Mode safar menyala','Berakhir ketika Anda sampai kembali di batas kota asal, atau berniat tinggal 4 hari penuh atau lebih.'],
+  mukim:['Anda menetap di sini','Karena tinggal 4 hari penuh atau lebih, shalat dikerjakan sempurna dan pada waktunya. Kartu safar muncul lagi bila Anda berpindah kota.'],
+  mati:['Mode safar dimatikan di sini','Kartu safar muncul lagi bila Anda berpindah kota.']}[k.s];
+ const B=[];if(k.s==='safar')B.push(['mukim','Tinggal 4 hari atau lebih'],['selesai','Selesai safar']);else if(k.s==='jauh')B.push(['safar','Saya sedang safar'],['mukim','Tinggal 4 hari atau lebih']);else B.push(['safar',/^m/.test(k.s)?'Saya safar lagi':'Nyalakan mode safar']);
+ return `<div class="hdk sfs"><b>${T[0]}</b><small>${d}</small><small class="sfk">${T[1]}</small><div class="hdb">${B.map(([v,t])=>`<button type="button" data-sf="${v}">${t}</button>`).join('')}</div></div>`}
+const sfNiat=()=>{const S=qasharHTML().split('<p class="lp">').slice(1);return intro('<p>Niat diucapkan dalam hati bersamaan dengan takbiratul ihram. Melafalkannya sunnah. Shalat Subuh tetap dua rakaat dan tidak dijamak.</p>')+[[0,1],[1,3],[2,5],[3,7]].map(([n,i])=>`<div id="sfn${i}"><p class="lp">${S[n]}</div>`).join('')};
+function sfSyarat(){const B=FQ_SF();return intro('<p>Qashar meringkas shalat empat rakaat menjadi dua. Jamak menggabungkan dua shalat dalam satu waktu. Keduanya boleh dipakai bersama atau salah satu saja.</p>')+[...B.m.filter(x=>!/hujan/.test(x.t)),
+ {t:"Kapan mulai dan berakhir?",j:"Mulai setelah keluar dari batas permukiman, berakhir ketika kembali ke batas itu.",x:"Safar juga berakhir begitu sampai di tempat yang diniatkan untuk tinggal empat hari penuh atau lebih. Hari datang dan hari pergi tidak dihitung.",r:["fm_qashar"]},
+ {t:"Taqdim atau ta'khir?",j:"Bila sedang di jalan pada waktu shalat pertama, ta'khir lebih utama. Bila sedang berhenti, taqdim lebih utama.",r:["fm_qashar"]},
+ {t:"Hari Jumat",j:"Musafir tidak wajib shalat Jumat.",x:"Bila tidak ikut Jumat, ia mengerjakan Dzuhur.",r:["fq_jumat","fm_jumat"]}].map(fqItem).join('')}
+const FQ_SF=()=>fqGet('fiqih-shalat').bab.find(b=>b.l==='Musafir');
+const sfDoa=()=>`<div class="rk">Sebelum berangkat</div>`+readList([{h:"Shalat dua rakaat di rumah",c:["Dikerjakan ketika hendak berangkat.","Setelah al-Fatihah, rakaat pertama membaca al-Kafirun dan rakaat kedua al-Ikhlas."],r:["sfAdzkar"]},SFD.pamit,SFD.lepas],'x')+
+ `<div class="rk">Di perjalanan</div>`+readList([SFD.naik,SFD.singgah],'x')+`<div class="rk">Pulang</div>`+intro('<p>Baca lagi doa safar di atas, lalu tambahkan bacaan ini.</p>')+readList([SFD.pulang,{h:"Tiba di kota asal",c:["Sunnah singgah dahulu di masjid dan shalat dua rakaat sebelum pulang ke rumah."],r:["sfMasjid","sfRiyadh"]}],'x');
+const sfParts=()=>[{l:'Sekarang',html:sfStatus()+(sfKini().s==='mukim'?'':sfWaktu(Date.now()))+`<div class="hdk"><b>Kota asal: ${st.sfA?esc(st.sfA.n):'belum diisi'}</b><small>Tempat tinggal Anda, patokan untuk menghitung jarak.</small><div class="hdb"><button type="button" data-sf="kota">Ganti kota asal</button><button type="button" data-sf="sini">Pakai lokasi sekarang</button></div></div>`+
+ `<div class="hdk"><b>Lokasi sekarang: ${esc(L.n)}</b><small>${st.gpsAuto?'Diperbarui otomatis setiap aplikasi dibuka.':'Perbarui saat berpindah kota, supaya jadwal, kiblat, dan jaraknya benar.'}</small><div class="hdb"><button type="button" data-sf="gps">Perbarui dengan GPS</button>${st.gpsAuto?'':'<button type="button" data-sf="auto">Selalu otomatis</button>'}</div></div>`},
+ {l:'Niat',html:sfNiat()},{l:'Syarat',html:sfSyarat()},{l:'Doa safar',html:sfDoa()}];
+{const og=openGuide;openGuide=function(k,part){if(k!=='safar')return og(k,part);build(Date.now());bcSheet('Mode Safar','Jamak, qashar, niat, dan doa safar',sfParts,part)}}
+const sfBuka=()=>SH&&SH.nm==='Mode Safar'&&$('sheet').classList.contains('on');
+function sfSegar(){renderToday(Date.now());sfAtur();if(sfBuka()){PARTS=SH.build();if(curPart===0)renderPart()}}
+{const ot=renderToday;renderToday=function(now){ot(now);if(st.sfOff||kfHaid(todayUTC))return;const k=sfKini();if(!/^(jauh|safar)$/.test(k.s))return;
+ $('today').insertAdjacentHTML('afterbegin',k.s==='jauh'?`<button class="tc hot" data-open="safar"><span class="ic">🧳</span><span><b>Sedang safar?</b><small>Anda sekitar ${sfKm(k.km)} dari ${esc(k.a.n)}. Lihat ketentuan jamak dan qashar.</small></span><i>›</i></button>`:
+ `<button class="tc hot" data-open="safar"><span class="ic">🧳</span><span><b>Mode safar</b><small>${sfRingkas(now)}</small></span><i>›</i></button>`)}}
+/* lembar ditutup dahulu: halaman kota memakai riwayat tombol kembali yang sama */
+function sfPilih(){closeGuide();setTimeout(()=>{kcAsal=true;$('kcPage').classList.add('asal');$('kcI').placeholder='Cari kota asal';kcBuka()},250)}
+{const op=kcPilih;kcPilih=function(k){if(!kcAsal)return op(k);st.sfA={n:k.n,la:k.la,ln:k.ln};delete st.sfP;save();kcTutup();sfSegar();kabar(`Kota asal: ${esc(k.n)}`,'Jarak safar dihitung dari kota ini.')}}
+{const ot=kcTutup;kcTutup=function(pop){ot(pop);if(kcAsal){kcAsal=false;$('kcPage').classList.remove('asal');$('kcI').placeholder='Cari kota atau kecamatan'}}}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-sfn]');if(b){curPart=1;renderPart();const x=$('sfn'+b.dataset.sfn);$('shB').scrollTop=0;if(x)x.scrollIntoView({block:'start'});return}
+ b=e.target.closest('[data-sf]');if(!b)return;const v=b.dataset.sf;
+ if(v==='kota')return sfPilih();if(v==='gps')return gpsLocate(false);if(v==='auto'){st.gpsAuto=true;$('gpsAuto').checked=true;save();sfSegar();return gpsLocate(false)}
+ if(v==='sini'){st.sfA={n:L.n,la:L.lat,ln:L.lng};delete st.sfP}
+ else{const jauh=st.sfA&&kmTo(st.sfA.la,st.sfA.ln,L.lat,L.lng)>=SF_JAUH;st.sfP={m:v==='selesai'?'mati':v,la:L.lat,ln:L.lng};if(v==='safar'&&!jauh)st.sfP.t=1}
+ save();sfSegar();$('shB').scrollTop=0});
+{const oa=apply;apply=function(){oa.apply(this,arguments);build(Date.now());sfSegar()}}
+function sfAtur(){$('sfOn').checked=!st.sfOff;$('sfN').textContent=sfAsal()?st.sfA.n:'belum diisi'}
+$('sfOn').onchange=e=>{st.sfOff=!e.target.checked;save();renderToday(Date.now())};sfAtur();
+document.body.insertAdjacentHTML('beforeend',`<style>.sfs .sfk{margin-top:8px;font-size:14px;line-height:1.5;color:var(--ink)}.sfw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}.sfw.on{border-color:var(--gold)}.sfw b{font-size:15px}.sfw em{font-style:normal;font-size:12px;font-weight:800;color:var(--gold);margin-left:4px}.sfw span{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.sfw small{grid-column:1/-1;font-size:13px;line-height:1.5;color:var(--soft)}.sfw button{grid-column:1/-1;justify-self:start;min-height:44px;font-size:14px;font-weight:700;color:var(--gold)}#kcPage.asal #kcGps,#kcPage.asal [data-kck],#kcPage.asal .kcd{display:none}</style>`);
+/* --- akhir mode safar --- */
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
