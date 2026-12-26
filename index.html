@@ -2680,7 +2680,7 @@ const FIQ=[{k:'thaharah',ic:'💧',nm:'Fiqih Thaharah',d:'Air, najis, wudhu, man
   {t:"Satu wudhu untuk berapa shalat?",j:"Satu shalat fardhu.",x:"Untuk fardhu berikutnya ia berwudhu lagi, dan pembalutnya juga diperbarui menurut pendapat yang lebih kuat. Darah yang tetap keluar setelah itu tidak membatalkan.",r:["mj_haid"]},
   {t:"Darah berhenti setelah wudhu",j:"Wudhu diulang bila berhentinya cukup lama untuk wudhu dan shalat.",x:"Begitu pula bila ia tidak terbiasa darahnya berhenti lalu kembali, karena berhentinya mungkin tanda sembuh.",r:["mj_haid"]},
   {t:"Keputihan",j:"Membatalkan wudhu, tetapi umumnya tidak najis.",x:"Setiap yang keluar dari kemaluan selain mani membatalkan wudhu. Soal kesuciannya dilihat dari asalnya:",l:["Dari bagian yang tampak saat duduk: suci","Dari bagian dalam yang masih terjangkau saat bersetubuh: suci menurut pendapat yang lebih kuat","Dari bagian yang lebih dalam lagi: najis"],nt:"Bila keluarnya terus-menerus sampai tidak ada waktu untuk shalat, ia bersuci seperti perempuan istihadhah.",r:["tf_cairan","fq_batal"]}]},
- {l:"Lewat 15 hari",p:"Bila darah melewati 15 hari, sebagian dihukumi haid dan sisanya istihadhah. Cara memilahnya bergantung pada dua hal: apakah darahnya bisa dibedakan, dan apakah ia punya kebiasaan.",m:[
+ {l:"Lewat 15 hari",op:["hhaid","Buka penentu haid"],p:"Bila darah melewati 15 hari, sebagian dihukumi haid dan sisanya istihadhah. Cara memilahnya bergantung pada dua hal: apakah darahnya bisa dibedakan, dan apakah ia punya kebiasaan.",m:[
   {t:"Dari mana mulai memilah?",j:"Lihat sifat darahnya dahulu, baru kebiasaannya.",l:["Darah bisa dibedakan kuat dan lemah: yang kuat haid","Tidak bisa dibedakan, tetapi pernah haid dan ingat: ikut kebiasaan terakhir","Tidak bisa dibedakan dan baru pertama haid: sehari semalam","Tidak bisa dibedakan dan lupa kebiasaannya: berhati-hati"],nt:"Kitab-kitab merincinya menjadi tujuh golongan. Empat jalur ini adalah ringkasannya.",r:["mj_golongan","nh_tamyiz"]},
   {t:"Darah kuat dan darah lemah",j:"Dibandingkan dari warna, bau, dan kekentalannya.",l:["<b>Warna</b>, dari yang terkuat: hitam, merah, kuning, keruh","<b>Bau</b>: yang berbau lebih kuat","<b>Kental</b>: yang kental lebih kuat daripada yang encer"],x:"Darah dengan sifat kuat lebih banyak dianggap lebih kuat. Bila seimbang, yang keluar lebih dahulu yang dianggap kuat.",r:["nh_tamyiz"]},
   {t:"Bila darahnya bisa dibedakan",j:"Darah kuat adalah haid, darah lemah istihadhah.",x:"Contoh: 12 hari hitam lalu 8 hari merah. Haidnya 12 hari, sisanya istihadhah. Syaratnya:",l:["Darah kuat tidak kurang dari sehari semalam","Darah kuat tidak lebih dari 15 hari","Darah lemah tidak kurang dari 15 hari berturut-turut, bila darah kuat datang lagi sesudahnya"],nt:"Ini berlaku walaupun berbeda dari kebiasaannya. Biasanya 5 hari, lalu keluar darah hitam 10 hari disusul merah: haidnya 10 hari.",r:["nh_tamyiz","nh_biasatamyiz","mj_golongan"]},
@@ -3332,7 +3332,7 @@ const mzHTML=k=>`<details class="mz"><summary>Pendapat 4 mazhab</summary><div cl
 const fqGet=k=>FIQ.find(f=>'fiqih-'+f.k===k);
 const fqItem=(m,i)=>`<div class="st fq"><button aria-expanded="false"><span class="no">${i+1}</span><span><span class="tt">${m.t}</span><span class="fqj">${m.j}</span></span><span class="fqc" aria-hidden="true">›</span></button><div class="bd">${m.x?`<p>${m.x}</p>`:''}${m.l?`<ol class="fql">${m.l.map(a=>`<li>${a}</li>`).join('')}</ol>`:''}${m.nt?`<div class="fqn">${m.nt}</div>`:''}${m.mz?mzHTML(m.mz):''}${(m.rd?m.rd():[]).map(a=>txHTML(a)).join('')}${rc(m.r)}</div></div>`;
 const fqParts=f=>f.bab.map((b,i)=>({l:b.l,html:intro(`<p>${b.p}</p>`)+b.m.map(fqItem).join('')+(b.les?`<button class="fb" data-les="${b.les[0]}">${b.les[1]}</button>`:'')+(b.op?`<button class="fb" data-open="${b.op[0]}">${b.op[1]}</button>`:'')+(f.bab[i+1]?`<button class="fb fqnx" data-fqn="${i+1}">Bab berikutnya: ${f.bab[i+1].l} ›</button>`:'')}));
-const fqCards=()=>CARD('data-open="hzakat"','🔢','Kalkulator Zakat','Emas, uang, dagang, penghasilan, fitrah')+CARD('data-open="hwaris"','🔢','Kalkulator Waris','Hitung bagian setiap ahli waris')+FIQ.map(f=>CARD(`data-open="fiqih-${f.k}"`,f.ic,f.nm,f.d)).join('');
+const fqCards=()=>CARD('data-open="hzakat"','🔢','Kalkulator Zakat','Emas, uang, dagang, penghasilan, fitrah')+CARD('data-open="hwaris"','🔢','Kalkulator Waris','Hitung bagian setiap ahli waris')+CARD('data-open="hhaid"','🌷','Penentu Haid','Haid, nifas, atau istihadhah')+FIQ.map(f=>CARD(`data-open="fiqih-${f.k}"`,f.ic,f.nm,f.d)).join('');
 {const og=openGuide;openGuide=function(k,part){const f=fqGet(k);if(!f)return og(k,part);openKey=k;SH={nm:f.nm,wk:'subuh',build:()=>fqParts(f)};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
  $('shT').textContent=f.nm;$('shS').textContent="Ringkas per masalah · mazhab Syafi'i";renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fqn]');if(!b)return;curPart=+b.dataset.fqn;renderPart();$('shB').scrollTop=0});
@@ -4112,7 +4112,7 @@ function hdPada(u){return !!st.hdOn&&hdSemua().some(([a,b])=>u>=a&&(b==null?u<=t
 const uIso=u=>new Date(u).toISOString().slice(0,10),isoU=s=>/^\d{4}-\d\d-\d\d$/.test(s)?Date.parse(s+'T00:00:00Z'):NaN;
 const tglU=(u,o)=>new Intl.DateTimeFormat('id-ID',Object.assign({day:'numeric',month:'short',timeZone:'UTC'},o)).format(u);
 function hdKartu(off){if(!st.hdOn)return'';const A=hdSemua(),i=A.findIndex(x=>x[1]==null),x=A[i];let h='';
- if(x){const n=Math.round((todayUTC-x[0])/HRI)+1,mx=x[2]==='n'?60:15;h=`<b>${x[2]==='n'?'Nifas':'Haid'} hari ke-${n}</b><small>Sejak ${tglU(x[0])}. Shalat, puasa, dan tilawah tidak dihitung.</small>${n>mx?`<small class="hdw">Sudah lewat ${mx} hari. Darah sesudahnya dihukumi istihadhah; shalat dan puasa kembali wajib. Lihat fiqihnya.</small>`:''}<div class="hdb"><button data-hd="henti">Hari terakhir: hari ini</button>${n>1?'<button data-hd="kemarin">Hari terakhir: kemarin</button>':''}</div>`}
+ if(x){const n=Math.round((todayUTC-x[0])/HRI)+1,mx=x[2]==='n'?60:15;h=`<b>${x[2]==='n'?'Nifas':'Haid'} hari ke-${n}</b><small>Sejak ${tglU(x[0])}. Shalat, puasa, dan tilawah tidak dihitung.</small>${n>mx?`<small class="hdw">Sudah lewat ${mx} hari, jadi sebagian darahnya istihadhah. Shalat dan puasa kembali wajib.</small><button class="hdl" data-open="hhaid">Hitung di Penentu Haid</button>`:''}<div class="hdb"><button data-hd="henti">Hari terakhir: hari ini</button>${n>1?'<button data-hd="kemarin">Hari terakhir: kemarin</button>':''}</div>`}
  else h=`<b>Mode haid</b><small>Saat aktif, hari beruntun tidak putus.</small><div class="hdb"><button data-hd="h">Mulai haid</button><button data-hd="n">Mulai nifas</button></div>`;
  return `<div class="hdk">${h}<button class="hdl" data-hd="riwayat">Riwayat dan ubah tanggal</button></div>`}
 function hdRiwayat(){const A=hdSemua();return intro(`<p><b>Catatan haid dan nifas.</b> Hanya tersimpan di perangkat ini. Hari terakhir adalah hari terakhir Anda belum suci saat fajar.</p>`,[])+
@@ -4369,7 +4369,7 @@ const IK=(()=>{
 /* emoji -> ikon */
 const IK_E={'📍':'pin','⚙':'atur','🕌':'masjid','📖':'mushaf','📚':'kitab','📅':'kalender','🗓':'kalender','🌙':'bulan','🌄':'subuh','🌅':'terbit','🌤':'isyraq','☀':'dhuha','🌞':'dzuhur','🌇':'ashar','🌆':'maghrib','🌃':'isya','💧':'air','🧭':'kompas','🤲':'doa','💚':'hati','📿':'beads','🎉':'ketupat','🐑':'domba','🌑':'gerhana','🌕':'purnama','🌧':'hujan','🤍':'keranda','⚱':'keranda','🍽':'makan','✨':'barzanji','📢':'suara','🔔':'lonceng','⏸':'jeda','ℹ':'info','▶':'putarv','🌌':'menara','🛏':'tidur','🔢':'hitung','🕋':'kakbah','📊':'pelacak','📗':'mushaf','🕯':'lilin','🌹':'mawar','💠':'asma','📝':'daftar','🔖':'pembatas','⬇':'unduh','🔊':'suara','✅':'centang','🎬':'video','✍':'pena','📋':'salin','📤':'bagi','✏':'pena','📜':'gulungan','📄':'halaman','🎨':'tajwid','🪦':'ziarah','🔁':'otomatis','🔍':'cari','🏨':'hotel','👮':'petugas','🚕':'taksi','🛍':'belanja','🚑':'ambulans','✈':'pesawat','💾':'simpan','🗑':'hapus','📳':'getar','🌷':'bunga','🌾':'gandum','💍':'cincin','🤝':'salaman','📦':'paket','⛰':'sai','💬':'percakapan','⏳':'pasir','🧍':'qiyam','🌍':'dunia','👨':'keluarga','🛡':'perisai','💊':'obat','🧳':'koper','⛔':'larang','⏰':'alarm','🔥':'api','👥':'tahlil','🧒':'anak','👋':'salam'};
 /* menu yang emojinya sama mendapat gambar sendiri menurut namanya */
-const IK_N={'Kalkulator Zakat':'hitung','Kalkulator Waris':'timbang','Umroh':'umroh','Haji':'haji','Fiqih Haji & Umrah':'haji','Doa Tawaf':'tawaf','Doa Sa‘i':'sai','Tawaf Wada‘':'tawaf','Tasbih digital':'hitung','Wirid Bakda Sholat':'beads','Dzikir Pagi':'pagi','Dzikir Petang':'petang','Waktunya dzikir pagi':'pagi','Waktunya dzikir petang':'petang','Wirid Harian NU':'harian','Tahlil':'tahlil','Ratib al-Haddad':'lentera','Ratib al-Attas':'lilin','Maulid Barzanji':'barzanji',"Maulid Diba'":'rebana','Istighotsah':'jamaah','Doa harian':'doa','Kumpulan Doa':'doa','Inventaris':'daftar','Tahajud & Witir':'tahajud','Tahajud':'tahajud','Witir':'bulan','Tarawih':'tahajud','Awwabin':'bulan','Tahiyatul Masjid':'masjid','Jumat':'bakda','Istikharah':'istikharah','Hajat':'hajat','Taubat':'taubat','Imsak & Puasa':'sahur','Imsak':'sahur','Sahur':'sahur','Fiqih Shalat':'bakda','Fiqih Puasa':'kurma','Fiqih Jenazah':'keranda','Fiqih Muamalah':'timbang','Fiqih Sumpah & Wakaf':'janji','Doa usai shalat':'bakda','Ampunan & taubat':'taubat','Istighfar & doa':'taubat','Ayyamul Bidh':'purnama','Yasin':'mushaf','Gerhana Matahari':'gerhana','Gerhana Bulan':'purnama'};
+const IK_N={'Kalkulator Zakat':'hitung','Kalkulator Waris':'timbang','Penentu Haid':'kalender','Umroh':'umroh','Haji':'haji','Fiqih Haji & Umrah':'haji','Doa Tawaf':'tawaf','Doa Sa‘i':'sai','Tawaf Wada‘':'tawaf','Tasbih digital':'hitung','Wirid Bakda Sholat':'beads','Dzikir Pagi':'pagi','Dzikir Petang':'petang','Waktunya dzikir pagi':'pagi','Waktunya dzikir petang':'petang','Wirid Harian NU':'harian','Tahlil':'tahlil','Ratib al-Haddad':'lentera','Ratib al-Attas':'lilin','Maulid Barzanji':'barzanji',"Maulid Diba'":'rebana','Istighotsah':'jamaah','Doa harian':'doa','Kumpulan Doa':'doa','Inventaris':'daftar','Tahajud & Witir':'tahajud','Tahajud':'tahajud','Witir':'bulan','Tarawih':'tahajud','Awwabin':'bulan','Tahiyatul Masjid':'masjid','Jumat':'bakda','Istikharah':'istikharah','Hajat':'hajat','Taubat':'taubat','Imsak & Puasa':'sahur','Imsak':'sahur','Sahur':'sahur','Fiqih Shalat':'bakda','Fiqih Puasa':'kurma','Fiqih Jenazah':'keranda','Fiqih Muamalah':'timbang','Fiqih Sumpah & Wakaf':'janji','Doa usai shalat':'bakda','Ampunan & taubat':'taubat','Istighfar & doa':'taubat','Ayyamul Bidh':'purnama','Yasin':'mushaf','Gerhana Matahari':'gerhana','Gerhana Bulan':'purnama'};
 const IK_RE=/(?:👨‍👩‍👧|[📍⚙🕌📖📚📅🗓🌙🌄🌅🌤☀🌞🌇🌆🌃💧🧭🤲💚📿🎉🐑🌑🌕🌧🤍⚱🍽✨📢🔔⏸ℹ▶🌌🛏🔢🕋📊📗🕯🌹💠📝🔖⬇🔊✅🎬✍📋📤✏📜📄🎨🪦🔁🔍🏨👮🚕🛍🚑✈💾🗑📳🌷🌾💍🤝📦⛰💬⏳🧍🌍🛡💊🧳⛔⏰🔥👥🧒👋])[\uFE0E\uFE0F]?/gu;
 const ikon=k=>`<svg class="ik" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${IK[k]}</svg>`;
 function ikonTeks(n){const p=n.parentElement;if(!p||p.closest('svg,style,script,select,textarea,#v-anak,.ar,[lang=ar]'))return;const t=n.data;IK_RE.lastIndex=0;if(!IK_RE.test(t))return;
@@ -4977,7 +4977,7 @@ function crTugas(){const J=[],G=new Map();
  J.push(()=>{const M=(t,p,i,go,x)=>crTambah({c:'menu',i,t,p,x,w:9,go});
   M('Jadwal sholat','Beranda','masjid',()=>crKe('beranda','#sched'),'waktu sholat hari ini imsak subuh dzuhur ashar maghrib isya');M("Al-Qur'an",'Menu bawah','mushaf',()=>crKe('quran'),'mushaf surat juz tajwid terjemah');M('Kalender','Menu bawah','kalender',()=>crKe('kalender'),'hijriah tanggal hari besar');M('Pengaturan','Ikon roda gigi','atur',()=>crKe('atur'),'atur setelan');M('Rujukan','Pengaturan','kitab',()=>crKe('rujukan'),'sumber hadits kitab');M('Syarat & Ketentuan','Pengaturan','gulungan',()=>openGuide('syarat'),'term and condition lapor bug kesalahan saran privasi data izin pengembang instagram');M('Mode Anak','Bacaan','anak',()=>{cariTutup();kidOn(true)},'hijaiyah menulis huruf jilid');M('Utang puasa','Persiapan Ramadhan','kurma',()=>openGuide('ramadhan'),'qadha hutang puasa ramadhan');M('Jadwal imsakiyah','Persiapan Ramadhan','sahur',()=>openGuide('ramadhan','Imsakiyah'),'imsak ramadhan sebulan bagikan gambar');M('Hitung 7, 40, 100, 1000 hari dan haul','Acara Keluarga','tahlil',()=>openGuide('keluarga'),'tahlilan selamatan nyatus nyewu mitung matangpuluh wafat meninggal almarhum pengingat undangan tahlil');M('Target khatam','Persiapan Ramadhan','mushaf',()=>openGuide('ramadhan','Khatam'),'khatam quran tilawah halaman juz');M('Murottal','Al-Qur\'an','suara',()=>{cariTutup();openQuran(st.qLast||[1,1])},'audio suara mengaji qari dengarkan hafalan ulang ayat');if($('apkSet'))M('Unduh aplikasi Android','Pengaturan','unduh',()=>crKe('atur','#apkSet'),'apk pasang instal pengingat alarm');if(APP)M('Pengingat shalat','Pengaturan','lonceng',()=>crKe('atur','#alSet'),'notifikasi alarm adzan bangun tahajud');M('Cadangan data','Pengaturan','simpan',()=>crKe('atur','#cdSet'),'backup simpan pulihkan pindah ganti hp');M('Mutiara Hari Ini','Beranda','bagi',()=>crKe('beranda','#mtr'),'kutipan kartu gambar');
   const lihat=new Set();for(const[v,nm]of[['v-sholat','Sholat'],['v-ibadah','Ibadah'],['v-belajar','Bacaan']])for(const b of $(v).querySelectorAll('.card:not(.soon),.lsn[data-kt],.lsn[data-les]')){const a=['open','bac','qibla','tsopen','kt','les'].find(a=>b.dataset[a]!=null);if(!a)continue;const val=b.dataset[a],id=a+val;
-   if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus|ramadhan|hzakat|hwaris|keluarga)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
+   if(a==='open'&&!/^(tracker|paket|tawaf|sai|kamus|ramadhan|hzakat|hwaris|keluarga|hhaid)$/.test(val.split(':')[0])){const k=val.split(':')[0],g=b.closest('.gp'),f=g&&/Fiqih/.test(g.querySelector('.sgl').textContent);if(!G.has(k))G.set(k,f?'fiqih':v==='v-sholat'?'sholat':'doa')}
    if(lihat.has(id))continue;lihat.add(id);const g=b.closest('.gp'),t=b.querySelector('b,span:not(.ic)').textContent,s=b.querySelector(a==='kt'?'small':'span:not(.ic),small');
    M(crBersih(t),nm+(g?' › '+crBersih(g.querySelector('.sgl').textContent):''),a==='kt'?'kitab':a==='qibla'?'kompas':v==='v-sholat'?'masjid':a==='les'?'kitab':'doa',()=>crKlik(a,val),a==='les'?'pelajaran':crBersih(s?s.textContent:''))}
   /* halaman per halaman */
@@ -5405,7 +5405,217 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-wn]')){e.stopPropagation();const[k,d,mx]=b.dataset.wn.split(':'),w=WR();w[k]=Math.max(0,Math.min(+mx,(+w[k]||0)+ +d));LS.set('wr',w);$('wn_'+k).textContent=w[k];PARTS=SH.build();return}
  if(b=t.closest('[data-wx]')){e.stopPropagation();if(b.dataset.wx==='kosong'){const w=WR();for(const k in WRA)delete w[k];LS.set('wr',w);shUlang()}else{PARTS=SH.build();curPart=+b.dataset.wx;renderPart()}$('shB').scrollTop=0}},true);
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.wo;if(!k)return;const w=WR();w[k]=e.target.checked?1:0;LS.set('wr',w);PARTS=SH.build()});
-{const og=openGuide,D={hzakat:['Kalkulator Zakat','Mazhab Syafi\'i dan aturan zakat di Indonesia',zkParts],hwaris:['Kalkulator Waris','Mazhab Syafi\'i',wrParts]};openGuide=function(k,part){const d=D[k];if(!d)return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;SH={nm:d[0],wk:'subuh',build:d[2]};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
+/* ===== Penentu haid dan istihadhah (mazhab Syafi'i) ===== */
+/* Waktu disimpan sebagai angka jam setempat (dibaca seperti UTC), jadi 1 hari selalu 24 jam. */
+const PD_J=36e5,PD_H=24*PD_J,PD_15=15*PD_H,PD_60=60*PD_H,pdMin=(a,b)=>a<b?a:b,pdMax=(a,b)=>a>b?a:b;
+const PD_W={hitam:['Hitam',5],merah:['Merah',4],jingga:['Merah kekuningan',3],kuning:['Kuning',2],keruh:['Keruh',1]};
+/* darah a dibanding darah b: warna, kental, dan bau masing-masing satu nilai. 1 = a lebih kuat, 0 = seimbang */
+const pdKuat=(a,b)=>Math.sign(Math.sign(PD_W[a.w][1]-PD_W[b.w][1])+(a.k?1:0)-(b.k?1:0)+(a.u?1:0)-(b.u?1:0));
+const pdSifat=x=>x.w+(x.k?1:0)+(x.u?1:0),pdNama=x=>'darah '+PD_W[x.w][0].toLowerCase()+(x.k?' kental':'')+(x.u?' berbau':'');
+/* lama dalam hari dan jam */
+const pdLama=t=>{const j=Math.round(t/PD_J),h=Math.floor(j/24),s=j%24;return[h&&h+' hari',s&&s+' jam'].filter(Boolean).join(' ')||'kurang dari 1 jam'};
+/* B = darah [{a,b,w,k,u}] berurutan, tidak bertumpuk. o = {jenis:'h'|'n', riw:'b'|'i'|'l', ls, le, mk, lahir, nr:'b'|'i'|'l', nl, jalan}
+   jalan = darah terakhir masih keluar. Hasil: R rentang [{a,b,s,ket}] dengan s: h haid, n nifas, i istihadhah, s suci, t hati-hati, q perlu ditanyakan;
+   G golongan, W alasan [teks, rujukan], C catatan, tunggu = hasil masih bisa berubah */
+function pdHitung(B,o){
+ const R=[],G=[],W=[],C=[],H={R,G,W,C,tunggu:null,tanya:null};
+ const S={riw:o.riw,prev:o.riw==='i'?o.le:null,L:o.riw==='i'?o.le-o.ls:null,mk:o.riw==='i'&&o.mk||0};
+ const akhir=B.length?B[B.length-1].b:0,ada=(s,a,b,ket)=>{if(b>a)R.push({a,b,s,ket})};
+ const alasan=(t,r)=>{if(!W.some(x=>x[0]===t))W.push([t,r])};
+ const jumlah=(D,a=-Infinity,b=Infinity)=>D.reduce((n,x)=>n+pdMax(0,pdMin(x.b,b)-pdMax(x.a,a)),0);
+ const potong=(D,a,b)=>D.map(x=>({...x,a:pdMax(x.a,a),b:pdMin(x.b,b)})).filter(x=>x.b>x.a);
+ /* darah di antara a dan b diberi status s, jedanya suci */
+ const isi=(D,a,b,s,ket)=>{let t=a;for(const x of potong(D,a,b)){ada('s',t,x.a,'bersih');ada(s,x.a,x.b,ket);t=x.b}ada('s',t,b,'bersih')};
+ const tanya=(D,a,b,t)=>{H.tanya=H.tanya||t;isi(D,a,b,'q','')};
+ const catat=(a,b)=>{S.prev=b;S.L=b-a;S.riw='i'};
+ function haid(D){
+  if(!D.length)return;
+  const T=D[0].a,E=D[D.length-1].b;
+  if(S.prev!=null&&T<S.prev+PD_15){const c=S.prev+PD_15;
+   if(E<=c)alasan(`Darah ini keluar sebelum genap 15 hari suci sejak haid atau nifas sebelumnya, dan berhenti sebelum masa suci itu genap. Jadi bukan haid baru.`,['mg_sisa']);
+   else alasan(`Masa suci di antara dua haid paling sedikit 15 hari. Darah yang keluar sebelum genap 15 hari menyempurnakan masa suci itu, lalu darah sesudahnya dihitung sebagai haid baru.`,['rt_pindah','nh_sisa']);
+   isi(D,T,pdMin(c,E),'i','melengkapi 15 hari suci');const s=potong(D,c,Infinity);if(s.length&&s[0].a>pdMin(c,E))ada('s',pdMin(c,E),s[0].a,'bersih');return haid(s)}
+  /* dipisah bila bersih 15 hari atau lebih */
+  const k=D.findIndex((x,i)=>i&&x.a-D[i-1].b>=PD_15);
+  if(k>0){satu(D.slice(0,k));ada('s',D[k-1].b,D[k].a,'suci');if(H.stop)return tanya(D,D[k].a,D[D.length-1].b,'Darah sesudah masa suci itu bergantung pada bagian yang belum pasti, jadi perlu ditanyakan bersama.');return haid(D.slice(k))}
+  satu(D)}
+ function satu(D){
+  const T=D[0].a,E=D[D.length-1].b,jalan=o.jalan&&E===akhir,span=E-T,jeda=D.some((x,i)=>i&&x.a>D[i-1].b),dar=jumlah(D);
+  if(span<=PD_15){
+   if(dar<PD_H){
+    if(jalan){ada('h',T,E,'sementara');H.tunggu='24';alasan('Begitu darah keluar pada masa yang mungkin haid, perempuan menahan diri seperti haid. Kepastiannya menunggu darah genap 24 jam.',['mg_tunggu'])}
+    else{isi(D,T,E,'i','kurang dari 24 jam');alasan('Paling sedikit haid adalah sehari semalam, yaitu 24 jam. Jumlah darah ini kurang dari itu.',['mj_haid','mg_naqa']);if(E<akhir||!jalan)C.push(`Bila darah keluar lagi sebelum ${pdTgl(T+PD_15)}, tambahkan ke catatan. Bila jumlahnya genap 24 jam, semuanya bisa menjadi haid.`)}
+    return}
+   ada('h',T,E,jalan?'sementara':'');catat(T,E);
+   alasan('Darah tidak kurang dari 24 jam dan tidak lewat 15 hari, jadi semuanya haid, walaupun warnanya berubah atau lamanya berbeda dari kebiasaan.',['mj_haid','mg_semua']);
+   if(jeda)alasan('Masa bersih di antara dua darah ikut dihukumi haid, karena semuanya masih di dalam 15 hari dan jumlah darahnya sampai 24 jam.',['mg_naqa']);
+   if(jalan){H.tunggu='15';H.batas=T+PD_15}
+   else if(span<PD_15&&E===akhir)C.push(`Bila darah keluar lagi sebelum ${pdTgl(T+PD_15)}, tambahkan ke catatan karena hasilnya bisa berubah.`);
+   return}
+  /* lewat 15 hari: mustahadhah */
+  H.lewat=true;
+  const bd=T+PD_15,runs=[];for(const x of D){const r=runs[runs.length-1];if(r&&r.b===x.a&&pdSifat(r)===pdSifat(x))r.b=x.b;else runs.push({...x})}
+  const jenis=[...new Map(runs.map(x=>[pdSifat(x),x])).values()];
+  if(jeda){
+   if(jenis.length>1){H.stop=true;return tanya(D,T,E,'Darahnya terputus-putus, berubah sifat, dan melewati 15 hari. Rinciannya panjang, jadi tidak dihitung di sini.')}
+   const i=D.findIndex((x,i)=>i&&D[i-1].b<=bd&&x.a>=bd);
+   if(i>0){const D1=D.slice(0,i),c=D1[i-1].b;
+    if(jumlah(D1)<PD_H){isi(D1,T,c,'i','kurang dari 24 jam');alasan('Paling sedikit haid adalah sehari semalam, yaitu 24 jam. Jumlah darah yang pertama kurang dari itu.',['mj_haid','mg_naqa']);ada('s',c,D[i].a,'bersih');return haid(D.slice(i))}
+    if(S.riw==='i'&&c-T<=S.L){ada('h',T,c,'');alasan('Darah yang pertama tidak melebihi kebiasaan, jadi semuanya haid.',['mg_biasa']);S.prev=c;const L=S.L;ada('s',c,D[i].a,'bersih');haid(D.slice(i));if(S.prev===c)S.L=L;return}
+    H.stop=true;return tanya(D,T,E,'Darah berhenti sebelum hari ke-15, lalu keluar lagi sesudah hari ke-15 tetapi belum genap 15 hari suci. Ulama merinci keadaan ini, jadi tidak dihitung di sini.')}}
+  /* pembedaan darah kuat dan lemah */
+  let P=null,tn=null;
+  if(jenis.length===2){let[x,y]=jenis,c=pdKuat(x,y);if(c<0)[x,y]=[y,x];
+   const ks=pdSifat(x),K=runs.filter(r=>pdSifat(r)===ks),sah=K.map(r=>r.b-r.a>=PD_H&&r.b-r.a<=PD_15),
+    antara=runs.every((r,i)=>pdSifat(r)===ks||!i||i===runs.length-1||r.b-r.a>=PD_15),ak=runs[runs.length-1];
+   if(jalan&&pdSifat(ak)===ks&&ak.b-ak.a<PD_H&&runs.length>1)tn='Darah kuat baru mulai dan belum genap 24 jam. Hitung lagi setelah genap 24 jam atau setelah berhenti.';
+   else if(sah.every(Boolean)&&antara)P={K,x,y,c};
+   else if(K.length>1)tn='Darah kuat dan darah lemah berselang-seling tanpa jarak 15 hari. Rinciannya panjang, jadi tidak dihitung di sini.'}
+  else if(jenis.length===3){const Z=[...jenis].sort((a,b)=>pdKuat(b,a)),[x,y,z]=Z;
+   if(runs.length!==3||pdKuat(x,y)<1||pdKuat(y,z)<1||pdKuat(x,z)<1)tn='Ada tiga macam darah yang susunannya perlu dirinci satu per satu, jadi tidak dihitung di sini.';
+   else{const u=Z.map(q=>runs.findIndex(r=>pdSifat(r)===pdSifat(q))),X=runs[u[0]],Y=runs[u[1]],lx=X.b-X.a;
+    if(lx<PD_H||u[2]===0&&u[0]===1||jalan&&u[0]===2)tn='Ada tiga macam darah yang susunannya perlu dirinci satu per satu, jadi tidak dihitung di sini.';
+    else if(lx<=PD_15)P=u[0]===0&&u[1]===1&&Y.b-X.a<=PD_15?{K:[{...X,b:Y.b}],x,y:z,c:1,dua:y}:{K:[X],x,y,c:1}}}
+  else if(jenis.length>3)tn='Ada lebih dari tiga macam darah. Rinciannya panjang, jadi tidak dihitung di sini.';
+  if(tn){H.stop=true;return tanya(D,T,E,tn)}
+  if(P){
+   G.push(S.riw==='b'?"Mubtada'ah mumayyizah: baru pertama haid, darahnya bisa dibedakan":S.riw==='i'?"Mu'tadah mumayyizah: punya kebiasaan, darahnya bisa dibedakan":'Mumayyizah: darahnya bisa dibedakan');
+   alasan(`Darah melewati 15 hari dan bisa dibedakan. Darah yang kuat (${pdNama(P.x)}${P.dua?', diikuti '+pdNama(P.dua):''}) adalah haid, darah yang lemah adalah istihadhah.`,['mj_golongan','mg_tamyiz']);
+   if(!P.c)alasan('Kedua darah itu sama kuatnya, jadi yang keluar lebih dahulu dianggap lebih kuat.',['mg_tamyiz']);
+   if(P.dua)alasan('Darah yang sedang ikut haid karena keluar tepat sesudah darah terkuat dan jumlah keduanya tidak lewat 15 hari.',['mg_tiga']);
+   let t=T;const X0=P.K[0];
+   if(S.riw==='i'&&X0.a-(T+S.L)>=PD_15){ada('h',T,T+S.L,'kebiasaan');t=T+S.L;alasan('Antara masa kebiasaan dan darah kuat ada jarak 15 hari atau lebih, jadi keduanya haid sendiri-sendiri.',['mg_biasakuat'])}
+   else if(S.riw==='i')alasan('Pembedaan sifat darah didahulukan daripada kebiasaan.',['mg_biasakuat']);
+   for(const r of P.K){ada('i',t,r.a,'darah lemah');ada('h',r.a,r.b,'darah kuat');t=r.b;catat(r.a,r.b)}
+   ada('i',t,E,'darah lemah');if(jalan&&t===E){H.tunggu='kuat';H.batas=P.K[P.K.length-1].a+PD_15}return}
+  if(jenis.length>1)alasan('Sifat darahnya berubah, tetapi syarat pembedaannya tidak terpenuhi: darah kuat harus 24 jam sampai 15 hari, dan darah lemah di antara dua darah kuat sedikitnya 15 hari.',['mg_tamyiz']);
+  if(S.riw==='l'){H.stop=true;H.lupa=true;G.push('Mutahayyirah: lupa kebiasaannya');isi(D,T,E,'t','');alasan('Darah melewati 15 hari, tidak bisa dibedakan, dan kebiasaannya terlupa. Setiap hari mungkin haid dan mungkin suci, jadi wajib berhati-hati.',['mj_golongan','mg_lupa']);return}
+  if(S.riw==='x'){H.stop=true;return tanya(D,T,E,'Darah sesudah nifas ini melewati 15 hari, jadi perlu melihat kebiasaan haid. Bagian ini tidak dihitung di sini.')}
+  const baru=S.riw==='b',L=baru?PD_H:S.L,suci=baru?29*PD_H:T-S.prev,mk=baru?0:pdMax(S.mk,L);
+  if(baru){G.push("Mubtada'ah ghairu mumayyizah: baru pertama haid, darahnya tidak bisa dibedakan");alasan('Darah melewati 15 hari, tidak bisa dibedakan, dan belum pernah haid sebelumnya. Haidnya sehari semalam sejak darah mulai, lalu sucinya 29 hari.',['mj_golongan','mg_baru'])}
+  else{G.push("Mu'tadah ghairu mumayyizah: punya kebiasaan, darahnya tidak bisa dibedakan");alasan(`Darah melewati 15 hari dan tidak bisa dibedakan, jadi dikembalikan ke haid terakhir: haid ${pdLama(L)}, lalu suci ${pdLama(suci)}.`,['mj_golongan','mg_biasa'])}
+  if(mk>L)alasan(`Lama haidnya berubah-ubah tanpa urutan tetap. Haidnya mengikuti haid terakhir, lalu berhati-hati sampai batas haid terlama, yaitu ${pdLama(mk)}.`,['mg_ubah']);
+  for(let t=T,n=0;t<E;t+=L+suci,n++){
+   if(n&&jeda){tanya(D,t,E,'Darahnya terputus-putus, jadi putaran haid berikutnya tidak dihitung di sini.');H.stop=true;return}
+   const v=potong(D,t,t+L);let z=v.length?v[v.length-1].b:t;
+   if(jumlah(v)<PD_H){if(!n){H.stop=true;return tanya(D,T,E,'Darah pada masa haidnya kurang dari 24 jam karena terputus-putus. Rinciannya panjang, jadi tidak dihitung di sini.')}
+    if(jalan&&z===E){ada('h',t,E,'sementara');H.tunggu='24';return}isi(D,t,E,'i','kurang dari 24 jam');return}
+   ada('h',t,z,n?'putaran berikutnya':'');S.prev=z;
+   if(z<t+L&&z<E)ada('s',z,pdMin(potong(D,z,E)[0].a,t+L),'bersih');
+   const m=pdMin(E,t+mk),u=pdMin(E,t+L+suci),dr=pdMin(E,t+L);if(m>dr)isi(D,dr,m,'t','');isi(D,pdMax(dr,m),u,'i','')}}
+ function nifas(D){
+  const N=o.lahir;if(D[0].a-N>=PD_15){alasan('Darah baru keluar setelah 15 hari atau lebih sejak melahirkan, jadi bukan nifas dan dihitung sebagai haid.',['mg_nifas']);ada('s',N,D[0].a,'suci');return haid(D)}
+  if(D[0].a>N)ada('s',N,D[0].a,'belum nifas');
+  const k=D.findIndex((x,i)=>i&&x.a-D[i-1].b>=PD_15),D1=k>0?D.slice(0,k):D,D2=k>0?D.slice(k):[],T=D1[0].a,E=D1[D1.length-1].b,bd=N+PD_60,jalan=o.jalan&&E===akhir,jeda=D1.some((x,i)=>i&&x.a>D1[i-1].b);
+  const lanjut=()=>{if(!D2.length)return;ada('s',E,D2[0].a,'suci');alasan('Darah yang keluar setelah bersih 15 hari sesudah nifas dihitung sebagai haid.',['rt_nifas']);haid(D2)};
+  if(E<=bd){ada('n',T,E,jalan?'sementara':'');S.prev=E;alasan('Darah sesudah melahirkan yang tidak lewat 60 hari semuanya nifas, walaupun hanya sebentar.',['mj_nifas','mg_nifas']);
+   if(jeda)alasan('Masa bersih di antara dua darah nifas ikut dihukumi nifas, selama kurang dari 15 hari.',['rt_nifas']);
+   if(jalan){H.tunggu='60';H.batas=bd}return lanjut()}
+  H.lewat=true;
+  if(jeda){H.stop=true;return tanya(D,T,akhir,'Darah nifasnya terputus-putus dan melewati 60 hari. Rinciannya panjang, jadi tidak dihitung di sini.')}
+  const runs=[];for(const x of D1){const r=runs[runs.length-1];if(r&&pdSifat(r)===pdSifat(x))r.b=x.b;else runs.push({...x})}
+  let z=null;
+  if(runs.length===2&&pdKuat(runs[0],runs[1])>=0&&runs[0].b<=bd){z=runs[0].b;G.push('Nifas lewat 60 hari, darahnya bisa dibedakan');alasan(`Darah melewati 60 hari dan bisa dibedakan. Darah yang kuat (${pdNama(runs[0])}) adalah nifas, sisanya istihadhah.`,['mg_nifas60','rt_nifas'])}
+  else if(runs.length>1){H.stop=true;return tanya(D,T,akhir,'Darah nifas melewati 60 hari dan sifatnya berubah-ubah. Rinciannya panjang, jadi tidak dihitung di sini.')}
+  else if(o.nr==='i'){z=pdMin(T+o.nl,bd);G.push('Nifas lewat 60 hari, punya kebiasaan nifas');alasan(`Darah melewati 60 hari dan tidak bisa dibedakan, jadi dikembalikan ke lama nifas sebelumnya, yaitu ${pdLama(o.nl)}.`,['mg_nifas60','rt_nifas'])}
+  else if(o.nr==='b'){z=pdMin(E,T+PD_J/60);G.push('Nifas lewat 60 hari, baru pertama nifas, darahnya tidak bisa dibedakan');H.sekejap=true;alasan('Darah melewati 60 hari, tidak bisa dibedakan, dan baru pertama nifas. Menurut pendapat yang lebih kuat, nifasnya hanya sekejap di awal.',['mg_nifas60','rt_nifas'])}
+  else{H.stop=true;H.lupa=true;G.push('Nifas lewat 60 hari, lupa kebiasaannya');isi(D,T,akhir,'t','');alasan('Darah melewati 60 hari, tidak bisa dibedakan, dan lama nifas sebelumnya terlupa, jadi wajib berhati-hati.',['mg_nifas60','rt_nifas']);return}
+  ada('n',T,z,'');S.prev=z;const c=pdMin(E,z+PD_15);ada('i',z,c,'');
+  if(E>c||D2.length){H.stop=true;tanya(D,c,akhir,'Sesudah nifas dan masa sucinya, haid berikutnya dihitung menurut kebiasaan haid. Bagian ini tidak dihitung di sini.')}}
+ if(o.jenis==='n')nifas(B);else haid(B);
+ /* rentang bersebelahan yang sama digabung */
+ H.R=R.reduce((A,x)=>{const y=A[A.length-1];if(y&&y.s===x.s&&y.b===x.a&&y.ket===x.ket)y.b=x.b;else A.push(x);return A},[]);
+ return H}
+
+const pdTgl=u=>new Intl.DateTimeFormat('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'UTC'}).format(u).replace(/ pukul /,' '),
+ pdKini=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes())},
+ pdU=s=>/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(s||'')?Date.parse(s.slice(0,16)+':00Z'):NaN,pdIso=u=>new Date(u).toISOString().slice(0,16);
+const pdRef=(a,nm,isi)=>a.forEach(([id,hl,t])=>{REF[id]=['Kitab',nm+' '+hl,isi+': '+t+'.']});
+pdRef([['mg_semua','1/284','darah yang tidak lewat 15 hari seluruhnya haid'],['mg_sisa','1/284','darah yang keluar ketika masa suci belum genap'],['mg_tamyiz','1/285–286','membedakan darah kuat dan lemah beserta syaratnya'],['mg_tiga','1/286','tiga macam darah: kuat, sedang, dan lemah'],['mg_baru','1/286','perempuan yang baru pertama haid dan darahnya tidak bisa dibedakan'],['mg_biasa','1/287–288','perempuan yang dikembalikan ke kebiasaannya'],['mg_ubah','1/288','kebiasaan yang berubah-ubah'],['mg_biasakuat','1/288–289','perempuan yang punya kebiasaan dan darahnya bisa dibedakan'],['mg_tunggu','1/289','menahan diri sejak darah keluar, bulan pertama dan berikutnya'],['mg_lupa','1/289–293','perempuan yang lupa kebiasaannya'],['mg_naqa','1/293–294','masa bersih di antara dua darah'],['mg_nifas','1/294–295','batas dan permulaan nifas'],['mg_nifas60','1/295–296','darah nifas yang melewati 60 hari']],'Mughni al-Muhtaj',"Al-Khatib asy-Syirbini, Mughni al-Muhtaj (syarah Minhaj), bab haid");
+pdRef([['rt_pindah','1/149–150','darah yang kembali sebelum genap 15 hari suci'],['rt_nifas','1/177–179','darah nifas yang lewat 60 hari dan yang terputus-putus']],'Raudhatuth Thalibin',"An-Nawawi, Raudhatuth Thalibin, bab haid dan nifas");
+pdRef([['nh_sisa','1/340','catatan tepi asy-Syabramallisi tentang masa suci yang belum genap']],'Nihayatul Muhtaj',"Syamsuddin ar-Ramli, Nihayatul Muhtaj (syarah Minhaj), bab haid");
+
+const PD=()=>{const p=Object.assign({jenis:'h',riw:'',ls:'',le:'',ubah:false,mk:'',umur:true,lahir:'',nr:'b',nl:'',D:[]},LS.get('pd',{}));if(!p.D.length)p.D=[{a:'',b:'',w:'merah'}];return p};
+/* isian -> data hitungan, atau pesan yang perlu dibetulkan */
+function pdBaca(p){const kini=pdKini(),D=p.D.map((x,i)=>({a:pdU(x.a),b:p.jalan&&i===p.D.length-1?kini:pdU(x.b),w:x.w,k:!!x.k,u:!!x.u})),salah=t=>({salah:t});
+ if(p.jenis==='h'&&!p.riw)return salah('Pilih dulu riwayat haidnya.');
+ if(D.some(x=>isNaN(x.a)||isNaN(x.b)))return salah('Lengkapi tanggal dan jam mulai serta berhentinya darah.');
+ if(D.some(x=>x.a>kini||x.b>kini))return salah('Ada waktu yang belum terjadi. Isi hanya darah yang sudah keluar.');
+ if(D.some(x=>x.b<=x.a))return salah('Ada darah yang waktu berhentinya tidak sesudah waktu mulainya.');
+ D.sort((x,y)=>x.a-y.a);if(D.some((x,i)=>i&&x.a<D[i-1].b))return salah('Ada dua catatan darah yang waktunya bertumpuk.');
+ const o={jenis:p.jenis,jalan:!!p.jalan,riw:p.jenis==='n'?'x':p.riw};
+ if(o.jenis==='n'){o.lahir=pdU(p.lahir);if(isNaN(o.lahir))return salah('Isi waktu bayi lahir.');if(D[0].a<o.lahir)return salah('Darah sebelum bayi lahir bukan nifas. Catat hanya darah sesudah bayi lahir.');
+  o.nr=p.nr;if(p.nr==='i'){const n=+p.nl;if(!(n>0&&n<=60))return salah('Isi lama nifas sebelumnya, 1 sampai 60 hari.');o.nl=n*PD_H}}
+ else if(o.riw==='i'){o.ls=pdU(p.ls);o.le=pdU(p.le);if(isNaN(o.ls)||isNaN(o.le))return salah('Isi waktu mulai dan selesai haid terakhir.');
+  if(o.le-o.ls<PD_H||o.le-o.ls>PD_15)return salah('Haid terakhir harus antara 24 jam dan 15 hari. Bila darahnya dulu lewat 15 hari, isi masa haidnya saja.');
+  if(D[0].a<o.le)return salah('Darah yang dihitung harus keluar sesudah haid terakhir selesai.');
+  if(D[0].a<o.ls+PD_15)return salah('Darah ini keluar lagi sebelum lewat 15 hari sejak haid terakhir mulai, jadi masih satu rangkaian. Masukkan haid terakhir itu ke catatan darah, lalu isi riwayat dengan haid sebelumnya.');
+  if(p.ubah){const n=+p.mk;if(!(n>=1&&n<=15))return salah('Isi haid terlama yang pernah dialami, 1 sampai 15 hari.');o.mk=n*PD_H}}
+ return{B:D,o}}
+const PD_S={h:'Haid',n:'Nifas',i:'Istihadhah',s:'Suci',t:'Berhati-hati',q:'Perlu ditanyakan'};
+const PD_K={h:'<b>Haid</b>: tidak shalat dan tidak puasa. Puasa Ramadhan diqadha, shalat tidak. Mandi wajib begitu masa haid selesai.',n:'<b>Nifas</b>: hukumnya sama dengan haid. Mandi wajib begitu masa nifas selesai.',i:'<b>Istihadhah</b>: tetap wajib shalat dan puasa Ramadhan. Shalat dan puasa yang telanjur ditinggalkan pada masa ini diqadha. Bersuci dan berwudhu setelah masuk waktu setiap shalat fardhu.',s:'<b>Suci</b>: shalat dan puasa seperti biasa. Yang telanjur ditinggalkan diqadha.',t:'<b>Berhati-hati</b>: tetap shalat dan puasa, mandi untuk setiap shalat fardhu, dan menjauhi larangan haid seperti bersetubuh. Puasa wajibnya diqadha.',q:'<b>Perlu ditanyakan</b>: aplikasi tidak menetapkan hukumnya. Bawa catatan ini kepada ustadz atau ustadzah.'};
+const pdJml=(R,s)=>R.filter(x=>x.s===s).reduce((a,x)=>a+x.b-x.a,0);
+function pdRingkas(H){const R=H.R,ada=s=>pdJml(R,s);
+ if(H.lupa)return['Lupa kebiasaannya','Wajib berhati-hati',['Tanggal haidnya tidak bisa dipastikan. Hitungan shalat dan puasanya rumit, jadi mintalah bimbingan ustadz atau ustadzah.']];
+ if(H.tunggu==='24'&&!H.lewat)return['Belum bisa dipastikan','Tunggu genap 24 jam',['Untuk sementara tidak shalat dan tidak puasa. Bila darah berhenti sebelum genap 24 jam, itu bukan haid dan shalatnya diqadha.']];
+ if(H.tunggu==='15'&&!H.lewat)return['Darah masih keluar','Haid, untuk sementara',[`Bila berhenti paling lambat ${pdTgl(H.batas)}, semuanya haid. Bila lewat dari itu, sebagian dihukumi istihadhah, jadi hitung lagi.`]];
+ if(H.tunggu==='60'&&!H.lewat)return['Darah masih keluar','Nifas, untuk sementara',[`Bila berhenti paling lambat ${pdTgl(H.batas)}, semuanya nifas. Bila lewat dari itu, hitung lagi.`]];
+ const T=['h','n','i','t'].filter(ada).map(s=>s==='n'&&H.sekejap?'Nifas sekejap':`${PD_S[s]} ${pdLama(ada(s))}`);
+ if(!T.length)return['Hasil','Perlu ditanyakan',[H.tanya]];
+ const p=[];if(!ada('h')&&!ada('n'))p.push('Tidak ada darah yang dihukumi haid.');if(H.tunggu==='kuat')p.push(`Darah kuat masih keluar. Bila lewat dari ${pdTgl(H.batas)}, hitung lagi.`);if(H.tunggu==='24')p.push('Darah yang terakhir belum genap 24 jam, jadi masih sementara.');if(H.tunggu==='15')p.push(`Darah yang terakhir masih keluar. Bila lewat dari ${pdTgl(H.batas)}, hitung lagi.`);if(H.tanya)p.push(H.tanya);
+ return['Hasil',T.join('<br>'),p]}
+const pdPesan='<div class="wrp"><b>Belum diperiksa ustadz.</b> Pakai sebagai gambaran awal. Untuk ibadah, pastikan kepada ustadz atau ustadzah.</div>';
+let pdTeks='';
+function pdHasil(){const p=PD(),x=pdBaca(p);pdTeks='';if(x.salah)return hasil('Belum bisa dihitung','Lengkapi catatan',[x.salah]);
+ if(p.jenis==='h'&&p.riw==='b'&&!p.umur)return hasil('Hasil','Bukan haid',['Haid paling awal terjadi pada umur sekitar 9 tahun hijriah. Darah sebelum umur itu dihukumi istihadhah. Sebaiknya periksakan juga ke dokter.'])+rc(['mj_haid']);
+ const H=pdHitung(x.B,x.o),[j,b,q]=pdRingkas(H),R=H.R,A=R[0].a,Z=R[R.length-1].b,ada=[...new Set(R.map(r=>r.s))],L=r=>PD_S[r.s]+(r.ket&&r.ket!=='sementara'?`, ${r.ket}`:r.ket?' sementara':'');
+ const C=[...H.C];
+ if(H.lewat&&!H.stop&&p.jenis==='h')C.push('Bulan pertama, ia menunggu sampai 15 hari. Bila bulan berikutnya darah lewat 15 hari lagi, ia mandi dan shalat begitu masa haidnya selesai, tanpa menunggu 15 hari.');
+ if(ada.includes('h')||ada.includes('n'))C.push('Bila suci pada waktu Ashar, shalat Dzuhur hari itu ikut wajib. Bila suci pada waktu Isya, Maghrib ikut wajib.');
+ if(H.lewat||pdJml(R,'i'))C.push('Darah yang lama atau tidak teratur sebaiknya juga diperiksakan ke bidan atau dokter.');
+ pdTeks=['Catatan darah untuk ditanyakan','',p.jenis==='n'?`Bayi lahir: ${pdTgl(x.o.lahir)}. Nifas sebelumnya: ${p.nr==='b'?'belum pernah':p.nr==='l'?'lupa':p.nl+' hari'}`:p.riw==='i'?`Haid terakhir: ${pdTgl(x.o.ls)} sampai ${pdTgl(x.o.le)}${p.ubah?`, haid terlama ${p.mk} hari`:''}`:p.riw==='b'?'Belum pernah haid sebelumnya':'Lupa kebiasaan haidnya','','Darah:',...x.B.map((d,i)=>`${pdTgl(d.a)} sampai ${x.o.jalan&&i===x.B.length-1?'sekarang, masih keluar':pdTgl(d.b)}: ${pdNama(d).slice(6)}`),'','Hitungan aplikasi (belum diperiksa ustadz):',...R.map(r=>`${pdTgl(r.a)} sampai ${pdTgl(r.b)}: ${L(r)}`),...(H.tanya?[H.tanya]:[])].join('\n');
+ return hasil(j,b,q)+
+ `<div class="pdb" aria-hidden="true">${R.map(r=>`<i class="pd-${r.s}" style="flex-grow:${((r.b-r.a)/(Z-A)*1000).toFixed(1)}"></i>`).join('')}</div><div class="pdbt"><span>${pdTgl(A)}</span><span>${pdTgl(Z)}</span></div>`+
+ `<div class="rl">${R.map(r=>`<div class="wrr pdr"><i class="pd-${r.s}"></i><span><b>${L(r)}</b><small>${pdTgl(r.a)} sampai ${pdTgl(r.b)}</small></span><em>${H.sekejap&&r.s==='n'?'sekejap':pdLama(r.b-r.a)}</em></div>`).join('')}</div>`+
+ `<div class="rk">Yang perlu dikerjakan</div><ul class="wrt">${['h','n','i','t','q','s'].filter(s=>ada.includes(s)).map(s=>`<li>${PD_K[s]}</li>`).join('')}</ul>`+
+ `<div class="rk">Alasannya</div><ul class="wrt">${H.W.map(w=>`<li>${w[0]}</li>`).join('')}</ul>${H.G.length?`<p class="note">Golongan: ${H.G.join('; ')}.</p>`:''}`+
+ `<div class="rk">Catatan</div><ul class="wrt">${C.map(c=>`<li>${c}</li>`).join('')}</ul>`+rc([...new Set(H.W.flatMap(w=>w[1]))])}
+const pdWkt=(k,l,s,v)=>`<label class="pdw">${l}${s?`<small>${s}</small>`:''}<input type="datetime-local" data-pd="${k}" value="${esc(v||'')}" max="${pdIso(pdKini())}"></label>`;
+const pdCek=(k,l,s,v)=>`<div class="fld"><label for="pd_${k}">${l}${s?`<small>${s}</small>`:''}</label><input id="pd_${k}" class="tog" type="checkbox" data-pd="${k}"${v?' checked':''}></div>`;
+const pdPil=(k,O,v)=>`<div class="pdo" role="radiogroup">${O.map(([a,b,s])=>`<button role="radio" aria-checked="${v===a}" class="${v===a?'on':''}" data-pdo="${k}:${a}"><b>${b}</b>${s?`<small>${s}</small>`:''}</button>`).join('')}</div>`;
+const pdHari=(k,l,s,mx,v)=>`<div class="fld"><label for="pd_${k}">${l}${s?`<small>${s}</small>`:''}</label><input id="pd_${k}" type="number" inputmode="numeric" min="1" max="${mx}" data-pd="${k}" value="${esc(String(v||''))}" placeholder="hari"></div>`;
+const pdParts=()=>{const p=PD(),n=p.jenis==='n',ak=p.D.length-1;return[
+ {l:'Riwayat',html:pdPesan+`<div class="rk">Darah apa yang dihitung?</div>${pdPil('jenis',[['h','Haid','Darah yang bukan sesudah melahirkan'],['n','Nifas','Darah sesudah melahirkan']],p.jenis)}`+
+  (n?`<div class="pdk">${pdWkt('lahir','Bayi lahir','Tanggal dan jam',p.lahir)}</div><div class="rk">Nifas sebelumnya</div>${pdPil('nr',[['b','Belum pernah nifas'],['i','Pernah, dan ingat lamanya'],['l','Pernah, tetapi lupa']],p.nr)}${p.nr==='i'?`<div class="set">${pdHari('nl','Lama nifas terakhir','',60,p.nl)}</div>`:''}`
+  :`<div class="rk">Haid sebelumnya</div>${pdPil('riw',[['b','Belum pernah haid'],['i','Pernah, dan ingat haid terakhir'],['l','Pernah, tetapi lupa']],p.riw)}`+
+   (p.riw==='i'?`<div class="pdk">${pdWkt('ls','Haid terakhir mulai','',p.ls)}${pdWkt('le','Haid terakhir selesai','Haid sebelum darah yang dihitung sekarang',p.le)}</div><div class="set">${pdCek('ubah','Lama haid berubah-ubah','Misalnya kadang 5, kadang 7 hari',p.ubah)}${p.ubah?pdHari('mk','Haid terlama yang pernah','',15,p.mk):''}</div>`:p.riw==='b'?`<div class="set">${pdCek('umur','Umur sudah 9 tahun hijriah','Sekitar 8 tahun 9 bulan Masehi',p.umur)}</div>`:''))+
+  '<button class="fb" data-pdx="1">Berikutnya: catatan darah</button>'},
+ {l:'Darah',html:'<p class="note pdn">Catat satu baris untuk setiap darah. Flek kuning atau keruh juga dicatat. Selama kapas masih bernoda, darah dianggap masih keluar.</p>'+p.D.map((x,i)=>`<div class="pdk"><div class="pdh"><b>Darah ${i+1}</b>${ak?`<button data-pdx="hapus:${i}" aria-label="Hapus darah ${i+1}">🗑️</button>`:''}</div>${pdWkt(`a.${i}`,'Mulai','',x.a)}${i===ak&&p.jalan?'':pdWkt(`b.${i}`,'Berhenti atau berubah','',x.b)}
+  <label class="pdw">Warna<select data-pd="w.${i}">${Object.entries(PD_W).map(([k,v])=>`<option value="${k}"${x.w===k?' selected':''}>${v[0]}</option>`).join('')}</select></label><div class="pdc"><button aria-pressed="${!!x.k}" class="${x.k?'on':''}" data-pdx="k:${i}">Kental</button><button aria-pressed="${!!x.u}" class="${x.u?'on':''}" data-pdx="u:${i}">Berbau tajam</button></div></div>`).join('')+
+  `<div class="set">${pdCek('jalan','Darah masih keluar','Dihitung sampai saat ini',p.jalan)}</div>${p.jalan?'':'<button class="fb ghost" data-pdx="ubah">Tambah: darah berubah sifat</button><button class="fb ghost" data-pdx="lagi">Tambah: keluar lagi setelah bersih</button>'}<button class="fb" data-pdx="2">Lihat hasil</button>`},
+ {l:'Hasil',html:pdPesan+`<div id="pdH">${pdHasil()}</div>${pdTeks?'<button class="fb" style="margin-top:14px" data-pdx="kirim">Kirim catatan ke ustadz</button>':''}<button class="fb ghost" data-open="fiqih-wanita:Lewat 15 hari">Penjelasan fiqihnya</button><button class="fb ghost" data-pdx="kosong">Hapus semua isian</button><p class="note">Catatan ini hanya tersimpan di perangkat ini.</p>`}]};
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.pd;if(!k)return;const p=PD(),[a,i]=k.split('.'),t=e.target,v=t.type==='checkbox'?t.checked:t.value;if(i!=null)p.D[+i][a]=v;else p[a]=v;LS.set('pd',p);
+ if(['ubah','jalan'].includes(a)&&i==null)shUlang();else PARTS=SH.build()});
+document.addEventListener('click',e=>{const t=e.target;let b;
+ if(b=t.closest('[data-pdo]')){e.stopPropagation();const[k,v]=b.dataset.pdo.split(':'),p=PD();p[k]=v;LS.set('pd',p);shUlang();return}
+ if(b=t.closest('[data-pdx]')){e.stopPropagation();const[a,i]=b.dataset.pdx.split(':'),p=PD();
+  if(a==='1'||a==='2'){PARTS=SH.build();curPart=+a;renderPart();$('shB').scrollTop=0;return}
+  if(a==='kirim'){(async()=>{if(navigator.share)try{await navigator.share({text:pdTeks});return}catch(x){if(x.name==='AbortError')return}let ok=true;try{await navigator.clipboard.writeText(pdTeks)}catch(x){ok=false}ok?kabar('Tersalin','Catatan siap ditempel di WhatsApp.'):kabar('Belum bisa dikirim','Peramban ini menolak berbagi dan menyalin.')})();return}
+  if(a==='kosong'){if(!confirm('Hapus semua isian penentu haid?'))return;LS.set('pd',{});shUlang();curPart=0;renderPart();$('shB').scrollTop=0;return}
+  if(a==='hapus')p.D.splice(+i,1);else if(a==='k'||a==='u')p.D[+i][a]=!p.D[+i][a];else{const l=p.D[p.D.length-1];p.D.push({a:a==='ubah'?l.b:'',b:'',w:a==='ubah'?({hitam:'merah',merah:'kuning',jingga:'kuning',kuning:'keruh',keruh:'merah'})[l.w]:l.w})}
+  LS.set('pd',p);shUlang()}},true);
+document.body.insertAdjacentHTML('beforeend',`<style>
+.pdo{display:grid;gap:8px;margin-bottom:14px}.pdo button{display:block;width:100%;min-height:52px;padding:10px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left}.pdo b{display:block;font-size:15px}.pdo small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.pdo button.on,.pdc button.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+.pdk{display:grid;gap:12px;padding:14px 16px 16px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}.pdh{display:flex;align-items:center;justify-content:space-between;min-height:32px}.pdh button{width:44px;height:44px;margin:-6px -8px -6px 0}.pdh .ik{width:22px;height:22px}
+.pdw{display:block;font-size:14px;font-weight:700}.pdw small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+#shB .pdw :is(input,select){display:block;width:100%;min-height:46px;margin-top:5px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--fg),.08);color:var(--ink);font:inherit;font-size:16px;padding:6px 10px}html:not(.lt) #shB .pdw input{color-scheme:dark}#shB .pdw select option{color:#1b1b2b;background:#fff}
+.pdc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pdc button{min-height:46px;border-radius:12px;border:1.5px solid var(--line);color:var(--ink);font-size:15px;font-weight:700}#shB .pdn{margin:0 0 12px}
+.pd-h{background:#c8385a}.pd-n{background:#8a4fd0}.pd-i{background:#e0a63a}.pd-s{background:#3aa287}.pd-t{background:repeating-linear-gradient(45deg,#c8385a 0 5px,#3aa287 5px 10px)}.pd-q{background:repeating-linear-gradient(45deg,#8a8aa0 0 5px,#b9b9c8 5px 10px)}
+.pdb{display:flex;gap:2px;height:22px;border-radius:8px;overflow:hidden}.pdb i{flex:0 1 0;min-width:3px}.pdbt{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:6px 2px 12px}
+.wrr.pdr{grid-template-columns:12px minmax(0,1fr) auto}.pdr>i{width:12px;height:12px;border-radius:4px}.wrr.pdr em{max-width:84px;font-size:15px}#pdH .wrt li{margin-bottom:6px}
+</style>`);
+{const og=openGuide,D={hzakat:['Kalkulator Zakat','Mazhab Syafi\'i dan aturan zakat di Indonesia',zkParts],hwaris:['Kalkulator Waris','Mazhab Syafi\'i',wrParts],hhaid:['Penentu Haid','Haid, nifas, dan istihadhah · mazhab Syafi\'i',pdParts]};openGuide=function(k,part){const d=D[k];if(!d)return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;SH={nm:d[0],wk:'subuh',build:d[2]};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
  $('shT').textContent=d[0];$('shS').textContent=d[1];renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
 document.body.insertAdjacentHTML('beforeend',`<style>
 #shB .set input[type=text]{min-height:44px;width:150px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--fg),.08);color:var(--ink);font:inherit;font-size:16px;font-weight:700;text-align:right;padding:6px 10px}#shB .set select{max-width:190px}
@@ -5610,7 +5820,7 @@ const APKV='1.4',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget lebih rapat, dengan waktu Terbit, pengingat, dan tombol pintas. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=200;
+const VISI=201;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
@@ -5624,6 +5834,7 @@ skParts=()=>[{l:'Ketentuan',html:
  skB('Al-Qur’an','Mushaf di aplikasi ini belum melalui tashih resmi Lajnah Pentashihan Mushaf Al-Qur’an. Bila ada yang tampak berbeda, ikuti mushaf cetak yang bertanda tashih, lalu kabari pengembang.')+
  skB('Waktu shalat, kiblat, dan kalender','Waktu shalat dan tanggal Hijriah adalah hasil hitungan, jadi bisa berselisih dari jadwal setempat. Dahulukan jadwal resmi dan adzan masjid setempat. Awal Ramadhan, Syawal, dan Dzulhijjah mengikuti pengumuman resmi.','Arah kiblat bergantung pada kompas HP, yang bisa terganggu logam atau magnet. Pengingat dan alarm bisa terlambat atau tidak berbunyi karena pengaturan HP, jadi jangan dijadikan satu-satunya andalan.')+
  skB('Kalkulator waris dan zakat','Hasilnya hanya perkiraan awal. Kalkulator waris <b>belum diperiksa ustadz</b>. Sebelum membagi warisan, pastikan kepada ustadz atau pengadilan agama. Untuk zakat, pastikan kepada amil zakat.')+
+ skB('Penentu haid','Hasilnya gambaran awal dan <b>belum diperiksa ustadz</b>. Pastikan kepada ustadz atau ustadzah, dan periksakan darah yang tidak wajar ke bidan atau dokter. Catatannya hanya tersimpan di perangkat Anda.')+
  skB('Hak cipta','Teks, terjemah, huruf, dan rekaman suara dari pihak lain tetap milik pemiliknya masing-masing. Bila Anda pemilik hak dan keberatan, hubungi pengembang.')+
  skB('Tanggung jawab','Aplikasi ini disediakan apa adanya, tanpa jaminan selalu benar atau selalu berfungsi. Pengembang berusaha memperbaiki kesalahan yang dilaporkan, tetapi tidak menanggung kerugian akibat pemakaiannya, sejauh dibolehkan hukum yang berlaku.')+
  skB('Perubahan ketentuan','Ketentuan ini dapat diperbarui mengikuti perkembangan aplikasi. Tanggal terbarunya tertulis di bawah ini.')+`<p class="note">Diperbarui ${SKT}.</p>`},
