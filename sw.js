@@ -6,6 +6,10 @@ self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
  if(r.url.startsWith('https://static-cdn.tarteel.ai/')){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok){const c=res.clone();caches.open('md-mushaf').then(x=>x.put(r,c))}return res})));return}
  if(new URL(r.url).origin!==location.origin)return;
  if(r.url.includes('/unduh/'))return;
+ /* data kitab diminta dengan ?v=<versi halaman>: bila versinya lain dari simpanan ini, ambil yang baru dari server (sekali rilis langsung sampai) */
+ const u=new URL(r.url),kv=/\/data\/kitab-/.test(u.pathname)&&u.searchParams.get('v');
+ if(kv){const polos=u.origin+u.pathname,simpan=()=>caches.open(V).then(x=>x.match(polos)),jala=()=>fetch(polos,{cache:'no-cache'}).then(res=>{if(!res.ok)throw new Error(res.status);const c=res.clone();caches.open(V).then(x=>x.put(polos,c));return res});
+  e.respondWith('md-v'+kv===V?simpan().then(m=>m||jala()):jala().catch(()=>simpan().then(m=>m||caches.match(polos)).then(m=>m||Response.error())));return}
  const static_=/\/(fonts|data|icons)\//.test(r.url);
  e.respondWith(static_?caches.match(r).then(m=>m||fetch(r).then(res=>{const c=res.clone();caches.open(V).then(x=>x.put(r,c));return res})):
   /* halaman selalu dicek ke server, tidak memakai simpanan browser (GitHub Pages: 10 menit) */
