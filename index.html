@@ -5240,7 +5240,7 @@ function cdBaca(t){let j;try{j=JSON.parse(t)}catch(e){throw new Error('Berkas in
  if(!j.data.st||typeof j.data.st!=='object'||!Object.keys(j.data).every(k=>/^[\w.,-]{1,60}$/.test(k))||cdBahaya(j.data))throw new Error('Isi berkas rusak atau sudah diubah, jadi tidak dipulihkan.');return j}
 function cdTulis(o){const lama=cdKunci().map(k=>[k,localStorage.getItem(k)]);try{lama.forEach(([k])=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(CDP+k,JSON.stringify(o[k]))}
  catch(e){cdKunci().forEach(k=>localStorage.removeItem(k));lama.forEach(([k,v])=>localStorage.setItem(k,v));throw new Error('Penyimpanan perangkat penuh. Data lama tetap utuh.')}}
-document.querySelector('#v-atur .note').insertAdjacentHTML('beforebegin',`<div class="sgl">Cadangan data</div><div class="set" id="cdSet"><div class="cdb"><p>Pelacak, pembatas Al-Qur'an, paket doa, utang puasa, acara keluarga, dan pengaturan hanya tersimpan di perangkat ini. Simpan cadangannya sebelum ganti HP atau menghapus data peramban.</p><button class="fb" data-cd="simpan">Simpan cadangan</button><button class="fb ghost" data-cd="kirim">Kirim cadangan ke HP lain</button><button class="fb ghost" data-cd="pilih">Pulihkan dari berkas</button><input type="file" id="cdF" accept=".json,.txt,application/json,text/plain" hidden><small id="cdT"></small><div id="cdK" role="status"></div></div></div>`);
+document.querySelector('#v-atur .note').insertAdjacentHTML('beforebegin',`<div class="sgl">Cadangan data</div><div class="set" id="cdSet"><div class="cdb"><p>Pelacak, hafalan dan pembatas Al-Qur'an, paket doa, utang puasa, acara keluarga, dan pengaturan hanya tersimpan di perangkat ini. Simpan cadangannya sebelum ganti HP atau menghapus data peramban.</p><button class="fb" data-cd="simpan">Simpan cadangan</button><button class="fb ghost" data-cd="kirim">Kirim cadangan ke HP lain</button><button class="fb ghost" data-cd="pilih">Pulihkan dari berkas</button><input type="file" id="cdF" accept=".json,.txt,application/json,text/plain" hidden><small id="cdT"></small><div id="cdK" role="status"></div></div></div>`);
 let cdJ=null;
 function cdKet(){const t=LS.get('cdT',0);$('cdT').textContent=t?`Cadangan terakhir ${new Intl.DateTimeFormat('id-ID',{dateStyle:'long',timeStyle:'short'}).format(t)}.`:'Belum pernah dicadangkan.';
  $('cdK').innerHTML=cdJ?`<b>Pulihkan cadangan ${new Intl.DateTimeFormat('id-ID',{dateStyle:'long'}).format(new Date(cdJ.dibuat)||0)}?</b><p>Isinya ${cdRing(cdJ.data)}.</p><p>Data di perangkat ini akan diganti: ${cdRing(cdIsi())}.</p><button class="fb" data-cd="ya">Ganti dengan cadangan ini</button><button class="fb ghost" data-cd="tidak">Batal</button>`:localStorage.getItem('jsw.sblm')?'<button class="fb ghost" data-cd="urung">Kembalikan data sebelum pemulihan</button>':''}
@@ -5610,7 +5610,7 @@ const APKV='1.4',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget lebih rapat, dengan waktu Terbit, pengingat, dan tombol pintas. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=199;
+const VISI=200;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
@@ -5628,7 +5628,7 @@ skParts=()=>[{l:'Ketentuan',html:
  skB('Tanggung jawab','Aplikasi ini disediakan apa adanya, tanpa jaminan selalu benar atau selalu berfungsi. Pengembang berusaha memperbaiki kesalahan yang dilaporkan, tetapi tidak menanggung kerugian akibat pemakaiannya, sejauh dibolehkan hukum yang berlaku.')+
  skB('Perubahan ketentuan','Ketentuan ini dapat diperbarui mengikuti perkembangan aplikasi. Tanggal terbarunya tertulis di bawah ini.')+`<p class="note">Diperbarui ${SKT}.</p>`},
  {l:'Data & izin',html:
- skB('Data Anda tetap di perangkat','Aplikasi ini tidak memakai akun dan tidak memasang iklan atau pelacak. Pengaturan, Pelacak ibadah, pembatas Al-Qur’an, paket doa, utang puasa, catatan haid, nama dan tanggal wafat di Acara Keluarga, serta isian zakat dan waris disimpan di perangkat Anda dan tidak dikirim kepada pengembang.','Data itu hilang bila data peramban atau aplikasi dihapus. Simpan cadangannya lewat Pengaturan › Cadangan data. Berkas cadangan memuat catatan pribadi Anda, jadi kirimkan hanya kepada orang yang Anda percaya.','Di aplikasi Android, data dapat ikut tersimpan di akun Google Anda bila pencadangan HP aktif.')+
+ skB('Data Anda tetap di perangkat','Aplikasi ini tidak memakai akun dan tidak memasang iklan atau pelacak. Pengaturan, Pelacak ibadah, hafalan dan pembatas Al-Qur’an, paket doa, utang puasa, catatan haid, nama dan tanggal wafat di Acara Keluarga, serta isian zakat dan waris disimpan di perangkat Anda dan tidak dikirim kepada pengembang.','Data itu hilang bila data peramban atau aplikasi dihapus. Simpan cadangannya lewat Pengaturan › Cadangan data. Berkas cadangan memuat catatan pribadi Anda, jadi kirimkan hanya kepada orang yang Anda percaya.','Di aplikasi Android, data dapat ikut tersimpan di akun Google Anda bila pencadangan HP aktif.')+
  `<div class="intro skb"><h3>Izin yang diminta</h3><ul><li><b>Lokasi</b> untuk jadwal shalat dan arah kiblat, saat Anda memakai GPS. Anda juga bisa memilih kota sendiri.</li><li><b>Pemberitahuan dan alarm</b> untuk pengingat shalat.</li></ul><p>Semua izin boleh ditolak. Fitur lain tetap bisa dipakai.</p></div>`+
  `<div class="intro skb"><h3>Layanan luar yang dihubungi</h3><p>Seperti situs pada umumnya, layanan ini dapat melihat alamat internet (IP) perangkat Anda:</p><ul><li><b>GitHub</b>, tempat aplikasi ini disimpan</li><li><b>BigDataCloud</b>, menerima koordinat Anda saat GPS dipakai, untuk mencari nama kota</li><li><b>Open-Meteo</b>, menerima nama kota yang Anda ketik saat memakai pencarian kota online</li><li><b>Tarteel</b>, untuk mengunduh huruf mushaf</li><li><b>Islamic Network</b>, untuk memutar murottal</li></ul></div>`+
  `<p class="note">Diperbarui ${SKT}.</p>`}];
@@ -6266,6 +6266,145 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 .aks{list-style:none;margin:0;padding:0;counter-reset:a}.aks li{counter-increment:a;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.aks li:first-child{border-top:0}.aks li::before{content:counter(a);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:var(--card2);color:var(--gold)}.aks b{font-size:16px;line-height:32px}.aks p{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}.aks blockquote{margin:10px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:15px;line-height:1.6}.aks blockquote small{display:block;font-size:12px;font-weight:700;color:var(--soft)}.aks .fb{margin:10px 0 0}
 </style>`);
 
+
+/* ===== Hafalan Al-Qur'an: uji dengan ayat tertutup dan jadwal murajaah =====
+   Satu bagian = ayat satu surah dalam satu halaman mushaf (dipotong juga di batas juz), kuncinya "surah:ayat awal".
+   LS hf = {a:{surah: satu angka per ayat; 0 belum, 1 lancar, 2 perlu diulang}, u:{bagian:{l:tingkat jeda, d:tanggal murajaah}}, r:[tanggal, bagian selesai hari itu]} */
+Object.assign(REF,{
+ b5033:["Hadits","HR. al-Bukhari no. 5033; Muslim no. 791","«Jagalah Al-Qur'an ini (dengan terus mengulangnya). Demi Dzat yang jiwaku di tangan-Nya, ia lebih mudah lepas daripada unta dari ikatannya.»","https://sunnah.com/bukhari:5033"],
+ adzkarHati:["Kitab","an-Nawawi, al-Adzkar, pasal dzikir bagi orang berhadats","Membaca Al-Qur'an haram bagi orang junub, haid, dan nifas. Mengulangnya dalam hati tanpa dilafalkan dan melihat mushaf dibolehkan.","https://shamela.ws/book/1956/9"]
+});
+const hfS=()=>Object.assign({a:{},u:{},r:[0,0]},LS.get('hf',{})),hfW=h=>LS.set('hf',h);
+const HFJ=[1,3,7,14,30],hfMax=()=>+st.hfMx||30,hfJeda=l=>{const J=HFJ.filter(x=>x<=hfMax());return J[Math.max(0,Math.min(l,J.length-1))]};
+const hfAy=(h,s)=>{const n=Q[s-1][4].length,x=String(h.a[s]||'');return x.length===n?x:x.slice(0,n).padEnd(n,'0')};
+const hfUbah=(h,s,a,b,v)=>{const x=[...hfAy(h,s)];for(let i=a;i<=b;i++)x[i-1]=v;if(x.every(c=>c==='0'))delete h.a[s];else h.a[s]=x.join('')};
+const hfMemo={};
+function hfBagian(s){if(hfMemo[s])return hfMemo[s];const O=[],n=Q[s-1][4].length;for(let a=1;a<=n;a++){const p=pageOf(s,a),j=juzOf(s,a),x=O[O.length-1];if(x&&x.p===p&&x.j===j)x.b=a;else O.push({s,a,b:a,p,j,k:s+':'+a})}return hfMemo[s]=O}
+const hfU=k=>{const[s,a]=k.split(':').map(Number);return Q[s-1]&&hfBagian(s).find(u=>u.a===a)};
+const hfNm=u=>`${Q[u.s-1][1]}${hfBagian(u.s).length>1?` ${u.a===u.b?u.a:u.a+'–'+u.b}`:''}`;
+const hfIsi=(h,u)=>hfAy(h,u.s).slice(u.a-1,u.b),hfLancar=x=>x.split('1').length-1;
+const hfTempo=h=>Object.entries(h.u).filter(([,v])=>v.d<=todayUTC).sort((a,b)=>a[1].d-b[1].d||a[0].localeCompare(b[0],'en',{numeric:true})).map(([k])=>k);
+const hfKapan=d=>{const n=Math.round((d-todayUTC)/HRI);return n<=0?'murajaah hari ini':n===1?'murajaah besok':`murajaah ${n} hari lagi`};
+let hfSr=0,hfSemua=false;
+/* tab Murajaah */
+function hfMrjHTML(){if(!Q)return'<p class="note" id="qProg">Memuat Al-Qur\'an…</p>';
+ const h=hfS(),T=hfTempo(h).map(hfU).filter(Boolean),n=Object.keys(h.u).length,sl=h.r[0]===todayUTC?h.r[1]:0,tot=Object.keys(h.a).reduce((x,s)=>x+hfLancar(hfAy(h,+s)),0);
+ const B=[];for(const s in h.a)for(const u of hfBagian(+s))if(!h.u[u.k]&&/[12]/.test(hfIsi(h,u)))B.push(u);
+ const baris=u=>{const x=hfIsi(h,u),l=(x.match(/2/g)||[]).length;return `<button class="hfr" data-hf="uji:${u.k}"><span><b>${hfNm(u)}</b><small>${h.u[u.k]?`Halaman ${u.p}${l?`, ${l} ayat belum lancar`:''}`:`${hfLancar(x)} dari ${x.length} ayat lancar`}</small></span><i aria-hidden="true">›</i></button>`};
+ const hd=hdPada(todayUTC)?`<div class="intro"><p><b>Masa haid atau nifas.</b> Murajaah boleh ditunda dan tidak perlu dikejar sekaligus. Ayat tidak dilafalkan, tetapi boleh diulang dalam hati atau dilihat tulisannya.</p>${rc(['adzkarHati'])}</div>`:'';
+ if(!n&&!B.length)return hd+`<div class="rmb"><b>Mulai hafalan</b><p>Pilih surah, baca sampai hafal, lalu uji dengan ayat tertutup. Bagian yang sudah lancar masuk jadwal murajaah dengan sendirinya.</p><button class="fb" data-hf="tab">Pilih surah</button></div>`+intro(`<p>Sudah punya hafalan? Buka surahnya, lalu ketuk <b>Sudah hafal</b>. Jadwal murajaahnya dibagi rata supaya tidak menumpuk di satu hari.</p>`,['b5033']);
+ const H=[...Array(7)].map((_,i)=>{const d=todayUTC+(i+1)*HRI;return[d,Object.values(h.u).filter(v=>v.d===d).length]});
+ return hd+`<div class="rmb"><small>Murajaah hari ini</small><b>${T.length?`${T.length} bagian`:n?'Selesai':'Belum ada jadwal'}</b>${T.length||sl?`<div class="rmp" style="--p:${Math.round(sl/(sl+T.length)*100)}"><i></i></div><small>${sl} dari ${sl+T.length} bagian selesai</small>`:''}${T.length?`<p>Uji satu per satu. Yang lancar diulang lebih jarang, yang belum lancar diulang besok.</p><button class="fb" data-hf="mulai">Mulai murajaah</button>`:`<p>${n?'Alhamdulillah, tidak ada yang perlu diulang lagi hari ini.':'Lancarkan semua ayat dalam satu bagian supaya masuk jadwal.'}</p>`}</div>`+
+ (T.length?`<div class="rl">${(hfSemua?T:T.slice(0,8)).map(baris).join('')}</div>${!hfSemua&&T.length>8?`<button class="fb ghost hfl" data-hf="semua">Tampilkan ${T.length-8} bagian lagi</button>`:''}`:'')+
+ (B.length?`<div class="rk">Sedang dihafal</div><div class="rl">${B.map(baris).join('')}</div>`:'')+
+ (n?`<div class="rk">Tujuh hari ke depan</div><div class="hf7">${H.map(([d,c])=>`<div class="${c?'':'ks'}"><small>${new Intl.DateTimeFormat('id-ID',{weekday:'short',timeZone:'UTC'}).format(d)}</small><b>${c}</b></div>`).join('')}</div>`:'')+
+ `<div class="set hfst"><div class="fld"><label for="hfMx">Jeda murajaah terlama<small>Makin pendek, makin sering diulang</small></label><select id="hfMx">${[7,14,30].map(x=>`<option value="${x}"${x===hfMax()?' selected':''}>${x} hari</option>`).join('')}</select></div></div>`+
+ intro(`<p>${tot} ayat lancar, ${n} bagian dalam jadwal. Bagian yang terus lancar diulang setelah ${HFJ.filter(x=>x<=hfMax()).join(', ').replace(/, (\d+)$/,', lalu $1')} hari.</p><p>Tetap setorkan hafalan kepada guru, karena aplikasi ini tidak memeriksa bacaan.</p>`,['b5033'])}
+/* tab Surah */
+function hfSurahHTML(){if(!Q)return'<p class="note">Memuat Al-Qur\'an…</p>';const h=hfS();
+ if(hfSr){const s=hfSr,B=hfBagian(s),S=Q[s-1],x=hfAy(h,s);
+  return `<button class="mini hfk" data-hf="daftar">‹ Daftar surah</button><div class="rmb"><small>${S[2]}, ${S[4].length} ayat</small><b>${s}. ${S[1]}</b><div class="rmp" style="--p:${hfLancar(x)/x.length*100}"><i></i></div><small>${hfLancar(x)} dari ${x.length} ayat lancar</small></div>`+
+  B.map((u,i)=>{const y=hfIsi(h,u),v=h.u[u.k],ada=/[12]/.test(y);return (B.length>1&&(!i||B[i-1].j!==u.j)?`<div class="rk">Juz ${u.j}</div>`:'')+`<div class="hfb"><div><b>${u.a===u.b?`Ayat ${u.a}`:`Ayat ${u.a}–${u.b}`}</b><small>Halaman ${u.p}. ${v?hfKapan(v.d)[0].toUpperCase()+hfKapan(v.d).slice(1):ada?`${hfLancar(y)} dari ${y.length} ayat lancar`:'Belum dihafal'}</small></div>${v?`<span class="hfc" role="img" aria-label="Sudah hafal">✓</span>`:''}<div class="hft"><button class="pri" data-hf="${ada?'uji':'baca'}:${u.k}">${ada?'Uji':'Hafalkan'}</button>${v?'':`<button data-hf="sudah:${u.k}">Sudah hafal</button>`}${ada?`<button data-hf="hapus:${u.k}">Hapus tanda</button>`:''}</div></div>`}).join('')+
+  (B.length>1&&B.some(u=>!h.u[u.k])?`<button class="fb ghost hfl" data-hf="sudahs:${s}">Seluruh surah sudah hafal</button>`:'')}
+ const j=+st.hfJz||30,D=[];for(let s=QMETA.j[j-1][0],e=j<30?QMETA.j[j]:[115,1];s<=114&&qCmp([s,1],e)<0;s++)D.push(s);
+ return `<div class="set hfst"><div class="fld"><label for="hfJz">Juz</label><select id="hfJz">${[...Array(30)].map((_,i)=>`<option value="${i+1}"${i+1===j?' selected':''}>Juz ${i+1}</option>`).join('')}</select></div></div><div class="rl">${D.map(s=>{const S=Q[s-1],x=hfAy(h,s),l=hfLancar(x);return `<button class="sr" data-hf="surah:${s}"><i>${s}</i><span><b>${S[1]}</b><small>${l===x.length?`${l} ayat, lancar semua`:l?`${l} dari ${x.length} ayat lancar`:`${x.length} ayat`}</small>${l?`<span class="rmp" style="--p:${l/x.length*100}"><i></i></span>`:''}</span><span class="sa" lang="ar">${S[0]}</span></button>`}).join('')}</div><button class="fb ghost hfl" data-hf="sudahj:${j}">Juz ${j} sudah hafal semua</button>`}
+const hfParts=()=>[{l:'Murajaah',html:hfMrjHTML()},{l:'Pilih surah',html:hfSurahHTML()}];
+{const og=openGuide;openGuide=function(k,part){if(k!=='hafalan')return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;hfSr=0;hfSemua=false;SH={nm:'Hafalan',wk:'subuh',build:hfParts};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
+ $('shT').textContent="Hafalan Al-Qur'an";$('shS').textContent='Uji hafalan dan jadwal murajaah';renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0;
+ if(!Q)loadQ().then(()=>{if(SH.build===hfParts&&openKey===k)shUlang()}).catch(()=>{if(openKey===k)$('shB').innerHTML='<div class="intro"><p><b>Data Al-Qur\'an belum bisa dimuat.</b> Sambungkan internet, lalu coba lagi.</p><button class="fb" data-open="hafalan">Coba lagi</button></div>'})}}
+/* menandai banyak bagian sekaligus: jadwalnya dibagi rata mulai besok */
+function hfSudah(U){const h=hfS();U=U.filter(u=>!h.u[u.k]);const n=Math.min(hfMax(),U.length);U.forEach((u,i)=>{hfUbah(h,u.s,u.a,u.b,'1');h.u[u.k]={l:2,d:todayUTC+(1+Math.floor(i*n/U.length))*HRI}});hfW(h);shUlang();kabar('Masuk jadwal murajaah',U.length===1?`${hfNm(U[0])} diulang besok.`:`${U.length} bagian dibagi ke ${n} hari, mulai besok.`)}
+
+/* --- halaman uji: ayat ditutup, dibuka sendiri, lalu dinilai --- */
+document.body.insertAdjacentHTML('beforeend',`<div id="hfPage" role="dialog" aria-modal="true" aria-labelledby="hfT" hidden><div class="hfh"><button id="hfBack" aria-label="Kembali">‹</button><div><b id="hfT"></b><small id="hfK"></small></div></div><div class="hfm"><div class="wt" role="group" aria-label="Tampilan ayat">${[['b','Baca'],['a','Awal ayat'],['t','Tutup']].map(([k,n])=>`<button data-hfm="${k}">${n}</button>`).join('')}</div></div><div id="hfB"></div><div id="hfF"></div></div>`);
+let hfX=null,hfAu=null,hfHist=false,hfAbai=false,hfOv='';
+/* tanda waqaf yang berdiri sendiri ikut kata sebelumnya */
+const hfKata=(s,a)=>{const O=[];for(const w of Q[s-1][4][a-1][0].split(/\s+/))if(w){if(O.length&&!/[\u0621-\u064A\u0671]/.test(w))O[O.length-1]+=' '+w;else O.push(w)}return O};
+const hfBuka=i=>{const X=hfX,n=X.K[i].length;return X.m==='b'||X.r[i]>=n?n:Math.max(X.r[i],X.m==='a'?Math.min(2,Math.max(0,n-1)):0)};
+function hfMulai(k,o={}){const u=hfU(k);if(!u)return;const n=u.b-u.a+1;if(o.antre)hfAntre=o.antre;hfX={u,m:o.m||'t',i:Math.max(0,(o.ayat||u.a)-u.a),r:Array(n).fill(0),K:[...Array(n)].map((_,i)=>hfKata(u.s,u.a+i)),j:Array(n).fill(0),ul:null,sls:false};
+ if(mrP)mrTutup();$('toast').classList.remove('on');const p=$('hfPage');if(p.hidden){p.hidden=false;hfOv=document.body.style.overflow;document.body.style.overflow='hidden';try{history.pushState({hf:1},'');hfHist=true}catch(_){}}hfLukis();hfGulir()}
+let hfAntre=[];
+function hfAyat(i){const X=hfX,u=X.u,a=u.a+i,b=hfBuka(i),W=X.K[i],n=W.length,uji=X.m!=='b',ak=uji&&i===X.i,lewat=X.ul&&!X.ul.includes(i);
+ return `<div class="hfa${ak?' ak':''}${X.j[i]?' j'+X.j[i]:''}${lewat?' hfo':''}" data-hfa="${i}"${uji&&!lewat?` role="button" tabindex="0" aria-label="Ayat ${a}${b<n?', tertutup':''}"`:''}><div class="hfn"><span>${a}</span>${X.j[i]?`<em>${X.j[i]===1?'Lancar':'Belum lancar'}</em>`:''}<button data-hfs="${a}" aria-label="Dengarkan ayat ${a}">${ikon('suara')}</button></div><div class="ar qa" lang="ar"${b<n?' aria-hidden="true"':''}>${W.map((w,x)=>x<b||lewat?esc(w):`<span class="hfw">${esc(w)}</span>`).join(' ')} <span class="ae">﴿${AN(a)}﴾</span></div>${b>=n&&st.vId!==false?`<div class="id qt">${esc(Q[u.s-1][4][a-1][1])}</div>`:''}</div>`}
+function hfLukis(){const X=hfX,u=X.u,n=X.j.length,S=Q[u.s-1];$('hfT').textContent=hfNm(u);const no=hfAntre.indexOf(u.k);$('hfK').textContent=hfAntre.length>1&&no>=0?`Bagian ${no+1} dari ${hfAntre.length}`:`Halaman ${u.p}, juz ${u.j}`;
+ document.querySelectorAll('[data-hfm]').forEach(b=>{const on=b.dataset.hfm===X.m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});document.querySelector('.hfm').hidden=X.sls;
+ if(X.sls){const g=X.j.filter(x=>x===2).length,h=hfS(),v=h.u[u.k],lanjut=hfAntre.slice(no+1).find(k=>no>=0&&hfU(k));
+  $('hfB').innerHTML=`<div class="hfz"><b>${g?`${g} ayat belum lancar`:'Lancar semua'}</b><p>${g?'Baca lagi ayatnya, lalu uji ulang yang belum lancar.':'Alhamdulillah, bagian ini lancar.'}${v?` Diulang lagi ${v.d-todayUTC<=HRI?'besok':`${Math.round((v.d-todayUTC)/HRI)} hari lagi`}.`:''}</p>${g?`<div class="hfg">${X.j.map((x,i)=>x===2?`<span>${u.a+i}</span>`:'').join('')}</div>`:''}</div>`;
+  $('hfF').innerHTML=`${g?`<button class="fb${lanjut?' ghost':''}" data-hfx="ulang">Uji ulang</button>`:''}${lanjut?`<button class="fb" data-hfx="lanjut">Lanjut bagian ${hfAntre.indexOf(lanjut)+1}</button>`:''}<button class="fb${lanjut||g?' ghost':''}" data-hfx="tutup">Selesai</button>`;return}
+ $('hfB').innerHTML=(u.a>1?`<div class="hfp"><small>Ayat sebelumnya</small><div class="ar qa" lang="ar">${esc(S[4][u.a-2][0])} <span class="ae">﴿${AN(u.a-1)}﴾</span></div></div>`:u.s!==1&&u.s!==9?'<div class="bsm ar" lang="ar">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ</div>':'')+X.j.map((_,i)=>hfAyat(i)).join('');hfKaki()}
+function hfKaki(){const X=hfX,b=hfBuka(X.i),n=X.K[X.i].length;
+ $('hfF').innerHTML=X.m==='b'?'<button class="fb" data-hfx="uji">Tutup ayat dan uji</button>':b<n?`<button class="fb ghost" data-hfx="kata">Bantu satu kata</button><button class="fb" data-hfx="buka">Buka ayat ${X.u.a+X.i}</button>`:'<button class="fb ghost" data-hfx="n2">Belum lancar</button><button class="fb" data-hfx="n1">Lancar</button>'}
+function hfGanti(...I){for(const i of new Set(I)){const e=document.querySelector(`[data-hfa="${i}"]`);if(e)e.outerHTML=hfAyat(i)}hfKaki()}
+function hfGulir(halus){const p=$('hfPage'),e=hfX.i||halus?document.querySelector(`[data-hfa="${hfX.i}"]`):null;if(!e){p.scrollTop=0;return}
+ const A=document.querySelector('.hfm').getBoundingClientRect().bottom,B=$('hfF').getBoundingClientRect().top,r=e.getBoundingClientRect(),lebih=halus?Math.max(r.top-A-Math.max(12,(B-A-r.height)/2),0)||Math.min(r.top-A-12,0):r.top-A-12;p.scrollBy({top:lebih,behavior:halus&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}
+function hfNilai(v){const X=hfX,u=X.u,i=X.i,n=X.j.length,h=hfS();X.j[i]=v;hfUbah(h,u.s,u.a+i,u.a+i,String(v));
+ const I=X.ul||[...Array(n).keys()],sisa=I.filter(x=>!X.j[x]);
+ if(!sisa.length){const g=X.j.includes(2),k=h.u[u.k],semua=/^1+$/.test(hfIsi(h,u)),tempo=k&&k.d<=todayUTC;
+  if(!X.ul){if(g){if(k)h.u[u.k]={l:0,d:todayUTC+HRI}}else{const l=k?Math.min(k.l+(tempo?1:0),HFJ.length-1):0;h.u[u.k]={l,d:todayUTC+hfJeda(l)*HRI}}
+   if(tempo)h.r=[todayUTC,(h.r[0]===todayUTC?h.r[1]:0)+1]}
+  else if(!k&&semua)h.u[u.k]={l:0,d:todayUTC+HRI};
+  X.sls=true;hfW(h);hfDiam();hfLukis();$('hfPage').scrollTop=0;try{lastSched=''}catch(_){}return}
+ hfW(h);X.i=sisa.find(x=>x>i)??sisa[0];hfGanti(i,X.i);hfGulir(true)}
+function hfDiam(){if(hfAu){hfAu.pause();hfAu=null}document.querySelectorAll('[data-hfs].on').forEach(b=>b.classList.remove('on'))}
+function hfSuara(a){const on=document.querySelector(`[data-hfs="${a}"].on`);hfDiam();if(on)return;const A=hfAu=new Audio(mrUrl(hfX.u.s,a));A.playbackRate=+st.mrR||1;const b=document.querySelector(`[data-hfs="${a}"]`);if(b)b.classList.add('on');
+ A.onended=()=>{if(hfAu===A)hfDiam()};const gagal=e=>{if(hfAu!==A||e&&e.name==='AbortError')return;hfDiam();kabar('Audio belum bisa diputar','Suara qari perlu koneksi internet.')};A.onerror=()=>gagal();const p=A.play();if(p&&p.catch)p.catch(gagal)}
+function hfTutup(pop){const p=$('hfPage');if(p.hidden)return;hfDiam();p.hidden=true;hfX=null;hfAntre=[];document.body.style.overflow=hfOv;if(!pop&&hfHist){hfAbai=true;try{history.back()}catch(_){hfAbai=false}}hfHist=false;
+ if(SH.build===hfParts&&$('sheet').classList.contains('on'))shUlang();else if(document.body.dataset.v==='quran'&&!$('sheet').classList.contains('on'))renderQuranView();renderToday(Date.now())}
+/* tombol kembali HP menutup halaman uji dulu; lembar di bawahnya tetap terbuka */
+{const kp=ktPop;ktPop=function(){if(hfAbai){hfAbai=false;return true}if(!$('hfPage').hidden){hfTutup(true);return true}return kp()}}
+$('hfBack').onclick=()=>hfTutup();
+addEventListener('keydown',e=>{if($('hfPage').hidden)return;if(e.key==='Escape'){e.stopImmediatePropagation();hfTutup()}else if(e.key==='Enter'&&e.target.matches('[data-hfa]')){e.preventDefault();e.target.click()}},true);
+$('hfPage').addEventListener('click',e=>{const X=hfX;let b;if(!X)return;
+ if(b=e.target.closest('[data-hfs]')){hfSuara(+b.dataset.hfs);return}
+ if(b=e.target.closest('[data-hfm]')){X.m=b.dataset.hfm;if(X.m!=='b')X.r=X.r.map((r,i)=>X.j[i]?r:0);hfLukis();hfGulir();return}
+ if(b=e.target.closest('[data-hfx]')){const a=b.dataset.hfx,i=X.i;
+  if(a==='uji'){X.m='t';hfLukis();hfGulir()}
+  else if(a==='kata'){X.r[i]=hfBuka(i)+1;if(X.r[i]>=X.K[i].length)X.r[i]=1e3;hfGanti(i)}
+  else if(a==='buka'){X.r[i]=1e3;hfGanti(i);hfGulir(true)}
+  else if(a==='n1'||a==='n2')hfNilai(+a[1]);
+  else if(a==='ulang'){X.ul=X.j.map((x,i)=>x===2?i:-1).filter(i=>i>=0);X.ul.forEach(i=>{X.j[i]=0;X.r[i]=0});X.i=X.ul[0];X.sls=false;X.m='t';hfLukis();hfGulir()}
+  else if(a==='lanjut'){const A=hfAntre;hfMulai(A.slice(A.indexOf(X.u.k)+1).find(hfU))}
+  else if(a==='tutup')hfTutup();return}
+ if((b=e.target.closest('[data-hfa]'))&&X.m!=='b'){const i=+b.dataset.hfa,l=X.i;if(X.ul&&!X.ul.includes(i))return;if(i===l){if(hfBuka(i)<X.K[i].length){X.r[i]=1e3;hfGanti(i);hfGulir(true)}}else{X.i=i;hfGanti(l,i)}}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-hf]');if(!b)return;e.stopPropagation();const[a,v,w]=b.dataset.hf.split(':'),k=v+':'+w;
+ if(a==='uji'||a==='baca'){hfAntre=[];hfMulai(k,{m:a==='baca'?'b':'t'})}
+ else if(a==='mulai'){const A=hfTempo(hfS()).filter(hfU);if(A.length)hfMulai(A[0],{antre:A})}
+ else if(a==='semua'){hfSemua=true;shUlang()}
+ else if(a==='tab'){curPart=1;renderPart();$('shB').scrollTop=0}
+ else if(a==='surah'){hfSr=+v;shUlang();$('shB').scrollTop=0;const u=hfBagian(hfSr).findIndex(u=>u.j===(+st.hfJz||30));if(u>0){const E=document.querySelectorAll('#shB .hfb')[u];E.previousElementSibling.scrollIntoView({block:'start'})}}
+ else if(a==='daftar'){hfSr=0;shUlang();$('shB').scrollTop=0}
+ else if(a==='sudah')hfSudah([hfU(k)]);
+ else if(a==='sudahs'){if(confirm(`Tandai seluruh ${Q[+v-1][1]} sudah hafal?`))hfSudah(hfBagian(+v))}
+ else if(a==='sudahj'){const U=[];for(let s=1;s<=114;s++)U.push(...hfBagian(s).filter(u=>u.j===+v));if(!U.some(u=>!hfS().u[u.k])){kabar('Sudah tercatat',`Semua bagian juz ${v} sudah ada di jadwal.`);return}if(confirm(`Tandai seluruh juz ${v} sudah hafal?`))hfSudah(U)}
+ else if(a==='hapus'){const u=hfU(k);if(confirm(`Hapus tanda hafalan ${Q[u.s-1][1]} ayat ${u.a}–${u.b}?`)){const h=hfS();hfUbah(h,u.s,u.a,u.b,'0');delete h.u[u.k];hfW(h);shUlang()}}
+ else if(a==='ay'){const m=$('aym'),n=+m.dataset.n,x=+m.dataset.a;closeAyMenu();hfAntre=[];hfMulai(hfBagian(n).find(u=>x>=u.a&&x<=u.b).k,{ayat:x})}},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='hfJz'){st.hfJz=+t.value;save();shUlang()}
+ else if(t.id==='hfMx'){st.hfMx=+t.value;save();const h=hfS(),x=todayUTC+hfMax()*HRI;for(const k in h.u)if(h.u[k].d>x)h.u[k].d=x;hfW(h);shUlang()}});
+/* pintu masuk: menu Al-Qur'an, menu ayat, Beranda saat ada jadwal, dan pencarian */
+const hfKet=()=>{const h=hfS(),n=hfTempo(h).length;return n?`${n} bagian perlu murajaah hari ini`:Object.keys(h.u).length?'Murajaah hari ini selesai':'Uji hafalan dan jadwal murajaah'};
+{const rq=renderQuranView;renderQuranView=function(q){rq(q);if(!Q||q)return;const s=document.querySelector('#v-quran .sub');if(s)s.insertAdjacentHTML('afterend',`<button class="tc hfq" data-open="hafalan"><span class="ic">🔁</span><span><b>Hafalan</b><small>${hfKet()}</small></span><i>›</i></button>`)}}
+{const am=ayMenu;ayMenu=function(n,a){am(n,a);const x=document.querySelector('#aym .aymx');if(x)x.insertAdjacentHTML('afterbegin','<button data-hf="ay">🔁 Uji hafalan</button>')}}
+{const ot=renderToday;renderToday=function(now){ot(now);if(hdPada(todayUTC)||!hfTempo(hfS()).length)return;$('today').insertAdjacentHTML('beforeend',`<button class="tc" data-open="hafalan"><span class="ic">🔁</span><span><b>Murajaah hafalan</b><small>${hfKet()}</small></span><i>›</i></button>`)}}
+{const ct=crTugas;crTugas=function(){const J=ct();J.push(()=>crTambah({c:'menu',i:'otomatis',t:"Hafalan Al-Qur'an",p:"Al-Qur'an",x:'hafal menghafal tahfidz murajaah mengulang uji tutup ayat setoran juz amma',w:9,go:()=>openGuide('hafalan')}));return J}}
+document.body.insertAdjacentHTML('beforeend',`<style>
+#sheet:has(#shB [data-hf]) #vt{display:none}.hfq{margin:0 0 12px}.hfl{margin-top:12px}.hfk{margin:0 0 12px;background:var(--card2);color:var(--ink)}.hfst{margin:12px 0}#shB .sr .rmp{display:block;height:6px;margin:6px 0 0}
+.hfr{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;border-top:1px solid var(--line);text-align:left}.hfr:first-child{border-top:0}.hfr span{flex:1;min-width:0}.hfr b{display:block;font-size:16px}.hfr small{display:block;font-size:13px;color:var(--soft)}.hfr i{font-style:normal;color:var(--soft);font-size:20px}
+.hf7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.hf7 div{padding:8px 0;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:center}.hf7 small{display:block;font-size:12px;color:var(--soft)}.hf7 b{font-size:18px}.hf7 .ks b{color:var(--faint);font-weight:600}
+.hfb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px;margin-bottom:10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}.hfb b{display:block;font-size:16px}.hfb small{display:block;font-size:13px;color:var(--soft)}.hfc{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--dark);font-weight:800}
+.hft{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.hft button{flex:1 1 auto;min-height:46px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:800}.hft .pri{border-color:var(--gold)}
+#hfPage{position:fixed;inset:0;z-index:55;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet,#1b1838);color:var(--ink);display:flex;flex-direction:column}#hfPage[hidden],#hfPage [hidden]{display:none}
+.hfh,.hfm,#hfB,#hfF{width:100%;max-width:720px;margin:0 auto;padding-left:16px;padding-right:16px}
+.hfh{display:flex;align-items:center;gap:12px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:6px}.hfh b{display:block;font-size:19px;line-height:1.3}.hfh small{font-size:13px;color:var(--soft)}#hfBack{width:44px;height:44px;flex:none;border-radius:50%;background:var(--card2);font-size:22px;line-height:1}
+.hfm{position:sticky;top:0;z-index:2;padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:8px;background:var(--pop2)}.hfm .wt{margin:0}
+#hfB{flex:1;padding-top:8px;padding-bottom:20px}#hfF{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom));background:var(--pop2);border-top:1px solid var(--line)}#hfF .fb{flex:1 1 40%;width:auto;margin:0;min-height:54px}
+.hfa{padding:10px 14px 14px;margin-bottom:10px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}.hfa.ak{border-color:var(--gold)}.hfa.hfo{opacity:.62;cursor:default}
+.hfn{display:flex;align-items:center;gap:10px;min-height:44px}.hfn>span{min-width:30px;height:30px;padding:0 8px;border-radius:15px;display:grid;place-items:center;background:var(--card2);font-size:14px;font-weight:800}.hfn em{font-style:normal;font-size:13px;font-weight:800}.j1 .hfn>span{background:var(--mint);color:var(--dark)}.j2 .hfn>span{background:var(--rose);color:var(--dark)}
+.hfn button{margin-left:auto;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}.hfn .ik{width:24px;height:24px}.hfn button.on{background:var(--gold);color:var(--dark)}
+.hfw{color:transparent!important;-webkit-user-select:none;user-select:none;border-radius:8px;--hw:rgba(var(--fg),.2);background:linear-gradient(var(--hw),var(--hw)) center/100% 1.15em no-repeat}
+.hfp{padding:4px 14px 10px;opacity:.75}.hfp small{font-size:13px;color:var(--soft)}
+.hfz{padding:32px 16px;text-align:center}.hfz b{font-size:26px;line-height:1.25}.hfz p{margin:10px auto 0;max-width:34em;font-size:16px;line-height:1.55;color:var(--soft)}.hfg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}.hfg span{min-width:38px;height:38px;padding:0 8px;border-radius:19px;display:grid;place-items:center;background:var(--rose);color:var(--dark);font-weight:800}
+</style>`);
+/* --- akhir hafalan --- */
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
