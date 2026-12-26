@@ -46,6 +46,14 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
         </receiver>
+        <receiver android:name=".WidgetKunci" android:exported="true" android:label="Jadwal shalat">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_kunci" />
+        </receiver>
+        <!-- tanda untuk One UI bahwa aplikasi ini punya widget layar kunci -->
+        <meta-data android:name="SamsungBasicInteraction" android:value="SEP10" />
         <service android:name=".Screensaver" android:exported="true" android:label="Jadwal shalat Muslim Deeper" android:permission="android.permission.BIND_DREAM_SERVICE">
             <intent-filter>
                 <action android:name="android.service.dreams.DreamService" />
