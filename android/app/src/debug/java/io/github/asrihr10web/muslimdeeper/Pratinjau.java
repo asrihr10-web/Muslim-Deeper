@@ -22,14 +22,21 @@ public class Pratinjau extends Activity {
         android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeFile(getFilesDir() + "/latar.jpg"); // wallpaper contoh bila ada
         if (b == null) l.setBackgroundColor(0xFF8899AA);
         else l.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), b));
-        int[][] u = {{R.layout.widget_besar, 361, 184}, {R.layout.widget, 280, 125}, {R.layout.widget_pendek, 340, 74}, {R.layout.widget_kecil, 160, 150}, {R.layout.kunci, 130, 60}, {R.layout.kunci_kecil, 60, 60}};
+        int[][] u = {{0, 361, 184}, {0, 280, 184}, {0, 280, 125}, {R.layout.widget_pendek, 340, 74}, {R.layout.widget_kecil, 160, 150}, {R.layout.kunci, 130, 60}, {R.layout.kunci_kecil, 60, 60}};
         for (int[] x : u) {
             FrameLayout f = new FrameLayout(this);
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams((int) (x[1] * dp), x[2] < 0 ? x[2] : (int) (x[2] * dp));
             p.setMargins((int) (10 * dp), (int) (8 * dp), 0, 0);
-            f.addView(Panel.contoh(this, f, x[0], t));
+            f.addView(Panel.contoh(this, f, x[0], ukuran(x), t));
             l.addView(f, p);
         }
         setContentView(l);
+    }
+
+    private static Bundle ukuran(int[] x) {
+        Bundle b = new Bundle();
+        b.putInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, x[1]);
+        b.putInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, x[2]);
+        return b;
     }
 }

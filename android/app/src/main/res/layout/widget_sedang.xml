@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/akar" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/latar" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/latar" android:tint="#1F2660" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/tepi" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/tepi" android:tint="#FFD166" android:importantForAccessibility="no" />
+<TextView android:id="@+id/kosong" android:layout_width="match_parent" android:layout_height="match_parent" android:maxLines="4" android:includeFontPadding="false" android:textSize="14sp" android:textColor="#FFFFFF" android:text="Ketuk untuk membuka Muslim Deeper dan memuat jadwal" android:gravity="center" android:padding="12dp" android:visibility="gone" />
+<LinearLayout android:id="@+id/isi" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="9dp" android:paddingBottom="7dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginStart="6dp" android:layout_marginEnd="2dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:id="@+id/masehi" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="14sp" android:textColor="#FFFFFF" android:text="Sabtu, 26 Desember 2026" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:ellipsize="end" />
+<TextView android:id="@+id/hijri" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="13sp" android:textColor="#FFD166" android:text="16 Rajab 1448 H" android:layout_marginTop="3dp" />
+</LinearLayout>
+<TextView android:id="@+id/lokasi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="13sp" android:textColor="#BDFFFFFF" android:text="Pekanbaru" android:ellipsize="end" android:maxWidth="100dp" android:layout_marginStart="8dp" android:layout_marginEnd="4dp" />
+<LinearLayout android:id="@+id/pintas" android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:visibility="gone">
+<ImageView android:id="@+id/p_quran" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/p_quran" android:tint="#FFFFFF" android:contentDescription="Lanjut baca Al-Qur&#39;an" />
+<ImageView android:id="@+id/p_tasbih" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/p_tasbih" android:tint="#FFFFFF" android:contentDescription="Tasbih" />
+<ImageView android:id="@+id/p_kiblat" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/p_kiblat" android:tint="#FFFFFF" android:contentDescription="Arah kiblat" />
+<ImageView android:id="@+id/p_dzikir" android:layout_width="34dp" android:layout_height="34dp" android:padding="6dp" android:scaleType="fitCenter" android:src="@drawable/p_dzikir" android:tint="#FFFFFF" android:contentDescription="Dzikir pagi dan petang" />
+</LinearLayout>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false" android:layout_marginStart="6dp" android:layout_marginEnd="6dp">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+<TextView android:id="@+id/menuju" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#BDFFFFFF" android:text="Menuju waktu" />
+<TextView android:id="@+id/berikut" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="17sp" android:textColor="#FFFFFF" android:text="Ashar 15:43" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:ellipsize="end" android:layout_marginTop="2dp" />
+</LinearLayout>
+<Chronometer android:id="@+id/mundur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="30sp" android:textColor="#FFFFFF" android:text="50:57" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:fontFeatureSettings="tnum" android:layout_marginStart="8dp" />
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:orientation="horizontal" android:baselineAligned="false">
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/sel1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="invisible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/nama1" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#BDFFFFFF" android:text="Subuh" />
+            <TextView android:id="@+id/jam1" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF" android:text="04:50" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/terbit" android:visibility="gone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/sel0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="invisible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/nama0" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#BDFFFFFF" android:text="Terbit" />
+            <TextView android:id="@+id/jam0" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF" android:text="06:11" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/sel2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_penuh" android:tint="#FFD166" android:visibility="visible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/nama2" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#171330" android:text="Dzuhur" />
+            <TextView android:id="@+id/jam2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="15sp" android:textColor="#171330" android:text="12:17" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/sel3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="visible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/nama3" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#BDFFFFFF" android:text="Ashar" />
+            <TextView android:id="@+id/jam3" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF" android:text="15:43" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/sel4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="invisible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/nama4" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#BDFFFFFF" android:text="Maghrib" />
+            <TextView android:id="@+id/jam4" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF" android:text="18:20" />
+        </LinearLayout>
+    </FrameLayout>
+    <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/sel5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="invisible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/nama5" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#BDFFFFFF" android:text="Isya" />
+            <TextView android:id="@+id/jam5" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF" android:text="19:35" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>
+<TextView android:id="@+id/ingat" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textSize="12sp" android:textColor="#FFD166" android:text="Besok puasa Senin" android:visibility="gone" />
+</LinearLayout>
+</FrameLayout>
