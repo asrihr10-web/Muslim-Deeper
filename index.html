@@ -345,8 +345,8 @@ select option{color:#000}
   <button class="tc" data-go="rujukan" style="margin-bottom:14px"><span class="ic">📚</span><span><b>Rujukan</b><small>Ayat, hadits, kitab, dan artikel NU Online yang dipakai</small></span><i>›</i></button>
   <div class="sgl">Lokasi & perhitungan</div>
   <div class="set">
-    <div class="fld"><label for="sCity">Lokasi<small>Kota acuan jadwal</small></label><select id="sCity"></select></div>
-    <div class="gpsb"><button class="fb" id="gpsBtn" type="button">📍 Gunakan lokasi saat ini (GPS)</button><small id="gpsMsg">Untuk kota yang tidak ada di daftar. Koordinat & zona waktu diambil dari HP.</small><label class="gpsa"><input type="checkbox" id="gpsAuto"> Perbarui lokasi otomatis setiap aplikasi dibuka (untuk yang sedang bepergian)</label></div>
+    <div class="fld"><label for="kcBtn">Lokasi<small>Kota acuan jadwal</small></label><button id="kcBtn" type="button" aria-haspopup="dialog"><span id="kcN"></span><i aria-hidden="true">›</i></button><select id="sCity" hidden></select></div>
+    <div class="gpsb"><button class="fb" id="gpsBtn" type="button">📍 Gunakan lokasi saat ini (GPS)</button><small id="gpsMsg">Koordinat dan zona waktu diambil dari HP.</small><label class="gpsa"><input type="checkbox" id="gpsAuto"> Perbarui lokasi otomatis setiap aplikasi dibuka (untuk yang sedang bepergian)</label></div>
     <div class="custom" id="customBox"><input id="cLat" type="number" step="0.0001" placeholder="Lintang" aria-label="Lintang"><input id="cLng" type="number" step="0.0001" placeholder="Bujur" aria-label="Bujur"><input id="cTz" type="text" placeholder="Asia/Jakarta" aria-label="Zona waktu"></div>
     <div class="fld"><label for="sMethod">Metode hisab<small id="mDesc"></small></label><select id="sMethod"></select></div>
     <div class="fld"><label for="sAsr">Ashar<small>Panjang bayangan</small></label><select id="sAsr"><option value="1">Syafi'i (1×)</option><option value="2">Hanafi (2×)</option></select></div>
@@ -1081,7 +1081,7 @@ const kotaI=CITIES.map((c,i)=>i).filter(i=>!KOTA_URUT[CITIES[i][0]]);for(const[k
 const opts=kotaI.map(i=>`<option value="${i}">${CITIES[i][0]}</option>`).join('');
 $('sCity').innerHTML=opts+'<option value="c">Koordinat sendiri…</option>';$('sAsel').innerHTML=opts;$('sBsel').innerHTML=opts;
 $('sMethod').innerHTML=Object.entries(METHODS).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');
-function syncForm(){$('sCity').value=st.city;$('sMethod').value=st.method;$('sAsr').value=st.asr;$('sIht').value=st.iht;$('sIsy').value=st.isy;$('sIq').value=st.iq;$('sWir').value=st.wir;$('sTest').checked=!!st.test;$('mDesc').textContent=METHODS[st.method].d;$('customBox').classList.toggle('on',st.city==='c');$('cLat').value=st.lat;$('cLng').value=st.lng;$('cTz').value=st.tz||devTz;$('sAsel').value=st.sA;$('sBsel').value=st.sB}
+function syncForm(){$('sCity').value=st.city;$('sMethod').value=st.method;$('sAsr').value=st.asr;$('sIht').value=st.iht;$('sIsy').value=st.isy;$('sIq').value=st.iq;$('sWir').value=st.wir;$('sTest').checked=!!st.test;$('mDesc').textContent=METHODS[st.method].d;$('customBox').classList.toggle('on',st.city==='c'&&!st.locName);$('cLat').value=st.lat;$('cLng').value=st.lng;$('cTz').value=st.tz||devTz;$('sAsel').value=st.sA;$('sBsel').value=st.sB}
 syncForm();
 function apply(){save();lastKey='';lastSched='';syncForm();tick()}
 const num=(v,a,b,d)=>{v=+v;return isFinite(v)?Math.max(a,Math.min(b,v)):d};
@@ -5330,7 +5330,7 @@ const APKV='1.1',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* ===== Syarat & Ketentuan: dibuka dengan openGuide('syarat'). Bila cara menyimpan data, izin, atau layanan luar berubah, perbarui juga isinya dan SKT ===== */
-const SKT='25 Desember 2026',skB=(j,...a)=>`<div class="intro skb"><h3>${j}</h3>${a.map(x=>`<p>${x}</p>`).join('')}</div>`,
+const SKT='26 Desember 2026',skB=(j,...a)=>`<div class="intro skb"><h3>${j}</h3>${a.map(x=>`<p>${x}</p>`).join('')}</div>`,
 skIG=()=>`<a class="igf" href="https://www.instagram.com/asri.hr" target="_blank" rel="noopener">${document.querySelector('.igf svg').outerHTML}<span>Hubungi pengembang <b>@asri.hr</b><small>lewat pesan Instagram</small></span></a>`,
 skParts=()=>[{l:'Ketentuan',html:
  skB('Masih dalam pengembangan','Muslim Deeper terus dikembangkan. Mungkin masih ada bug, salah ketik, atau isi yang keliru, dan tampilan serta fiturnya dapat berubah.','Dengan memakai aplikasi ini, Anda memahami dan menerima ketentuan di halaman ini.')+
@@ -5345,7 +5345,7 @@ skParts=()=>[{l:'Ketentuan',html:
  {l:'Data & izin',html:
  skB('Data Anda tetap di perangkat','Aplikasi ini tidak memakai akun dan tidak memasang iklan atau pelacak. Pengaturan, Pelacak ibadah, pembatas Al-Qur’an, paket doa, utang puasa, catatan haid, serta isian zakat dan waris disimpan di perangkat Anda dan tidak dikirim kepada pengembang.','Data itu hilang bila data peramban atau aplikasi dihapus. Simpan cadangannya lewat Pengaturan › Cadangan data. Berkas cadangan memuat catatan pribadi Anda, jadi kirimkan hanya kepada orang yang Anda percaya.','Di aplikasi Android, data dapat ikut tersimpan di akun Google Anda bila pencadangan HP aktif.')+
  `<div class="intro skb"><h3>Izin yang diminta</h3><ul><li><b>Lokasi</b> untuk jadwal shalat dan arah kiblat, saat Anda memakai GPS. Anda juga bisa memilih kota sendiri.</li><li><b>Pemberitahuan dan alarm</b> untuk pengingat shalat.</li></ul><p>Semua izin boleh ditolak. Fitur lain tetap bisa dipakai.</p></div>`+
- `<div class="intro skb"><h3>Layanan luar yang dihubungi</h3><p>Seperti situs pada umumnya, layanan ini dapat melihat alamat internet (IP) perangkat Anda:</p><ul><li><b>GitHub</b>, tempat aplikasi ini disimpan</li><li><b>BigDataCloud</b>, menerima koordinat Anda saat GPS dipakai, untuk mencari nama kota</li><li><b>Tarteel</b>, untuk mengunduh huruf mushaf</li><li><b>Islamic Network</b>, untuk memutar murottal</li></ul></div>`+
+ `<div class="intro skb"><h3>Layanan luar yang dihubungi</h3><p>Seperti situs pada umumnya, layanan ini dapat melihat alamat internet (IP) perangkat Anda:</p><ul><li><b>GitHub</b>, tempat aplikasi ini disimpan</li><li><b>BigDataCloud</b>, menerima koordinat Anda saat GPS dipakai, untuk mencari nama kota</li><li><b>Open-Meteo</b>, menerima nama kota yang Anda ketik saat memakai pencarian kota online</li><li><b>Tarteel</b>, untuk mengunduh huruf mushaf</li><li><b>Islamic Network</b>, untuk memutar murottal</li></ul></div>`+
  `<p class="note">Diperbarui ${SKT}.</p>`}];
 {const og=openGuide;openGuide=function(k,part){if(k!=='syarat')return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;SH={nm:'Syarat & Ketentuan',wk:'subuh',build:skParts};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
  $('shT').textContent='Syarat & Ketentuan';$('shS').textContent='Muslim Deeper';renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
@@ -5700,6 +5700,78 @@ document.body.insertAdjacentHTML('beforeend',`<style>
 </style>`);
 asCek();
 /* --- akhir auto scroll --- */
+/* ===== Pilih kota: cari di daftar bawaan dan data/kota.json (GeoNames), lalu online bila belum ada =====
+   Kota dari CITIES disimpan sebagai nomor urut; kota lain disimpan seperti koordinat sendiri dengan nama (st.city='c', st.locName) dan dicatat di st.kota. */
+{const p=document.createElement('div');p.id='kcPage';p.hidden=true;p.setAttribute('role','dialog');p.setAttribute('aria-label','Pilih kota');
+ p.innerHTML=`<div class="kch"><div class="kcf"><button id="kcBack" type="button" aria-label="Kembali">‹</button><div class="kcq">${ikon('cari')}<input id="kcI" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Cari kota atau kecamatan" aria-label="Cari kota"><button id="kcX" type="button" aria-label="Hapus tulisan" hidden>✕</button></div></div></div>
+ <div class="kci"><button class="fb" id="kcGps" type="button">${ikon('pin')} Pakai lokasi saat ini (GPS)</button><p class="note" id="kcMsg" role="status" hidden></p><div id="kcL"></div><p class="note">Data kota: GeoNames (CC BY 4.0). Pencarian online: Open-Meteo.</p></div>`;document.body.appendChild(p)}
+const KCM={ID:'kemenag',MY:'jakim',BN:'jakim',SG:'muis',SA:'umm',AE:'umm',QA:'umm',BH:'umm',KW:'umm',OM:'umm',YE:'umm',EG:'egypt',SD:'egypt',LY:'egypt',CN:'china',HK:'china',MO:'china'},
+ KCS={solo:'surakarta',jogja:'yogyakarta',jogjakarta:'yogyakarta',mekah:'makkah',mekkah:'makkah',mecca:'makkah',medina:'madinah',cairo:'kairo',singapore:'singapura',tangsel:'tangerangselatan',ujungpandang:'makassar'},
+ kcNorm=t=>t.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+const kcNeg=(()=>{let d;try{d=new Intl.DisplayNames(['id'],{type:'region'})}catch(_){}return c=>{try{return d?d.of(c):c}catch(_){return c}}})();
+/* bentuk seragam: n nama, w wilayah, la, ln, z zona waktu, m metode, i nomor di CITIES */
+const kcBawaan=kotaI.map(i=>{const c=CITIES[i];return{n:c[0],w:c[4]==='kemenag'?'Indonesia':'',la:c[1],ln:c[2],z:c[3],m:c[4],i,q:kcNorm(c[0])}});
+let kcData=null,kcMuatP=null,kcHasil=[],kcNet=null,kcNo=0,kcT=0,kcHist=false;
+const kcMuat=()=>kcMuatP||(kcMuatP=fetch('data/kota.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(D=>{const W=D.w.map(w=>w.length===2?[kcNeg(w),KCM[w]||'mwl']:[w+', Indonesia','kemenag']);
+ kcData=D.k.map(k=>({n:k[0],w:W[k[1]][0],la:k[2],ln:k[3],z:D.z[k[4]],m:W[k[1]][1],q:kcNorm(k[0]),qw:kcNorm(W[k[1]][0])})).filter(k=>!kcBawaan.some(b=>b.q===(KCS[k.q]||k.q)&&kmTo(b.la,b.ln,k.la,k.ln)<60))}).catch(()=>{kcMuatP=null}));
+const kcSama=(a,b)=>a.n===b.n&&kmTo(a.la,a.ln,b.la,b.ln)<3;
+function kcCari(t){const q0=kcNorm(t),q=KCS[q0]||q0;if(!q)return[];const A=[[],[],[],[]],K=(st.kota||[]).map(k=>({...k,q:kcNorm(k.n)}));
+ for(const k of[...K,...kcBawaan,...(kcData||[]).filter(k=>!K.some(x=>kcSama(x,k)))]){const j=k.q===q?0:k.q.startsWith(q)?1:k.q.includes(q)?2:q.length>3&&(k.qw||'').startsWith(q)?3:-1;if(j>=0)A[j].push(k)}
+ /* pada kecocokan yang setara, kota Indonesia didahulukan */
+ return A.flatMap(B=>[...B.filter(k=>k.m==='kemenag'),...B.filter(k=>k.m!=='kemenag')]).slice(0,40)}
+const kcPakai=k=>k.i!=null?st.city===String(k.i):st.city==='c'&&st.locName===k.n&&Math.abs(st.lat-k.la)<.01&&Math.abs(st.lng-k.ln)<.01;
+function kcBaris(L,hapus){return `<div class="kcg">${L.map(k=>{const i=kcHasil.push(k)-1,on=kcPakai(k);return `<div class="kcr${on?' on':''}"><button type="button" data-kc="${i}"${on?' aria-current="true"':''}><b>${esc(k.n)}</b>${k.w?`<small>${esc(k.w)}</small>`:''}</button>${on?'<em>Dipakai</em>':''}${hapus?`<button type="button" class="kcd" data-kcd="${i}" aria-label="Hapus ${esc(k.n)} dari daftar">✕</button>`:''}</div>`}).join('')}</div>`}
+function kcLukis(){const t=$('kcI').value.trim(),K=st.kota||[];kcHasil=[];$('kcX').hidden=!t;let h='';
+ if(!t){h=(K.length?'<h3>Kota tambahan Anda</h3>'+kcBaris(K,true):'')+'<h3>Kota pilihan</h3>'+kcBaris(kcBawaan)+'<button class="fb ghost" type="button" data-kck="1">Isi koordinat sendiri</button>'}
+ else{const A=kcCari(t),N=kcNet&&kcNet.t===t?kcNet:null;
+  h=A.length?kcBaris(A):!kcData&&kcMuatP?'<p class="note">Memuat daftar kota…</p>':N&&N.a?'':`<p class="note">“${esc(t)}” tidak ada di daftar. Coba cari online.</p>`;
+  if(N&&N.a){const B=N.a.filter(k=>!A.some(x=>kcSama(x,k)));h+='<h3>Hasil online</h3>'+(B.length?kcBaris(B):`<p class="note">${N.a.length?'Tidak ada hasil lain di luar daftar di atas.':'Tidak ditemukan. Periksa ejaannya, coba nama kecamatan atau kota terdekat, atau pakai GPS.'}</p>`)}
+  else if(N&&N.e)h+=`<p class="note">${N.e}</p><button class="fb ghost" type="button" data-kco="1">Coba lagi</button>`;
+  else if(t.length>1)h+=`<button class="fb ghost" type="button" data-kco="1"${N?' disabled':''}>${N?'Mencari…':`Cari “${esc(t)}” online`}</button>`}
+ $('kcL').innerHTML=h}
+async function kcOnline(){const t=$('kcI').value.trim();if(t.length<2||kcNet&&kcNet.t===t&&!kcNet.e)return;const no=++kcNo;kcNet={t};kcLukis();let n;
+ try{const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(t)}&count=20&language=id&format=json`,{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!r.ok)throw new Error(r.status);const j=await r.json();await kcMuat();
+  n={t,a:(j.results||[]).filter(x=>/^(P|ADM)/.test(x.feature_code||'P')&&isFinite(x.latitude)&&isFinite(x.longitude)).map(x=>({n:x.name,w:[...new Set([x.admin2,x.admin1,x.country])].filter(w=>w&&w!==x.name).join(', '),la:+x.latitude.toFixed(4),ln:+x.longitude.toFixed(4),z:x.timezone||kcZona(x.latitude,x.longitude),m:KCM[x.country_code]||'mwl'})).filter((k,i,A)=>A.findIndex(y=>kcSama(y,k))===i)}}
+ catch(_){n={t,e:navigator.onLine===false?'Pencarian online perlu koneksi internet.':'Pencarian online belum bisa dihubungi. Periksa koneksi internet, lalu coba lagi.'}}
+ if(no!==kcNo)return;kcNet=n;kcLukis()}
+/* zona waktu kota terdekat, bila hasil online tidak menyebutkannya */
+const kcZona=(la,ln)=>{let z=devTz,b=1e9;for(const k of[...kcBawaan,...(kcData||[])]){const d=kmTo(la,ln,k.la,k.ln);if(d<b){b=d;z=k.z}}return z};
+function kcPilih(k){if(k.i!=null){st.city=String(k.i);delete st.locName;delete st.elv}
+ else{const x={n:k.n,w:k.w,la:k.la,ln:k.ln,z:k.z,m:k.m};st.city='c';st.lat=k.la;st.lng=k.ln;st.tz=k.z;st.locName=k.n;st.elv=0;st.kota=[x,...(st.kota||[]).filter(y=>!kcSama(x,y))].slice(0,30)}
+ st.locSet=true;st.method=k.m;st.iht=k.m==='kemenag'?2:0;
+ /* pembaruan GPS otomatis akan menimpa kota yang baru dipilih */
+ const g=st.gpsAuto;if(g){st.gpsAuto=false;$('gpsAuto').checked=false}
+ apply();kcTutup();kabar(`Lokasi: ${esc(k.n)}`,`Jadwal shalat dan arah kiblat menyesuaikan.${g?' Pembaruan GPS otomatis dimatikan.':''}`)}
+function kcBuka(){const p=$('kcPage');if(!p.hidden)return;p.hidden=false;p.scrollTop=0;document.body.style.overflow='hidden';$('kcI').value='';$('kcMsg').hidden=true;try{history.pushState({kc:1},'');kcHist=true}catch(_){}kcMuat().then(()=>{if(!p.hidden)kcLukis()});kcLukis()}
+function kcTutup(pop){const p=$('kcPage');if(p.hidden)return;$('kcI').blur();p.hidden=true;document.body.style.overflow='';if(!pop&&kcHist)try{history.back()}catch(_){}kcHist=false}
+addEventListener('popstate',()=>kcTutup(true));document.addEventListener('keydown',e=>{if(e.key==='Escape')kcTutup()});
+$('kcBack').onclick=()=>kcTutup();$('kcX').onclick=()=>{$('kcI').value='';kcLukis();$('kcI').focus()};
+$('kcI').oninput=()=>{clearTimeout(kcT);kcT=setTimeout(kcLukis,120)};
+$('kcI').onkeydown=e=>{if(e.key!=='Enter')return;e.preventDefault();clearTimeout(kcT);kcLukis();e.target.blur();if(!kcHasil.length)kcOnline()};
+$('kcPage').addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-kc]')){kcPilih(kcHasil[+b.dataset.kc]);return}
+ if(b=e.target.closest('[data-kcd]')){const k=kcHasil[+b.dataset.kcd];st.kota=(st.kota||[]).filter(y=>!kcSama(k,y));save();kcLukis();return}
+ if(e.target.closest('[data-kco]')){kcOnline();return}
+ if(e.target.closest('[data-kck]')){const l=L;st.city='c';st.lat=l.lat;st.lng=l.lng;st.tz=l.tz;st.elv=0;st.locSet=true;delete st.locName;apply();kcTutup();view('atur');setTimeout(()=>{agBuka($('sCity').closest('.ag'));$('customBox').scrollIntoView({block:'center'});$('cLat').focus({preventScroll:true})},120)}});
+$('kcGps').onclick=()=>gpsLocate(false);
+/* kabar dari GPS ditampilkan juga di halaman ini; tanda ✓ berarti berhasil */
+new MutationObserver(()=>{if($('kcPage').hidden)return;const t=$('gpsMsg').textContent;if(t.startsWith('✓'))kcTutup();else{$('kcMsg').textContent=t;$('kcMsg').hidden=!t}}).observe($('gpsMsg'),{childList:true,characterData:true,subtree:true});
+new MutationObserver(()=>{$('kcGps').disabled=$('gpsBtn').disabled}).observe($('gpsBtn'),{attributes:true,attributeFilter:['disabled']});
+$('kcBtn').onclick=$('locBtn').onclick=$('locAsk').onclick=kcBuka;
+$('methodPill').onclick=()=>{view('atur');agBuka($('sMethod').closest('.ag'));$('sMethod').focus()};
+{const sf=syncForm;syncForm=function(){sf();$('kcN').textContent=loc().n}}syncForm();
+document.body.insertAdjacentHTML('beforeend',`<style>
+#kcPage{position:fixed;inset:0;z-index:80;overflow-y:auto;overscroll-behavior:contain;background:var(--sheet,#1b1838);color:var(--ink);padding:0 16px calc(24px + env(safe-area-inset-bottom))}#kcPage[hidden],#kcPage [hidden]{display:none}
+.kch{position:sticky;top:0;z-index:2;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;background:var(--sheet,#1b1838);border-bottom:1px solid var(--line)}.kcf,.kci{max-width:720px;margin:0 auto}.kcf{display:flex;align-items:center;gap:8px}.kci{padding-top:14px}
+#kcBack{width:44px;height:44px;flex:none;border-radius:50%;background:var(--card2);font-size:22px;line-height:1}
+.kcq{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 4px 0 14px;border-radius:999px;background:var(--card);border:1.5px solid var(--line)}.kcq:focus-within{border-color:var(--gold)}.kcq .ik{width:20px;height:20px}
+#kcI{flex:1;min-width:0;min-height:44px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;outline:0;-webkit-appearance:none;appearance:none}#kcI::-webkit-search-cancel-button{display:none}#kcI::placeholder{color:var(--faint)}#kcX{width:44px;height:44px;flex:none;font-size:14px;color:var(--soft)}
+#kcL h3{margin:18px 0 6px;font-size:14px;font-weight:800;color:var(--gold)}#kcL .fb{margin-top:12px}#kcL>.note,#kcMsg{margin:14px 2px 0}#kcL>.kcg:first-child{margin-top:14px}
+.kcg{border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}.kcr{display:flex;align-items:center;border-top:1px solid var(--line)}.kcr:first-child{border-top:0}
+.kcr [data-kc]{flex:1;min-width:0;min-height:52px;padding:8px 14px;text-align:left;color:var(--ink)}.kcr b{display:block;font-size:16px;line-height:1.35}.kcr small{display:block;font-size:13px;line-height:1.4;color:var(--soft)}.kcr em{padding:0 14px;font-style:normal;font-size:13px;font-weight:700;color:var(--gold)}.kcr.on b{color:var(--gold)}.kcr [data-kc]:active{background:rgba(var(--fg),.08)}.kcd{width:48px;height:48px;flex:none;color:var(--soft)}
+#kcBtn{display:flex;align-items:center;gap:8px;min-width:0;max-width:200px;min-height:44px;padding:6px 12px 6px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(var(--fg),.08);color:var(--ink);font-size:16px;font-weight:700}#kcBtn span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#kcBtn i{font-style:normal;color:var(--soft)}
+</style>`);
+/* --- akhir pilih kota --- */
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
