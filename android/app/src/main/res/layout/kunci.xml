@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/akar" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="2dp">
+    <TextView android:id="@+id/kosong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11dp" android:textColor="#FFFFFF" android:text="Muslim Deeper" android:visibility="gone" />
+    <LinearLayout android:id="@+id/isi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical">
+    <TextView android:id="@+id/berikut" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="15dp" android:textColor="#FFFFFF" android:shadowColor="#80000000" android:shadowRadius="3" android:shadowDy="1" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="Ashar 15:43" />
+    <Chronometer android:id="@+id/mundur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="12dp" android:textColor="#FFFFFF" android:shadowColor="#80000000" android:shadowRadius="3" android:shadowDy="1" android:text="50:57" />
+    <TextView android:id="@+id/hijri" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="12dp" android:textColor="#FFFFFF" android:shadowColor="#80000000" android:shadowRadius="3" android:shadowDy="1" android:text="16 Rajab 1448 H" />
+    </LinearLayout>
+</LinearLayout>

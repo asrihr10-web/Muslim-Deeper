@@ -1,0 +1,21 @@
+<!-- atribut widget milik One UI, tidak ada di Android biasa -->
+<resources>
+    <attr name="targetHost" format="flags"><flag name="home" value="1" /><flag name="lockAndAod" value="2" /></attr>
+    <attr name="widgetStyle" format="flags"><flag name="colorful" value="1" /><flag name="monotone" value="2" /></attr>
+    <attr name="lockWidgetSize" format="flags"><flag name="tiny" value="1" /><flag name="small" value="2" /></attr>
+    <attr name="monotoneWidgetSize" format="flags"><flag name="tiny" value="1" /><flag name="small" value="2" /></attr>
+    <attr name="initialLayoutTiny" format="reference" />
+    <attr name="previewLayoutTiny" format="reference" />
+    <attr name="monotoneInitialLayoutTiny" format="reference" />
+    <attr name="monotonePreviewLayoutTiny" format="reference" />
+    <declare-styleable name="AppWidgetProviderInfo">
+        <attr name="targetHost" />
+        <attr name="widgetStyle" />
+        <attr name="lockWidgetSize" />
+        <attr name="monotoneWidgetSize" />
+        <attr name="initialLayoutTiny" />
+        <attr name="previewLayoutTiny" />
+        <attr name="monotoneInitialLayoutTiny" />
+        <attr name="monotonePreviewLayoutTiny" />
+    </declare-styleable>
+</resources>

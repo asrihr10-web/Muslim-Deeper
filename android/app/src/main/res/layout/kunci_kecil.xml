@@ -1,0 +1,7 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/akar" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="2dp">
+    <TextView android:id="@+id/kosong" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:textSize="11dp" android:textColor="#FFFFFF" android:text="Muslim Deeper" android:visibility="gone" />
+    <LinearLayout android:id="@+id/isi" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center" android:orientation="vertical">
+    <TextView android:id="@+id/nama" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="12dp" android:textColor="#FFFFFF" android:shadowColor="#80000000" android:shadowRadius="3" android:shadowDy="1" android:text="Ashar" />
+    <TextView android:id="@+id/jam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="16dp" android:textColor="#FFFFFF" android:shadowColor="#80000000" android:shadowRadius="3" android:shadowDy="1" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="15:43" />
+    </LinearLayout>
+</LinearLayout>

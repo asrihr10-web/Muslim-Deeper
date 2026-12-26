@@ -19,8 +19,10 @@ public class Pratinjau extends Activity {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setPadding(0, (int) (40 * dp), 0, 0);
-        l.setBackgroundColor(0xFF8899AA);
-        int[][] u = {{R.layout.widget, 370, 160}, {R.layout.widget, 280, 125}, {R.layout.widget_pendek, 340, 74}, {R.layout.widget_kecil, 160, 150}, {R.layout.kabar_besar, 370, -2}};
+        android.graphics.Bitmap b = android.graphics.BitmapFactory.decodeFile(getFilesDir() + "/latar.jpg"); // wallpaper contoh bila ada
+        if (b == null) l.setBackgroundColor(0xFF8899AA);
+        else l.setBackground(new android.graphics.drawable.BitmapDrawable(getResources(), b));
+        int[][] u = {{R.layout.widget_besar, 361, 184}, {R.layout.widget, 280, 125}, {R.layout.widget_pendek, 340, 74}, {R.layout.widget_kecil, 160, 150}, {R.layout.kunci, 130, 60}, {R.layout.kunci_kecil, 60, 60}};
         for (int[] x : u) {
             FrameLayout f = new FrameLayout(this);
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams((int) (x[1] * dp), x[2] < 0 ? x[2] : (int) (x[2] * dp));

@@ -1,0 +1,11 @@
+<!-- atribut app: dibaca One UI untuk layar kunci dan Always On Display; Android biasa mengabaikannya -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:minWidth="56dp" android:minHeight="56dp"
+    android:resizeMode="none" android:widgetCategory="keyguard"
+    android:updatePeriodMillis="21600000"
+    android:initialLayout="@layout/kunci" android:previewLayout="@layout/kunci"
+    android:description="@string/widget_ket"
+    app:targetHost="lockAndAod" app:widgetStyle="colorful|monotone"
+    app:lockWidgetSize="tiny|small" app:monotoneWidgetSize="tiny|small"
+    app:initialLayoutTiny="@layout/kunci_kecil" app:previewLayoutTiny="@layout/kunci_kecil"
+    app:monotoneInitialLayoutTiny="@layout/kunci_kecil" app:monotonePreviewLayoutTiny="@layout/kunci_kecil" />
