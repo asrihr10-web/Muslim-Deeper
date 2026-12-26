@@ -5826,7 +5826,7 @@ const APKV='1.4',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget lebih rapat, dengan waktu Terbit, pengingat, dan tombol pintas. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=210;
+const VISI=211;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
