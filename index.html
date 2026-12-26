@@ -1765,7 +1765,8 @@ function bmRibbons(n){document.querySelectorAll('#shB .ay .bmt').forEach(x=>x.re
  for(const b of bmGet())if(b.s===n){const h=document.querySelector(`#ay${b.a} .ayh`);if(h)h.insertAdjacentHTML('beforeend',`<span class="bmt" style="--bc:${b.col}">${esc(b.nm)}</span>`)}}
 {const os=openSurah;openSurah=function(n,ayah){os(n,ayah);qCur=n;st.qLast=[n,ayah||1];save();bmRibbons(n);
  document.querySelectorAll('#shB .ay').forEach(el=>{el.setAttribute('role','button');el.tabIndex=0});}}
-$('shB').addEventListener('scroll',()=>{if(!qCur||!document.querySelector('#shB .ay'))return;clearTimeout(qScrollT);qScrollT=setTimeout(()=>{const top=$('shB').scrollTop+90;let a=1;for(const el of document.querySelectorAll('#shB .ay')){if(el.offsetTop<=top)a=+el.id.slice(2);else break}st.qLast=[qCur,a];save()},400)},{passive:true});
+$('shB').addEventListener('scroll',()=>{if(!qCur||!document.querySelector('#shB .ay'))return;clearTimeout(qScrollT);qScrollT=setTimeout(qCatat,400)},{passive:true});
+function qCatat(){if(!qCur||!document.querySelector('#shB .ay'))return;const top=$('shB').scrollTop+90;let a=1;for(const el of document.querySelectorAll('#shB .ay')){if(el.offsetTop<=top)a=+el.id.slice(2);else break}st.qLast=[qCur,a];save()}
 function ayMenu(n,a){const v=Q[n-1][4][a-1];closeAyMenu();
  const B=bmGet();
  document.body.insertAdjacentHTML('beforeend',`<div class="aym" id="aym" role="dialog" aria-label="Pilihan ayat"><div class="aymb"><div class="aymh"><b>${Q[n-1][1]} · ayat ${a}</b><button data-aym="x" aria-label="Tutup">✕</button></div>
@@ -5651,6 +5652,49 @@ AM_INV[2][1].push(["⏳","Simthud Durar, Shalawat Nariyah, Shalawat Badar"]);
 document.head.insertAdjacentHTML('beforeend',`<style>.bzr2.tx{padding:10px 12px}.bzc.tx{padding:14px}.bzc.tx .ar{text-align:center}.bzc.tx .la{font-style:italic;font-size:14px;line-height:1.5;color:var(--gold)}.bzc.tx .id{font-size:14px;line-height:1.5;color:var(--soft)}html.lt .bzc.tx .la{color:#8a6414}.bzr2 .bzr>i{font-size:.8em}</style>`);
 renderIbadah();
 /* --- akhir Diba, Burdah, Ratib al-Haddad --- */
+/* ===== Auto scroll Al-Qur'an (tampilan Per surat dan Per halaman) =====
+   st.asV kecepatan 1-20. Murottal sudah menggulir sendiri, jadi auto scroll disembunyikan selama pemutarnya terbuka. */
+const asV=()=>Math.max(1,Math.min(20,+st.asV||8)),asPx=()=>5*Math.pow(1.17,asV()-1);
+let asOn=false,asBuka=false,asPos=0,asT=0,asSela=0,asSentuh=false,asKunci=null,asKabar=0,asSimpan=0;
+$('sheet').insertAdjacentHTML('beforeend',`<button id="asF" class="asf" type="button" aria-label="Buka auto scroll" hidden><svg viewBox="0 0 24 24"><path d="M12 4v14M6 12.500l6 6 6-6"/></svg>Auto</button>
+<div id="asB" class="asb" role="region" aria-label="Auto scroll" hidden><button type="button" data-as="main" id="asM" class="asp"></button><button type="button" data-as="-1" aria-label="Lebih lambat">−</button><div class="ast"><div><b id="asN"></b><small id="asS"></small></div><input type="range" id="asR" min="1" max="20" step="1" aria-label="Kecepatan auto scroll"></div><button type="button" data-as="1" aria-label="Lebih cepat">+</button><button type="button" data-as="x" aria-label="Tutup auto scroll">✕</button></div>`);
+const asBisa=()=>$('sheet').classList.contains('on')&&!$('sheet').classList.contains('mfull')&&!document.body.classList.contains('mrt')&&!!document.querySelector('#shB #ay1,#shB .pgt');
+const asSisa=()=>{const b=$('shB');return Math.max(0,b.scrollHeight-b.clientHeight-b.scrollTop)};
+function asWaktu(){const m=asSisa()/asPx()/60;const n=Math.round(m);$('asS').innerHTML=asSisa()<2?'Selesai':(n<1?'&lt; 1 mnt':n<60?`± ${n} mnt`:`± ${Math.floor(n/60)} j ${n%60} m`)+'<i> lagi</i>'}
+function asGambar(){$('asM').innerHTML=asOn?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';$('asM').setAttribute('aria-label',asOn?'Jeda auto scroll':'Mulai auto scroll');$('asN').textContent=`Kecepatan ${asV()}`;$('asR').value=asV();asWaktu()}
+function asCek(){const b=asBisa();if(!b){asJeda();asBuka=false}$('asF').hidden=!b||asBuka;$('asB').hidden=!asBuka;$('sheet').classList.toggle('aso',asBuka)}
+/* layar dijaga tetap menyala selama menggulir */
+async function asLayar(){try{if(asOn&&!asKunci&&navigator.wakeLock&&document.visibilityState==='visible'){const k=await navigator.wakeLock.request('screen');if(!asOn||asKunci){k.release();return}asKunci=k;k.addEventListener('release',()=>{if(asKunci===k)asKunci=null})}else if(!asOn&&asKunci){const k=asKunci;asKunci=null;k.release()}}catch(_){}}
+function asJeda(){if(!asOn)return;asOn=false;qCatat();asGambar();asLayar()}
+function asMulai(){if(asOn)return;if(asSisa()<2){kabar('Sudah di akhir bacaan','Gulir ke atas atau buka surat berikutnya.');return}asOn=true;asSentuh=false;asSela=0;asPos=$('shB').scrollTop;asT=asKabar=asSimpan=performance.now();asGambar();asLayar();requestAnimationFrame(asLangkah)}
+function asLangkah(t){if(!asOn)return;const b=$('shB'),dt=Math.max(0,Math.min(100,t-asT));asT=t;
+ /* digulir dengan jari atau roda: ikuti posisinya, lanjut setelah berhenti sebentar */
+ if(Math.abs(b.scrollTop-asPos)>1.5){asPos=b.scrollTop;asSela=t}
+ if(!asSentuh&&t-asSela>500&&$('wkOv').hidden){asPos+=asPx()*dt/1000;b.scrollTop=asPos;if(asSisa()<1){asJeda();return}}
+ if(t-asKabar>1000){asKabar=t;asWaktu()}
+ if(t-asSimpan>5000){asSimpan=t;qCatat()}
+ requestAnimationFrame(asLangkah)}
+function asAtur(v){st.asV=Math.max(1,Math.min(20,v));save();asGambar()}
+$('asF').onclick=()=>{asBuka=true;asCek();asMulai();asGambar()};
+$('asB').addEventListener('click',e=>{const b=e.target.closest('[data-as]');if(!b)return;const a=b.dataset.as;if(a==='main')asOn?asJeda():asMulai();else if(a==='x'){asJeda();asBuka=false;asCek()}else asAtur(asV()+ +a)});
+$('asR').addEventListener('input',e=>asAtur(+e.target.value));
+$('shB').addEventListener('touchstart',()=>{asSentuh=true},{passive:true});
+for(const n of['touchend','touchcancel'])document.addEventListener(n,e=>{if(!e.touches.length&&asSentuh){asSentuh=false;asSela=performance.now()}},{passive:true});
+/* selama menggulir, ketuk ayat berarti jeda; menu ayat terbuka pada ketukan berikutnya */
+addEventListener('click',e=>{if(asOn&&e.target.closest('#shB .ay,#shB .pgt')){e.stopPropagation();e.preventDefault();asJeda()}},true);
+document.addEventListener('visibilitychange',()=>{if(asOn&&document.visibilityState==='visible')asLayar()});
+new MutationObserver(()=>{asJeda();asCek();if(asBuka)setTimeout(asGambar,60)}).observe($('shB'),{childList:true});
+for(const x of[$('sheet'),document.body])new MutationObserver(asCek).observe(x,{attributes:true,attributeFilter:['class']});
+document.body.insertAdjacentHTML('beforeend',`<style>
+.asf,.asb{position:absolute;z-index:3;bottom:calc(env(safe-area-inset-bottom) + 12px);background:var(--pop2);color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.3)}.asf[hidden],.asb[hidden]{display:none}
+.asf{right:14px;display:flex;align-items:center;gap:6px;min-height:48px;padding:0 16px 0 12px;border-radius:999px;font-size:14px;font-weight:700}.asf svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.asb{left:10px;right:10px;max-width:560px;margin:0 auto;display:grid;grid-template-columns:48px 44px minmax(0,1fr) 44px 44px;align-items:center;gap:4px;padding:8px;border-radius:22px}.asb button{height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--ink)}.asb button[data-as=x]{font-size:16px}
+.asb .asp{height:48px;background:var(--gold);color:var(--dark)}.asb svg{width:22px;height:22px;fill:currentColor;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.ast>div{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.ast b{font-size:13px}.ast small{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}.ast i{font-style:normal}@media(max-width:390px){.ast i{display:none}.asb{gap:0;grid-template-columns:48px 40px minmax(0,1fr) 40px 40px}}.ast input{display:block;width:100%;height:28px;margin:0;accent-color:var(--gold)}
+#sheet.aso #shB{padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+</style>`);
+asCek();
+/* --- akhir auto scroll --- */
 renderBelajar();
 renderBacaan();
 view("beranda");tick();setInterval(tick,1000);
