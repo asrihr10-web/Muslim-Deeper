@@ -1,0 +1,228 @@
+package io.github.asrihr10web.muslimdeeper;
+
+import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.RemoteViews;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+
+/**
+ * Jadwal hari ini di widget layar utama dan di panel pemberitahuan, isinya sama dengan kartu di Beranda.
+ * Datanya dihitung halaman web untuk sebulan: {l lokasi, z zona waktu, p 1 bila panel pemberitahuan dipakai, w warna [latar, tulisan, tulisan redup, emas, tulisan di atas emas],
+ * d hari [["2026-12-26", tanggal Masehi, tanggal Hijriah, [subuh, terbit, dzuhur, ashar, maghrib, isya], 1 bila Jumat]]}.
+ * Hitung mundurnya dijalankan sistem, jadi panel hanya digambar ulang saat waktu shalat, terbit, dan pergantian hari.
+ */
+final class Panel {
+    static final String SEGAR = "io.github.asrihr10web.muslimdeeper.SEGAR";
+    private static final int NOMOR = 3;
+    private static final int[] SEL = {R.id.sel1, R.id.sel2, R.id.sel3, R.id.sel4, R.id.sel5},
+            NAMA = {R.id.nama1, R.id.nama2, R.id.nama3, R.id.nama4, R.id.nama5},
+            JAM = {R.id.jam1, R.id.jam2, R.id.jam3, R.id.jam4, R.id.jam5};
+    /** letak lima waktu di dalam susunan enam waktu (nomor 1 adalah terbit) */
+    private static final int[] WAJIB = {0, 2, 3, 4, 5};
+    private static final String[] SEBUTAN = {"Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya"};
+
+    private Panel() {}
+
+    private static SharedPreferences simpanan(Context c) {
+        return c.getSharedPreferences("panel", Context.MODE_PRIVATE);
+    }
+
+    static void ganti(Context c, String json) throws JSONException {
+        new JSONObject(json).getJSONArray("d");
+        simpanan(c).edit().putString("a", json).apply();
+        segarkan(c);
+    }
+
+    /** Keadaan saat ini: jadwal hari ini, shalat yang sedang berlangsung, dan shalat berikutnya. */
+    private static final class Kini {
+        String lokasi = "", masehi = "", hijri = "", namaBerikut = "";
+        final String[] nama = SEBUTAN.clone(), jam = new String[5];
+        final int[] warna = {0xFF1F2660, 0xFFFFFFFF, 0xBDFFFFFF, 0xFFFFD166, 0xFF171330};
+        int sedang = -1, berikut = -1;
+        long waktuBerikut, segarLagi;
+        boolean ada, panel;
+        SimpleDateFormat bentukJam;
+    }
+
+    private static Kini baca(Context c, long kini) {
+        Kini k = new Kini();
+        String s = simpanan(c).getString("a", "");
+        if (s.isEmpty()) return k;
+        try {
+            JSONObject o = new JSONObject(s);
+            k.lokasi = o.optString("l");
+            k.panel = o.optInt("p") == 1;
+            JSONArray w = o.optJSONArray("w"), hari = o.getJSONArray("d");
+            for (int i = 0; w != null && i < w.length() && i < k.warna.length; i++) k.warna[i] = Color.parseColor(w.getString(i));
+            TimeZone zona = TimeZone.getTimeZone(o.getString("z"));
+            SimpleDateFormat tanggal = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
+            k.bentukJam = new SimpleDateFormat("HH:mm", Locale.US);
+            tanggal.setTimeZone(zona);
+            k.bentukJam.setTimeZone(zona);
+            String ini = tanggal.format(new Date(kini));
+            for (int i = 0; i < hari.length(); i++) {
+                JSONArray h = hari.getJSONArray(i);
+                if (!h.getString(0).equals(ini)) continue;
+                JSONArray t = h.getJSONArray(3), esok = i + 1 < hari.length() ? hari.getJSONArray(i + 1) : null;
+                k.ada = true;
+                k.masehi = h.getString(1);
+                k.hijri = h.getString(2);
+                if (h.optInt(4) == 1) k.nama[1] = "Jumat";
+                for (int j = 0; j < 5; j++) {
+                    long m = t.getLong(WAJIB[j]);
+                    k.jam[j] = k.bentukJam.format(new Date(m));
+                    if (m <= kini) k.sedang = j;
+                    else if (k.berikut < 0) {
+                        k.berikut = j;
+                        k.waktuBerikut = m;
+                        k.namaBerikut = k.nama[j];
+                    }
+                }
+                long terbit = t.getLong(1);
+                if (k.sedang == 0 && kini >= terbit) k.sedang = -1;
+                if (k.berikut < 0 && esok != null) {
+                    k.waktuBerikut = esok.getJSONArray(3).getLong(0);
+                    k.namaBerikut = SEBUTAN[0];
+                }
+                k.segarLagi = tanggal.parse(ini).getTime() + 26 * 3_600_000L;
+                k.segarLagi = tanggal.parse(tanggal.format(new Date(k.segarLagi))).getTime();
+                if (k.waktuBerikut > kini) k.segarLagi = Math.min(k.segarLagi, k.waktuBerikut);
+                if (terbit > kini) k.segarLagi = Math.min(k.segarLagi, terbit);
+                break;
+            }
+        } catch (JSONException | java.text.ParseException | IllegalArgumentException e) {
+            return new Kini();
+        }
+        return k;
+    }
+
+    static void segarkan(Context c) {
+        long kini = System.currentTimeMillis();
+        Kini k = baca(c, kini);
+        AppWidgetManager wm = AppWidgetManager.getInstance(c);
+        int[] id = wm == null ? new int[0] : wm.getAppWidgetIds(new ComponentName(c, Widget.class));
+        for (int i : id) wm.updateAppWidget(i, isi(c, k, kini, tata(wm.getAppWidgetOptions(i))));
+        kabar(c, k, kini);
+        AlarmManager am = c.getSystemService(AlarmManager.class);
+        PendingIntent pi = PendingIntent.getBroadcast(c, 0, new Intent(c, Penerima.class).setAction(SEGAR), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        am.cancel(pi);
+        /* tanpa widget dan panel tidak perlu alarm; RTC tidak membangunkan HP, panelnya digambar saat layar dipakai lagi */
+        if (k.segarLagi > kini && (id.length > 0 || k.panel)) {
+            if (Jadwal.tepat(am)) am.setExact(AlarmManager.RTC, k.segarLagi + 300, pi);
+            else am.set(AlarmManager.RTC, k.segarLagi + 300, pi);
+        }
+    }
+
+    /** Kartu jadwal untuk screensaver, warnanya gelap supaya tidak menyilaukan di malam hari. */
+    static View kartu(Context c, ViewGroup tempat) {
+        long kini = System.currentTimeMillis();
+        Kini k = baca(c, kini);
+        int[] gelap = {0xFF11142E, 0xFFE8E6F2, 0xB3FFFFFF, 0xFFE0B65A, 0xFF171330};
+        System.arraycopy(gelap, 0, k.warna, 0, gelap.length);
+        RemoteViews v = isi(c, k, kini, R.layout.kabar_besar);
+        return v.apply(c, tempat);
+    }
+
+    /** Dipakai pratinjau di versi uji. */
+    static View contoh(Context c, ViewGroup tempat, int tata, long kini) {
+        return isi(c, baca(c, kini), kini, tata).apply(c, tempat);
+    }
+
+    private static int tata(Bundle b) {
+        int lebar = b.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300), tinggi = b.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 150);
+        return lebar < 230 ? R.layout.widget_kecil : tinggi < 120 ? R.layout.widget_pendek : R.layout.widget;
+    }
+
+    private static PendingIntent buka(Context c) {
+        return PendingIntent.getActivity(c, 0, new Intent(c, Utama.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    /** Mengisi satu tata letak; bagian yang tidak ada di tata letak itu dilewati oleh sistem. */
+    private static RemoteViews isi(Context c, Kini k, long kini, int tata) {
+        RemoteViews v = new RemoteViews(c.getPackageName(), tata);
+        v.setOnClickPendingIntent(R.id.akar, buka(c));
+        int latar = k.warna[0], tulisan = k.warna[1], redup = k.warna[2], emas = k.warna[3], diEmas = k.warna[4];
+        v.setInt(R.id.latar, "setColorFilter", latar);
+        v.setInt(R.id.tepi, "setColorFilter", emas);
+        v.setViewVisibility(R.id.kosong, k.ada ? View.GONE : View.VISIBLE);
+        v.setViewVisibility(R.id.isi, k.ada ? View.VISIBLE : View.GONE);
+        if (!k.ada) {
+            v.setTextColor(R.id.kosong, tulisan);
+            return v;
+        }
+        v.setTextViewText(R.id.masehi, k.masehi);
+        v.setTextColor(R.id.masehi, tulisan);
+        v.setTextViewText(R.id.hijri, k.hijri);
+        v.setTextColor(R.id.hijri, emas);
+        v.setTextViewText(R.id.lokasi, k.lokasi);
+        v.setTextColor(R.id.lokasi, redup);
+        hitung(v, k, kini);
+        v.setTextColor(R.id.menuju, redup);
+        v.setTextColor(R.id.berikut, tulisan);
+        v.setTextColor(R.id.mundur, tulisan);
+        for (int j = 0; j < 5; j++) {
+            boolean ini = j == k.sedang, nanti = j == k.berikut;
+            v.setTextViewText(NAMA[j], k.nama[j]);
+            v.setTextViewText(JAM[j], k.jam[j]);
+            v.setTextColor(NAMA[j], ini ? diEmas : redup);
+            v.setTextColor(JAM[j], ini ? diEmas : tulisan);
+            v.setViewVisibility(SEL[j], ini || nanti ? View.VISIBLE : View.INVISIBLE);
+            v.setImageViewResource(SEL[j], ini ? R.drawable.sel_penuh : R.drawable.sel_garis);
+            v.setInt(SEL[j], "setColorFilter", emas);
+        }
+        return v;
+    }
+
+    private static void hitung(RemoteViews v, Kini k, long kini) {
+        boolean ada = k.waktuBerikut > kini;
+        v.setTextViewText(R.id.berikut, ada ? k.namaBerikut + " " + k.bentukJam.format(new Date(k.waktuBerikut)) : "");
+        v.setViewVisibility(R.id.mundur, ada ? View.VISIBLE : View.INVISIBLE);
+        v.setChronometerCountDown(R.id.mundur, true);
+        v.setChronometer(R.id.mundur, SystemClock.elapsedRealtime() + k.waktuBerikut - kini, null, ada);
+    }
+
+    private static void kabar(Context c, Kini k, long kini) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        if (!k.panel || !k.ada || k.waktuBerikut <= kini) {
+            nm.cancel(NOMOR);
+            return;
+        }
+        NotificationChannel s = new NotificationChannel("j", "Jadwal shalat di panel", NotificationManager.IMPORTANCE_LOW);
+        s.setDescription("Jadwal hari ini, tanggal Hijriah dan Masehi, dan hitung mundur, tanpa bunyi");
+        s.setShowBadge(false);
+        nm.createNotificationChannel(s);
+        // tanpa nama hari dan bulan disingkat ("26 Des 2026 · 16 Rajab 1448 H") supaya tahun Hijriah tidak terpotong
+        String tanggal = k.masehi.replaceFirst("^[^,]*, *", "").replaceFirst("([A-Za-z]{3})[a-z]+", "$1") + " · " + k.hijri;
+        RemoteViews kecil = new RemoteViews(c.getPackageName(), R.layout.kabar);
+        hitung(kecil, k, kini);
+        kecil.setTextViewText(R.id.masehi, tanggal);
+        nm.notify(NOMOR, new Notification.Builder(c, "j")
+                .setSmallIcon(R.drawable.tanda).setColor(0xFF5B3FA8)
+                .setContentTitle(k.namaBerikut + " " + k.bentukJam.format(new Date(k.waktuBerikut))).setContentText(tanggal)
+                .setCustomContentView(kecil).setCustomBigContentView(isi(c, k, kini, R.layout.kabar_besar))
+                .setStyle(new Notification.DecoratedCustomViewStyle())
+                .setSubText(k.lokasi).setContentIntent(buka(c)).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false).setLocalOnly(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC).build());
+    }
+}

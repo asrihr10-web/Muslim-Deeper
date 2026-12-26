@@ -24,8 +24,12 @@ public class Penerima extends BroadcastReceiver {
                 c.stopService(new Intent(c, Adzan.class));
                 c.getSystemService(NotificationManager.class).cancel(Jadwal.NOMOR);
                 break;
+            case Panel.SEGAR:
+                Panel.segarkan(c);
+                break;
             default:
                 Jadwal.pasang(c);
+                Panel.segarkan(c);
         }
     }
 }
