@@ -5,8 +5,10 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.NotificationManager;
+import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
+import android.content.ComponentName;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -26,6 +28,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.view.WindowManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -310,6 +313,33 @@ public class Utama extends Activity {
             } catch (JSONException e) {
                 return false;
             }
+        }
+
+        /** Isi widget dan panel pemberitahuan; bentuknya dijelaskan di Panel. */
+        @JavascriptInterface
+        public boolean widget(String json) {
+            try {
+                Panel.ganti(getApplicationContext(), json);
+                return true;
+            } catch (JSONException e) {
+                return false;
+            }
+        }
+
+        /** Meminta layar utama memasang widget. Hasil false: layar utama HP ini tidak mendukungnya, pasang dengan tangan. */
+        @JavascriptInterface
+        public boolean pasangWidget() {
+            AppWidgetManager m = AppWidgetManager.getInstance(getApplicationContext());
+            return m != null && m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(Utama.this, Widget.class), null, null);
+        }
+
+        /** Menjaga layar tetap menyala, dipakai auto scroll Al-Qur'an. */
+        @JavascriptInterface
+        public void layar(boolean nyala) {
+            runOnUiThread(() -> {
+                if (nyala) getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                else getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            });
         }
 
         @JavascriptInterface
