@@ -28,8 +28,8 @@ import java.util.TimeZone;
 
 /**
  * Jadwal hari ini di widget layar utama dan di panel pemberitahuan, isinya sama dengan kartu di Beranda.
- * Datanya dihitung halaman web untuk sebulan: {l lokasi, z zona waktu, p 1 bila panel pemberitahuan dipakai, t persen transparan latar widget, g warna widget bila tidak ikut tema, w warna [latar, tulisan, tulisan redup, emas, tulisan di atas emas],
- * d hari [["2026-12-26", tanggal Masehi, tanggal Hijriah, [subuh, terbit, dzuhur, ashar, maghrib, isya], 1 bila Jumat]]}.
+ * Datanya dihitung halaman web untuk sebulan: {l lokasi, z zona waktu, p 1 bila panel pemberitahuan dipakai, t persen transparan latar widget, g warna widget bila tidak ikut tema, w warna [latar, tulisan, tulisan redup, emas, tulisan di atas emas], f isi tambahan widget (1 Terbit, 2 pengingat, 4 tombol pintas),
+ * d hari [["2026-12-26", tanggal Masehi, tanggal Hijriah, [subuh, terbit, dzuhur, ashar, maghrib, isya], 1 bila Jumat, pengingat siang, pengingat sesudah Maghrib]]}.
  * Hitung mundurnya dijalankan sistem, jadi panel hanya digambar ulang saat waktu shalat, terbit, dan pergantian hari.
  */
 final class Panel {
@@ -38,6 +38,8 @@ final class Panel {
     private static final int[] SEL = {R.id.sel1, R.id.sel2, R.id.sel3, R.id.sel4, R.id.sel5},
             NAMA = {R.id.nama1, R.id.nama2, R.id.nama3, R.id.nama4, R.id.nama5},
             JAM = {R.id.jam1, R.id.jam2, R.id.jam3, R.id.jam4, R.id.jam5};
+    private static final int[] PINTAS = {R.id.p_quran, R.id.p_tasbih, R.id.p_kiblat, R.id.p_dzikir};
+    private static final String[] TUJUAN = {"quran", "tasbih", "kiblat", "dzikir"};
     /** letak lima waktu di dalam susunan enam waktu (nomor 1 adalah terbit) */
     private static final int[] WAJIB = {0, 2, 3, 4, 5};
     /** di layar kunci tulisannya putih langsung di atas wallpaper */
@@ -58,11 +60,11 @@ final class Panel {
 
     /** Keadaan saat ini: jadwal hari ini, shalat yang sedang berlangsung, dan shalat berikutnya. */
     private static final class Kini {
-        String lokasi = "", masehi = "", hijri = "", namaBerikut = "";
+        String terbit = "", ingat = "", lokasi = "", masehi = "", hijri = "", namaBerikut = "";
         final String[] nama = SEBUTAN.clone(), jam = new String[5];
         int[] warna = {0xFF1F2660, 0xFFFFFFFF, 0xBDFFFFFF, 0xFFFFD166, 0xFF171330};
         int[] warnaWidget;
-        int sedang = -1, berikut = -1, bening;
+        int sedang = -1, berikut = -1, bening, fitur;
         long waktuBerikut, segarLagi;
         boolean ada, panel;
         SimpleDateFormat bentukJam;
@@ -80,6 +82,7 @@ final class Panel {
             JSONObject o = new JSONObject(s);
             k.lokasi = o.optString("l");
             k.panel = o.optInt("p") == 1;
+            k.fitur = o.optInt("f");
             k.bening = Math.max(0, Math.min(90, o.optInt("t")));
             JSONArray hari = o.getJSONArray("d");
             warna(o.optJSONArray("w"), k.warna);
@@ -110,6 +113,8 @@ final class Panel {
                     }
                 }
                 long terbit = t.getLong(1);
+                k.terbit = k.bentukJam.format(new Date(terbit));
+                k.ingat = h.optString(kini >= t.getLong(4) ? 6 : 5);
                 if (k.sedang == 0 && kini >= terbit) k.sedang = -1;
                 if (k.berikut < 0 && esok != null) {
                     k.waktuBerikut = esok.getJSONArray(3).getLong(0);
@@ -134,7 +139,7 @@ final class Panel {
         int[] tema = k.warna, id = wm == null ? new int[0] : wm.getAppWidgetIds(new ComponentName(c, Widget.class)),
                 kunci = wm == null ? id : wm.getAppWidgetIds(new ComponentName(c, WidgetKunci.class));
         if (k.warnaWidget != null) k.warna = k.warnaWidget;
-        for (int i : id) wm.updateAppWidget(i, isi(c, k, kini, tata(wm.getAppWidgetOptions(i))));
+        for (int i : id) wm.updateAppWidget(i, rapat(c, k, isi(c, k, kini, tata(wm.getAppWidgetOptions(i))), wm.getAppWidgetOptions(i)));
         k.bening = 0; // panel pemberitahuan tetap berlatar penuh
         k.warna = PUTIH;
         for (int i : kunci) wm.updateAppWidget(i, isi(c, k, kini, tataKunci(wm.getAppWidgetOptions(i))));
@@ -161,9 +166,13 @@ final class Panel {
         return v.apply(c, tempat);
     }
 
-    /** Dipakai pratinjau di versi uji. */
-    static View contoh(Context c, ViewGroup tempat, int tata, long kini) {
+    /** Dipakai pratinjau di versi uji; tata 0 berarti dipilih menurut ukuran widget. */
+    static View contoh(Context c, ViewGroup tempat, int tata, Bundle ukuran, long kini) {
         Kini k = baca(c, kini);
+        if (tata == 0) {
+            if (k.warnaWidget != null) k.warna = k.warnaWidget;
+            return rapat(c, k, isi(c, k, kini, tata(ukuran)), ukuran).apply(c, tempat);
+        }
         boolean kunci = tata == R.layout.kunci || tata == R.layout.kunci_kecil;
         if (kunci) k.warna = PUTIH;
         else if (tata == R.layout.kabar_besar) k.bening = 0;
@@ -173,7 +182,41 @@ final class Panel {
 
     private static int tata(Bundle b) {
         int lebar = b.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300), tinggi = b.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 150);
-        return lebar < 230 ? R.layout.widget_kecil : tinggi < 120 ? R.layout.widget_pendek : lebar < 325 || tinggi < 165 ? R.layout.widget : R.layout.widget_besar;
+        return lebar < 230 ? R.layout.widget_kecil : tinggi < 120 ? R.layout.widget_pendek : tinggi < 150 || lebar < 270 ? R.layout.widget : lebar < 325 || tinggi < 175 ? R.layout.widget_sedang : R.layout.widget_besar;
+    }
+
+    /**
+     * Yang bergantung pada ukuran widget: isi tambahan yang muat, dan jarak. Bila widget lebih tinggi dari isinya,
+     * sisanya dibagi ke tepi atas dan bawah supaya antarbaris tetap rapat. Susunan pendek (dipakai juga di layar kunci) tidak diubah.
+     */
+    private static RemoteViews rapat(Context c, Kini k, RemoteViews v, Bundle b) {
+        int tata = tata(b), lebar = b.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 300);
+        boolean besar = tata == R.layout.widget_besar, sedang = tata == R.layout.widget_sedang;
+        if (!k.ada || !besar && !sedang && tata != R.layout.widget) return v;
+        int pas = besar ? 184 : sedang ? 160 : 135;
+        if ((k.fitur & 1) != 0 && lebar >= 325) {
+            v.setViewVisibility(R.id.terbit, View.VISIBLE);
+            v.setTextViewText(R.id.jam0, k.terbit);
+        }
+        if (besar || sedang) {
+            boolean ingat = (k.fitur & 2) != 0 && !k.ingat.isEmpty(), pintas = (k.fitur & 4) != 0 && lebar >= 325;
+            v.setViewVisibility(R.id.ingat, ingat ? View.VISIBLE : View.GONE);
+            v.setTextViewText(R.id.ingat, k.ingat);
+            if (!ingat) pas -= 18;
+            v.setViewVisibility(R.id.pintas, pintas ? View.VISIBLE : View.GONE);
+            v.setViewVisibility(R.id.lokasi, pintas ? View.GONE : View.VISIBLE);
+            if (pintas) {
+                v.setTextViewText(R.id.menuju, k.lokasi + " · menuju");
+                for (int i = 0; i < PINTAS.length; i++) {
+                    v.setInt(PINTAS[i], "setColorFilter", k.warna[1]);
+                    v.setOnClickPendingIntent(PINTAS[i], PendingIntent.getActivity(c, 10 + i, new Intent(c, Utama.class).putExtra(Utama.TUJU, TUJUAN[i])
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                }
+            }
+        }
+        float dp = c.getResources().getDisplayMetrics().density, sisa = Math.max(0, b.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0) - pas) / 2f;
+        v.setViewPadding(R.id.isi, (int) (10 * dp), (int) ((sedang ? 9 : 10) * dp + sisa * dp), (int) (10 * dp), (int) ((besar ? 8 : 7) * dp + sisa * dp));
+        return v;
     }
 
     private static int tataKunci(Bundle b) {
@@ -210,6 +253,9 @@ final class Panel {
         v.setTextViewText(R.id.lokasi, k.lokasi);
         v.setTextColor(R.id.lokasi, redup);
         hitung(v, k, kini);
+        v.setTextColor(R.id.nama0, redup);
+        v.setTextColor(R.id.jam0, redup);
+        v.setTextColor(R.id.ingat, hijri);
         v.setTextColor(R.id.menuju, redup);
         v.setTextColor(R.id.berikut, tulisan);
         v.setTextColor(R.id.mundur, tulisan);

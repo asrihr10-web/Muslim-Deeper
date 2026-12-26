@@ -50,6 +50,8 @@ import java.io.OutputStream;
 
 /** Satu layar berisi situs Muslim Deeper, ditambah jembatan "MDApp" untuk alarm, simpan berkas, dan bagikan. */
 public class Utama extends Activity {
+    static final String TUJU = "tuju";
+    private volatile String tuju = "";
     private static final int MINTA_LOKASI = 1, MINTA_KABAR = 2, PILIH_BERKAS = 3, PILIH_ADZAN = 4, PILIH_ADZAN_SUBUH = 5;
     private static final Uri SITUS = Uri.parse(BuildConfig.SITUS);
 
@@ -99,7 +101,21 @@ public class Utama extends Activity {
         web.setWebViewClient(new Klien());
         web.setWebChromeClient(new Krom());
         if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::kembali);
+        if (s == null) simpanTuju(getIntent());
         if (s == null || web.restoreState(s) == null) web.loadUrl(BuildConfig.SITUS);
+    }
+
+    /** Tombol pintas di widget: tujuannya disimpan sampai halaman mengambilnya lewat MDApp.tuju(). */
+    private void simpanTuju(Intent i) {
+        if (i != null && (i.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0) tuju = String.valueOf(i.getStringExtra(TUJU)).replace("null", "");
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        setIntent(i);
+        simpanTuju(i);
+        if (!tuju.isEmpty()) kirimKeWeb("tuju", "");
     }
 
     private static boolean milikSitus(Uri u) {
@@ -331,6 +347,14 @@ public class Utama extends Activity {
         public boolean pasangWidget() {
             AppWidgetManager m = AppWidgetManager.getInstance(getApplicationContext());
             return m != null && m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(Utama.this, Widget.class), null, null);
+        }
+
+        /** Tujuan dari tombol pintas widget; kosong bila tidak ada, dan hanya diberikan sekali. */
+        @JavascriptInterface
+        public String tuju() {
+            String t = tuju;
+            tuju = "";
+            return t;
         }
 
         /** Menjaga layar tetap menyala, dipakai auto scroll Al-Qur'an. */
