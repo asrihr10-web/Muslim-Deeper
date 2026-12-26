@@ -4867,6 +4867,7 @@ const KITAB={jalalain:{n:'Tafsir Jalalain',a:'تَفْسِيْرُ الْجَل�
  minhaj:{n:'Minhajuth Thalibin',a:'مِنْهَاجُ الطَّالِبِيْنَ',o:'Imam an-Nawawi',f:'data/kitab-minhaj.json',p:'mj_',m:{haid:'mhaid',nifas:'mnifas',golongan:'mdarah',uzur:'suzur',jnsakit:'jnsakit',jnmandi:'jnmandi',jnkafan:'jnkafan',jnshalat:'jnshalat',jnimam:'jnimam',jnkubur:'jnkubur',jnlain:'jnlain',jnmakan:'jnmakan',ztani:'ztani',zemas:'zemas',ztambang:'ztambang',zdagang:'zdagang',zfitrah:'zfitrah',zwajib:'zwajib',zniat:'zniat',zsegera:'zsegera',pmasuk:'philal',pniat:'pniat',pbatal:'pbatal',pwaktu:'pwaktu',puzur:'puzur',pfidyah:'pfidyah',ptathawwu:'ptathawwu',itikaf:'itikaf',hwajib:'hjwajib',hbadal:'hjbadal',hmiqat:'hjmiqat',hihram:'hjsunahihram',hlarang:'hjlarang',hthawaf:'hjthawaf',hsai:'hjsai',hwukuf:'hjwukuf',hnahr:'hjtahallul',hmina:'hjmina',hmacam:'hjmacam',hdam:'hjsembelih',hhalang:'hjihshar',uakad:'jbakad',ularang:'jbgharar',umilik:'jbmilik',uriba:'jbriba',uutang:'jbqardh',ukhiyar:'jbkhiyar',ukembali:'jbkembali',usalam:'jbsalam',ugadai:'rahn',upailit:'taflissisa',umodal:'qiradh',usewa:'ijarah',utemu:'luqathah',swakaf:'waqaf',shibah:'hibah',rawal:'waris',rbagian:'warisbagian',rhalang:'warispenghalang',rhitung:'warishitung',rjanin:'warisragu',rortu:'warisortu',rpelaksana:'wasiattarik',rsakit:'wasiatsakit',rsaudara:'warissaudara',rtutup:'warishalang2',rwasiat:'wasiat',zasnaf:'asnaf2',zpindah:'asnafbagi',zsedekah:'sedekah',nagama:'mahramagama',nhukum:'nikah',nkafaah:'kafaah',nkhitbah:'khitbah',nkhulu:'khulu',nmahar:'maharsetengah',nmahram:'mahram',nnusyuz:'nusyuz',nwali:'waliwajib',nwalimah:'walimah',ngilir:'qasm',nnafkah:'nafkahmakan',nruju:'rujuksyarat',kminum:'khamarhukum',khewan:'makanandarat',klain:'makanannajis',kmilik:'burumilik',ksembelih:'sembelihcara',qaqiqah:'aqiqah',qdaging:'kurbandaging',qhukum:'kurbanhukum',qniat:'kurbanniat',qsembelih:'sembelihcara',skafarat:'kafaratsumpah',snadzar:'nadzarmacam',spuasa:'nadzarhari',ssumpah:'sumpahlafaz',snazhir:'waqafnazhir'}},
  tuhfah:{n:'Tuhfatul Athfal',a:'تُحْفَةُ الْأَطْفَالِ',o:'Nazham tajwid, Syekh Sulaiman al-Jamzuri',f:'data/kitab-tuhfah.json',p:'tf_',r:'tuhfah',q:'Cari: idgham, mad lazim, ghunnah…'},
  arbain:{n:'Hadits Arba‘in Nawawi',a:'الْأَرْبَعُوْنَ النَّوَوِيَّةُ',o:'Imam an-Nawawi, 42 hadits',f:'data/kitab-arbain.json',p:'ab_',u:'hadits',q:'Cari hadits: niat, marah, takdir…'},
+ riyadh:{n:'Riyadhus Shalihin',a:'رِيَاضُ الصَّالِحِيْنَ',o:'Imam an-Nawawi, bab 1–7 dari 372',f:'data/kitab-riyadh.json',p:'rs_',u:'hadits',q:'Cari hadits: sabar, jujur, tobat…'},
  hikam:{n:'Al-Hikam',a:'الْحِكَمُ الْعَطَائِيَّةُ',o:'Ibnu ‘Athaillah as-Sakandari, 264 hikmah',f:'data/kitab-hikam.json',p:'hk_',u:'hikmah',q:'Cari hikmah: ikhlas, doa, harap…'}};
 /* u = sebutan satu butir (bawaan: fasal); no di JSON = nomor asli hadits/hikmah, kosong untuk pembuka bab */
 /* m = rujukan yang fasalnya sudah ada; bentuk a>b berarti rujukan a dibahas di fasal b */
@@ -4922,7 +4923,7 @@ KID.splice(2,0,['harakat','🔡','Harakat & Tanwin','#ffb37a']);
 /* kelompok buka-tutup di menu Bacaan: [nama, ikon, keterangan, kunci KITAB, kunci LES]. Kitab baru di KITAB yang belum dikelompokkan masuk ke "Kitab lainnya" */
 const BCK=[['Tafsir Al-Qur\'an','mushaf','Jalalain dan Ibnu Katsir',['jalalain','ibnukatsir'],[]],
  ['Kitab fiqih','kitab','Safinah, Fathul Qarib, Fathul Mu‘in, dan Minhaj',['safinah','fathulqarib','fathulmuin','minhaj'],[]],
- ['Hadits','gulungan','Arba‘in Nawawi',['arbain'],[]],
+ ['Hadits','gulungan','Arba‘in Nawawi, Riyadhus Shalihin',['arbain','riyadh'],[]],
  ['Tasawuf dan akhlak','hati','Al-Hikam Ibnu ‘Athaillah',['hikam'],[]],
  ['Tajwid','suara','Tuhfatul Athfal dan pelajaran tajwid',['tuhfah'],['tajwid']],
  ['Belajar bersuci','air','Air, najis, wudhu, tayamum, mandi, haid',[],['air','najis','wc','wudhu','tayamum','mandi','haid']],
@@ -5825,7 +5826,7 @@ const APKV='1.4',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget lebih rapat, dengan waktu Terbit, pengingat, dan tombol pintas. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=207;
+const VISI=208;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
