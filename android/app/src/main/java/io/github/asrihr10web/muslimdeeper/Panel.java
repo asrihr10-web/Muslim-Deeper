@@ -10,9 +10,12 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
+import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RemoteViews;
@@ -28,8 +31,8 @@ import java.util.TimeZone;
 
 /**
  * Jadwal hari ini di widget layar utama dan di panel pemberitahuan, isinya sama dengan kartu di Beranda.
- * Datanya dihitung halaman web untuk sebulan: {l lokasi, z zona waktu, p 1 bila panel pemberitahuan dipakai, t persen transparan latar widget, g warna widget bila tidak ikut tema, w warna [latar, tulisan, tulisan redup, emas, tulisan di atas emas], f isi tambahan widget (1 Terbit, 2 pengingat, 4 tombol pintas),
- * d hari [["2026-12-26", tanggal Masehi, tanggal Hijriah, [subuh, terbit, dzuhur, ashar, maghrib, isya], 1 bila Jumat, pengingat siang, pengingat sesudah Maghrib]]}.
+ * Datanya dihitung halaman web untuk sebulan: {l lokasi, z zona waktu, p 1 bila panel pemberitahuan dipakai, t persen transparan latar widget, g warna widget bila tidak ikut tema, w warna [latar, tulisan, tulisan redup, emas, tulisan di atas emas], f isi tambahan widget (1 Terbit, 2 pengingat, 4 tombol pintas, 8 Imsak),
+ * d hari [["2026-12-26", tanggal Masehi, tanggal Hijriah, [subuh, terbit, dzuhur, ashar, maghrib, isya], 1 bila Jumat, pengingat siang, pengingat sesudah Maghrib, waktu Imsak bila hari puasa atau 0]]}.
  * Hitung mundurnya dijalankan sistem, jadi panel hanya digambar ulang saat waktu shalat, terbit, dan pergantian hari.
  */
 final class Panel {
@@ -60,7 +63,7 @@ final class Panel {
 
     /** Keadaan saat ini: jadwal hari ini, shalat yang sedang berlangsung, dan shalat berikutnya. */
     private static final class Kini {
-        String terbit = "", ingat = "", lokasi = "", masehi = "", hijri = "", namaBerikut = "";
+        String terbit = "", imsak = "", ingat = "", lokasi = "", masehi = "", hijri = "", namaBerikut = "";
         final String[] nama = SEBUTAN.clone(), jam = new String[5];
         int[] warna = {0xFF1F2660, 0xFFFFFFFF, 0xBDFFFFFF, 0xFFFFD166, 0xFF171330};
         int[] warnaWidget;
@@ -114,6 +117,8 @@ final class Panel {
                 }
                 long terbit = t.getLong(1);
                 k.terbit = k.bentukJam.format(new Date(terbit));
+                long imsak = h.optLong(7);
+                if (imsak > 0) k.imsak = k.bentukJam.format(new Date(imsak));
                 k.ingat = h.optString(kini >= t.getLong(4) ? 6 : 5);
                 if (k.sedang == 0 && kini >= terbit) k.sedang = -1;
                 if (k.berikut < 0 && esok != null) {
@@ -132,7 +137,20 @@ final class Panel {
         return k;
     }
 
+    /**
+     * Widget kecil layar kunci dibuat untuk editor layar kunci Samsung. Di HP lain (misalnya Pixel dengan Android 16) layar kunci
+     * memakai widget biasa yang lebar, jadi yang kecil disembunyikan supaya tidak muncul dua pilihan.
+     */
+    private static void pilihKunci(Context c) {
+        if ("samsung".equalsIgnoreCase(Build.MANUFACTURER)) return;
+        PackageManager pm = c.getPackageManager();
+        ComponentName n = new ComponentName(c, WidgetKunci.class);
+        if (pm.getComponentEnabledSetting(n) != PackageManager.COMPONENT_ENABLED_STATE_DISABLED)
+            pm.setComponentEnabledSetting(n, PackageManager.COMPONENT_ENABLED_STATE_DISABLED, PackageManager.DONT_KILL_APP);
+    }
+
     static void segarkan(Context c) {
+        pilihKunci(c);
         long kini = System.currentTimeMillis();
         Kini k = baca(c, kini);
         AppWidgetManager wm = AppWidgetManager.getInstance(c);
@@ -194,14 +212,23 @@ final class Panel {
         boolean besar = tata == R.layout.widget_besar, sedang = tata == R.layout.widget_sedang;
         if (!k.ada || !besar && !sedang && tata != R.layout.widget) return v;
         int pas = besar ? 184 : sedang ? 160 : 135;
-        if ((k.fitur & 1) != 0 && lebar >= 325) {
-            v.setViewVisibility(R.id.terbit, View.VISIBLE);
-            v.setTextViewText(R.id.jam0, k.terbit);
+        boolean terbit = (k.fitur & 1) != 0 && lebar >= 325, imsak = (k.fitur & 8) != 0 && !k.imsak.isEmpty() && lebar >= 270;
+        v.setViewVisibility(R.id.terbit, terbit ? View.VISIBLE : View.GONE);
+        v.setTextViewText(R.id.jam0, k.terbit);
+        v.setViewVisibility(R.id.imsak, imsak ? View.VISIBLE : View.GONE);
+        v.setTextViewText(R.id.jamImsak, k.imsak);
+        if (imsak) { // kolomnya bertambah satu, jadi hurufnya sedikit lebih kecil
+            boolean sempit = (lebar - 20) / (terbit ? 7 : 6) < 47;
+            for (int i = 0; i < 7; i++) {
+                v.setTextViewTextSize(i < 5 ? NAMA[i] : i == 5 ? R.id.nama0 : R.id.namaImsak, TypedValue.COMPLEX_UNIT_SP, sempit ? 11 : 12);
+                v.setTextViewTextSize(i < 5 ? JAM[i] : i == 5 ? R.id.jam0 : R.id.jamImsak, TypedValue.COMPLEX_UNIT_SP, sempit ? 13 : 15);
+            }
         }
         if (besar || sedang) {
             boolean ingat = (k.fitur & 2) != 0 && !k.ingat.isEmpty(), pintas = (k.fitur & 4) != 0 && lebar >= 325;
             v.setViewVisibility(R.id.ingat, ingat ? View.VISIBLE : View.GONE);
             v.setTextViewText(R.id.ingat, k.ingat);
+            if (lebar < 325 && k.ingat.length() > 42) v.setTextViewTextSize(R.id.ingat, TypedValue.COMPLEX_UNIT_SP, 10.5f);
             if (!ingat) pas -= 18;
             v.setViewVisibility(R.id.pintas, pintas ? View.VISIBLE : View.GONE);
             v.setViewVisibility(R.id.lokasi, pintas ? View.GONE : View.VISIBLE);
@@ -255,6 +282,8 @@ final class Panel {
         hitung(v, k, kini);
         v.setTextColor(R.id.nama0, redup);
         v.setTextColor(R.id.jam0, redup);
+        v.setTextColor(R.id.namaImsak, hijri);
+        v.setTextColor(R.id.jamImsak, hijri);
         v.setTextColor(R.id.ingat, hijri);
         v.setTextColor(R.id.menuju, redup);
         v.setTextColor(R.id.berikut, tulisan);
