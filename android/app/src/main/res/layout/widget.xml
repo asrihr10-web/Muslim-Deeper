@@ -17,6 +17,13 @@
 <Chronometer android:id="@+id/mundur" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxLines="1" android:includeFontPadding="false" android:textSize="28sp" android:textColor="#FFFFFF" android:text="50:57" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:fontFeatureSettings="tnum" android:layout_marginStart="8dp" />
 </LinearLayout>
 <LinearLayout android:layout_width="match_parent" android:layout_height="37dp" android:orientation="horizontal" android:baselineAligned="false">
+    <FrameLayout android:id="@+id/imsak" android:visibility="gone" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
+        <ImageView android:id="@+id/selImsak" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="invisible" android:importantForAccessibility="no" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/namaImsak" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:textSize="11sp" android:textColor="#BDFFFFFF" android:text="Imsak" />
+            <TextView android:id="@+id/jamImsak" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:gravity="center" android:maxLines="1" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:textSize="14sp" android:textColor="#FFFFFF" android:text="04:40" />
+        </LinearLayout>
+    </FrameLayout>
     <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginStart="1dp" android:layout_marginEnd="1dp">
         <ImageView android:id="@+id/sel1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/sel_garis" android:tint="#FFD166" android:visibility="invisible" android:importantForAccessibility="no" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">

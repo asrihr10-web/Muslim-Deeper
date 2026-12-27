@@ -372,6 +372,7 @@ public class Utama extends Activity {
                 return new JSONObject().put("kabar", getSystemService(NotificationManager.class).areNotificationsEnabled())
                         .put("tepat", Jadwal.tepat(getSystemService(AlarmManager.class)))
                         .put("baterai", getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
+                        .put("merek", Build.MANUFACTURER).put("sdk", Build.VERSION.SDK_INT)
                         .put("versi", BuildConfig.VERSION_NAME).toString();
             } catch (JSONException e) {
                 return "{}";
