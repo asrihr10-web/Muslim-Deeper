@@ -472,6 +472,16 @@ html.lt .fc .nt{background:rgba(0,0,0,.05)}
 .fh{display:flex;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto}.fh div{flex:1;font-weight:800}.fh small{display:block;color:var(--soft);font-weight:500;font-size:12px}
 .fp{max-width:760px;width:100%;margin:10px auto 0}
 .fc{flex:1;overflow-y:auto;margin:14px auto;padding:20px;max-width:760px;width:100%;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.prg{margin:4px auto 12px;width:100%;max-width:440px}.prgv{position:relative;aspect-ratio:1;border-radius:20px;overflow:hidden;background:#347e87;isolation:isolate}
+.prgv img,.prgv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}.prgv canvas{touch-action:pan-y;cursor:grab}
+.prgp{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center;background:none}.prgp::before{content:'';width:68px;height:68px;border-radius:50%;background:rgba(6,38,43,.72);border:2px solid rgba(255,255,255,.85)}
+.prgp::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-38%,-50%);border:solid transparent;border-width:13px 0 13px 21px;border-left-color:#fff}.prgp:active::before{transform:scale(.94)}
+.prg.muat .prgp::after{border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;width:34px;height:34px;margin:-17px 0 0 -17px;transform:none;animation:prgp .9s linear infinite}@keyframes prgp{to{transform:rotate(1turn)}}
+.prg.main .prgp{display:none}.prgt{position:absolute;inset:0;pointer-events:none}.prgt span{position:absolute;left:0;top:0;opacity:0;padding:4px 10px;border-radius:9px;background:rgba(6,38,43,.85);color:#fff;font-weight:600;font-size:13px;white-space:nowrap;transition:opacity .3s}
+.prgl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-top:4px}.prgl button{min-height:44px;display:grid;align-content:center;gap:5px;font-size:13px;color:var(--soft);background:none}.prgl button[aria-current]{color:inherit;font-weight:800}
+.prgl i{display:block;height:5px;border-radius:5px;background:var(--card2);overflow:hidden}.prgl b{display:block;height:100%;width:0;background:var(--gold)}
+.prgj{margin:6px 0 2px;font-weight:800;font-size:17px;text-align:center}.prgd{margin:0;min-height:4.4em;font-size:14px;line-height:1.45;color:var(--soft);text-align:center}.prge{margin:8px 0 0;text-align:center;font-size:14px;color:var(--soft)}
+.prgk .anb{gap:6px}.prgk .anb button{padding:0 12px}.prgk .anb [aria-pressed=true]{outline:2px solid var(--gold);outline-offset:-2px}.fc .prg{max-width:min(440px,44vh)}
 .fc h4{margin:8px 0 4px;font-size:24px}.fc .ar{font-size:32px}
 .fn{display:flex;gap:10px;max-width:760px;width:100%;margin:0 auto}.fn button{flex:1;min-height:58px;border-radius:18px;font-weight:800;font-size:16px;background:var(--card2)}.fn .nx{background:var(--gold);color:var(--dark)}
 .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translate(-50%,30px);width:min(520px,calc(100% - 24px));z-index:58;padding:14px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:.3s;background:var(--pop);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.4)}
@@ -659,6 +669,12 @@ function niatWitir(n){if(n<3)return{h:"Lafal niat",ar:`أُصَلِّي سُنَ
  return{h:"Lafal niat",ar:"أُصَلِّي سُنَّةَ الْوِتْرِ ثَلَاثَ رَكَعَاتٍ لِلّٰهِ تَعَالَى",la:"Ushallî sunnatal witri tsalâtsa raka‘âtin lillâhi ta‘âlâ.",id:"Saya niat shalat sunnah witir tiga rakaat karena Allah Ta‘ala."}}
 
 /* ================= LANGKAH ================= */
+/* peragaan 3D per gerakan: s = sholat, w = wudhu, nomor adegan, lalu bagian awal-akhir (lihat peraga/pemutar.js) */
+const PRG={"Niat":"s0","Takbiratul ihram":"s1","Doa iftitah":"s2-0","Al-Fatihah":"s2-1","Membaca surat":"s2-2","Bangkit berdiri":"s7","Ruku'":"s3","I'tidal":"s4","Qunut":"s11","Sujud":"s5","Duduk di antara dua sujud":"s6-0-1","Sujud kedua":"s6-2","Tasyahud awal":"s8","Tasyahud akhir":"s9","Doa sebelum salam":"s12","Salam":"s10"};
+const prgHTML=(k,t)=>k?`<figure class="prg" data-prg="${k}"><div class="prgv"><img src="peraga/gambar/${k}.webp" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><button type="button" class="prgp" aria-label="Putar peragaan 3D: ${esc(t)}"></button></div></figure>`:'';
+document.addEventListener('click',async e=>{const b=e.target.closest('.prgp');if(!b)return;const f=b.closest('.prg');if(f.classList.contains('muat'))return;
+ if(!window.prgMulai){f.classList.add('muat');try{await new Promise((ok,no)=>{const s=document.createElement('script');s.src='peraga/pemutar.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)})}catch(_){f.classList.remove('muat');if(!f.querySelector('.prge'))f.insertAdjacentHTML('beforeend','<p class="prge" role="status">Belum bisa dimuat. Periksa sambungan internet, lalu ketuk lagi.</p>');return}f.classList.remove('muat')}
+ window.prgMulai(f)});
 function steps(o){
  const n=o.n,S=[];
  S.push({g:"Sebelum takbir",t:"Niat",k:"R",x:[o.niat],nt:"Niat dihadirkan di hati bersamaan dengan takbiratul ihram. Melafalkan niat sebelum takbir hukumnya sunnah untuk membimbing hati."+(o.fard?" Jika berjamaah, tambahkan “ma’mûman” (makmum) atau “imâman” (imam) sebelum “lillâhi ta‘âlâ”.":""),r:["nuNiat","bukhari1","fathulmuin"]});
@@ -680,6 +696,7 @@ function steps(o){
    S.push({g,t:"Doa sebelum salam",k:"S",x:[X.doaSalam],r:["m588"]});
    S.push({g,t:"Salam",k:"R",x:[X.salam],nt:"Menoleh ke kanan lalu ke kiri.",r:["m582","tahrim"]})}
  }
+ S.forEach(s=>s.v=PRG[s.t]);
  return S}
 
 /* ================= DATA SHOLAT ================= */
@@ -998,7 +1015,7 @@ const refK=i=>i.split('@')[0]; // "id@fasal": rujukan yang menunjuk fasal terten
 const rc=ids=>`<div class="refs">${(ids||[]).map(i=>[i,REF[refK(i)]]).filter(x=>x[1]).map(([i,R])=>`<button class="rc${R[0]===NU?' nu':''}" data-ref="${i}">${R[0]===NU?'NU · '+R[1].split('— ')[1]:R[1]}</button>`).join('')}</div>`;
 function txHTML(x,k){const n=typeof x.n==='function'?x.n(k):x.n;return `<div class="tx">${n?`<span class="cnt">${n}×</span>`:''}<div class="h">${x.h}</div>${x.ar?`<div class="ar" lang="ar">${x.ar}</div>`:''}${x.la?`<div class="la">${x.la}</div>`:''}${x.id?`<div class="${x.ar||x.la?'id':'ket'}">${x.id}</div>`:''}${x.c?`<ol class="cara">${x.c.map(c=>`<li>${c}</li>`).join('')}</ol>`:''}</div>`}
 function stepsHTML(S){let g='',h='';S.forEach((s,i)=>{if(s.g!==g){g=s.g;h+=`<div class="rk">${g}</div>`}
- h+=`<div class="st" data-i="${i}"><button aria-expanded="false"><span class="no">${i+1}</span><span><span class="tt">${s.t}</span><span class="pv">${esc(s.x.find(x=>x.la)?.la||'')}</span></span><span class="kk ${s.k}">${s.k==='R'?'Rukun':s.k==='W'?'Wajib':s.k==='I'?'Info':'Sunnah'}</span></button><div class="bd">${s.x.map(x=>txHTML(x)).join('')}${s.nt?`<div class="nt">${s.nt}</div>`:''}${rc(s.r)}</div></div>`});return h}
+ h+=`<div class="st" data-i="${i}"><button aria-expanded="false"><span class="no">${i+1}</span><span><span class="tt">${s.t}</span><span class="pv">${esc(s.x.find(x=>x.la)?.la||'')}</span></span><span class="kk ${s.k}">${s.k==='R'?'Rukun':s.k==='W'?'Wajib':s.k==='I'?'Info':'Sunnah'}</span></button><div class="bd">${prgHTML(s.v,s.t)}${s.x.map(x=>txHTML(x)).join('')}${s.nt?`<div class="nt">${s.nt}</div>`:''}${rc(s.r)}</div></div>`});return h}
 const intro=(html,refs)=>`<div class="intro">${html}${rc(refs)}</div>`;
 function readList(list,k){return list.filter(x=>!x.only||x.only(k)).map(x=>{const n=typeof x.n==='function'?x.n(k):x.n;return `<div class="st op"><div class="bd" style="display:block;padding-top:4px">${txHTML(x,k)}${n?`<div class="ctr"><button class="big" data-cnt="${n}">Hitung: <span>0</span> / ${n}</button><button data-reset>Ulang</button></div>`:''}${rc(x.r)}</div></div>`}).join('')}
 
@@ -1068,8 +1085,9 @@ function closeGuide(){$('sheet').classList.remove('on');$('scrim').classList.rem
 
 /* mode langkah */
 let fi=0;
-function fRender(){const s=curSteps[fi];$('fT').textContent=s.t;$('fS').textContent=`${SH.nm} · ${PARTS[curPart].l} · ${s.g} · ${fi+1}/${curSteps.length}`;$('fP').style.width=((fi+1)/curSteps.length*100)+'%';
- $('fC').innerHTML=`<span class="kk ${s.k}">${s.k==='R'?'Rukun':s.k==='W'?'Wajib':s.k==='I'?'Info':'Sunnah'}</span><h4>${s.t}</h4>${s.x.map(x=>txHTML(x)).join('')}${s.nt?`<div class="nt">${s.nt}</div>`:''}${rc(s.r)}`;$('fC').scrollTop=0;
+/* bila peragaan sedang diputar, langkah berikutnya langsung ikut diputar */
+function fRender(){const s=curSteps[fi],main=$('focus').classList.contains('on')&&!!$('fC').querySelector('.prg.main');$('fT').textContent=s.t;$('fS').textContent=`${SH.nm} · ${PARTS[curPart].l} · ${s.g} · ${fi+1}/${curSteps.length}`;$('fP').style.width=((fi+1)/curSteps.length*100)+'%';
+ $('fC').innerHTML=`<span class="kk ${s.k}">${s.k==='R'?'Rukun':s.k==='W'?'Wajib':s.k==='I'?'Info':'Sunnah'}</span><h4>${s.t}</h4>${prgHTML(s.v,s.t)}${s.x.map(x=>txHTML(x)).join('')}${s.nt?`<div class="nt">${s.nt}</div>`:''}${rc(s.r)}`;$('fC').scrollTop=0;if(main)$('fC').querySelector('.prgp')?.click();
  $('fPrev').disabled=fi===0;$('fNext').textContent=fi===curSteps.length-1?'Selesai ✓':'Berikutnya ›'}
 
 let tt;function showRef(id){const r=REF[refK(id)];if(!r)return;$('toast').innerHTML=`<b>${esc(r[1])}</b>${esc(r[2])}${r[3]?`<br><a href="${r[3]}" target="_blank" rel="noopener">Buka di NU Online ↗</a>`:''}`;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),8000)}
@@ -1553,9 +1571,10 @@ const SCSS=`.anm{width:100%;max-width:420px;display:block;margin:0 auto;border-r
 @keyframes mdOver{0%,100%{transform:translateY(0)}50%{transform:translateY(38px)}}@keyframes mdCirc{to{transform:rotate(360deg) translateX(3px)}}
 @keyframes mdRubX{50%{transform:translateX(40px)}}@keyframes mdPulse{50%{transform:scale(1.08)}}@keyframes mdPat{0%,100%{transform:translateY(0)}50%{transform:translateY(16px)}}@keyframes mdStep{0%,100%{transform:translateX(0)}50%{transform:translateX(-24px)}}`;
 function anim(k,still){const s=SC[k];if(!s)return '';return `<figure class="anf"><svg class="anm${still?' still':''}" viewBox="0 0 240 180" role="img" aria-label="${s.t}" data-an="${k}">${s.s}</svg><figcaption>${s.t}</figcaption><div class="anb"><button data-anplay>${still?'▶ Putar video':'⏸ Jeda'}</button><button data-ansave="${k}">⬇ Simpan foto</button></div></figure>`}
+window.anSimpan=async(b,fn)=>{let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(_){}if(d){try{await d.save({filename:fn,data:b})}catch(e){try{await d.save({filename:fn,data:new Uint8Array(await b.arrayBuffer())})}catch(_){}}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 function saveAnim(k){const svg=document.querySelector(`svg[data-an="${k}"]`);if(!svg)return;const c=svg.cloneNode(true);c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width','960');c.setAttribute('height','720');
  c.insertAdjacentHTML('afterbegin',`<rect width="240" height="180" fill="#1d2552"/>`);c.querySelectorAll('*').forEach(e=>e.removeAttribute('class'));
- const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=960;cv.height=720;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(async b=>{const fn=`muslim-deeper-${k}.png`;let d=null;try{d=window.claude&&await window.claude.use('downloads')}catch(_){}if(d){try{await d.save({filename:fn,data:b})}catch(e){try{await d.save({filename:fn,data:new Uint8Array(await b.arrayBuffer())})}catch(_){}}return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fn;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)})};
+ const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=960;cv.height=720;cv.getContext('2d').drawImage(img,0,0);cv.toBlob(b=>anSimpan(b,`muslim-deeper-${k}.png`))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c))}
 /* ================= TAHAP 3: BELAJAR & MODE ANAK ================= */
 Object.assign(REF,{
@@ -1686,10 +1705,11 @@ const NIAT_TAY=ND("Niat tayamum","نَوَيْتُ التَّيَمُّمَ لِ
 const NIAT_MANDI=ND("Niat mandi wajib (junub)","نَوَيْتُ الْغُسْلَ لِرَفْعِ الْحَدَثِ الْأَكْبَرِ فَرْضًا لِلّٰهِ تَعَالَى","Nawaitul ghusla liraf‘il hadatsil akbari fardlan lillâhi ta‘âlâ.","Aku niat mandi untuk menghilangkan hadats besar, fardhu karena Allah Ta‘ala. (Untuk haid: “liraf‘i hadatsil haidli”; nifas: “liraf‘i hadatsin nifâsi”.)",["taqrib"]);
 const DOA_WC1=ND("Doa masuk kamar mandi","اَللّٰهُمَّ إِنِّيْ أَعُوْذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ","Allâhumma innî a‘ûdzu bika minal khubutsi wal khabâ’its.","Ya Allah, aku berlindung kepada-Mu dari setan laki-laki dan setan perempuan.",["b142"]);
 const DOA_WC2=ND("Doa keluar kamar mandi","غُفْرَانَكَ","Ghufrânak.","Aku memohon ampunan-Mu.",["ad30"]);
+const WPRG={niat:"w3-0",hands:"w0",mouth:"w1",nose:"w2",face:"w3-1-3",arms:"w4",head:"w5",ears:"w6",feet:"w7"};
 const WSTEP=[["niat","R","Niat",[NIAT_WUDHU]],["hands","S","Membasuh telapak tangan 3×","Diawali “Bismillâh”."],["mouth","S","Berkumur 3×"],["nose","S","Istinsyaq 3×","Menghirup air ke hidung lalu mengeluarkannya."],["face","R","Membasuh wajah 3×","Dari tempat tumbuh rambut sampai bawah dagu, dari telinga kanan ke kiri."],["arms","R","Membasuh tangan sampai siku 3×","Kanan dahulu, siku ikut dibasuh."],["head","R","Mengusap kepala","Wajib sebagian; sunnah seluruhnya 3×."],["ears","S","Mengusap telinga 3×"],["feet","R","Membasuh kaki sampai mata kaki 3×","Kanan dahulu, menyela-nyela jari kaki."]];
 function wudhuHTML(kid){return (kid?`<p class="kidsay">Ayo belajar wudhu! Ketuk ▶ untuk melihat gerakannya 💧</p>`:P_(`<p><b>Fardhu wudhu ada 6</b>: niat, membasuh wajah, membasuh kedua tangan sampai siku, mengusap sebagian kepala, membasuh kedua kaki sampai mata kaki, dan tertib (berurutan).</p><p><b>Sunnah</b>: membaca basmalah, membasuh telapak tangan, berkumur, istinsyaq, mengusap seluruh kepala dan kedua telinga, menyela jari, mendahulukan kanan, mengulang 3 kali, dan berturut-turut.</p><p><b>Yang membatalkan</b>: keluar sesuatu dari qubul atau dubur, hilang akal (termasuk tidur yang tidak tetap duduknya), bersentuhan kulit laki-laki dan perempuan dewasa bukan mahram tanpa penghalang, dan menyentuh kemaluan dengan telapak tangan.</p>`,["safinah","taqrib"]))+
- WSTEP.map(([k,f,t,n],i)=>`<div class="ls"><div class="lh"><span class="no">${i+1}</span><b>${t}</b><span class="kk ${f}">${f==='R'?'Fardhu':'Sunnah'}</span></div>${anim(k,1)}${Array.isArray(n)?readList(n,'x'):n?`<p class="lp">${n}</p>`:''}</div>`).join('')+
- `<div class="ls"><div class="lh"><span class="no">${WSTEP.length+1}</span><b>Berdoa setelah wudhu</b><span class="kk S">Sunnah</span></div>${readList([DOA_WUDHU],'x')}</div>`+(kid?'':`<p class="note">Ilustrasi tanpa wajah dibuat khusus untuk aplikasi ini. Video dan foto asli (tanpa wajah) dapat ditambahkan nanti bila Anda menyiapkan rekamannya.</p>`)}
+ WSTEP.map(([k,f,t,n],i)=>`<div class="ls"><div class="lh"><span class="no">${i+1}</span><b>${t}</b><span class="kk ${f}">${f==='R'?'Fardhu':'Sunnah'}</span></div>${prgHTML(WPRG[k],t)}${Array.isArray(n)?readList(n,'x'):n?`<p class="lp">${n}</p>`:''}</div>`).join('')+
+ `<div class="ls"><div class="lh"><span class="no">${WSTEP.length+1}</span><b>Berdoa setelah wudhu</b><span class="kk S">Sunnah</span></div>${prgHTML('w8','Berdoa setelah wudhu')}${readList([DOA_WUDHU],'x')}</div>`+(kid?'':`<p class="note">Ketuk gambar di tiap langkah untuk memutar gerakannya, lalu geser untuk melihat dari sisi lain. Biru berarti sudah terkena air, jingga berarti sering terlewat.</p>`)}
 function tayamumHTML(kid){return (kid?`<p class="kidsay">Tayamum dipakai kalau tidak ada air atau sedang sakit 🌵</p>`:P_(`<p><b>Tayamum</b> pengganti wudhu atau mandi bila tidak ada air, atau air membahayakan karena sakit. <b>Syarat</b>: ada uzur, sudah masuk waktu shalat, memakai debu yang suci, dan sudah mencari air.</p><p><b>Fardhu tayamum</b>: memindahkan debu (naqlut turab), niat, mengusap wajah, mengusap kedua tangan sampai siku, dan tertib. Satu tayamum hanya untuk satu shalat fardhu.</p>`,["taqrib","safinah"]))+
  [["tay1","R","Memindahkan debu: menepukkan tangan ke debu"],["tay2","R","Niat lalu mengusap wajah",[NIAT_TAY]],["tay1","R","Menepuk debu kedua kali"],["tay3","R","Mengusap kedua tangan sampai siku","Kanan dahulu, lalu kiri."]].map(([k,f,t,n],i)=>`<div class="ls"><div class="lh"><span class="no">${i+1}</span><b>${t}</b><span class="kk ${f}">${f==='R'?'Fardhu':'Sunnah'}</span></div>${anim(k,1).replace(`data-an="${k}"`,`data-an="${k}${i}"`).replace(`data-ansave="${k}"`,`data-ansave="${k}${i}"`)}${Array.isArray(n)?readList(n,'x'):n?`<p class="lp">${n}</p>`:''}</div>`).join('')}
 function mandiHTML(){return P_(`<p><b>Sebab mandi wajib</b>: berhubungan suami-istri, keluar mani, haid, nifas, melahirkan, dan meninggal dunia (dimandikan).</p><p><b>Fardhu mandi</b> hanya dua: niat dan meratakan air ke seluruh kulit serta rambut.</p><p><b>Urutan sunnah</b>: basmalah, cuci tangan, bersihkan kemaluan, berwudhu, siram kepala 3×, lalu tubuh bagian kanan kemudian kiri, sambil menggosok dan memastikan lipatan kulit terkena air.</p>`,["taqrib","safinah"])+anim('mandi',1)+readList([NIAT_MANDI],'x')}
@@ -5908,7 +5928,7 @@ const APKV='1.5',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget menampilkan waktu Imsak di hari puasa, dan petunjuk layar kunci sesuai merek HP. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=224;
+const VISI=225;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
@@ -6718,7 +6738,7 @@ document.body.insertAdjacentHTML('beforeend',`<style>
    Daftar berkas dibaca dari CORE di sw.js ditambah semua kitab di KITAB, jadi kitab baru otomatis ikut. Isi utama juga diunduh sw.js saat pemasangan;
    di sini ditunggu dulu, lalu yang belum ada dilengkapi. Halaman mushaf Madinah masuk ke simpanan md-mushaf.
    localStorage 'mdunduh' (sengaja tanpa awalan jsw. supaya tidak ikut berkas cadangan): m = semua isi, u = tanpa mushaf Madinah; 'mdunduhok' = pernah lengkap */
-const ulBisa=!!(window.caches&&navigator.serviceWorker),UL_MB=[13,51],
+const ulBisa=!!(window.caches&&navigator.serviceWorker),UL_MB=[15,51],
  ulMau=()=>{try{return localStorage.getItem('mdunduh')||''}catch(e){return''}},ulCatat=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}},
  ulOk=()=>{try{return localStorage.getItem('mdunduhok')===ulMau()}catch(e){return false}},ulTidur=t=>new Promise(r=>setTimeout(r,t));
 /* a: '' belum diminta, jalan, putus, penuh, lengkap */
