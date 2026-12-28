@@ -222,7 +222,7 @@ function buatJendela(tampak) {
     if (!menyala()) { if (!MAC) app.quit(); return; }
     if (S.pamit) return;
     S.pamit = true; simpan();
-    tampil({ judul: 'Pengingat tetap menyala', isi: `Muslim Deeper ada di dekat jam, di ${MAC ? 'atas' : 'pojok kanan bawah'} layar. Untuk mematikannya, klik ikonnya lalu pilih Keluar.`, bunyi: 'n' });
+    tampil({ judul: 'Pengingat tetap menyala', isi: MAC ? 'Ikon Muslim Deeper ada di bilah atas layar. Untuk mematikannya, klik ikon itu lalu pilih Keluar.' : 'Ikonnya di dekat jam, bila tidak terlihat klik panah ^ dulu. Untuk mematikannya, klik kanan ikon itu lalu pilih Keluar.', bunyi: 'n' });
   });
   w.loadURL(SITUS);
 }
