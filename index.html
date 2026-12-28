@@ -1924,7 +1924,9 @@ function openPage(p,hl){p=Math.max(1,Math.min(604,p));qPage=p;qCur=0;const R=pag
  inp.insertAdjacentHTML('beforebegin',qCtl().replace(/<div class="tjl">[\s\S]*$/,''));}}
 function qRefresh(){if(qPage)openPage(qPage);else if(qCur){const s=$('shB').scrollTop;openSurah(qCur,st.qLast&&st.qLast[0]===qCur?st.qLast[1]:1);setTimeout(()=>$('shB').scrollTop=s,40)}else quranList()}
 let pgTx=null;
-$('shB').addEventListener('touchstart',e=>{if(!qPage)return;const t=e.touches[0];pgTx=[t.clientX,t.clientY,Date.now()]},{passive:true});
+/* qPage tetap terisi sesudah lembar ditutup; geser dan panah hanya berlaku bila halaman teksnya memang sedang tampil */
+const qTeks=()=>!!document.querySelector('#shB .pgt');
+$('shB').addEventListener('touchstart',e=>{if(!qPage||!qTeks())return;const t=e.touches[0];pgTx=[t.clientX,t.clientY,Date.now()]},{passive:true});
 $('shB').addEventListener('touchend',e=>{if(!qPage||!pgTx)return;const t=e.changedTouches[0],dx=t.clientX-pgTx[0],dy=t.clientY-pgTx[1];if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6&&Date.now()-pgTx[2]<700){openPage(qPage+(dx>0?1:-1))}pgTx=null},{passive:true});
 document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-qmode]')){e.stopPropagation();st.qMode=b.dataset.qmode;save();const L=st.qLast;if(document.querySelector('#shB #qSearch')){quranList();return}if(L)openSurah(L[0],L[1]);else quranList();return}
@@ -1933,7 +1935,7 @@ document.addEventListener('click',e=>{const t=e.target;let b;
  if(b=t.closest('[data-tjinfo]')){e.stopPropagation();const r=TJR[b.dataset.tjinfo];const T=$('toast');T.innerHTML=`<b>${r[0]}</b>${r[1]}`;T.classList.add('on');clearTimeout(T._t);T._t=setTimeout(()=>T.classList.remove('on'),4000);return}
  if(b=t.closest('#shB .pa')){e.stopPropagation();e.preventDefault();const[s,a]=b.dataset.sa.split(':').map(Number);ayMenu(s,a);return}
 },true);
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#shB .pa')){const[s,a]=e.target.dataset.sa.split(':').map(Number);ayMenu(s,a)}if(qPage&&!e.target.matches('input')){if(e.key==='ArrowLeft')openPage(qPage+1);if(e.key==='ArrowRight')openPage(qPage-1)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('#shB .pa')){const[s,a]=e.target.dataset.sa.split(':').map(Number);ayMenu(s,a)}if(qPage&&qTeks()&&!e.target.matches('input')){if(e.key==='ArrowLeft')openPage(qPage+1);if(e.key==='ArrowRight')openPage(qPage-1)}});
 {const am=ayMenu;ayMenu=function(n,a){am(n,a);const box=document.querySelector('#aym .aymh');if(!box)return;const v=Q[n-1][4][a-1];
  let extra=`<div class="aytr">${esc(v[1])}</div>`;if(st.qTj){const ks=[...new Set([...tajwid(v[0]).matchAll(/data-tj="(\w+)"/g)].map(m=>m[1]))];if(ks.length)extra+=`<div class="sgl" style="margin:10px 2px 6px">Hukum tajwid di ayat ini</div><div class="tjl">${ks.map(k=>`<button class="tjc_ tj-${k}" data-tjinfo="${k}"><i></i>${TJR[k][0]}</button>`).join('')}</div>`}
  box.insertAdjacentHTML('afterend',extra)}}
@@ -2254,7 +2256,7 @@ function mFitFull(){const w=$('mpg'),sb=$('shB');if(!w||!$('sheet').classList.co
  M.forEach(m=>{m.t.style.fontSize=fs+'px';if(mInd())m.g.style.setProperty('--lh',Math.min(m.k*1.3,Math.max(m.k,(H-m.hh-8)/(m.lines*fs))).toFixed(3)+'em');m.g.style.maxWidth=Math.min(SW,fs*m.em+(mInd()?px:40))+'px';if(m.op&&!mInd())m.t.style.padding=`${Math.max(0,((H-m.hh)-m.lines*m.k*fs)/2-6)}px 6%`});if(mInd())M.forEach(m=>mRata(m.t));mBold(fs)}
 if(window.ResizeObserver)new ResizeObserver(()=>{if(mPage&&$('sheet').classList.contains('mfull'))requestAnimationFrame(mFitFull)}).observe($('shB'));
 addEventListener('resize',()=>{if(mPage)mFitFull()});document.addEventListener('fullscreenchange',()=>setTimeout(mFitFull,120));
-{const om=openMushaf;openMushaf=async function(p,hl){await om(p,hl);if(mPage&&$('mpg')){mFullOn();setTimeout(()=>document.querySelectorAll('#mpg .hl').forEach(x=>x.classList.remove('hl')),2500);if(!openMushaf._seen){openMushaf._seen=1;mUi(true);if(!st.mTip){st.mTip=1;save();kabar('Tekan agak lama untuk menu','Tekan ayat untuk tafsir dan audio, atau tepi halaman untuk bilah menu.')}}}}}
+{const om=openMushaf;openMushaf=async function(p,hl){await om(p,hl);if(mPage&&$('mpg')){mFullOn();setTimeout(()=>document.querySelectorAll('#mpg .hl').forEach(x=>x.classList.remove('hl')),2500);if(!openMushaf._seen){openMushaf._seen=1;mUi(true);if(!st.mTip){st.mTip=1;save();document.documentElement.classList.contains('tkm')?kabar('Klik tepi untuk ganti halaman','Bisa juga dengan tombol panah atau roda tetikus. Klik kanan ayat untuk tafsir dan audio.'):kabar('Tekan agak lama untuk menu','Tekan ayat untuk tafsir dan audio, atau tepi halaman untuk bilah menu.')}}}}}
 {const op=openPage;openPage=function(p,hl){mFullOff();op(p,hl)}}
 {const os=openSurah;openSurah=function(n,a){if(st.qMode!=='m')mFullOff();os(n,a)}}
 {const ql=quranList;quranList=function(q){mFullOff();ql(q)}}
@@ -5930,7 +5932,7 @@ const APKV='1.5',APKU=`https://${APP?'github.com/asrihr10-web/Muslim-Deeper/raw/
 if(APP?apkBaru():!IOS)$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi Android</div><div class="set" id="apkSet"><div class="cdb">${APP?`<p>Versi ${APKV} sudah tersedia: widget menampilkan waktu Imsak di hari puasa, dan petunjuk layar kunci sesuai merek HP. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:`<p>Pengingat shalat tetap muncul walau aplikasi tertutup, ada widget jadwal shalat dan screensaver. Isinya sama dengan yang Anda buka sekarang.</p>`}<a class="fb" href="${APKU}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi (APK)</a>${APP?'':`<p>Untuk Android 8 ke atas. Buka berkasnya, lalu izinkan pemasangan bila HP bertanya. Data di aplikasi terpisah dari peramban: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=227;
+const VISI=228;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi Android ${a}`:''}`)}
 
@@ -5960,9 +5962,10 @@ document.body.insertAdjacentHTML('beforeend',`<style>.skb h3{margin:0 0 6px;font
 
 $('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin','<div class="sgl">Unduh untuk offline</div><div class="set"><div class="cdb" id="ulSet" data-ul></div></div>');
 $('sCity').closest('.set').insertAdjacentHTML('afterend',`<div class="sgl">Mode safar</div><div class="set" id="sfSet"><div class="fld"><label for="sfOn">Kartu safar di Beranda<small>Muncul saat lokasi Anda jauh dari kota asal</small></label><input id="sfOn" class="tog" type="checkbox"></div><div class="cdb"><p>Kota asal: <b id="sfN"></b></p><button class="fb" type="button" data-sf="kota">Ganti kota asal</button></div></div>`);
+document.querySelector('.mthA').insertAdjacentHTML('afterend',`<div class="sgl">Pemakaian di laptop</div><div class="set tkmS"><dl class="tkl"><div><dt>Klik tepi kiri atau kanan mushaf</dt><dd>Halaman berikutnya atau sebelumnya</dd></div><div><dt>Panah ← →</dt><dd>Ganti halaman mushaf, atau pindah tab di halaman lain</dd></div><div><dt>Roda tetikus</dt><dd>Ganti halaman mushaf, atau menggulir bacaan</dd></div><div><dt>Klik kanan ayat</dt><dd>Tafsir, audio, pembatas, dan salin</dd></div><div><dt>Tetikus ke tepi atas</dt><dd>Menampilkan menu mushaf</dd></div><div><dt>Spasi, PgUp, PgDn</dt><dd>Maju atau mundur satu layar</dd></div><div><dt>Ctrl + K atau /</dt><dd>Mencari</dd></div><div><dt>F</dt><dd>Mushaf layar penuh</dd></div><div><dt>Esc</dt><dd>Kembali atau menutup</dd></div></dl></div>`);
 /* ===== Pengaturan per bagian: ditutup semua, satu yang diketuk saja yang terbuka =====
    Harus sesudah semua modul yang menambah .sgl + .set ke #v-atur. Bagian baru otomatis ikut; ikon dan keterangannya di AGK. */
-const AGK={'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, getar dan bunyi ganti halaman'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Mode safar':['koper','Kota asal dan kartu jamak qashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Adzan pertama Jumat':['masjid','Saat masuk Dzuhur atau lebih awal'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Widget & layar kunci':['kalender','Jadwal di layar utama, panel, screensaver'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Unduh untuk offline':['unduh','Simpan semua isi di HP, dipakai tanpa internet'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
+const AGK={'Pemakaian di laptop':['halaman','Klik, roda tetikus, dan tombol papan ketik'],'Tema':['tajwid','Warna dan suasana aplikasi'],'Halaman mushaf':['mushaf','Terang, gelap, getar dan bunyi ganti halaman'],'Lokasi & perhitungan':['pin','Kota, GPS, metode hisab, Ashar'],'Mode safar':['koper','Kota asal dan kartu jamak qashar'],'Pengingat sebelum waktu':['lonceng','Menit per sholat, bunyi, notifikasi'],'Adzan awal, imsak & alarm bangun':['alarm','Waktu sebelum Subuh dan layar siaga'],'Al-Kahfi hari Jumat':['mushaf','Pengingat tiap Jumat dan jamnya'],'Adzan pertama Jumat':['masjid','Saat masuk Dzuhur atau lebih awal'],'Tampilan bacaan':['halaman','Latin, terjemah, huruf Arab, ornamen'],'Kalender Hijriah':['kalender','Koreksi tanggal'],'Ibadah':['masjid','Iqamah, isyraq, wirid, mode haid'],'Pengingat saat aplikasi tertutup':['suara','Pemberitahuan dan alarm di HP'],'Widget & layar kunci':['kalender','Jadwal di layar utama, panel, screensaver'],'Aplikasi Android':['unduh','Unduh dan pasang aplikasinya'],'Unduh untuk offline':['unduh','Simpan semua isi di HP, dipakai tanpa internet'],'Cadangan data':['simpan','Simpan, kirim, dan pulihkan data']};
 const agHTML=(id,n,ik,d,isi)=>`<div class="ag"><button class="agh" type="button" aria-expanded="false" aria-controls="${id}"><span class="ic">${ikon(ik)}</span><span><b>${n}</b><small>${d}</small></span><i aria-hidden="true">›</i></button><div class="agb" id="${id}" hidden>${isi}</div></div>`;
 /* membuka satu bagian dan menutup yang lain di halaman yang sama; g kosong = tutup semua di halaman v */
 function agBuka(g,v){(g?g.closest('.view'):$(v||'v-atur')).querySelectorAll('.ag').forEach(x=>{const b=x===g;x.classList.toggle('op',b);x.firstElementChild.setAttribute('aria-expanded',b);x.lastElementChild.hidden=!b})}
@@ -6935,6 +6938,75 @@ function menuAtas(kotak,kepala,wadah,sela){
  menuAtas($('ktPage'),$('ktPage').querySelector('.tsph'),$('ktPage'),0);
  new ResizeObserver(()=>{const n=$('shK').offsetHeight;if(!n||n===h)return;const d=n-h,b=$('shB');$('sheet').style.setProperty('--shH',n+'px');if(h&&s())b.scrollTop+=d;h=n}).observe($('shK'))}
 /* --- akhir menu atas --- */
+/* --- Pemakaian di laptop/PC: tetikus dan papan ketik ---
+   html.tkm hanya aktif bila tetikus sungguhan dipakai (bukan dari media query: sebagian HP Samsung mengaku punya penunjuk), jadi HP dan tablet tidak berubah. */
+{const H=document.documentElement,sh=$('sheet'),sb=$('shB'),baca=()=>sh.classList.contains('on'),penuh=()=>baca()&&sh.classList.contains('mfull')&&mPage&&$('mpg');
+const tkm=v=>{if(H.classList.contains('tkm')===v)return;H.classList.toggle('tkm',v);tpLetak()};
+document.head.insertAdjacentHTML('beforeend',`<style>
+html:has(#sheet.on,#ktPage:not([hidden]),#tsPage:not([hidden]),#kcPage:not([hidden]),#kgPage:not([hidden]),#hfPage:not([hidden]),#crPage:not([hidden])){overflow-y:hidden}
+.tpi{display:none;position:absolute;z-index:2;top:0;bottom:0;align-items:center;justify-content:center;color:var(--ink);touch-action:manipulation}
+html.tkm .tpi:not([hidden]){display:flex}
+.tpi span{display:grid;place-items:center;width:var(--b,48px);height:var(--b,48px);border-radius:50%;background:var(--pop2);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:.8;transition:opacity .15s,background .15s,color .15s}
+.tpi svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tpi:hover span,.tpi:focus-visible span{opacity:1;background:var(--gold);color:var(--dark)}
+.tpi:focus-visible{outline-offset:-4px}
+html.tkm button:not(:disabled):not(.tpi):hover{filter:brightness(1.12)}html.tkm.lt button:not(:disabled):not(.tpi):hover{filter:brightness(.95)}
+html.tkm :is(.seg,.vt,.gch,#crC,.dtqs,.kgt){scrollbar-width:thin}html:not(.tkm) .ag:has(.tkmS){display:none}
+.tkl{display:grid;gap:10px;margin:0;padding:14px 16px}.tkl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:baseline;font-size:14px}.tkl dt{font-weight:800}.tkl dd{margin:0;color:var(--soft)}
+</style>`);
+sh.insertAdjacentHTML('beforeend',`<button type="button" class="tpi" id="tpL" hidden aria-label="Halaman berikutnya" title="Halaman berikutnya (panah kiri)"><span><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span></button><button type="button" class="tpi" id="tpR" hidden aria-label="Halaman sebelumnya" title="Halaman sebelumnya (panah kanan)"><span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span></button>`);
+const L=$('tpL'),R=$('tpR'),teks=()=>qPage&&qTeks(),maju=d=>{if($('mpg'))mStep(d);else if(teks())openPage(qPage+d)};
+/* mushaf: bidang klik dari tepi layar sampai tepi tulisan (bingkai ikut, tulisan tidak tertutup); halaman teks: di samping lembar */
+function tpLetak(){let a=0,b=0,luar=false;
+ if(H.classList.contains('tkm')&&baca()){
+  if(penuh()){const S=sh.getBoundingClientRect(),T=[...document.querySelectorAll('#mpg .mtx')].map(x=>x.getBoundingClientRect());a=Math.min(...T.map(x=>x.left))-S.left-3;b=S.right-Math.max(...T.map(x=>x.right))-3}
+  else if(teks()&&(innerWidth-sh.offsetWidth)/2>=76){a=b=76;luar=true}}
+ const gs=sb.offsetWidth-sb.clientWidth,ps=$('mpg')?mPages():[qPage];
+ L.hidden=a<18||ps[ps.length-1]>=604;R.hidden=b-gs<18||ps[0]<=1;
+ L.style.cssText=`width:${a}px;left:${luar?-a:0}px;--b:${Math.min(48,a-4)}px`;R.style.cssText=`width:${b-(luar?0:gs)}px;right:${luar?-b:gs}px;--b:${Math.min(48,b-(luar?0:gs)-4)}px`}
+{const f=mFitFull;mFitFull=function(){f();tpLetak()}}
+let tpT=0;const nanti=()=>{cancelAnimationFrame(tpT);tpT=requestAnimationFrame(tpLetak)};
+new MutationObserver(nanti).observe(sb,{childList:true});new MutationObserver(nanti).observe(sh,{attributes:true,attributeFilter:['class']});addEventListener('resize',nanti);
+for(const[b,d]of[[L,1],[R,-1]]){b.onclick=()=>maju(d);b.onmousedown=e=>e.preventDefault()}
+/* roda tetikus: halaman yang muat di layar berganti satu kali tiap putaran; bila lebih tinggi dari layar, digulir dulu sampai ujung */
+let rdT=0,rdJ=0,rdSiap=true,rdUjung=0;
+sh.addEventListener('wheel',e=>{
+ if(e.ctrlKey||!penuh()||e.target.closest('.mcr,.mmode'))return;
+ const t=performance.now(),baru=t-rdT>220;rdT=t;const x=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=(x?-e.deltaX:e.deltaY)*(e.deltaMode===1?33:1),mx=sb.scrollHeight-sb.clientHeight;
+ if(baru){rdJ=0;rdSiap=true;rdUjung=(sb.scrollTop>=mx-2?1:0)|(sb.scrollTop<=2?2:0)}
+ if(e.target.closest('.tpi')&&!x)sb.scrollTop+=d;
+ if(!rdSiap){e.preventDefault();return}rdJ+=d;if(Math.abs(rdJ)<80||!x&&!(rdUjung&(rdJ>0?1:2)))return;
+ rdSiap=false;e.preventDefault();maju(rdJ>0?1:-1)},{passive:false});
+/* deretan tab yang lebih lebar dari layar: roda tetikus menggesernya ke samping */
+document.addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||!H.classList.contains('tkm')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const r=e.target.closest?.('.seg,.vt,.gch,#crC,.dtqs,.kgt');if(!r||r.scrollWidth<=r.clientWidth+2)return;
+ const a=r.scrollLeft;r.scrollLeft+=e.deltaY*(e.deltaMode===1?33:1);if(r.scrollLeft!==a)e.preventDefault()},{passive:false});
+/* tetikus ke tepi atas memunculkan bilah menu mushaf; klik kanan pada ayat membuka pilihan ayat */
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tkm(true);if(penuh()&&(e.clientY<44||e.target.closest?.('.mtop,.mbot')))mUi(true)},{passive:true});
+let akhir='';addEventListener('pointerdown',e=>{akhir=e.pointerType;tkm(akhir==='mouse')},{capture:true,passive:true});
+sb.addEventListener('contextmenu',e=>{if(akhir!=='mouse'||!penuh()||!e.target.closest('#mpg'))return;const a=e.target.closest('[data-sa]');if(a)ayMenu(...a.dataset.sa.split(':').map(Number));else mUi(true)});
+/* papan ketik */
+const buka=i=>{const p=$(i);return p&&!p.hidden},LYR=['kgPage','kcPage','tsPage','ktPage','hfPage','crPage'];
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;let ok=true;
+ if($('aym'))closeAyMenu();else if(buka('kgPage'))kgTutup();else if(buka('kcPage'))kcTutup();else if(buka('tsPage'))tsPageHide();
+ else if(penuh()&&!$('mcr').hidden)mCari(false);else if(penuh()&&!$('mmode').hidden){$('mmode').hidden=true;mUi(false)}else ok=false;
+ if(ok){e.stopImmediatePropagation();e.preventDefault()}},true);
+document.addEventListener('keydown',e=>{const t=e.target,k=e.key;
+ if(e.defaultPrevented||e.altKey||e.isComposing||t.closest?.('input,textarea,select,audio,video,[contenteditable]'))return;
+ const cari=(e.ctrlKey||e.metaKey)&&k.toLowerCase()==='k'||k==='/'&&!e.ctrlKey&&!e.metaKey;
+ const fokus=$('focus').classList.contains('on'),lapis=LYR.find(buka),atas=fokus||$('aym')||buka('mbPage');
+ if(cari){if(atas||lapis)return;if(penuh()){e.preventDefault();mCari(true);$('mcQ').focus()}else if(!baca()){e.preventDefault();cariBuka()}return}
+ if(e.ctrlKey||e.metaKey||atas)return;
+ if((k==='ArrowLeft'||k==='ArrowRight')&&!lapis&&baca()&&!$('mpg')&&!teks()&&!t.closest('[role=slider]')){const g=$('seg');if(!g.offsetParent)return;const B=[...g.querySelectorAll('button')],b=B[B.findIndex(x=>x.classList.contains('on'))+(k==='ArrowRight'?1:-1)];if(b&&B.some(x=>x.classList.contains('on'))){e.preventDefault();b.click();[...$('seg').querySelectorAll('button')].find(x=>x.classList.contains('on'))?.scrollIntoView({block:'nearest',inline:'center'})}return}
+ const box=lapis?$(lapis):baca()?sb:null;if(!box)return;
+ if(k==='f'&&penuh()&&!lapis){sh.querySelector('[data-mf=fs]').click();return}
+ const sp=k===' ';if(sp&&t.closest('button,a,summary,[role=button],[role=slider],[tabindex]:not([tabindex="-1"])'))return;
+ const h=box.clientHeight*.88,arah=k==='PageDown'||sp&&!e.shiftKey?1:k==='PageUp'||sp?-1:0;
+ if(arah&&box===sb&&penuh()){const mx=sb.scrollHeight-sb.clientHeight;if(arah>0?sb.scrollTop>=mx-2:sb.scrollTop<=2){e.preventDefault();if(!e.repeat)maju(arah);return}}
+ const y=arah?arah*h:k==='ArrowDown'?70:k==='ArrowUp'?-70:k==='Home'?-1e7:k==='End'?1e7:0;if(!y)return;
+ e.preventDefault();box.scrollBy({top:y,behavior:e.repeat||matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!navigator.maxTouchPoints)H.classList.add('tkm');
+}
+/* --- akhir pemakaian laptop --- */
 }
 </script>
 </body>
