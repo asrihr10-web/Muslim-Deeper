@@ -108,6 +108,7 @@ h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}
 .isi ol{padding-left:1.35em;margin-top:1rem;display:grid;gap:.55rem}
 .isi ol::marker,.isi li::marker{color:var(--gold);font-weight:800}
 .isi .btn{margin-top:1.3rem}
+.isi h3{margin:2rem 0 .3rem;font-size:1.15rem;font-weight:800}
 .cat{color:#cfcdf0;margin-top:1rem;font-size:1rem}
 .ini{background:var(--gold);color:var(--ink);font-size:.875rem;font-weight:700;letter-spacing:0;border-radius:8px;padding:3px 10px;white-space:nowrap}
 
@@ -211,7 +212,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
   <details data-p="android"><summary><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="3.5"/><path d="M14 25.5h4"/></svg>Android<small>Aplikasi, Android 8 ke atas</small></summary>
    <div class="isi"><p>Selain semua isinya, versi ini punya pengingat adzan yang tetap berbunyi saat aplikasi ditutup dan widget jadwal sholat di layar utama.</p><a class="btn" id="apk" href="../unduh/Muslim-Deeper-1.5.apk" download>Unduh untuk Android</a><p class="cat" id="apkK"></p>
    <ol><li>Unduh berkasnya, lalu ketuk berkas itu setelah selesai.</li><li>Bila HP meminta izin memasang dari sumber ini, izinkan untuk browser Anda. Izin ini muncul karena aplikasinya belum ada di Play Store.</li><li>Ketuk Pasang, lalu buka Muslim Deeper.</li></ol></div></details>
-  <details data-p="windows"><summary><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2.5 26h27"/></svg>Windows<small>Lewat Edge atau Chrome</small></summary>
+  <details data-p="windows"><summary><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2.5 26h27"/></svg>Windows<small>Aplikasi, Windows 10 ke atas</small></summary>
    <div class="isi"><div data-br><p>Pasang lewat browser, hasilnya jendela sendiri dengan ikon di menu Start.</p><button class="btn" data-ins hidden>Pasang sekarang</button>
    <ol><li><a href="../">Buka Muslim Deeper</a> di Microsoft Edge atau Google Chrome.</li><li>Klik ikon pasang di ujung kanan kolom alamat. Bila tidak terlihat, buka menu titik tiga: di Edge pilih Alat lainnya, Aplikasi, lalu pasang situs ini sebagai aplikasi.</li><li>Klik Pasang. Muslim Deeper akan muncul di menu Start.</li></ol></div></div></details>
   <details data-p="mac"><summary><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M13 22v5M19 22v5M10 27.5h12"/></svg>Mac<small>Lewat Safari atau Chrome</small></summary>
@@ -239,17 +240,21 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 
 <script>
 /* Berkas unduhan. Android: naikkan ver bersama APKV di ../index.html.
-   Windows dan Mac: isi {url,ver,mb,min,cat} begitu berkasnya ada; tombol unduh tampil sendiri dan cara lewat browser menjadi pilihan kedua. */
-const UNDUH={android:{ver:'1.5',mb:'7,3'},windows:null,mac:null};
+   Windows dan Mac: isi {url,ver,mb,min,ket,langkah} begitu berkasnya ada; tombol unduh tampil sendiri dan cara lewat browser menjadi pilihan kedua. */
+const UNDUH={android:{ver:'1.5',mb:'7,3'},
+ windows:{url:'https://github.com/asrihr10-web/Muslim-Deeper/releases/latest/download/Muslim-Deeper-Windows.exe',ver:'1.0.0',mb:'122',min:'Windows 10 ke atas',
+  ket:'Adzan dan pengingat tetap berbunyi walau jendelanya ditutup, selama komputer menyala.',
+  langkah:['Unduh berkasnya, lalu klik dua kali untuk memasang.','Bila muncul layar biru “Windows protected your PC”, klik More info, lalu Run anyway. Layar ini muncul karena aplikasinya belum memakai tanda tangan digital berbayar.','Ikuti petunjuk sampai selesai, lalu buka Muslim Deeper.']},
+ mac:null};
 const $=s=>document.querySelector(s),ua=navigator.userAgent;
 const P=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':'web';
 const NM={ios:'iPhone',android:'Android',windows:'Windows',mac:'Mac',web:'web'};
 $('#apk').href=`../unduh/Muslim-Deeper-${UNDUH.android.ver}.apk`;$('#apkK').textContent=`Versi ${UNDUH.android.ver}, ${UNDUH.android.mb} MB`;
 for(const k of ['windows','mac']){const u=UNDUH[k];if(!u)continue;const d=$(`[data-p=${k}]`),b=d.querySelector('[data-br]');d.querySelector('small').textContent=`Aplikasi, ${u.min}`;
- b.insertAdjacentHTML('beforebegin',`<a class="btn" style="margin-top:0" href="${u.url}" download>Unduh untuk ${NM[k]}</a><p class="cat">Versi ${u.ver}, ${u.mb} MB. ${u.cat||''}</p><p style="margin:1.6rem 0 .4rem;font-weight:800">Atau tanpa mengunduh</p>`)}
+ b.querySelector('.btn').classList.add('g');b.insertAdjacentHTML('beforebegin',`<p>${u.ket}</p><a class="btn" href="${u.url}">Unduh untuk ${NM[k]}</a><p class="cat">Versi ${u.ver}, ${u.mb} MB</p><ol>${u.langkah.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Atau pasang lewat browser</h3>`)}
 /* perangkat pengunjung ditaruh paling atas dan terbuka */
 const d=$(`[data-p=${P}]`);d.open=true;$('#pf').prepend(d);
-if(P!=='web'){d.querySelector('summary small').insertAdjacentHTML('beforebegin','<span class="ini">Perangkat ini</span>');$('#utama').textContent=P==='android'?'Unduh untuk Android':`Pasang di ${NM[P]}`;if(P==='android')$('#utama').href=$('#apk').href}
+if(P!=='web'){d.querySelector('summary small').insertAdjacentHTML('beforebegin','<span class="ini">Perangkat ini</span>');$('#utama').textContent=UNDUH[P]?`Unduh untuk ${NM[P]}`:`Pasang di ${NM[P]}`;if(P==='android')$('#utama').href=$('#apk').href}
 else{$('#utama').textContent='Buka Muslim Deeper';$('#utama').href='../';document.querySelector('.cta .g').textContent='Cara memasang';document.querySelector('.cta .g').href='#pasang'}
 /* browser bawaan Instagram dan sejenisnya tidak bisa mengunduh atau memasang */
 if(/Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly/i.test(ua)){$('#ig').style.display='block';$('#ig').textContent=`Untuk memasang, buka halaman ini di ${P==='ios'?'Safari':'browser HP'} dulu: ketuk titik tiga di pojok atas, lalu pilih buka di browser.`;if(P==='android'){$('#utama').textContent='Buka di browser';$('#utama').href=`intent://${location.host}${location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;end`}}
