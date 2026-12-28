@@ -1,0 +1,61 @@
+# Membuat dan menguji aplikasi Windows dan Mac di komputer Windows dan Mac sungguhan milik GitHub.
+name: Aplikasi Windows dan Mac
+on:
+  workflow_dispatch:
+  push:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+    branches: ['main', 'claude/**']
+permissions:
+  contents: write
+jobs:
+  buat:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistem: windows-latest, target: windows }
+          - { sistem: macos-15, target: mac }
+          # Mac Intel: diuji saja, berkasnya sama (universal)
+          - { sistem: macos-15-intel, target: mac, uji: intel }
+    runs-on: ${{ matrix.sistem }}
+    timeout-minutes: 30
+    defaults: { run: { working-directory: desktop, shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - run: npm ci
+      - run: npm run uji
+      - run: npm run ${{ matrix.target }}
+      - name: Pasang seperti pengguna (Windows)
+        if: matrix.target == 'windows'
+        run: |
+          ./hasil/Muslim-Deeper-Windows.exe //S
+          for i in $(seq 1 60); do [ -f "$LOCALAPPDATA/Programs/muslim-deeper/Muslim Deeper.exe" ] && break; sleep 1; done
+          sleep 5; ls "$LOCALAPPDATA/Programs/muslim-deeper"
+          echo "MD_EXE=$LOCALAPPDATA/Programs/muslim-deeper/Muslim Deeper.exe" >> "$GITHUB_ENV"
+      - name: Pasang seperti pengguna (Mac)
+        if: matrix.target == 'mac'
+        run: |
+          hdiutil attach hasil/*.dmg -mountpoint /tmp/dmg -nobrowse
+          cp -R "/tmp/dmg/Muslim Deeper.app" /Applications/
+          codesign --verify --deep --strict --verbose=2 "/Applications/Muslim Deeper.app"
+          lipo -archs "/Applications/Muslim Deeper.app/Contents/MacOS/Muslim Deeper"
+          echo "MD_EXE=/Applications/Muslim Deeper.app/Contents/MacOS/Muslim Deeper" >> "$GITHUB_ENV"
+      - name: Uji aplikasi yang terpasang
+        run: |
+          node uji/aplikasi.js pengingat & A=$!
+          node uji/aplikasi.js luring & B=$!
+          wait $A && wait $B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'gambar-${{ matrix.target }}${{ matrix.uji }}', path: desktop/uji/hasil, if-no-files-found: ignore }
+      # Versi baru di main diterbitkan sekali. Alamat unduhnya tetap: releases/latest/download/<nama berkas>.
+      # Windows dan Mac terbit sendiri-sendiri, karena komputer Mac GitHub kadang antre lama.
+      - name: Terbitkan
+        if: github.ref == 'refs/heads/main' && !matrix.uji
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./package.json').version"); T=desktop-v$V; F=hasil/Muslim-Deeper-${{ matrix.target == 'windows' && 'Windows.exe' || 'Mac.dmg' }}
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --target "$GITHUB_SHA" --title "Muslim Deeper untuk Windows dan Mac $V" --notes "Aplikasi Muslim Deeper untuk Windows 10 ke atas dan macOS 13 ke atas. Cara memasang: https://asrihr10-web.github.io/Muslim-Deeper/mulai/" || gh release view "$T"
+          if gh release view "$T" --json assets --jq '.assets[].name' | grep -qx "$(basename "$F")"; then echo "sudah terbit"; else gh release upload "$T" "$F"; fi
