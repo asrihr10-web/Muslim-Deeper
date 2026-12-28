@@ -79,11 +79,17 @@ h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}
 .w li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;background:currentColor;opacity:.75;clip-path:polygon(50% 0,63% 20%,85% 15%,80% 37%,100% 50%,80% 63%,85% 85%,63% 80%,50% 100%,37% 80%,15% 85%,20% 63%,0 50%,20% 37%,15% 15%,37% 20%)}
 .one{max-width:310px;margin-inline:auto}
 #subuh{background:linear-gradient(#fde0d2,#d3e7fa)}
-#pagi{background:linear-gradient(#d3e7fa,#97ccf4)}
+#pagi{background:linear-gradient(#d3e7fa,#b2d8f7)}
+#qari{background:linear-gradient(#b2d8f7,#97ccf4)}
 #dzuhur{background:linear-gradient(#97ccf4,#cfe6e9)}
-#ashar{background:linear-gradient(#cfe6e9,#f7d08a)}
-#maghrib{background:linear-gradient(#6d2459,#451c5c);color:#fff}
-#isya{background:linear-gradient(#451c5c,#14174c);color:#fff}
+#ashar{background:linear-gradient(#cfe6e9,#f7dca8)}
+#sore{background:linear-gradient(#f7dca8,#f7d08a)}
+#maghrib{background:linear-gradient(#6d2459,#541f5b);color:#fff}
+#wafat{background:linear-gradient(#541f5b,#3a1c5a);color:#fff}
+#isya{background:linear-gradient(#3a1c5a,#1f1950);color:#fff}
+#haid{background:linear-gradient(#1f1950,#14174c);color:#fff}
+.ctt{margin-top:1.3rem;font-size:1rem;max-width:34em;opacity:.85}
+.jj{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.jj .ph:last-child{margin-top:14%}.jj .ph{padding:6px}
 .hs{display:grid;grid-template-columns:.62fr 1fr;align-items:end;max-width:500px;margin-inline:auto;gap:10px}
 .senja{height:clamp(220px,30vw,380px);background:linear-gradient(#f7d08a,#ee8a5a 45%,#a83a5f 82%,#6d2459);position:relative;overflow:hidden}
 .senja .sun{left:62%;bottom:16%;background:#ffcf5e}
@@ -148,7 +154,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
   <div>
    <p class="ig" id="ig"></p>
    <h1>Dari Subuh sampai Isya, ada yang menemani</h1>
-   <p class="lead">Jadwal sholat, Al-Qur’an, tata cara ibadah, kitab, tahlil, dan dzikir dalam satu aplikasi. Gratis, tanpa iklan, tanpa daftar akun.</p>
+   <p class="lead">Jadwal sholat, Al-Qur’an dan suara qari, kitab, tahlil, dzikir, sampai kalkulator zakat dan waris dalam satu aplikasi. Gratis, tanpa iklan, tanpa daftar akun.</p>
    <div class="cta"><a class="btn" id="utama" href="#pasang">Pasang di perangkat ini</a><a class="btn g" href="../">Buka versi web</a></div>
    <p class="kec">Untuk Android, iPhone, Windows, Mac, dan browser.</p>
   </div>
@@ -168,22 +174,36 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 <section class="w r" id="pagi"><div class="in">
  <div class="t"><p class="wk">Pagi</p><h2>Baca Qur’an serasa buka mushaf</h2>
   <p class="lead">Mushaf Indonesia tampil per halaman dengan warna tajwid, atau dibaca per ayat bersama terjemahnya.</p>
-  <ul><li>Dengarkan bacaan qari ayat demi ayat</li><li>Tandai batas bacaan dengan pembatas berwarna</li><li>Uji hafalan dan atur jadwal murajaah</li></ul></div>
+  <ul><li>Cari surat, ayat, atau juz dengan cepat</li><li>Tandai batas bacaan dengan pembatas berwarna</li><li>Uji hafalan dan atur jadwal murajaah</li></ul></div>
  <div class="duo"><div class="ph"><img loading="lazy" src="g/mushaf.webp" width="640" height="1367" alt="Mushaf Indonesia dengan warna tajwid"></div><div class="ph"><img loading="lazy" src="g/ayat.webp" width="640" height="1367" alt="Daftar surat Al-Qur’an"></div></div>
 </div></section>
 
-<section class="w" id="dzuhur"><div class="in">
+<section class="w" id="qari"><div class="in">
+ <div class="t"><p class="wk">Pagi</p><h2>Dengarkan qari, ayat demi ayat</h2>
+  <p class="lead">Ayat yang sedang dibaca ikut disorot, jadi mudah menyimak sambil membaca.</p>
+  <ul><li>Delapan pilihan qari, dari al-Husary sampai as-Sudais</li><li>Ulangi setiap ayat 2 sampai 20 kali untuk menghafal</li><li>Atur kecepatan dan tempat berhentinya</li></ul><p class="ctt">Suara qari membutuhkan internet.</p></div>
+ <div class="duo"><div class="ph"><img loading="lazy" src="g/qari.webp" width="640" height="1367" alt="Surat Yasin dengan ayat yang sedang dibaca disorot"></div><div class="ph"><img loading="lazy" src="g/qari2.webp" width="640" height="1367" alt="Pilihan qari, ulangan, dan kecepatan"></div></div>
+</div></section>
+
+<section class="w r" id="dzuhur"><div class="in">
  <div class="t"><p class="wk">Dzuhur</p><h2>Belum yakin dengan gerakan sholat?</h2>
   <p class="lead">Ikuti wudhu dan sholat satu langkah demi satu langkah. Setiap langkah berisi bacaan, latin, arti, dan rujukannya.</p>
   <ul><li>Peragaan 3D untuk gerakan wudhu dan sholat</li><li>Sholat wajib, sunnah, jamak, qashar, dan jenazah</li><li>Mode Anak untuk belajar bersama keluarga</li></ul></div>
  <div class="hs"><img loading="lazy" src="g/hasan.webp" width="332" height="1100" alt="Hasan, tokoh pemandu, memakai koko, sarung, dan peci"><div class="ph"><img loading="lazy" src="g/langkah2.webp" width="640" height="1367" alt="Lafal niat sholat Dzuhur dengan latin dan artinya"></div></div>
 </div></section>
 
-<section class="w r" id="ashar"><div class="in">
+<section class="w" id="ashar"><div class="in">
  <div class="t"><p class="wk">Ashar</p><h2>Kitab pesantren, mudah dipahami</h2>
   <p class="lead">Safinatun Najah, Fathul Qarib, Fathul Mu’in, dan Minhajuth Thalibin, dibuka per fasal dengan terjemah dan penjelasannya.</p>
   <ul><li>Fiqih sehari-hari menurut mazhab Syafi’i</li><li>Tiap hukum terhubung ke fasal kitabnya</li><li>Arba’in Nawawi, Riyadhus Shalihin, dan Al&#8209;Hikam</li></ul></div>
  <div class="duo"><div class="ph"><img loading="lazy" src="g/kitab.webp" width="640" height="1367" alt="Fasal fardhu wudhu dari Safinatun Najah"></div><div class="ph"><img loading="lazy" src="g/kitab2.webp" width="640" height="1367" alt="Daftar kitab fiqih"></div></div>
+</div></section>
+
+<section class="w r" id="sore"><div class="in">
+ <div class="t"><p class="wk">Sore</p><h2>Hitung zakat dan waris dengan mudah</h2>
+  <p class="lead">Isi angkanya, hasilnya langsung terlihat bersama dasar hitungannya.</p>
+  <ul><li>Zakat emas, uang, dagang, penghasilan, fitrah, tani, dan ternak</li><li>Bagian tiap ahli waris dalam pecahan dan rupiah</li><li>Utang, wasiat, dan harta bersama ikut diperhitungkan</li></ul><p class="ctt">Hasil waris adalah gambaran awal. Pastikan kepada ustadz atau Pengadilan Agama sebelum harta dibagi.</p></div>
+ <div class="jj"><div class="ph"><img loading="lazy" src="g/zakat.webp" width="640" height="1367" alt="Kalkulator zakat emas dan uang"></div><div class="ph"><img loading="lazy" src="g/waris.webp" width="640" height="1367" alt="Kalkulator waris dengan bagian tiap ahli waris"></div></div>
 </div></section>
 
 <div class="senja" aria-hidden="true"><div class="sun"></div><svg class="bukit" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" data-k="#8d2f5b,#6d2459"></svg></div>
@@ -191,15 +211,29 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
 <section class="w" id="maghrib"><div class="in">
  <div class="t"><p class="wk">Maghrib</p><h2>Yasin dan tahlil tinggal buka</h2>
   <p class="lead">Susunan bacaan amaliah NU, siap dipakai sendiri atau berjamaah. Latin dan terjemah bisa ditampilkan atau disembunyikan.</p>
-  <ul><li>Ratib al-Haddad, Ratib al-Attas, dan istighotsah</li><li>Barzanji, Diba’, Burdah, dan kumpulan shalawat</li><li>Hitung hari tahlil dan haul keluarga</li></ul></div>
+  <ul><li>Ratib al-Haddad, Ratib al-Attas, dan istighotsah</li><li>Barzanji, Diba’, Burdah, dan kumpulan shalawat</li><li>Ziarah kubur, Asmaul Husna, dan doa harian</li></ul></div>
  <div class="duo"><div class="ph"><img loading="lazy" src="g/tahlil.webp" width="640" height="1367" alt="Bacaan tahlil lengkap"></div><div class="ph"><img loading="lazy" src="g/yasin.webp" width="640" height="1367" alt="Surat Yasin dengan terjemah"></div></div>
 </div></section>
 
-<section class="w r" id="isya"><div class="in">
+<section class="w r" id="wafat"><div class="in">
+ <div class="t"><p class="wk">Malam</p><h2>Hari tahlil keluarga tidak terlewat</h2>
+  <p class="lead">Masukkan tanggal wafat sekali saja, semua harinya terhitung sendiri.</p>
+  <ul><li>Hari ke-3, 7, 40, 100, 1000, dan haul tiap tahun</li><li>Tanggal Masehi, Hijriah, dan pasaran Jawa</li><li>Pengingat, susunan acara, dan teks undangan</li></ul></div>
+ <div class="one ph"><img loading="lazy" src="g/wafat.webp" width="640" height="1367" alt="Jadwal hari tahlil dan haul keluarga"></div>
+</div></section>
+
+<section class="w" id="isya"><div class="in">
  <div class="t"><p class="wk">Isya</p><h2>Tutup hari dengan dzikir dan muhasabah</h2>
   <p class="lead">Selesaikan wirid dengan tasbih digital, lalu lihat amalan apa saja yang sudah terjaga hari ini.</p>
-  <ul><li>Wirid setelah sholat, dzikir pagi dan petang</li><li>Catatan sholat dan amalan harian</li><li>Panduan puasa, umroh, haji, dan kalkulator zakat</li></ul></div>
+  <ul><li>Wirid setelah sholat, dzikir pagi dan petang</li><li>Catatan sholat dan amalan harian</li><li>Panduan puasa, umroh, dan haji</li></ul></div>
  <div class="duo"><div class="ph"><img loading="lazy" src="g/tasbih.webp" width="640" height="1367" alt="Tasbih digital"></div><div class="ph"><img loading="lazy" src="g/pelacak.webp" width="640" height="1367" alt="Catatan amalan harian"></div></div>
+</div></section>
+
+<section class="w r" id="haid"><div class="in">
+ <div class="t"><p class="wk">Malam</p><h2>Haid atau istihadhah? Cek di sini</h2>
+  <p class="lead">Catat kapan darah mulai dan berhenti, lalu lihat hukumnya menurut mazhab Syafi’i.</p>
+  <ul><li>Membantu membedakan haid, nifas, dan istihadhah</li><li>Penjelasan tentang shalat, puasa, dan mandi wajib</li><li>Hitung utang puasa Ramadhan yang perlu diqadha</li></ul><p class="ctt">Hasilnya gambaran awal, pastikan kepada ustadz atau ustadzah. Catatannya hanya tersimpan di perangkat Anda.</p></div>
+ <div class="one ph"><img loading="lazy" src="g/haid.webp" width="640" height="1367" alt="Hasil penentu haid"></div>
 </div></section>
 
 <section id="pasang"><div class="in">
