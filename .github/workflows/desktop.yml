@@ -13,7 +13,9 @@ jobs:
       matrix:
         include:
           - { sistem: windows-latest, target: windows }
-          - { sistem: macos-latest, target: mac }
+          - { sistem: macos-15, target: mac }
+          # Mac Intel: diuji saja, berkasnya sama (universal)
+          - { sistem: macos-15-intel, target: mac, uji: intel }
     runs-on: ${{ matrix.sistem }}
     timeout-minutes: 30
     defaults: { run: { working-directory: desktop, shell: bash } }
@@ -27,7 +29,7 @@ jobs:
       - name: Pasang seperti pengguna (Windows)
         if: matrix.target == 'windows'
         run: |
-          ./hasil/Muslim-Deeper-Windows-*.exe //S
+          ./hasil/Muslim-Deeper-Windows.exe //S
           for i in $(seq 1 60); do [ -f "$LOCALAPPDATA/Programs/muslim-deeper/Muslim Deeper.exe" ] && break; sleep 1; done
           sleep 5; ls "$LOCALAPPDATA/Programs/muslim-deeper"
           echo "MD_EXE=$LOCALAPPDATA/Programs/muslim-deeper/Muslim Deeper.exe" >> "$GITHUB_ENV"
@@ -46,6 +48,24 @@ jobs:
           wait $A && wait $B
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'gambar-${{ matrix.target }}', path: desktop/uji/hasil, if-no-files-found: ignore }
+        with: { name: 'gambar-${{ matrix.target }}${{ matrix.uji }}', path: desktop/uji/hasil, if-no-files-found: ignore }
       - uses: actions/upload-artifact@v4
-        with: { name: '${{ matrix.target }}', path: 'desktop/hasil/Muslim-Deeper-*.*', compression-level: 0 }
+        if: ${{ !matrix.uji }}
+        with: { name: '${{ matrix.target }}', path: "desktop/hasil/Muslim-Deeper-${{ matrix.target == 'windows' && 'Windows.exe' || 'Mac.dmg' }}", compression-level: 0 }
+  # Versi baru di main diterbitkan sekali; alamat unduhnya tetap: releases/latest/download/<nama berkas>
+  terbitkan:
+    if: github.ref == 'refs/heads/main'
+    needs: buat
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: berkas }
+      - run: |
+          V=desktop-v$(node -p "require('./desktop/package.json').version")
+          if gh release view "$V" >/dev/null 2>&1; then echo "$V sudah terbit"; exit 0; fi
+          (cd berkas && sha256sum */Muslim-Deeper-*) | tee sidik.txt
+          { echo "Aplikasi Muslim Deeper untuk Windows 10 ke atas dan macOS 13 ke atas."; echo; echo '```'; cat sidik.txt; echo '```'; } > catatan.md
+          gh release create "$V" --target "$GITHUB_SHA" --title "Muslim Deeper untuk Windows dan Mac ${V#desktop-v}" --notes-file catatan.md berkas/windows/Muslim-Deeper-Windows.exe berkas/mac/Muslim-Deeper-Mac.dmg

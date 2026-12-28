@@ -32,7 +32,7 @@
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
-      "artifactName": "Muslim-Deeper-Windows-${version}.exe",
+      "artifactName": "Muslim-Deeper-Windows.exe",
       "installerLanguages": ["id_ID", "en_US"],
       "language": "1057"
     },
@@ -48,6 +48,6 @@
         "NSLocationUsageDescription": "Untuk menghitung jadwal shalat dan arah kiblat di tempat Anda."
       }
     },
-    "dmg": { "artifactName": "Muslim-Deeper-Mac-${version}.dmg", "title": "Muslim Deeper" }
+    "dmg": { "artifactName": "Muslim-Deeper-Mac.dmg", "title": "Muslim Deeper" }
   }
 }

@@ -252,7 +252,7 @@ const JEMBATAN = {
     S.jadwal = A;
     /* waktu yang sudah lewat tidak dibunyikan, kecuali yang baru saja jatuh tempo */
     S.sudah = Math.max(S.sudah, Date.now() - 10_000);
-    if (awal && S.auto === null) aturAuto(true); else simpan();
+    if (awal && S.auto === null) { aturAuto(true); keWeb('izin', ''); } else simpan();
     pasang();
     return true;
   },
