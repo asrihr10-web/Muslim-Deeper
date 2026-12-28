@@ -1,11 +1,12 @@
 # Membuat dan menguji aplikasi Windows dan Mac di komputer Windows dan Mac sungguhan milik GitHub.
 name: Aplikasi Windows dan Mac
 on:
+  workflow_dispatch:
   push:
     paths: ['desktop/**', '.github/workflows/desktop.yml']
     branches: ['main', 'claude/**']
 permissions:
-  contents: read
+  contents: write
 jobs:
   buat:
     strategy:
@@ -46,27 +47,15 @@ jobs:
           node uji/aplikasi.js pengingat & A=$!
           node uji/aplikasi.js luring & B=$!
           wait $A && wait $B
-          echo LAYAR; node -e "try{console.log(require('fs').readFileSync('uji/hasil/layar.jpg','base64').replace(/.{4000}/g,'\$&\n'))}catch{}"; echo AKHIR
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'gambar-${{ matrix.target }}${{ matrix.uji }}', path: desktop/uji/hasil, if-no-files-found: ignore }
-      - uses: actions/upload-artifact@v4
-        if: ${{ !matrix.uji }}
-        with: { name: '${{ matrix.target }}', path: "desktop/hasil/Muslim-Deeper-${{ matrix.target == 'windows' && 'Windows.exe' || 'Mac.dmg' }}", compression-level: 0 }
-  # Versi baru di main diterbitkan sekali; alamat unduhnya tetap: releases/latest/download/<nama berkas>
-  terbitkan:
-    if: github.ref == 'refs/heads/main'
-    needs: buat
-    runs-on: ubuntu-latest
-    permissions: { contents: write }
-    env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: { path: berkas }
-      - run: |
-          V=desktop-v$(node -p "require('./desktop/package.json').version")
-          if gh release view "$V" >/dev/null 2>&1; then echo "$V sudah terbit"; exit 0; fi
-          (cd berkas && sha256sum */Muslim-Deeper-*) | tee sidik.txt
-          { echo "Aplikasi Muslim Deeper untuk Windows 10 ke atas dan macOS 13 ke atas."; echo; echo '```'; cat sidik.txt; echo '```'; } > catatan.md
-          gh release create "$V" --target "$GITHUB_SHA" --title "Muslim Deeper untuk Windows dan Mac ${V#desktop-v}" --notes-file catatan.md berkas/windows/Muslim-Deeper-Windows.exe berkas/mac/Muslim-Deeper-Mac.dmg
+      # Versi baru di main diterbitkan sekali. Alamat unduhnya tetap: releases/latest/download/<nama berkas>.
+      # Windows dan Mac terbit sendiri-sendiri, karena komputer Mac GitHub kadang antre lama.
+      - name: Terbitkan
+        if: github.ref == 'refs/heads/main' && !matrix.uji
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./package.json').version"); T=desktop-v$V; F=hasil/Muslim-Deeper-${{ matrix.target == 'windows' && 'Windows.exe' || 'Mac.dmg' }}
+          gh release view "$T" >/dev/null 2>&1 || gh release create "$T" --target "$GITHUB_SHA" --title "Muslim Deeper untuk Windows dan Mac $V" --notes "Aplikasi Muslim Deeper untuk Windows 10 ke atas dan macOS 13 ke atas. Cara memasang: https://asrihr10-web.github.io/Muslim-Deeper/mulai/" || gh release view "$T"
+          if gh release view "$T" --json assets --jq '.assets[].name' | grep -qx "$(basename "$F")"; then echo "sudah terbit"; else gh release upload "$T" "$F"; fi
