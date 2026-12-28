@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     paths: ['desktop/**', '.github/workflows/desktop.yml']
-    branches: ['main', 'claude/**']
+    branches: ['main']
 permissions:
   contents: write
 jobs:
@@ -14,9 +14,11 @@ jobs:
       matrix:
         include:
           - { sistem: windows-latest, target: windows }
+          # Berkas Mac universal, jadi bisa dibuat di Mac mana pun. Komputer Mac GitHub sering antre lalu dibatalkan,
+          # karena itu dicoba di beberapa jenis; yang lulus lebih dulu menerbitkan, sisanya menjadi uji tambahan
+          - { sistem: macos-15-intel, target: mac }
+          - { sistem: macos-26-intel, target: mac }
           - { sistem: macos-15, target: mac }
-          # Mac Intel: diuji saja, berkasnya sama (universal)
-          - { sistem: macos-15-intel, target: mac, uji: intel }
     runs-on: ${{ matrix.sistem }}
     timeout-minutes: 30
     defaults: { run: { working-directory: desktop, shell: bash } }
@@ -40,6 +42,7 @@ jobs:
           hdiutil attach hasil/*.dmg -mountpoint /tmp/dmg -nobrowse
           cp -R "/tmp/dmg/Muslim Deeper.app" /Applications/
           codesign --verify --deep --strict --verbose=2 "/Applications/Muslim Deeper.app"
+          for a in arm64 x86_64; do codesign --verify --deep --strict --architecture $a "/Applications/Muslim Deeper.app"; done
           lipo -archs "/Applications/Muslim Deeper.app/Contents/MacOS/Muslim Deeper"
           echo "MD_EXE=/Applications/Muslim Deeper.app/Contents/MacOS/Muslim Deeper" >> "$GITHUB_ENV"
       - name: Uji aplikasi yang terpasang
@@ -49,11 +52,11 @@ jobs:
           wait $A && wait $B
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: 'gambar-${{ matrix.target }}${{ matrix.uji }}', path: desktop/uji/hasil, if-no-files-found: ignore }
+        with: { name: 'gambar-${{ matrix.sistem }}', path: desktop/uji/hasil, if-no-files-found: ignore }
       # Versi baru di main diterbitkan sekali. Alamat unduhnya tetap: releases/latest/download/<nama berkas>.
       # Windows dan Mac terbit sendiri-sendiri, karena komputer Mac GitHub kadang antre lama.
       - name: Terbitkan
-        if: github.ref == 'refs/heads/main' && !matrix.uji
+        if: github.ref == 'refs/heads/main'
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           V=$(node -p "require('./package.json').version"); T=desktop-v$V; F=hasil/Muslim-Deeper-${{ matrix.target == 'windows' && 'Windows.exe' || 'Mac.dmg' }}
