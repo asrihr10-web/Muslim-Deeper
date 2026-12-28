@@ -59,11 +59,13 @@ form{display:flex;gap:8px;margin-top:12px}form input{flex:1;min-width:0}
 const API='https://wxqvfwzuplpwnlllnxrb.supabase.co/rest/v1/rpc/statistik',KUNCI='sb_publishable_e5sh6wPzXxSoiNhISw6FqQ_kIYN22vu';
 const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('id-ID');
 const APLI=[['Webapp',k=>/^(web|pwa)-/.test(k),[['di HP Android',k=>/-android$/.test(k)],['di iPhone (Safari)',k=>k==='web-ios'],['di laptop atau PC',k=>/-komputer$/.test(k)]]],['Android',k=>k==='android'],['iOS',k=>k==='ios'],['Mac',k=>k==='mac'],['Windows',k=>k==='windows']];
+const TAUT=[['klik','Klik dari Instagram'],['orang','perangkat berbeda',1],['web','lalu membuka versi web',1],['android','lalu mengunduh Android',1],['windows','lalu mengunduh Windows',1],['mac','lalu mengunduh Mac',1]];
 let D=null,R=30;
 const kode=()=>decodeURIComponent(location.hash.slice(1))||localStorage.getItem('mdstat')||'';
 const geser=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
 const tgl=(d,o)=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',...o}).format(new Date(d));
 const jml=(j,m,f=()=>true)=>D.aktif.reduce((a,[x,y,k,n])=>x===j&&y===m&&f(k)?a+n:a,0);
+const kl=(k,a,i)=>{const x=(D.tautan||[]).find(x=>x[0]===k&&x[1]===a);return x?+x[i]:0};
 const tot=(f=()=>true)=>Object.entries(D.total).reduce((a,[k,n])=>f(k)?a+ +n:a,0);
 function minta(j,k){$('p').hidden=false;$('isi').hidden=true;$('w').textContent='';$('pj').textContent=j;$('pk').textContent=k}
 async function muat(){
@@ -79,8 +81,9 @@ function gambar(){
  const baris=(n,f,s)=>`<tr${s?' class="s"':''}><td>${n}${s?'':`<span class="m"><i style="width:${T?tot(f)/T*100:0}%"></i></span>`}</td><td>${nf(jml('h',h,f))}</td><td>${nf(jml('b',bulan,f))}</td><td>${nf(tot(f))}</td></tr>`;
  $('isi').innerHTML=`<section class="c t"><div><small>Aktif hari ini</small><b>${nf(jml('h',h))}</b></div><div><small>Pekan ini</small><b>${nf(jml('m',pekan))}</b></div><div><small>Bulan ini</small><b>${nf(jml('b',bulan))}</b></div><div><small>Total</small><b>${nf(T)}</b></div></section>
  <section class="c"><h2 style="margin-bottom:12px">Menurut aplikasi</h2><table><thead><tr><th>Aplikasi</th><th>Hari ini</th><th>Bulan ini</th><th>Total</th></tr></thead><tbody>${APLI.map(([n,f,s])=>baris(n,f)+(s||[]).map(x=>baris(x[0],x[1],1)).join('')).join('')}</tbody></table></section>
+ <section class="c"><h2>Tautan Instagram</h2><p class="k" style="margin-bottom:12px">Kunjungan ke halaman mulai/ dan tombol yang ditekan di sana</p><table><thead><tr><th></th><th>Hari ini</th><th>7 hari</th><th>Total</th></tr></thead><tbody>${TAUT.map(([k,n,s])=>`<tr${s?' class="s"':''}><td>${n}</td>${[2,3,4].map(i=>`<td>${nf(kl(k,'ig',i))}</td>`).join('')}</tr>`).join('')}<tr><td>Klik dari tempat lain</td>${[2,3,4].map(i=>`<td>${nf(kl('klik','lain',i))}</td>`).join('')}</tr></tbody></table></section>
  <section class="c"><div class="h"><h2>Pengguna aktif per hari</h2><div class="r">${[7,30,90].map(x=>`<button type="button" data-r="${x}" aria-pressed="${x===R}">${x} hari</button>`).join('')}</div></div><div id="g"></div><details><summary>Lihat sebagai tabel</summary><table><thead><tr><th>Tanggal</th><th>Aktif</th><th>Perangkat baru</th></tr></thead><tbody id="tb"></tbody></table></details></section>
- <section class="c n"><p>Mulai dihitung ${D.sejak?tgl(D.sejak,{dateStyle:'long'}):'saat pengguna pertama membuka versi baru'}. Pengguna lama ikut terhitung sebagai perangkat baru saat pertama kali membuka aplikasi sesudah tanggal itu.</p><p>Yang dihitung perangkat, bukan orang: satu orang yang memakai HP dan laptop terhitung dua. Perangkat yang datanya dihapus akan terhitung baru lagi.</p><p>iOS berarti dipasang ke Layar Utama iPhone atau iPad. Yang membukanya di Safari masuk Webapp. Pemakaian tanpa internet tidak terhitung. Hari berganti pukul 00.00 WIB.</p></section>`;
+ <section class="c n"><p>Mulai dihitung ${D.sejak?tgl(D.sejak,{dateStyle:'long'}):'saat pengguna pertama membuka versi baru'}. Pengguna lama ikut terhitung sebagai perangkat baru saat pertama kali membuka aplikasi sesudah tanggal itu.</p><p>Yang dihitung perangkat, bukan orang: satu orang yang memakai HP dan laptop terhitung dua. Perangkat yang datanya dihapus akan terhitung baru lagi.</p><p>iOS berarti dipasang ke Layar Utama iPhone atau iPad. Yang membukanya di Safari masuk Webapp. Pemakaian tanpa internet tidak terhitung. Hari berganti pukul 00.00 WIB.</p><p>Klik tautan mulai dihitung 28 Desember 2026. Klik dari Instagram dikenali dari aplikasi atau situs Instagram-nya sendiri, jadi sebagian kecil bisa masuk ke tempat lain.</p></section>`;
  $('isi').hidden=false;grafik()}
 function grafik(){
  const g=$('g'),W=Math.max(280,g.clientWidth),H=210,L=34,B=24,A=8,ds=[...Array(R)].map((_,i)=>geser(D.hari,i-R+1)),v=ds.map(d=>jml('h',d)),mx=Math.max(4,...v);
