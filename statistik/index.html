@@ -58,7 +58,7 @@ form{display:flex;gap:8px;margin-top:12px}form input{flex:1;min-width:0}
 </head>
 <body>
 <main>
-<header><a href="../" aria-label="Buka aplikasi Muslim Deeper"><img src="../icons/icon-192-v2.png" alt=""></a><div><h1>Pengguna Muslim Deeper</h1><small id="w" role="status">Memuat…</small></div><button id="seg" type="button">Segarkan</button></header>
+<header><a href="/Muslim-Deeper/" aria-label="Buka aplikasi Muslim Deeper"><img src="../icons/icon-192-v2.png" alt=""></a><div><h1>Pengguna Muslim Deeper</h1><small id="w" role="status">Memuat…</small></div><button id="seg" type="button">Segarkan</button></header>
 <section class="c" id="p" hidden><h2 id="pj"></h2><p class="k" id="pk"></p><form id="f"><input id="kd" aria-label="Kode dashboard" placeholder="Kode dashboard" autocomplete="off"><button>Buka</button></form></section>
 <div id="isi" hidden style="display:grid;gap:16px"></div>
 <section class="c" id="sp" hidden><h2>Simpan ke layar depan HP</h2><div class="k" id="spk" role="status" style="margin:4px 0 12px">Dashboard terbuka sekali ketuk dari ikonnya sendiri, layar penuh seperti aplikasi.</div><button type="button" id="spb">Simpan ke layar depan</button></section>
@@ -104,10 +104,12 @@ function grafik(){
  $('tb').innerHTML=ds.map((d,i)=>[d,v[i]]).filter(([d])=>D.sejak&&d>=D.sejak).reverse().map(([d,n])=>`<tr><td>${tgl(d,{dateStyle:'medium'})}</td><td>${nf(n)}</td><td>${nf(jml('t',d))}</td></tr>`).join('')||'<tr><td colspan="3">Belum ada hitungan.</td></tr>'}
 $('seg').onclick=muat;
 /* Halaman ini bisa terbuka di dalam aplikasi Muslim Deeper yang terpasang (tanpa menu browser). Browser mengabaikan intent:// ke dirinya sendiri (dicoba di HP Samsung), jadi tautannya disalin untuk ditempel di browser. */
+/* garis miring ganda: tetap halaman yang sama, tetapi di luar cakupan aplikasi web yang terpasang, jadi HP membukanya di browser */
+const LUAR=location.origin+'/'+location.pathname.replace(/^\/+/,'/');
 const ua=navigator.userAgent,layarPenuh=matchMedia('(display-mode:standalone)').matches,sam=/SamsungBrowser/.test(ua);
 $('spb').onclick=async()=>{
  if(tw){tw.prompt();const h=await tw.userChoice;tw=null;if(h.outcome==='accepted')$('spk').textContent='Sudah disimpan. Cari ikon Statistik di layar depan atau daftar aplikasi HP.';return}
- if(layarPenuh&&/Android/.test(ua)){const t=location.origin+location.pathname+'#'+encodeURIComponent(kode()),b=sam?'Samsung Internet':'Chrome';let ok=true;
+ if(layarPenuh&&/Android/.test(ua)){const t=LUAR+'#'+encodeURIComponent(kode()),b=sam?'Samsung Internet':'Chrome';let ok=true;
   try{await navigator.clipboard.writeText(t)}catch(e){ok=false}
   $('spk').innerHTML=`<b>${ok?'Tautan sudah disalin.':'Tekan lama tautan ini untuk menyalinnya:'}</b>${ok?'':`<input readonly aria-label="Tautan dashboard" value="${t.replace(/"/g,'&quot;')}" style="width:100%;margin-top:8px">`}<ol><li>Buka ${b} dari layar HP.</li><li>Tekan lama kolom alamat di ${b}, pilih Tempel, lalu buka.</li><li>Gulir ke bagian ini lagi, lalu ketuk Simpan ke layar depan.</li></ol>`;$('spb').textContent='Salin lagi';return}
  $('spk').textContent=/iPhone|iPad/.test(ua)?'Ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.':sam?'Ketuk menu garis tiga di kanan bawah, pilih Tambahkan halaman ke, lalu Layar depan.':'Ketuk titik tiga di kanan atas, lalu pilih Tambahkan ke layar utama atau Instal aplikasi.'};
