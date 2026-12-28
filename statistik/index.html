@@ -50,6 +50,7 @@ tr.s td{border:0;padding-top:0;color:var(--soft);font-size:14px}tr.s td:first-ch
 .m{display:block;height:6px;border-radius:3px;background:var(--track);margin-top:6px;max-width:260px}.m i{display:block;height:100%;border-radius:3px;background:var(--bar)}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:'›';font-size:20px;line-height:1;transition:transform .2s}[open] summary::after{transform:rotate(90deg)}
 .n p+p{margin-top:8px}.n{color:var(--soft);font-size:14px}
+#sp ol{margin:8px 0 0;padding-left:22px}#sp li{margin:4px 0}#sp b{color:var(--ink)}
 form{display:flex;gap:8px;margin-top:12px}form input{flex:1;min-width:0}
 [hidden]{display:none!important}
 @media(max-width:560px){.t{grid-template-columns:repeat(3,1fr)}.t div:first-child{grid-column:1/-1}.t b{font-size:28px}}
@@ -60,7 +61,7 @@ form{display:flex;gap:8px;margin-top:12px}form input{flex:1;min-width:0}
 <header><a href="../" aria-label="Buka aplikasi Muslim Deeper"><img src="../icons/icon-192-v2.png" alt=""></a><div><h1>Pengguna Muslim Deeper</h1><small id="w" role="status">Memuat…</small></div><button id="seg" type="button">Segarkan</button></header>
 <section class="c" id="p" hidden><h2 id="pj"></h2><p class="k" id="pk"></p><form id="f"><input id="kd" aria-label="Kode dashboard" placeholder="Kode dashboard" autocomplete="off"><button>Buka</button></form></section>
 <div id="isi" hidden style="display:grid;gap:16px"></div>
-<section class="c" id="sp" hidden><h2>Simpan ke layar depan HP</h2><p class="k" id="spk" role="status" style="margin:4px 0 12px">Dashboard terbuka sekali ketuk dari ikonnya sendiri, layar penuh seperti aplikasi.</p><button type="button" id="spb">Simpan ke layar depan</button></section>
+<section class="c" id="sp" hidden><h2>Simpan ke layar depan HP</h2><div class="k" id="spk" role="status" style="margin:4px 0 12px">Dashboard terbuka sekali ketuk dari ikonnya sendiri, layar penuh seperti aplikasi.</div><button type="button" id="spb">Simpan ke layar depan</button></section>
 </main>
 <script>
 const API='https://wxqvfwzuplpwnlllnxrb.supabase.co/rest/v1/rpc/statistik',KUNCI='sb_publishable_e5sh6wPzXxSoiNhISw6FqQ_kIYN22vu';
@@ -102,11 +103,13 @@ function grafik(){
  g.onpointermove=g.onpointerdown=g.onfocusin=buka;g.onpointerleave=g.onfocusout=()=>tip.hidden=true;
  $('tb').innerHTML=ds.map((d,i)=>[d,v[i]]).filter(([d])=>D.sejak&&d>=D.sejak).reverse().map(([d,n])=>`<tr><td>${tgl(d,{dateStyle:'medium'})}</td><td>${nf(n)}</td><td>${nf(jml('t',d))}</td></tr>`).join('')||'<tr><td colspan="3">Belum ada hitungan.</td></tr>'}
 $('seg').onclick=muat;
-/* Halaman ini bisa terbuka di dalam aplikasi Muslim Deeper yang terpasang (tanpa menu browser). Dari sana dipindah ke browsernya dulu, baru bisa disimpan. */
+/* Halaman ini bisa terbuka di dalam aplikasi Muslim Deeper yang terpasang (tanpa menu browser). Browser mengabaikan intent:// ke dirinya sendiri (dicoba di HP Samsung), jadi tautannya disalin untuk ditempel di browser. */
 const ua=navigator.userAgent,layarPenuh=matchMedia('(display-mode:standalone)').matches,sam=/SamsungBrowser/.test(ua);
 $('spb').onclick=async()=>{
  if(tw){tw.prompt();const h=await tw.userChoice;tw=null;if(h.outcome==='accepted')$('spk').textContent='Sudah disimpan. Cari ikon Statistik di layar depan atau daftar aplikasi HP.';return}
- if(layarPenuh&&/Android/.test(ua)){$('spk').textContent='Membuka browser. Di sana, gulir ke bagian ini lagi lalu ketuk tombol yang sama.';location.href=`intent://${location.host}${location.pathname}#${encodeURIComponent(kode())}#Intent;scheme=https;package=${sam?'com.sec.android.app.sbrowser':'com.android.chrome'};end`;return}
+ if(layarPenuh&&/Android/.test(ua)){const t=location.origin+location.pathname+'#'+encodeURIComponent(kode()),b=sam?'Samsung Internet':'Chrome';let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){ok=false}
+  $('spk').innerHTML=`<b>${ok?'Tautan sudah disalin.':'Tekan lama tautan ini untuk menyalinnya:'}</b>${ok?'':`<input readonly aria-label="Tautan dashboard" value="${t.replace(/"/g,'&quot;')}" style="width:100%;margin-top:8px">`}<ol><li>Buka ${b} dari layar HP.</li><li>Tekan lama kolom alamat di ${b}, pilih Tempel, lalu buka.</li><li>Gulir ke bagian ini lagi, lalu ketuk Simpan ke layar depan.</li></ol>`;$('spb').textContent='Salin lagi';return}
  $('spk').textContent=/iPhone|iPad/.test(ua)?'Ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.':sam?'Ketuk menu garis tiga di kanan bawah, pilih Tambahkan halaman ke, lalu Layar depan.':'Ketuk titik tiga di kanan atas, lalu pilih Tambahkan ke layar utama atau Instal aplikasi.'};
 addEventListener('appinstalled',()=>{$('sp').hidden=true});
 $('f').onsubmit=e=>{e.preventDefault();const k=$('kd').value.trim().split('#').pop();if(k){history.replaceState(null,'','#'+encodeURIComponent(k));muat()}};
