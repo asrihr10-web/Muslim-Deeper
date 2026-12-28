@@ -229,7 +229,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
  <h2>Yang sering ditanyakan</h2>
  <dl>
   <div><dt>Benar gratis?</dt><dd>Ya. Tidak ada iklan, tidak ada langganan, dan tidak perlu membuat akun.</dd></div>
-  <div><dt>Data saya disimpan di mana?</dt><dd>Di perangkat Anda sendiri. Catatan amalan dan pengaturan tidak dikirim kepada pengembang, dan bisa dicadangkan dari Pengaturan. Yang dihitung hanya jumlah pengguna, tanpa identitas.</dd></div>
+  <div><dt>Data saya disimpan di mana?</dt><dd>Di perangkat Anda sendiri. Catatan amalan dan pengaturan tidak dikirim kepada pengembang, dan bisa dicadangkan dari Pengaturan. Yang dihitung hanya jumlah pengguna, kunjungan ke halaman ini, dan tombol yang ditekan, tanpa identitas.</dd></div>
   <div><dt>Acuannya apa?</dt><dd>Mazhab Syafi’i dan amaliah NU. Bacaan dan hukum dilengkapi rujukan hadits atau kitabnya.</dd></div>
   <div><dt>Kalau ada yang keliru?</dt><dd>Beberapa bagian masih dalam pengembangan. Jika ada kekurangan atau kesalahan, mohon kirim ke pengembang lewat DM <a href="https://www.instagram.com/asri.hr">@asri.hr</a>.</dd></div>
  </dl></div>
@@ -266,6 +266,18 @@ const J=[...document.querySelectorAll('.jalur a')],B=J.map(a=>$(a.getAttribute('
 const jalan=()=>{q=0;const t=innerHeight*.4,y=B.map(b=>b.getBoundingClientRect().top-t);let i=-1;y.forEach((v,k)=>{if(v<=0)i=k});
  const p=i<0?0:i>=y.length-1?1:(i+ -y[i]/(y[i+1]-y[i]))/(y.length-1);$('.jalur').style.setProperty('--p',p);J.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',()=>{q=q||requestAnimationFrame(jalan)},{passive:true});addEventListener('resize',jalan);jalan();
+/* hitungan kunjungan dan tombol untuk ../statistik/: hanya jumlah, tanpa tanda pengenal.
+   asal 'ig' = dibuka dari Instagram. ?dari=ig dipakai saat pindah dari peramban Instagram ke browser HP, supaya tidak terhitung dua kali. */
+if(location.hostname==='asrihr10-web.github.io'&&!navigator.webdriver&&!/bot|crawl|spider|lighthouse|facebookexternalhit/i.test(ua)){
+ const ls=(g,k,v)=>{try{return v===undefined?g.getItem(k):g.setItem(k,v)}catch(e){return null}},S=(()=>{try{return sessionStorage}catch(e){}})(),A=(()=>{try{return localStorage}catch(e){}})();
+ const lanjut=new URLSearchParams(location.search).get('dari')==='ig',ig=lanjut||/Instagram/.test(ua)||/^https?:\/\/([a-z]+\.)?instagram\.com/.test(document.referrer),asal=ls(S,'mdasal')||(ig?'ig':'lain');
+ const catat=apa=>fetch('https://wxqvfwzuplpwnlllnxrb.supabase.co/rest/v1/rpc/catat_tautan',{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_e5sh6wPzXxSoiNhISw6FqQ_kIYN22vu','content-type':'application/json'},body:JSON.stringify({apa,asal}),referrerPolicy:'no-referrer'}).catch(()=>{});
+ if(!ls(S,'mdasal')){ls(S,'mdasal',asal);if(!lanjut)catat(ls(A,'mdkunj')?['klik']:['klik','orang']);ls(A,'mdkunj','1')}
+ if(lanjut)history.replaceState(null,'',location.pathname+location.hash);
+ const ut=$('#utama');if(ig&&ut.href.startsWith('intent:'))ut.href=ut.href.replace('#Intent','?dari=ig#Intent');
+ addEventListener('click',e=>{const a=e.target.closest('a,button');if(!a)return;const h=a.getAttribute('href')||'',k=a.matches('[data-ins]')?'pasang':h==='../'?'web':/\.apk$/.test(h)?'android':/Windows\.exe$/.test(h)?'windows':/Mac\.dmg$/.test(h)?'mac':'';
+  if(k&&!ls(S,'mdt'+k)){ls(S,'mdt'+k,'1');catat([k])}});
+}
 /* siluet kampung */
 document.querySelectorAll('.bukit').forEach(v=>{const [a,b]=v.dataset.k.split(',');let o='';const s=(p,c)=>o+=`<path fill="${c}" d="${p}"/>`,G=226;
  let h='M0 260';for(let x=0;x<=1440;x+=20)h+=`L${x} ${(140-34*Math.sin(x/190+.6)-14*Math.sin(x/83)).toFixed(1)}`;s(h+'L1440 260Z',a);
