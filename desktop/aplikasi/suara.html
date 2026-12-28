@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><title>Suara</title>
+<script>
+/* jendela tersembunyi yang memutar adzan dan alarm, terpisah dari halaman supaya tetap berbunyi saat jendela ditutup */
+let a = null, alarm = 0, ac = null;
+function henti() {
+  if (a) { a.onended = a.onerror = a.onloadedmetadata = null; a.pause(); a.removeAttribute('src'); a.load(); a = null; }
+  clearInterval(alarm);
+  if (ac) { ac.close(); ac = null; }
+}
+function nada(N) {
+  const t = ac.currentTime + .05;
+  for (const [f, d, l] of N) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+    g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.3, t + d + .03); g.gain.exponentialRampToValueAtTime(.0001, t + d + l);
+    o.start(t + d); o.stop(t + d + l + .05);
+  }
+}
+pemutar.perintah(x => {
+  henti();
+  if (x.apa === 'berkas' || x.apa === 'periksa') {
+    const p = a = new Audio(x.alamat);
+    p.onerror = () => { henti(); pemutar.kabar(x.nomor, 'gagal'); };
+    if (x.apa === 'periksa') { p.preload = 'metadata'; p.onloadedmetadata = () => { const l = p.duration; henti(); pemutar.kabar(x.nomor, 'lama', l); }; return; }
+    p.onplaying = () => pemutar.kabar(x.nomor, 'main');
+    p.onended = () => { henti(); pemutar.kabar(x.nomor, 'selesai'); };
+    p.play().catch(() => { if (a === p) { henti(); pemutar.kabar(x.nomor, 'gagal'); } });
+  } else if (x.apa === 'kabar') {
+    ac = new AudioContext(); nada([[660, 0, .5], [880, .22, .8]]);
+  } else if (x.apa === 'alarm') {
+    ac = new AudioContext();
+    const f = () => nada([[784, 0, .28], [988, .3, .28], [1175, .6, .5]]);
+    f(); alarm = setInterval(f, 1800);
+  }
+});
+</script></html>

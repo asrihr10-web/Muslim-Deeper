@@ -1,0 +1,53 @@
+{
+  "name": "muslim-deeper",
+  "productName": "Muslim Deeper",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jadwal shalat, Al-Qur'an, dan bacaan harian dengan adzan di komputer",
+  "author": "asrihr10-web",
+  "homepage": "https://asrihr10-web.github.io/Muslim-Deeper/",
+  "main": "aplikasi/utama.js",
+  "scripts": {
+    "start": "electron .",
+    "uji": "node --test uji/jadwal.test.js",
+    "uji-aplikasi": "node uji/aplikasi.js",
+    "windows": "electron-builder --win --publish never",
+    "mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "playwright-core": "1.63.0"
+  },
+  "build": {
+    "appId": "io.github.asrihr10web.muslimdeeper",
+    "productName": "Muslim Deeper",
+    "copyright": "asrihr10-web",
+    "directories": { "output": "hasil", "buildResources": "ikon" },
+    "files": ["aplikasi/**", "ikon/*.png"],
+    "electronLanguages": ["id", "en", "en-US"],
+    "extraResources": [{ "from": "../android/app/src/main/res/raw", "to": "suara" }],
+    "win": { "icon": "ikon/ikon.png", "target": [{ "target": "nsis", "arch": ["x64"] }] },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "artifactName": "Muslim-Deeper-Windows-${version}.exe",
+      "installerLanguages": ["id_ID", "en_US"],
+      "language": "1057"
+    },
+    "mac": {
+      "icon": "ikon/ikon-mac.png",
+      "category": "public.app-category.lifestyle",
+      "target": [{ "target": "dmg", "arch": ["universal"] }],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "extendInfo": {
+        "NSAppSleepDisabled": true,
+        "NSLocationWhenInUseUsageDescription": "Untuk menghitung jadwal shalat dan arah kiblat di tempat Anda.",
+        "NSLocationUsageDescription": "Untuk menghitung jadwal shalat dan arah kiblat di tempat Anda."
+      }
+    },
+    "dmg": { "artifactName": "Muslim-Deeper-Mac-${version}.dmg", "title": "Muslim Deeper" }
+  }
+}

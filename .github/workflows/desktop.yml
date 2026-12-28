@@ -1,0 +1,51 @@
+# Membuat dan menguji aplikasi Windows dan Mac di komputer Windows dan Mac sungguhan milik GitHub.
+name: Aplikasi Windows dan Mac
+on:
+  push:
+    paths: ['desktop/**', '.github/workflows/desktop.yml']
+    branches: ['main', 'claude/**']
+permissions:
+  contents: read
+jobs:
+  buat:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistem: windows-latest, target: windows }
+          - { sistem: macos-latest, target: mac }
+    runs-on: ${{ matrix.sistem }}
+    timeout-minutes: 30
+    defaults: { run: { working-directory: desktop, shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: desktop/package-lock.json }
+      - run: npm ci
+      - run: npm run uji
+      - run: npm run ${{ matrix.target }}
+      - name: Pasang seperti pengguna (Windows)
+        if: matrix.target == 'windows'
+        run: |
+          ./hasil/Muslim-Deeper-Windows-*.exe //S
+          for i in $(seq 1 60); do [ -f "$LOCALAPPDATA/Programs/muslim-deeper/Muslim Deeper.exe" ] && break; sleep 1; done
+          sleep 5; ls "$LOCALAPPDATA/Programs/muslim-deeper"
+          echo "MD_EXE=$LOCALAPPDATA/Programs/muslim-deeper/Muslim Deeper.exe" >> "$GITHUB_ENV"
+      - name: Pasang seperti pengguna (Mac)
+        if: matrix.target == 'mac'
+        run: |
+          hdiutil attach hasil/*.dmg -mountpoint /tmp/dmg -nobrowse
+          cp -R "/tmp/dmg/Muslim Deeper.app" /Applications/
+          codesign --verify --deep --strict --verbose=2 "/Applications/Muslim Deeper.app"
+          lipo -archs "/Applications/Muslim Deeper.app/Contents/MacOS/Muslim Deeper"
+          echo "MD_EXE=/Applications/Muslim Deeper.app/Contents/MacOS/Muslim Deeper" >> "$GITHUB_ENV"
+      - name: Uji aplikasi yang terpasang
+        run: |
+          node uji/aplikasi.js pengingat & A=$!
+          node uji/aplikasi.js luring & B=$!
+          wait $A && wait $B
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'gambar-${{ matrix.target }}', path: desktop/uji/hasil, if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: '${{ matrix.target }}', path: 'desktop/hasil/Muslim-Deeper-*.*', compression-level: 0 }
