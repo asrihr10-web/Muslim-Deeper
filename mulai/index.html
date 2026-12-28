@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muslim Deeper: aplikasi ibadah harian, gratis</title>
+<meta name="description" content="Jadwal sholat, Al-Qur'an tajwid, tata cara wudhu dan sholat, kitab fiqih, Yasin, tahlil, dan dzikir dalam satu aplikasi. Gratis, tanpa iklan, tanpa daftar akun. Untuk Android, iPhone, Windows, Mac, dan web.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Muslim Deeper: aplikasi ibadah harian, gratis">
+<meta property="og:description" content="Dari Subuh sampai Isya, ada yang menemani. Tanpa iklan, tanpa daftar akun.">
+<meta property="og:url" content="https://asrihr10-web.github.io/Muslim-Deeper/mulai/">
+<meta property="og:image" content="https://asrihr10-web.github.io/Muslim-Deeper/mulai/g/bagikan.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f36">
+<link rel="canonical" href="https://asrihr10-web.github.io/Muslim-Deeper/mulai/">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon-v2.png">
+<link rel="preload" href="../fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:PJS;src:url(../fonts/pjs-latinext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02AF,U+1E00-1EFF}
+@font-face{font-family:PJS;src:url(../fonts/pjs-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}
+:root{--ink:#14173a;--gold:#ffd166;--night:#0b0a26;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{font:500 1.0625rem/1.6 PJS,system-ui,sans-serif;color:var(--ink);background:var(--night);overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.in{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2{font-weight:800;letter-spacing:-.032em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(2.7rem,5.6vw,4.7rem)}
+h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}
+.lead{font-size:clamp(1.1rem,1.7vw,1.35rem);line-height:1.5;margin-top:1.1rem;max-width:34em;text-wrap:pretty}
+
+/* bilah atas: matahari berjalan dari Subuh ke Isya mengikuti gulir */
+.top{position:fixed;inset:0 0 auto;z-index:20;background:#0d0f36ee;color:#fff;border-bottom:1px solid #ffffff1f}
+.top .in{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;letter-spacing:-.02em;font-size:1.1rem;white-space:nowrap}
+.brand img{width:38px;height:38px}
+.jalur{flex:1;position:relative;display:flex;justify-content:space-between;max-width:520px;margin-inline:auto;font-size:.875rem;font-weight:600}
+.jalur a{text-decoration:none;padding:8px 6px 14px;color:#d9d7f3}
+.jalur a[aria-current]{color:var(--gold)}
+.jalur i{position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:2px;background:#ffffff2e}
+.jalur i::after{content:"";position:absolute;top:-5px;left:calc(var(--p,0)*100%);width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px #ffd166}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border-radius:17px;border:0;background:var(--gold);color:var(--ink);font:800 1.0625rem/1.2 PJS,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#ffdd8c}
+.btn.g{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff59}.btn.g:hover{background:#ffffff2e}
+.top .btn{min-height:44px;padding:8px 18px;border-radius:13px;font-size:.95rem}
+.ig{display:none;background:var(--gold);color:var(--ink);padding:14px 18px;border-radius:16px;font-weight:600;line-height:1.45;margin-bottom:1.6rem}
+
+/* pembuka */
+.hero{position:relative;color:#fff;background:linear-gradient(#0d0f36,#2b2464 42%,#8a4a8c 72%,#f79f86 92%);padding:124px 0 0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:start;position:relative;z-index:3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
+.kec{margin-top:1rem;font-size:1rem;color:#e4e1fa}
+.hero .in>div:first-child{padding-bottom:270px}
+.hero .ph{width:min(330px,80%);margin:10px auto -210px}
+.bukit{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:auto;min-height:190px;z-index:2}
+.sun{position:absolute;width:190px;height:190px;border-radius:50%;background:#ffd27a;box-shadow:0 0 120px 40px #ffd27a80;left:45%;bottom:52px;z-index:1}
+
+/* perangkat */
+.ph{border-radius:12% / 5.6%;padding:9px;background:var(--night);box-shadow:0 0 0 1.5px #d4a017a6,0 26px 60px #0b0a2659;position:relative}
+.ph img{width:100%;border-radius:10% / 4.7%}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:start;max-width:520px;margin-inline:auto}
+.duo .ph:first-child{z-index:2;margin-right:-8%}
+.duo .ph:last-child{margin-top:15%;margin-left:-8%;width:108%}
+.duo .ph{width:108%}
+
+/* satu waktu satu bagian */
+.w{padding:96px 0;position:relative}
+.w .in{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.w.r .t{order:2}
+.wk{font-weight:700;font-size:1.15rem;margin-bottom:.5rem}
+.w ul{list-style:none;padding:0;margin-top:1.5rem;display:grid;gap:.7rem}
+.w li{padding-left:28px;position:relative}
+.w li::before{content:"";position:absolute;left:0;top:.42em;width:13px;height:13px;background:currentColor;opacity:.75;clip-path:polygon(50% 0,63% 20%,85% 15%,80% 37%,100% 50%,80% 63%,85% 85%,63% 80%,50% 100%,37% 80%,15% 85%,20% 63%,0 50%,20% 37%,15% 15%,37% 20%)}
+.one{max-width:310px;margin-inline:auto}
+#subuh{background:linear-gradient(#fde0d2,#d3e7fa)}
+#pagi{background:linear-gradient(#d3e7fa,#97ccf4)}
+#dzuhur{background:linear-gradient(#97ccf4,#cfe6e9)}
+#ashar{background:linear-gradient(#cfe6e9,#f7d08a)}
+#maghrib{background:linear-gradient(#6d2459,#451c5c);color:#fff}
+#isya{background:linear-gradient(#451c5c,#14174c);color:#fff}
+.hs{display:grid;grid-template-columns:.62fr 1fr;align-items:end;max-width:500px;margin-inline:auto;gap:10px}
+.senja{height:clamp(220px,30vw,380px);background:linear-gradient(#f7d08a,#ee8a5a 45%,#a83a5f 82%,#6d2459);position:relative;overflow:hidden}
+.senja .sun{left:62%;bottom:16%;background:#ffcf5e}
+.lp{background:var(--night);padding:12px 12px 16px;border-radius:20px 20px 0 0;box-shadow:0 0 0 1.5px #d4a017a6}
+.lp img{border-radius:9px;width:100%}
+.kb{height:18px;margin:0 -4%;background:linear-gradient(#4b4a86,#25244f);border-radius:3px 3px 16px 16px}
+
+/* pasang */
+.ps{display:grid;grid-template-columns:.8fr 1fr;gap:56px;align-items:center}
+.dv{position:relative;padding:0 9% 34px 4%}
+.dv .ph{position:absolute;right:0;bottom:0;width:21%;padding:5px}
+#pasang{background:linear-gradient(#14174c,#0d0d34);color:#fff;padding:104px 0 96px}
+.pf{margin-top:2.6rem;border-top:1px solid #ffffff2b}
+.pf details{border-bottom:1px solid #ffffff2b}
+.pf summary{display:flex;align-items:center;gap:18px;padding:22px 4px;cursor:pointer;list-style:none;font-weight:800;font-size:clamp(1.25rem,2.4vw,1.6rem);letter-spacing:-.02em}
+.pf summary::-webkit-details-marker{display:none}
+.pf summary svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.pf summary small{font-weight:500;font-size:1rem;letter-spacing:0;color:#cfcdf0;margin-left:auto;text-align:right}
+.pf summary::after{content:"";width:11px;height:11px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);flex:none;margin:-5px 6px 0 4px;transition:transform .2s}
+.pf details[open] summary::after{transform:rotate(-135deg);margin-top:6px}
+.isi{padding:0 4px 34px 56px;max-width:46em}
+.isi ol{padding-left:1.35em;margin-top:1rem;display:grid;gap:.55rem}
+.isi ol::marker,.isi li::marker{color:var(--gold);font-weight:800}
+.isi .btn{margin-top:1.3rem}
+.cat{color:#cfcdf0;margin-top:1rem;font-size:1rem}
+.ini{background:var(--gold);color:var(--ink);font-size:.875rem;font-weight:700;letter-spacing:0;border-radius:8px;padding:3px 10px;white-space:nowrap}
+
+.tj{background:linear-gradient(#0d0d34,#0b0a26);color:#fff;padding:88px 0 0;position:relative}
+.tj dl{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px;margin-top:2.4rem}
+.tj dt{font-weight:800;font-size:1.2rem;letter-spacing:-.015em}.tj dd{margin-top:.4rem;color:#dcdaf5}
+footer{position:relative;z-index:3;color:#dcdaf5;padding:0 0 40px;background:#120f38}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+.tj .bukit{position:relative;display:block;margin-top:60px}
+
+@media(max-width:860px){
+ .jalur{display:none}.top .in{justify-content:space-between}
+ .hero{padding-top:108px}
+ .hero .in,.w .in{grid-template-columns:1fr;gap:44px}
+ .hero .in>div:first-child{padding-bottom:0}
+ .hero .ph{width:260px;margin-bottom:-190px}
+ .sun{width:140px;height:140px;left:66%}
+ .w{padding:72px 0}.w.r .t{order:0}
+ .tj dl{grid-template-columns:1fr;gap:28px}
+ .ps{grid-template-columns:1fr;gap:36px}
+ .isi{padding-left:4px}
+}
+@media(max-width:520px){.cta .btn{width:100%}.pf summary{gap:14px;flex-wrap:nowrap}.pf summary small{display:none}.pf summary .ini{margin-left:auto}.pf summary::after{margin-left:auto}.pf summary .ini~*{margin-left:0}.pf summary:has(.ini)::after{margin-left:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <a class="brand" href="#atas"><img src="g/logo.webp" alt="" width="38" height="38">Muslim Deeper</a>
+ <nav class="jalur" aria-label="Bagian halaman"><i aria-hidden="true"></i><a href="#subuh">Subuh</a><a href="#dzuhur">Dzuhur</a><a href="#ashar">Ashar</a><a href="#maghrib">Maghrib</a><a href="#isya">Isya</a></nav>
+ <a class="btn" href="#pasang">Pasang</a>
+</div></header>
+
+<main id="atas">
+<section class="hero">
+ <div class="in">
+  <div>
+   <p class="ig" id="ig"></p>
+   <h1>Dari Subuh sampai Isya, ada yang menemani</h1>
+   <p class="lead">Jadwal sholat, Al-Qur’an, tata cara ibadah, kitab, tahlil, dan dzikir dalam satu aplikasi. Gratis, tanpa iklan, tanpa daftar akun.</p>
+   <div class="cta"><a class="btn" id="utama" href="#pasang">Pasang di perangkat ini</a><a class="btn g" href="../">Buka versi web</a></div>
+   <p class="kec">Untuk Android, iPhone, Windows, Mac, dan browser.</p>
+  </div>
+  <div class="ph"><img src="g/cover.webp" width="640" height="1367" alt="Beranda Muslim Deeper: jam, hitung mundur, dan jadwal lima waktu"></div>
+ </div>
+ <div class="sun" aria-hidden="true"></div>
+ <svg class="bukit" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-k="#c98aa0,#fde0d2"></svg>
+</section>
+
+<section class="w" id="subuh"><div class="in">
+ <div class="t"><p class="wk">Subuh</p><h2>Bangun, lihat jadwal, siap sholat</h2>
+  <p class="lead">Begitu dibuka, langsung terlihat sekarang waktu apa dan berapa lama lagi sholat berikutnya.</p>
+  <ul><li>Jadwal sesuai kota atau lokasi Anda</li><li>Tahajud, imsak, isyraq, dan dhuha ikut tercatat</li><li>Arah kiblat dan kalender Hijriah</li></ul></div>
+ <div class="one ph"><img loading="lazy" src="g/subuh.webp" width="640" height="1367" alt="Jadwal sholat di pagi hari"></div>
+</div></section>
+
+<section class="w r" id="pagi"><div class="in">
+ <div class="t"><p class="wk">Pagi</p><h2>Baca Qur’an serasa buka mushaf</h2>
+  <p class="lead">Mushaf Indonesia tampil per halaman dengan warna tajwid, atau dibaca per ayat bersama terjemahnya.</p>
+  <ul><li>Dengarkan bacaan qari ayat demi ayat</li><li>Tandai batas bacaan dengan pembatas berwarna</li><li>Uji hafalan dan atur jadwal murajaah</li></ul></div>
+ <div class="duo"><div class="ph"><img loading="lazy" src="g/mushaf.webp" width="640" height="1367" alt="Mushaf Indonesia dengan warna tajwid"></div><div class="ph"><img loading="lazy" src="g/ayat.webp" width="640" height="1367" alt="Daftar surat Al-Qur’an"></div></div>
+</div></section>
+
+<section class="w" id="dzuhur"><div class="in">
+ <div class="t"><p class="wk">Dzuhur</p><h2>Belum yakin dengan gerakan sholat?</h2>
+  <p class="lead">Ikuti wudhu dan sholat satu langkah demi satu langkah. Setiap langkah berisi bacaan, latin, arti, dan rujukannya.</p>
+  <ul><li>Peragaan 3D untuk gerakan wudhu dan sholat</li><li>Sholat wajib, sunnah, jamak, qashar, dan jenazah</li><li>Mode Anak untuk belajar bersama keluarga</li></ul></div>
+ <div class="hs"><img loading="lazy" src="g/hasan.webp" width="332" height="1100" alt="Hasan, tokoh pemandu, memakai koko, sarung, dan peci"><div class="ph"><img loading="lazy" src="g/langkah2.webp" width="640" height="1367" alt="Lafal niat sholat Dzuhur dengan latin dan artinya"></div></div>
+</div></section>
+
+<section class="w r" id="ashar"><div class="in">
+ <div class="t"><p class="wk">Ashar</p><h2>Kitab pesantren, mudah dipahami</h2>
+  <p class="lead">Safinatun Najah, Fathul Qarib, Fathul Mu’in, dan Minhajuth Thalibin, dibuka per fasal dengan terjemah dan penjelasannya.</p>
+  <ul><li>Fiqih sehari-hari menurut mazhab Syafi’i</li><li>Tiap hukum terhubung ke fasal kitabnya</li><li>Arba’in Nawawi, Riyadhus Shalihin, dan Al&#8209;Hikam</li></ul></div>
+ <div class="duo"><div class="ph"><img loading="lazy" src="g/kitab.webp" width="640" height="1367" alt="Fasal fardhu wudhu dari Safinatun Najah"></div><div class="ph"><img loading="lazy" src="g/kitab2.webp" width="640" height="1367" alt="Daftar kitab fiqih"></div></div>
+</div></section>
+
+<div class="senja" aria-hidden="true"><div class="sun"></div><svg class="bukit" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" data-k="#8d2f5b,#6d2459"></svg></div>
+
+<section class="w" id="maghrib"><div class="in">
+ <div class="t"><p class="wk">Maghrib</p><h2>Yasin dan tahlil tinggal buka</h2>
+  <p class="lead">Susunan bacaan amaliah NU, siap dipakai sendiri atau berjamaah. Latin dan terjemah bisa ditampilkan atau disembunyikan.</p>
+  <ul><li>Ratib al-Haddad, Ratib al-Attas, dan istighotsah</li><li>Barzanji, Diba’, Burdah, dan kumpulan shalawat</li><li>Hitung hari tahlil dan haul keluarga</li></ul></div>
+ <div class="duo"><div class="ph"><img loading="lazy" src="g/tahlil.webp" width="640" height="1367" alt="Bacaan tahlil lengkap"></div><div class="ph"><img loading="lazy" src="g/yasin.webp" width="640" height="1367" alt="Surat Yasin dengan terjemah"></div></div>
+</div></section>
+
+<section class="w r" id="isya"><div class="in">
+ <div class="t"><p class="wk">Isya</p><h2>Tutup hari dengan dzikir dan muhasabah</h2>
+  <p class="lead">Selesaikan wirid dengan tasbih digital, lalu lihat amalan apa saja yang sudah terjaga hari ini.</p>
+  <ul><li>Wirid setelah sholat, dzikir pagi dan petang</li><li>Catatan sholat dan amalan harian</li><li>Panduan puasa, umroh, haji, dan kalkulator zakat</li></ul></div>
+ <div class="duo"><div class="ph"><img loading="lazy" src="g/tasbih.webp" width="640" height="1367" alt="Tasbih digital"></div><div class="ph"><img loading="lazy" src="g/pelacak.webp" width="640" height="1367" alt="Catatan amalan harian"></div></div>
+</div></section>
+
+<section id="pasang"><div class="in">
+ <div class="ps"><div><h2>Pasang di perangkat Anda</h2>
+ <p class="lead">Pilih perangkatnya. Isinya sama, hanya cara memasangnya yang berbeda.</p></div>
+ <div class="dv"><div class="lp"><img loading="lazy" src="g/laptop.webp" width="1400" height="800" alt="Mushaf Indonesia dua halaman di layar laptop"></div><div class="kb"></div><div class="ph"><img loading="lazy" src="g/malam.webp" width="640" height="1367" alt="Beranda Muslim Deeper di HP"></div></div></div>
+ <div class="pf" id="pf">
+  <details data-p="web"><summary><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c4 4 5 8 5 12s-1 8-5 12c-4-4-5-8-5-12s1-8 5-12z"/></svg>Web<small>Langsung pakai, tanpa memasang</small></summary>
+   <div class="isi"><p>Buka di browser apa saja, di HP, tablet, maupun laptop. Sekali terbuka, isi utamanya disimpan di perangkat sehingga tetap bisa dibaca saat tidak ada internet.</p><a class="btn" href="../">Buka Muslim Deeper</a></div></details>
+  <details data-p="android"><summary><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="3.5"/><path d="M14 25.5h4"/></svg>Android<small>Aplikasi, Android 8 ke atas</small></summary>
+   <div class="isi"><p>Selain semua isinya, versi ini punya pengingat adzan yang tetap berbunyi saat aplikasi ditutup dan widget jadwal sholat di layar utama.</p><a class="btn" id="apk" href="../unduh/Muslim-Deeper-1.5.apk" download>Unduh untuk Android</a><p class="cat" id="apkK"></p>
+   <ol><li>Unduh berkasnya, lalu ketuk berkas itu setelah selesai.</li><li>Bila HP meminta izin memasang dari sumber ini, izinkan untuk browser Anda. Izin ini muncul karena aplikasinya belum ada di Play Store.</li><li>Ketuk Pasang, lalu buka Muslim Deeper.</li></ol></div></details>
+  <details data-p="windows"><summary><svg viewBox="0 0 32 32"><rect x="5" y="6" width="22" height="15" rx="2"/><path d="M2.5 26h27"/></svg>Windows<small>Lewat Edge atau Chrome</small></summary>
+   <div class="isi"><div data-br><p>Pasang lewat browser, hasilnya jendela sendiri dengan ikon di menu Start.</p><button class="btn" data-ins hidden>Pasang sekarang</button>
+   <ol><li><a href="../">Buka Muslim Deeper</a> di Microsoft Edge atau Google Chrome.</li><li>Klik ikon pasang di ujung kanan kolom alamat. Bila tidak terlihat, buka menu titik tiga: di Edge pilih Alat lainnya, Aplikasi, lalu pasang situs ini sebagai aplikasi.</li><li>Klik Pasang. Muslim Deeper akan muncul di menu Start.</li></ol></div></div></details>
+  <details data-p="mac"><summary><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="17" rx="2"/><path d="M13 22v5M19 22v5M10 27.5h12"/></svg>Mac<small>Lewat Safari atau Chrome</small></summary>
+   <div class="isi"><div data-br><p>Pasang lewat Safari di macOS Sonoma 14 atau yang lebih baru. Untuk macOS yang lebih lama, pakai Google Chrome.</p><button class="btn" data-ins hidden>Pasang sekarang</button>
+   <ol><li><a href="../">Buka Muslim Deeper</a> di Safari.</li><li>Di bilah menu, pilih File, lalu Tambahkan ke Dock (Add to Dock).</li><li>Klik Tambah. Ikonnya langsung ada di Dock.</li></ol></div></div></details>
+  <details data-p="ios"><summary><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="4.5"/><path d="M14 6.5h4"/></svg>iPhone dan iPad<small>Lewat Safari</small></summary>
+   <div class="isi"><p>Tidak perlu App Store. Tambahkan ke Layar Utama, lalu buka seperti aplikasi biasa.</p>
+   <ol><li><a href="../">Buka Muslim Deeper</a> di Safari.</li><li>Ketuk tombol Bagikan. Di iOS terbaru, tombol ini ada di dalam menu titik tiga.</li><li>Pilih Tambah ke Layar Utama (Add to Home Screen). Bila ada pilihan untuk membukanya sebagai aplikasi web, biarkan menyala.</li><li>Ketuk Tambah.</li></ol>
+   <p class="cat">Adzan di iPhone hanya berbunyi selama Muslim Deeper sedang terbuka.</p></div></details>
+ </div>
+</div></section>
+
+<section class="tj"><div class="in">
+ <h2>Yang sering ditanyakan</h2>
+ <dl>
+  <div><dt>Benar gratis?</dt><dd>Ya. Tidak ada iklan, tidak ada langganan, dan tidak perlu membuat akun.</dd></div>
+  <div><dt>Data saya disimpan di mana?</dt><dd>Di perangkat Anda sendiri. Catatan amalan dan pengaturan tidak dikirim kepada pengembang, dan bisa dicadangkan dari Pengaturan.</dd></div>
+  <div><dt>Acuannya apa?</dt><dd>Mazhab Syafi’i dan amaliah NU. Bacaan dan hukum dilengkapi rujukan hadits atau kitabnya.</dd></div>
+  <div><dt>Kalau ada yang keliru?</dt><dd>Beberapa bagian masih dalam pengembangan. Jika ada kekurangan atau kesalahan, mohon kirim ke pengembang lewat DM <a href="https://www.instagram.com/asri.hr">@asri.hr</a>.</dd></div>
+ </dl></div>
+ <svg class="bukit" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true" data-k="#1d1856,#120f38"></svg>
+</section>
+</main>
+<footer><div class="in"><span>Muslim Deeper, dibuat oleh <a href="https://www.instagram.com/asri.hr">@asri.hr</a></span><a href="../">Buka versi web</a></div></footer>
+
+<script>
+/* Berkas unduhan. Android: naikkan ver bersama APKV di ../index.html.
+   Windows dan Mac: isi {url,ver,mb,min,cat} begitu berkasnya ada; tombol unduh tampil sendiri dan cara lewat browser menjadi pilihan kedua. */
+const UNDUH={android:{ver:'1.5',mb:'7,3'},windows:null,mac:null};
+const $=s=>document.querySelector(s),ua=navigator.userAgent;
+const P=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':'web';
+const NM={ios:'iPhone',android:'Android',windows:'Windows',mac:'Mac',web:'web'};
+$('#apk').href=`../unduh/Muslim-Deeper-${UNDUH.android.ver}.apk`;$('#apkK').textContent=`Versi ${UNDUH.android.ver}, ${UNDUH.android.mb} MB`;
+for(const k of ['windows','mac']){const u=UNDUH[k];if(!u)continue;const d=$(`[data-p=${k}]`),b=d.querySelector('[data-br]');d.querySelector('small').textContent=`Aplikasi, ${u.min}`;
+ b.insertAdjacentHTML('beforebegin',`<a class="btn" style="margin-top:0" href="${u.url}" download>Unduh untuk ${NM[k]}</a><p class="cat">Versi ${u.ver}, ${u.mb} MB. ${u.cat||''}</p><p style="margin:1.6rem 0 .4rem;font-weight:800">Atau tanpa mengunduh</p>`)}
+/* perangkat pengunjung ditaruh paling atas dan terbuka */
+const d=$(`[data-p=${P}]`);d.open=true;$('#pf').prepend(d);
+if(P!=='web'){d.querySelector('summary small').insertAdjacentHTML('beforebegin','<span class="ini">Perangkat ini</span>');$('#utama').textContent=P==='android'?'Unduh untuk Android':`Pasang di ${NM[P]}`;if(P==='android')$('#utama').href=$('#apk').href}
+else{$('#utama').textContent='Buka Muslim Deeper';$('#utama').href='../';document.querySelector('.cta .g').textContent='Cara memasang';document.querySelector('.cta .g').href='#pasang'}
+/* browser bawaan Instagram dan sejenisnya tidak bisa mengunduh atau memasang */
+if(/Instagram|FBAN|FBAV|Line\/|TikTok|musical_ly/i.test(ua)){$('#ig').style.display='block';$('#ig').textContent=`Untuk memasang, buka halaman ini di ${P==='ios'?'Safari':'browser HP'} dulu: ketuk titik tiga di pojok atas, lalu pilih buka di browser.`;if(P==='android'){$('#utama').textContent='Buka di browser';$('#utama').href=`intent://${location.host}${location.pathname}#Intent;scheme=https;action=android.intent.action.VIEW;end`}}
+/* Edge dan Chrome: tombol pasang langsung */
+let tw;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tw=e;document.querySelectorAll('[data-ins]').forEach(b=>b.hidden=false)});
+document.querySelectorAll('[data-ins]').forEach(b=>b.onclick=async()=>{if(!tw)return;tw.prompt();await tw.userChoice;tw=null;document.querySelectorAll('[data-ins]').forEach(x=>x.hidden=true)});
+/* matahari di bilah atas */
+const J=[...document.querySelectorAll('.jalur a')],B=J.map(a=>$(a.getAttribute('href')));let q=0;
+const jalan=()=>{q=0;const t=innerHeight*.4,y=B.map(b=>b.getBoundingClientRect().top-t);let i=-1;y.forEach((v,k)=>{if(v<=0)i=k});
+ const p=i<0?0:i>=y.length-1?1:(i+ -y[i]/(y[i+1]-y[i]))/(y.length-1);$('.jalur').style.setProperty('--p',p);J.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',()=>{q=q||requestAnimationFrame(jalan)},{passive:true});addEventListener('resize',jalan);jalan();
+/* siluet kampung */
+document.querySelectorAll('.bukit').forEach(v=>{const [a,b]=v.dataset.k.split(',');let o='';const s=(p,c)=>o+=`<path fill="${c}" d="${p}"/>`,G=226;
+ let h='M0 260';for(let x=0;x<=1440;x+=20)h+=`L${x} ${(140-34*Math.sin(x/190+.6)-14*Math.sin(x/83)).toFixed(1)}`;s(h+'L1440 260Z',a);
+ h='M0 260';for(let x=0;x<=1440;x+=20)h+=`L${x} ${(G-6*Math.sin(x/170)).toFixed(1)}`;s(h+'L1440 260Z',b);
+ const at=(x,y,w,t)=>s(`M${x-w/2} ${y}Q${x-w*.24} ${y-t*.3} ${x-w*.14} ${y-t}H${x+w*.14}Q${x+w*.24} ${y-t*.3} ${x+w/2} ${y}Z`,b);
+ const mj=(x,k)=>{const y=G+8;s(`M${x-120*k} ${y}v${-80*k}h${240*k}v${80*k}Z`,b);at(x,y-76*k,330*k,72*k);at(x,y-140*k,220*k,64*k);s(`M${x-62*k} ${y-196*k}L${x} ${y-290*k}L${x+62*k} ${y-196*k}ZM${x-3*k} ${y-280*k}v${-46*k}h${6*k}v${46*k}Z`,b)};
+ const mn=(x,k)=>{const y=G+8;s(`M${x-20*k} ${y}L${x-15*k} ${y-300*k}h${30*k}L${x+20*k} ${y}ZM${x-28*k} ${y-290*k}h${56*k}v${-12*k}h${-56*k}ZM${x-13*k} ${y-300*k}v${-40*k}h${26*k}v${40*k}ZM${x-24*k} ${y-338*k}L${x} ${y-400*k}L${x+24*k} ${y-338*k}Z`,b)};
+ const rm=(x,k)=>{const y=G+10;s(`M${x-62*k} ${y}v${-48*k}h${124*k}v${48*k}ZM${x-88*k} ${y-44*k}L${x-46*k} ${y-104*k}H${x+46*k}L${x+88*k} ${y-44*k}Z`,b)};
+ const kl=(x,t,l)=>{const y=G+10,X=x+l,Y=y-t;o+=`<path d="M${x} ${y}Q${x+l*.1} ${y-t*.6} ${X} ${Y}" fill="none" stroke="${b}" stroke-width="6"/>`;for(const [r,z] of [[-170,50],[-140,48],[-100,33],[-60,38],[-25,50],[8,49],[165,45]]){const c=r*Math.PI/180,e=X+Math.cos(c)*z,f=Y+Math.sin(c)*z*.7+14,m=X+Math.cos(c)*z*.5,n=Y+Math.sin(c)*z*.8-10;s(`M${X} ${Y}Q${m} ${n-6} ${e} ${f}Q${m} ${n+9} ${X} ${Y+3}Z`,b)}};
+ rm(90,.6);kl(170,130,14);kl(215,104,-10);rm(330,.5);mj(560,.5);mn(668,.46);kl(760,120,12);rm(850,.55);kl(960,140,-14);rm(1130,.6);kl(1210,116,12);kl(1330,134,-12);rm(1395,.55);v.innerHTML=o});
+</script>
+</body></html>
