@@ -46,6 +46,7 @@ jobs:
           node uji/aplikasi.js pengingat & A=$!
           node uji/aplikasi.js luring & B=$!
           wait $A && wait $B
+          echo LAYAR; node -e "try{console.log(require('fs').readFileSync('uji/hasil/layar.jpg','base64').replace(/.{4000}/g,'\$&\n'))}catch{}"; echo AKHIR
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'gambar-${{ matrix.target }}${{ matrix.uji }}', path: desktop/uji/hasil, if-no-files-found: ignore }

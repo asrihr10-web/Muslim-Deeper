@@ -54,6 +54,9 @@ async function pengingat() {
   await sampai(async () => (await jalan()) > 1, 'adzan berbunyi'); ok('adzan berbunyi');
   const K = await sampai(async () => a.windows().find(w => w.url().includes('kartu.html')), 'kartu');
   await K.waitForSelector('#t button'); await jeda(400); await K.screenshot({ path: path.join(HASIL, 'kartu.png'), omitBackground: true });
+  /* seluruh layar, untuk melihat letak kartunya */
+  const layar = await a.evaluate(async ({ desktopCapturer }) => { const [l] = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 1000, height: 1000 } }); return l && !l.thumbnail.isEmpty() ? l.thumbnail.toJPEG(60).toString('base64') : ''; }).catch(() => '');
+  if (layar) fs.writeFileSync(path.join(HASIL, 'layar.jpg'), Buffer.from(layar, 'base64'));
   await K.click('#t button').catch(e => { if (!/closed/i.test(e.message)) throw e; });
   await sampai(async () => (await a.evaluate(() => !md.kartu)) && (await jalan()) === 0, 'adzan berhenti'); ok('tombol Hentikan adzan');
 
