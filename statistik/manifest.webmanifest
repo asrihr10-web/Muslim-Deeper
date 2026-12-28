@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Statistik Muslim Deeper",
+  "short_name": "Statistik",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0a26",
+  "theme_color": "#0b0a26",
+  "icons": [
+    {"src": "ikon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "ikon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "ikon-penuh-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

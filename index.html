@@ -5965,7 +5965,7 @@ const KOMPV={Windows:'1.0.0',Mac:''},KOMPF={Windows:'Muslim-Deeper-Windows.exe',
 if(KOMPV[kompOS]&&(KOMP?kompBaru():!APP))$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi ${kompOS}</div><div class="set" id="pcSet"><div class="cdb">${KOMP?`<p>Versi ${KOMPV[KOMP]} sudah tersedia. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:'<p>Adzan dan pengingat shalat tetap muncul walau jendelanya ditutup, dan jadwal hari ini ada di ikon dekat jam. Isinya sama dengan yang Anda buka sekarang.</p>'}<a class="fb" href="${kompU(kompOS)}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi ${kompOS}</a>${KOMP?'':`<p>${kompOS==='Mac'?'Untuk macOS 13 ke atas. Bila Mac menolak membukanya, buka System Settings > Privacy & Security, lalu klik Open Anyway.':'Untuk Windows 10 ke atas. Bila muncul layar biru "Windows protected your PC", klik More info, lalu Run anyway.'} Data di aplikasi terpisah dari browser: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=232;
+const VISI=233;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi ${KOMP||'Android'} ${a}`:''}`)}
 
@@ -7062,6 +7062,10 @@ if(location.hostname==='asrihr10-web.github.io'&&!navigator.webdriver&&!/bot|cra
  setTimeout(kirim,4000);
  document.addEventListener('visibilitychange',()=>setTimeout(kirim,1500));addEventListener('focus',()=>setTimeout(kirim,1500));addEventListener('online',()=>setTimeout(kirim,3000));
 }
+/* tombol ke statistik/ di Beranda: hanya di perangkat yang pernah membuka dashboard dengan kode yang benar (mdstat disimpan halaman itu) */
+{const tb=()=>{let k=null;try{k=localStorage.getItem('mdstat')}catch(e){}const a=$('stB');if(!k){if(a)a.remove();return}if(a)return;
+ $('today').insertAdjacentHTML('afterend',`<a class="tc" id="stB" href="statistik/" style="margin:8px 0 22px;text-decoration:none;color:inherit"><span class="ic"><svg class="ik" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="26" width="8" height="14" rx="2" fill="#ffe7a8" stroke="#d4a017"/><rect x="20" y="18" width="8" height="22" rx="2" fill="#ffd166"/><rect x="32" y="8" width="8" height="32" rx="2" fill="#d4a017"/></svg></span><span><b>Statistik pengguna</b><small>Hanya tampil di perangkat Anda</small></span><i>›</i></a>`)};
+tb();addEventListener('pageshow',tb);document.addEventListener('visibilitychange',tb)}
 /* --- akhir hitungan pengguna --- */
 }
 </script>

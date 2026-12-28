@@ -6,8 +6,14 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Pengguna Muslim Deeper</title>
-<link rel="icon" href="../icons/favicon-32.png">
-<link rel="apple-touch-icon" href="../icons/apple-touch-icon-v2.png">
+<meta name="theme-color" content="#0b0a26">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-penuh-512.png">
+<script>
+/* di iPhone pintasan layar utama punya simpanan sendiri, jadi manifest (yang membuang kode dari alamat) tidak dipasang di sana */
+if(!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1))document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest">');
+let tw=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();tw=e});
+</script>
 <style>
 @font-face{font-family:PJS;src:url(../fonts/pjs-latin.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:light;--bg:#f4f2fb;--card:#fff;--ink:#14173a;--soft:#5c5f7d;--line:#e2dff0;--bar:#6a4ce2;--track:#e9e4fb}
@@ -17,7 +23,7 @@ body{font:500 16px/1.5 PJS,system-ui,sans-serif;background:var(--bg);color:var(-
 main{max-width:860px;margin:auto;display:grid;gap:16px}
 main>*{min-width:0}
 header{display:flex;align-items:center;gap:12px}
-header img{width:44px;height:44px;border-radius:12px}
+header a{flex:none;border-radius:12px}header img{display:block;width:44px;height:44px;border-radius:12px}
 h1{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.02em}
 h2{font-size:17px;font-weight:700;line-height:1.3}
 small,.k{color:var(--soft);font-size:14px}
@@ -51,9 +57,10 @@ form{display:flex;gap:8px;margin-top:12px}form input{flex:1;min-width:0}
 </head>
 <body>
 <main>
-<header><img src="../icons/icon-192-v2.png" alt=""><div><h1>Pengguna Muslim Deeper</h1><small id="w" role="status">Memuat…</small></div><button id="seg" type="button">Segarkan</button></header>
+<header><a href="../" aria-label="Buka aplikasi Muslim Deeper"><img src="../icons/icon-192-v2.png" alt=""></a><div><h1>Pengguna Muslim Deeper</h1><small id="w" role="status">Memuat…</small></div><button id="seg" type="button">Segarkan</button></header>
 <section class="c" id="p" hidden><h2 id="pj"></h2><p class="k" id="pk"></p><form id="f"><input id="kd" aria-label="Kode dashboard" placeholder="Kode dashboard" autocomplete="off"><button>Buka</button></form></section>
 <div id="isi" hidden style="display:grid;gap:16px"></div>
+<section class="c" id="sp" hidden><h2>Simpan ke layar depan HP</h2><p class="k" id="spk" role="status" style="margin:4px 0 12px">Dashboard terbuka sekali ketuk dari ikonnya sendiri, layar penuh seperti aplikasi.</p><button type="button" id="spb">Simpan ke layar depan</button></section>
 </main>
 <script>
 const API='https://wxqvfwzuplpwnlllnxrb.supabase.co/rest/v1/rpc/statistik',KUNCI='sb_publishable_e5sh6wPzXxSoiNhISw6FqQ_kIYN22vu';
@@ -61,19 +68,20 @@ const $=i=>document.getElementById(i),nf=n=>n.toLocaleString('id-ID');
 const APLI=[['Webapp',k=>/^(web|pwa)-/.test(k),[['di HP Android',k=>/-android$/.test(k)],['di iPhone (Safari)',k=>k==='web-ios'],['di laptop atau PC',k=>/-komputer$/.test(k)]]],['Android',k=>k==='android'],['iOS',k=>k==='ios'],['Mac',k=>k==='mac'],['Windows',k=>k==='windows']];
 const TAUT=[['klik','Klik dari Instagram'],['orang','perangkat berbeda',1],['web','lalu membuka versi web',1],['android','lalu mengunduh Android',1],['windows','lalu mengunduh Windows',1],['mac','lalu mengunduh Mac',1]];
 let D=null,R=30;
+const dariIkon=matchMedia('(display-mode:standalone)').matches&&!location.hash&&!document.referrer; /* dibuka dari ikonnya sendiri */
 const kode=()=>decodeURIComponent(location.hash.slice(1))||localStorage.getItem('mdstat')||'';
 const geser=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
 const tgl=(d,o)=>new Intl.DateTimeFormat('id-ID',{timeZone:'UTC',...o}).format(new Date(d));
 const jml=(j,m,f=()=>true)=>D.aktif.reduce((a,[x,y,k,n])=>x===j&&y===m&&f(k)?a+n:a,0);
 const kl=(k,a,i)=>{const x=(D.tautan||[]).find(x=>x[0]===k&&x[1]===a);return x?+x[i]:0};
 const tot=(f=()=>true)=>Object.entries(D.total).reduce((a,[k,n])=>f(k)?a+ +n:a,0);
-function minta(j,k){$('p').hidden=false;$('isi').hidden=true;$('w').textContent='';$('pj').textContent=j;$('pk').textContent=k}
+function minta(j,k){$('sp').hidden=true;$('p').hidden=false;$('isi').hidden=true;$('w').textContent='';$('pj').textContent=j;$('pk').textContent=k}
 async function muat(){
  const k=kode();if(!k)return minta('Halaman ini khusus pengembang','Buka lewat tautan lengkapnya, atau masukkan kodenya di sini.');
  $('w').textContent='Memuat…';
  try{const r=await fetch(API,{method:'POST',headers:{apikey:KUNCI,'content-type':'application/json'},body:JSON.stringify({kode:k})});
   if(!r.ok){const e=await r.json().catch(()=>({}));if(e.message==='kode salah'){localStorage.removeItem('mdstat');return minta('Kodenya tidak cocok','Periksa lagi kodenya, atau buka dari tautan yang lengkap.')}throw 0}
-  D=await r.json();localStorage.setItem('mdstat',k);$('p').hidden=true;gambar();
+  D=await r.json();localStorage.setItem('mdstat',k);$('p').hidden=true;gambar();$('sp').hidden=dariIkon;
   $('w').textContent='Diperbarui pukul '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
  }catch(e){$('w').textContent=D?'Gagal menyegarkan. Angka di bawah masih yang tadi.':'Data belum bisa diambil. Periksa internet, lalu ketuk Segarkan.'}}
 function gambar(){
@@ -94,6 +102,13 @@ function grafik(){
  g.onpointermove=g.onpointerdown=g.onfocusin=buka;g.onpointerleave=g.onfocusout=()=>tip.hidden=true;
  $('tb').innerHTML=ds.map((d,i)=>[d,v[i]]).filter(([d])=>D.sejak&&d>=D.sejak).reverse().map(([d,n])=>`<tr><td>${tgl(d,{dateStyle:'medium'})}</td><td>${nf(n)}</td><td>${nf(jml('t',d))}</td></tr>`).join('')||'<tr><td colspan="3">Belum ada hitungan.</td></tr>'}
 $('seg').onclick=muat;
+/* Halaman ini bisa terbuka di dalam aplikasi Muslim Deeper yang terpasang (tanpa menu browser). Dari sana dipindah ke browsernya dulu, baru bisa disimpan. */
+const ua=navigator.userAgent,layarPenuh=matchMedia('(display-mode:standalone)').matches,sam=/SamsungBrowser/.test(ua);
+$('spb').onclick=async()=>{
+ if(tw){tw.prompt();const h=await tw.userChoice;tw=null;if(h.outcome==='accepted')$('spk').textContent='Sudah disimpan. Cari ikon Statistik di layar depan atau daftar aplikasi HP.';return}
+ if(layarPenuh&&/Android/.test(ua)){$('spk').textContent='Membuka browser. Di sana, gulir ke bagian ini lagi lalu ketuk tombol yang sama.';location.href=`intent://${location.host}${location.pathname}#${encodeURIComponent(kode())}#Intent;scheme=https;package=${sam?'com.sec.android.app.sbrowser':'com.android.chrome'};end`;return}
+ $('spk').textContent=/iPhone|iPad/.test(ua)?'Ketuk tombol Bagikan, lalu pilih Tambah ke Layar Utama.':sam?'Ketuk menu garis tiga di kanan bawah, pilih Tambahkan halaman ke, lalu Layar depan.':'Ketuk titik tiga di kanan atas, lalu pilih Tambahkan ke layar utama atau Instal aplikasi.'};
+addEventListener('appinstalled',()=>{$('sp').hidden=true});
 $('f').onsubmit=e=>{e.preventDefault();const k=$('kd').value.trim().split('#').pop();if(k){history.replaceState(null,'','#'+encodeURIComponent(k));muat()}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;R=+b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.setAttribute('aria-pressed',x===b));grafik()});
 addEventListener('resize',()=>{if(D&&$('g'))grafik()});addEventListener('hashchange',muat);
