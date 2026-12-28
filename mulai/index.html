@@ -54,6 +54,7 @@ h2{font-size:clamp(2.1rem,4.8vw,3.6rem)}
 /* pembuka */
 .hero{position:relative;color:#fff;background:linear-gradient(#0d0f36,#2b2464 42%,#8a4a8c 72%,#f79f86 92%);padding:124px 0 0;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:start;position:relative;z-index:3}
+.jp{min-height:1.6em;margin-top:.6rem;font-weight:600}.jp b{color:var(--gold);font-weight:800;font-size:1.25em;font-variant-numeric:tabular-nums}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:2rem}
 .kec{margin-top:1rem;font-size:1rem;color:#e4e1fa}
 .hero .in>div:first-child{padding-bottom:270px}
@@ -157,6 +158,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-betwe
    <p class="lead">Jadwal sholat, Al-Qur’an dan suara qari, kitab, tahlil, dzikir, sampai kalkulator zakat dan waris dalam satu aplikasi. Gratis, tanpa iklan, tanpa daftar akun.</p>
    <div class="cta"><a class="btn" id="utama" href="#pasang">Pasang di perangkat ini</a><a class="btn g" href="../">Buka versi web</a></div>
    <p class="kec">Untuk Android, iPhone, Windows, Mac, dan browser.</p>
+   <p class="jp" id="jp"></p>
   </div>
   <div class="ph"><img src="g/cover.webp" width="640" height="1367" alt="Beranda Muslim Deeper: jam, hitung mundur, dan jadwal lima waktu"></div>
  </div>
@@ -300,6 +302,8 @@ const J=[...document.querySelectorAll('.jalur a')],B=J.map(a=>$(a.getAttribute('
 const jalan=()=>{q=0;const t=innerHeight*.4,y=B.map(b=>b.getBoundingClientRect().top-t);let i=-1;y.forEach((v,k)=>{if(v<=0)i=k});
  const p=i<0?0:i>=y.length-1?1:(i+ -y[i]/(y[i+1]-y[i]))/(y.length-1);$('.jalur').style.setProperty('--p',p);J.forEach((a,k)=>k===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
 addEventListener('scroll',()=>{q=q||requestAnimationFrame(jalan)},{passive:true});addEventListener('resize',jalan);jalan();
+/* jumlah pengguna sejak 28 Desember 2026; bila gagal diambil, barisnya dibiarkan kosong */
+fetch('https://wxqvfwzuplpwnlllnxrb.supabase.co/rest/v1/rpc/jumlah_pengguna',{method:'POST',headers:{apikey:'sb_publishable_e5sh6wPzXxSoiNhISw6FqQ_kIYN22vu','content-type':'application/json'},body:'{}',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():0).then(n=>{if(n>0)$('#jp').innerHTML=`Telah digunakan oleh <b>${Number(n).toLocaleString('id-ID')}</b> pengguna`}).catch(()=>{});
 /* hitungan kunjungan dan tombol untuk ../statistik/: hanya jumlah, tanpa tanda pengenal.
    asal 'ig' = dibuka dari Instagram. ?dari=ig dipakai saat pindah dari peramban Instagram ke browser HP, supaya tidak terhitung dua kali. */
 if(location.hostname==='asrihr10-web.github.io'&&!navigator.webdriver&&!/bot|crawl|spider|lighthouse|facebookexternalhit/i.test(ua)){
