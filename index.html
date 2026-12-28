@@ -5965,12 +5965,12 @@ const KOMPV={Windows:'1.0.0',Mac:''},KOMPF={Windows:'Muslim-Deeper-Windows.exe',
 if(KOMPV[kompOS]&&(KOMP?kompBaru():!APP))$('cdSet').previousElementSibling.insertAdjacentHTML('beforebegin',`<div class="sgl">Aplikasi ${kompOS}</div><div class="set" id="pcSet"><div class="cdb">${KOMP?`<p>Versi ${KOMPV[KOMP]} sudah tersedia. Pasang di atas versi yang sekarang, data Anda tidak hilang.</p>`:'<p>Adzan dan pengingat shalat tetap muncul walau jendelanya ditutup, dan jadwal hari ini ada di ikon dekat jam. Isinya sama dengan yang Anda buka sekarang.</p>'}<a class="fb" href="${kompU(kompOS)}" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Unduh aplikasi ${kompOS}</a>${KOMP?'':`<p>${kompOS==='Mac'?'Untuk macOS 13 ke atas. Bila Mac menolak membukanya, buka System Settings > Privacy & Security, lalu klik Open Anyway.':'Untuk Windows 10 ke atas. Bila muncul layar biru "Windows protected your PC", klik More info, lalu Run anyway.'} Data di aplikasi terpisah dari browser: simpan cadangan di sini, lalu pulihkan di aplikasi.</p>`}</div></div>`);
 
 /* versi di bawah "created by": VISI naik bersama V di sw.js; di aplikasi Android ditambah versi APK yang terpasang */
-const VISI=231;
+const VISI=232;
 {let a='';try{a=APP?JSON.parse(APP.izin()).versi||'':''}catch(e){}
 document.querySelectorAll('.crv').forEach(e=>e.textContent=`Versi ${VISI}${a?` · Aplikasi ${KOMP||'Android'} ${a}`:''}`)}
 
 /* ===== Syarat & Ketentuan: dibuka dengan openGuide('syarat'). Bila cara menyimpan data, izin, atau layanan luar berubah, perbarui juga isinya dan SKT ===== */
-const SKT='26 Desember 2026',skB=(j,...a)=>`<div class="intro skb"><h3>${j}</h3>${a.map(x=>`<p>${x}</p>`).join('')}</div>`,
+const SKT='28 Desember 2026',skB=(j,...a)=>`<div class="intro skb"><h3>${j}</h3>${a.map(x=>`<p>${x}</p>`).join('')}</div>`,
 skIG=()=>`<a class="igf" href="https://www.instagram.com/asri.hr" target="_blank" rel="noopener">${document.querySelector('.igf svg').outerHTML}<span>Hubungi pengembang <b>@asri.hr</b><small>lewat pesan Instagram</small></span></a>`,
 skParts=()=>[{l:'Ketentuan',html:
  skB('Masih dalam pengembangan','Muslim Deeper terus dikembangkan. Mungkin masih ada bug, salah ketik, atau isi yang keliru, dan tampilan serta fiturnya dapat berubah.','Dengan memakai aplikasi ini, Anda memahami dan menerima ketentuan di halaman ini.')+
@@ -5984,9 +5984,10 @@ skParts=()=>[{l:'Ketentuan',html:
  skB('Tanggung jawab','Aplikasi ini disediakan apa adanya, tanpa jaminan selalu benar atau selalu berfungsi. Pengembang berusaha memperbaiki kesalahan yang dilaporkan, tetapi tidak menanggung kerugian akibat pemakaiannya, sejauh dibolehkan hukum yang berlaku.')+
  skB('Perubahan ketentuan','Ketentuan ini dapat diperbarui mengikuti perkembangan aplikasi. Tanggal terbarunya tertulis di bawah ini.')+`<p class="note">Diperbarui ${SKT}.</p>`},
  {l:'Data & izin',html:
- skB('Data Anda tetap di perangkat','Aplikasi ini tidak memakai akun dan tidak memasang iklan atau pelacak. Pengaturan, Pelacak ibadah, hafalan dan pembatas Al-Qur’an, paket doa, utang puasa, catatan haid, nama dan tanggal wafat di Acara Keluarga, serta isian zakat dan waris disimpan di perangkat Anda dan tidak dikirim kepada pengembang.','Data itu hilang bila data peramban atau aplikasi dihapus. Simpan cadangannya lewat Pengaturan › Cadangan data. Berkas cadangan memuat catatan pribadi Anda, jadi kirimkan hanya kepada orang yang Anda percaya.','Di aplikasi Android, data dapat ikut tersimpan di akun Google Anda bila pencadangan HP aktif.')+
+ skB('Data Anda tetap di perangkat','Aplikasi ini tidak memakai akun dan tidak memasang iklan. Pengaturan, Pelacak ibadah, hafalan dan pembatas Al-Qur’an, paket doa, utang puasa, catatan haid, nama dan tanggal wafat di Acara Keluarga, serta isian zakat dan waris disimpan di perangkat Anda dan tidak dikirim kepada pengembang.','Data itu hilang bila data peramban atau aplikasi dihapus. Simpan cadangannya lewat Pengaturan › Cadangan data. Berkas cadangan memuat catatan pribadi Anda, jadi kirimkan hanya kepada orang yang Anda percaya.','Di aplikasi Android, data dapat ikut tersimpan di akun Google Anda bila pencadangan HP aktif.')+
+ skB('Hitungan jumlah pengguna','Agar pengembang tahu berapa banyak yang memakai aplikasi ini, saat pertama dibuka setiap hari aplikasi mengirim satu hitungan: jenis aplikasinya (web, Android, iPhone, Windows, atau Mac), dan apakah ini pertama kali dibuka di perangkat itu, pekan itu, atau bulan itu.','Yang disimpan hanya jumlahnya. Nama, lokasi, nomor perangkat, dan apa yang Anda baca atau catat tidak ikut dikirim.')+
  `<div class="intro skb"><h3>Izin yang diminta</h3><ul><li><b>Lokasi</b> untuk jadwal shalat dan arah kiblat, saat Anda memakai GPS. Anda juga bisa memilih kota sendiri.</li><li><b>Pemberitahuan dan alarm</b> untuk pengingat shalat.</li></ul><p>Semua izin boleh ditolak. Fitur lain tetap bisa dipakai.</p></div>`+
- `<div class="intro skb"><h3>Layanan luar yang dihubungi</h3><p>Seperti situs pada umumnya, layanan ini dapat melihat alamat internet (IP) perangkat Anda:</p><ul><li><b>GitHub</b>, tempat aplikasi ini disimpan</li><li><b>BigDataCloud</b>, menerima koordinat Anda saat GPS dipakai, untuk mencari nama kota</li><li><b>Open-Meteo</b>, menerima nama kota yang Anda ketik saat memakai pencarian kota online</li><li><b>Tarteel</b>, untuk mengunduh huruf mushaf</li><li><b>Islamic Network</b>, untuk memutar murottal</li></ul></div>`+
+ `<div class="intro skb"><h3>Layanan luar yang dihubungi</h3><p>Seperti situs pada umumnya, layanan ini dapat melihat alamat internet (IP) perangkat Anda:</p><ul><li><b>GitHub</b>, tempat aplikasi ini disimpan</li><li><b>Supabase</b>, menerima hitungan jumlah pengguna</li><li><b>BigDataCloud</b>, menerima koordinat Anda saat GPS dipakai, untuk mencari nama kota</li><li><b>Open-Meteo</b>, menerima nama kota yang Anda ketik saat memakai pencarian kota online</li><li><b>Tarteel</b>, untuk mengunduh huruf mushaf</li><li><b>Islamic Network</b>, untuk memutar murottal</li></ul></div>`+
  `<p class="note">Diperbarui ${SKT}.</p>`}];
 {const og=openGuide;openGuide=function(k,part){if(k!=='syarat')return og(k,part);$('sheet').classList.remove('dkmode','dtmode');openKey=k;SH={nm:'Syarat & Ketentuan',wk:'subuh',build:skParts};PARTS=SH.build();curPart=Math.max(0,PARTS.findIndex(p=>p.l===part));
  $('shT').textContent='Syarat & Ketentuan';$('shS').textContent='Muslim Deeper';renderPart();$('sheet').classList.add('on');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('shB').scrollTop=0}}
@@ -6882,7 +6883,7 @@ const mbSyarat=()=>`<h2 id="mbJ" tabindex="-1">Syarat & Ketentuan</h2><p class="
  ['kitab','Penjelasan belum diperiksa ustadz','Terjemah serta penjelasan kitab dan tafsir dipakai untuk belajar, bukan sebagai fatwa. Untuk keputusan hukum, tanyakan kepada ustadz atau kiai.'],
  ['mushaf','Al-Qur’an','Belum melalui tashih resmi. Bila ada yang tampak berbeda, ikuti mushaf cetak yang bertanda tashih.'],
  ['masjid','Waktu shalat hasil hitungan','Dahulukan jadwal resmi dan adzan masjid setempat.'],
- ['perisai','Data tetap di HP Anda','Tidak ada akun, iklan, atau pelacak. Simpan cadangan sebelum ganti HP.']].map(([i,j,k])=>`<li><span class="ic">${ikon(i)}</span><span><b>${j}</b>${k}</span></li>`).join('')}</ul><button class="fb ghost" type="button" data-mb="syarat">Baca Syarat & Ketentuan lengkap</button>`;
+ ['perisai','Data tetap di HP Anda','Tidak ada akun atau iklan. Hanya jumlah pengguna yang dihitung, tanpa identitas. Simpan cadangan sebelum ganti HP.']].map(([i,j,k])=>`<li><span class="ic">${ikon(i)}</span><span><b>${j}</b>${k}</span></li>`).join('')}</ul><button class="fb ghost" type="button" data-mb="syarat">Baca Syarat & Ketentuan lengkap</button>`;
 function mbUnduh(){const b=$('mbB'),f=$('mbF');if(!b.querySelector('#mbU'))b.innerHTML='<h2 id="mbJ" tabindex="-1">Unduh semua isi</h2><p class="mbs">Supaya aplikasi tetap bisa dipakai saat tidak ada internet.</p><div class="cdb mbu" id="mbU"></div>';
  const u=$('mbU'),fc=document.activeElement&&document.activeElement.matches('#mbU [data-ulm]');u.innerHTML=ulIsi(true);if(fc){const x=u.querySelector('[data-ulm]');if(x)x.focus({preventScroll:true})}
  const h=!ulBisa||ulA==='lengkap'?mbB2('selesai','Mulai memakai aplikasi'):ulA==='jalan'?mbB2('selesai','Lanjutkan di latar belakang'):ulA?mbB2('selesai','Mulai memakai aplikasi',1):mbB2('unduh','Unduh sekarang')+mbB2('latar','Unduh di latar belakang',1)+'<button type="button" class="mbn" data-mb="selesai">Nanti saja</button>';
@@ -7040,6 +7041,28 @@ document.addEventListener('keydown',e=>{const t=e.target,k=e.key;
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!navigator.maxTouchPoints)H.classList.add('tkm');
 }
 /* --- akhir pemakaian laptop --- */
+
+/* ===== Hitungan pengguna: hanya jumlah, dibaca di halaman statistik/ =====
+   Yang dikirim cuma kanal dan "baru / pertama kali hari, pekan, bulan ini", tanpa tanda pengenal. Bila yang dikirim berubah, perbarui juga Syarat & Ketentuan.
+   Penandanya sengaja di luar awalan jsw. supaya tidak ikut Cadangan data: HP baru yang memulihkan cadangan tetap dihitung sebagai perangkat baru. */
+if(location.hostname==='asrihr10-web.github.io'&&!navigator.webdriver&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){
+ const ua=navigator.userAgent,ios=IOS||/Macintosh/.test(ua)&&navigator.maxTouchPoints>1,hp=/Android/.test(ua)?'android':'komputer',
+  pasang=navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches,
+  kanal=KOMP==='Windows'?'windows':KOMP==='Mac'?'mac':APP&&!KOMP?'android':ios?(pasang?'ios':'web-ios'):(pasang?'pwa-':'web-')+hp;
+ let sibuk=false;
+ const kirim=async()=>{
+  /* aplikasi komputer menyala sendiri di belakang layar, jadi baru dihitung saat jendelanya benar-benar dipakai */
+  if(sibuk||document.visibilityState!=='visible'||KOMP&&!document.hasFocus()||navigator.onLine===false)return;
+  const d=new Date(Date.now()+7*36e5),h=d.toISOString().slice(0,10),b=h.slice(0,7),m=new Date(d-(d.getUTCDay()+6)%7*864e5).toISOString().slice(0,10);
+  let t;try{t=JSON.parse(localStorage.getItem('mdhit'))||{}}catch(e){t={}}
+  if(t.h===h)return;sibuk=true;
+  try{const r=await fetch('https://wxqvfwzuplpwnlllnxrb.supabase.co/rest/v1/rpc/catat',{method:'POST',headers:{apikey:'sb_publishable_e5sh6wPzXxSoiNhISw6FqQ_kIYN22vu','content-type':'application/json'},body:JSON.stringify({kanal,baru:!t.h,hari:true,pekan:t.m!==m,bulan:t.b!==b}),referrerPolicy:'no-referrer'});
+   if(r.ok)localStorage.setItem('mdhit',JSON.stringify({h,m,b}))}catch(e){}
+  sibuk=false};
+ setTimeout(kirim,4000);
+ document.addEventListener('visibilitychange',()=>setTimeout(kirim,1500));addEventListener('focus',()=>setTimeout(kirim,1500));addEventListener('online',()=>setTimeout(kirim,3000));
+}
+/* --- akhir hitungan pengguna --- */
 }
 </script>
 </body>
