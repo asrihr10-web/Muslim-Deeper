@@ -284,7 +284,9 @@ const UNDUH={android:{ver:'1.5',mb:'7,3'},
  windows:{url:'https://github.com/asrihr10-web/Muslim-Deeper/releases/latest/download/Muslim-Deeper-Windows.exe',ver:'1.0.0',mb:'122',min:'Windows 10 ke atas',
   ket:'Adzan dan pengingat tetap berbunyi walau jendelanya ditutup, selama komputer menyala.',
   langkah:['Unduh berkasnya, lalu klik dua kali untuk memasang.','Bila muncul layar biru “Windows protected your PC”, klik More info, lalu Run anyway. Layar ini muncul karena aplikasinya belum memakai tanda tangan digital berbayar.','Ikuti petunjuk sampai selesai, lalu buka Muslim Deeper.']},
- mac:null};
+ mac:{url:'https://github.com/asrihr10-web/Muslim-Deeper/releases/latest/download/Muslim-Deeper-Mac.dmg',ver:'1.0.0',mb:'236',min:'macOS 13 ke atas',
+  ket:'Adzan dan pengingat tetap berbunyi walau jendelanya ditutup, selama komputer menyala. Untuk Mac Apple maupun Intel.',
+  langkah:['Buka berkas yang diunduh, lalu geser ikon Muslim Deeper ke folder Applications.','Buka Muslim Deeper dari Applications. Saat pertama kali Mac akan menolak, karena aplikasinya belum memakai tanda tangan digital berbayar. Klik Done.','Buka System Settings > Privacy & Security, gulir ke bawah, lalu klik Open Anyway.']}};
 const $=s=>document.querySelector(s),ua=navigator.userAgent;
 const P=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/.test(ua)?'android':/Windows/.test(ua)?'windows':/Macintosh/.test(ua)?'mac':'web';
 const NM={ios:'iPhone',android:'Android',windows:'Windows',mac:'Mac',web:'web'};
